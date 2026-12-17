@@ -118,7 +118,7 @@ li button.lien, p button.lien { display: inline; padding: 0; min-height: 0; text
 /* Téléphone : pastilles seules, pour que le verdict tienne. Le nom reste lu par les lecteurs d'écran, et visible dans chaque fiche. */
 @media (max-width: 480px) { .gauche .encre { font-size: 0; gap: 0; margin-right: 4px; } .gauche td:nth-child(2) { white-space: nowrap; } }
 /* Téléphone : colonnes plus serrées, pour que les tableaux des Worlds et de Comparer tiennent sans défiler. */
-@media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 8px; } .comparatif :is(th, td):last-child { padding-right: 0; } }
+@media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 8px; } .comparatif :is(th, td):last-child { padding-right: 0; } .courbe .tableau :is(th, td) { padding-inline: 6px; } }
 
 /* Journal */
 .chiffres.ligne { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 44px; }
