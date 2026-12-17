@@ -27,7 +27,7 @@ DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
 DECKS = ["leviathan-standard", "leviathan-sky"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
-MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"),
+MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
@@ -38,10 +38,13 @@ DOSSIERS = {"Leviathan Retro": [
     ("pioche.html", "Pioche", "Les chances de trouver tes cartes à chaque tour."),
     ("matchups.html", "Matchups", "Onze adversaires, avec le plan et les pièges."),
 ]}
+# Sous-menus : (entrée du menu, nom, pages)
+SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "compteur.js"]           # écrits à la main dans assets/, copiés dans docs/
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
 
@@ -403,7 +406,9 @@ def page_accueil(decks: list, base: dict, prive: bool) -> str:
 <h2>Explorer</h2>
 <ul class="texte"><li><a href="cartes.html">Cartes</a> : {len(base["cartes"])} cartes avec leur texte, leur légalité et leur prix. Dernier chapitre : <a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>.</li>
 <li><a href="regles.html">Règles</a> : les mots-clés expliqués, les formats, les cartes bannies et les errata.</li>
-<li><a href="ressources.html">Ressources</a> : jouer en ligne, construire un deck, suivre le méta, trouver un tournoi.</li>{suivi}</ul>
+<li><a href="ressources.html">Ressources</a> : jouer en ligne, construire un deck, suivre le méta, trouver un tournoi.</li>
+<li><a href="tournois.html">Tournois</a> : le calendrier, et le score à viser pour le top cut.</li>
+<li><a href="compteur.html">Compteur de partie</a> : la Lore des deux joueurs et le temps de la ronde.</li>{suivi}</ul>
 <h2>Decks</h2>
 {blocs_decks(decks, base)}
 <p><a href="decks.html">Guide, matchups et outils du deck</a></p>"""
@@ -479,6 +484,7 @@ def page_regles(mots: list, base: dict) -> str:
 <li>Les deux s'infligent leur force en même temps. Un personnage est banni quand ses dommages atteignent sa volonté.</li></ul></div>
 </div>
 
+<div>
 <h2 id="mots">Les {len(mots)} mots-clés</h2>
 <div class="lexique">{lexique}</div>
 
@@ -504,7 +510,80 @@ def page_regles(mots: list, base: dict) -> str:
 <ul class="texte"><li><a href="{REGLES_FR}" target="_blank" rel="noopener">Règles complètes</a> (PDF, version 2.3.0 du 16/10/2026)</li>
 <li><a href="{TOURNOI_FR}" target="_blank" rel="noopener">Règlement de tournoi</a> (PDF, 14/07/2026)</li>
 <li><a href="https://www.disneylorcana.com/fr-FR/resources" target="_blank" rel="noopener">Toutes les ressources</a>, dont les notes de chaque chapitre. En cas de doute, c'est la version de cette page qui compte.</li></ul>
+<a class="haut" href="#">↑ Haut de page</a>
+</div>
 {donnees_page(cites, base)}"""
+
+
+def page_tournois(agenda: dict, base: dict) -> str:
+    sorties = []
+    for c in base["chapitres"]:
+        if c["sortie"] >= base["fait_le"]:
+            sorties += [{"debut": c["avant"], "fin": c["sortie"], "nom": f"Avant-première : {c['nom']}", "type": "Chapitre", "lieu": "En boutique"}] if c["avant"] else []
+            sorties.append({"debut": c["sortie"], "fin": c["sortie"], "nom": f"Sortie : {c['nom']}", "type": "Chapitre", "lieu": "Partout"})
+
+    def dates(x):
+        return date_fr(x["debut"]) if x["debut"] == x["fin"] else f'{date_fr(x["debut"])} au {date_fr(x["fin"])}'
+
+    def liste(evenements):
+        lignes = "".join(f'<li data-debut="{x["debut"]}" data-fin="{x["fin"]}"><span class="info">{dates(x)}</span><span><strong>{e(x["nom"])}</strong>'
+                         f'<span class="info">{e(x["lieu"])}<span class="delai"></span></span></span></li>' for x in sorted(evenements, key=lambda x: x["debut"]))
+        return f'<ul class="agenda">{lignes}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>'
+
+    europe = [x for x in agenda["evenements"] if x.get("europe")]
+    ailleurs = [x for x in agenda["evenements"] if not x.get("europe")]
+    rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
+    tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
+    return f"""<h1>Tournois Lorcana</h1>
+<p class="chapo">Les prochaines dates, et le score à viser pour passer en top cut.</p>
+<h2 id="calendrier">Calendrier</h2>
+<h3>Chapitres et tournois en Europe</h3>
+{liste(sorties + europe)}
+<details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
+<p class="note">Dates relevées le {date_fr(agenda["verifie"])} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
+Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
+
+<h2 id="rondes">Quel score viser ?</h2>
+<form id="suisse">
+<div class="champ"><label for="joueurs">Joueurs</label><input type="number" id="joueurs" name="joueurs" min="8" max="5000" value="64" inputmode="numeric"></div>
+<div class="champ"><label for="rondes-n">Rondes</label><select id="rondes-n" name="rondes">{rondes}</select></div>
+<div class="champ"><label for="top">Top cut</label><select id="top" name="top">{tops}</select></div>
+</form>
+<p id="phrase" role="status"></p>
+<div class="tableau"><table id="scores"><thead><tr><th>Score</th><th>Points</th><th>Joueurs (environ)</th><th>En top cut</th></tr></thead><tbody></tbody></table></div>
+<noscript><p>Le calcul a besoin de JavaScript.</p></noscript>
+<ul class="texte"><li>Les rondes et le top cut suivent le barème conseillé. Change-les si l'organisateur fait autrement.</li>
+<li>C'est une moyenne, sans match nul. Les nuls et les abandons déplacent la limite.</li>
+<li>Une victoire vaut 3 points, un nul 1 point, une défaite 0.</li></ul>
+
+<h2 id="temps-ecoule">Quand le temps est écoulé</h2>
+<p>Une ronde suisse dure au moins 50 minutes. Le <a href="compteur.html">compteur de partie</a> te guide à la fin du temps.</p>
+<ol class="texte"><li>Le joueur actif finit son tour.</li>
+<li>Il reste ensuite 5 tours en tout, les deux joueurs compris.</li>
+<li>Si la partie n'est pas finie, elle compte comme nulle. Celui qui a gagné le plus de parties gagne le match.</li>
+<li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, celui qui a le plus de Lore gagne.</li></ol>
+<p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
+
+
+def page_compteur() -> str:
+    def joueur(i, nom):
+        return f"""<section class="joueur" id="joueur{i}" aria-label="{nom}"><h2>{nom} <span class="info parties"></span></h2>
+<div class="lore"><button type="button" class="second" data-pas="-1" aria-label="Retirer 1 Lore, {nom}">−</button><output aria-label="Lore, {nom}">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, {nom}">+</button></div>
+<button type="button" class="compter" hidden>Partie gagnée, suivante</button></section>"""
+    return f"""<h1>Compteur de partie</h1>
+<div id="table">
+{joueur(1, "Adversaire")}
+<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" class="second" id="annuler">Annuler</button><p id="consigne" role="status"></p></div>
+{joueur(0, "Toi")}
+</div>
+<noscript><p>Le compteur a besoin de JavaScript.</p></noscript>
+<div id="reglages">
+<p class="actions"><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button><button type="button" class="second" id="plein" hidden>Plein écran</button></p>
+<div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
+<div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
+<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire</label></div>
+</div>
+<p class="note">Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
 
 
 def page_cartes(base: dict, version: str, mots: list) -> str:
@@ -532,10 +611,10 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 
 
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool) -> str:
-    dossier = next((n for n, pages in DOSSIERS.items() if fichier in {f for f, _, _ in pages}), None)
-    ici = {fichier: " aria-current=page"} | ({"decks.html": " aria-current=true"} if dossier else {})
+    parent, dossier, freres = next((s for s in SOUS_MENUS if fichier in {f for f, _, _ in s[2]}), (None, "", []))
+    ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
-    sous = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n, _ in DOSSIERS.get(dossier, []))
+    sous = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n, _ in freres)
     sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>\n' if dossier else ""
     scripts = ["site.js"] + [s for s in STATIQUES if s == fichier.replace(".html", ".js")]
     return f"""<!DOCTYPE html>
@@ -563,7 +642,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 """
 
 
-def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, journal: list | None) -> dict:
+def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, agenda: dict, journal: list | None) -> dict:
     """Toutes les pages d'une version du site. journal=None : version publique, sans aucune trace du journal."""
     prive = journal is not None
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
@@ -577,6 +656,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
+    ajouter("tournois.html", "Tournois", page_tournois(agenda, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
+    ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore à deux joueurs, avec le minuteur de ronde.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
@@ -606,12 +687,12 @@ def main() -> None:
     for d in decks:
         print(f"{d['slug']} : valide, {d['total']} cartes, {d['encrables']} encrables, {euros(d['prix'])}")
     matchups = json.loads((ASSETS / "matchups.json").read_text(encoding="utf-8"))
-    mots, ressources = (json.loads((ASSETS / f).read_text(encoding="utf-8")) for f in ("mots-cles.json", "ressources.json"))
+    mots, ressources, agenda = (json.loads((ASSETS / f).read_text(encoding="utf-8")) for f in ("mots-cles.json", "ressources.json", "calendrier.json"))
     journal = charger_journal(matchups)
     print(f"journal (privé) : {len(journal)} match(s)")
 
-    public = generer(base, brut, decks, matchups, mots, ressources, None) | {".nojekyll": ""}   # GitHub Pages sert les fichiers tels quels
-    local = generer(base, brut, decks, matchups, mots, ressources, journal) | {"cartes.json": brut.decode("utf-8")}
+    public = generer(base, brut, decks, matchups, mots, ressources, agenda, None) | {".nojekyll": ""}   # GitHub Pages sert les fichiers tels quels
+    local = generer(base, brut, decks, matchups, mots, ressources, agenda, journal) | {"cartes.json": brut.decode("utf-8")}
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
         print(f"{dossier.relative_to(RACINE)}/ : {', '.join(sorties)}")
         if a.dry_run:
