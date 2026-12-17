@@ -136,3 +136,11 @@ h2[id] { scroll-margin-top: 12px; }
 #calcul p { margin: 0; } #calcul input[type=range] { padding: 0; accent-color: var(--accent); } #calcul output { font-weight: 700; color: var(--texte); }
 #cout { font-size: 20px; font-weight: 600; }
 .cases-liste { list-style: none; padding: 0; } .cases-liste label { display: flex; gap: 10px; align-items: flex-start; min-height: 32px; cursor: pointer; } .cases-liste input { flex: none; margin-top: 3px; }
+
+/* Base générale : sous-menu des decks, règles, ressources */
+.sous { margin: -14px 0 22px -10px; border-bottom: 1px solid var(--trait); font-size: 15px; }
+.outils { margin-top: 20px; }
+.lexique, .ressources { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 26px 36px; }
+.lexique h3 { margin: 0 0 6px; } .lexique p { margin: 0 0 6px; } .lexique section { scroll-margin-top: 12px; }
+.ressources h2 { margin: 18px 0 10px; } .liens { list-style: none; margin: 0; padding: 0; } .liens li { margin-bottom: 14px; } .liens li > span:last-child { display: block; }
+.corrections li { margin-bottom: 18px; } .question { font-weight: 600; } .details details { font-size: 15px; }

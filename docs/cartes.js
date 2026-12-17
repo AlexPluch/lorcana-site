@@ -27,13 +27,14 @@
   function filtrer() {
     const f = new FormData(form), encres = f.getAll('encre');
     const mots = plat(f.get('q')).split(' ').filter(Boolean);
-    const type = f.get('type'), set = f.get('set');
+    const type = f.get('type'), set = f.get('set'), mot = f.get('mot');
     const min = f.get('min') === '' ? -Infinity : Number(f.get('min')), max = f.get('max') === '' ? Infinity : Number(f.get('max'));
     trouvees = base.cartes.filter(c =>
       mots.every(m => c.index.includes(m)) &&
       (!encres.length || (c.encres.length > 0 && c.encres.every(x => encres.includes(x)))) &&
       (!type || (type === 'Chanson' ? c.sous.includes('Chanson') : c.type === type)) &&
       c.cout >= min && c.cout <= max &&
+      (!mot || c.mots.includes(mot)) &&
       (!set || c.imp.some(i => i.set === set)) &&
       (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable));
     const tri = f.get('tri'), dansNom = c => mots.length > 0 && mots.every(m => c.noms.includes(m));

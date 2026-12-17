@@ -1,0 +1,39 @@
+[
+ {"titre": "Officiel", "liens": [
+  {"nom": "Ressources Disney Lorcana", "url": "https://www.disneylorcana.com/fr-FR/resources", "quoi": "Règles complètes, règlement de tournoi et notes de chaque chapitre.", "langue": "fr"},
+  {"nom": "Actualités", "url": "https://www.disneylorcana.com/fr-FR/news/", "quoi": "Annonces de chapitres, de bannissements et d'événements.", "langue": "fr"},
+  {"nom": "Lorcana Challenge", "url": "https://www.disneylorcana.com/fr-FR/play/lorcana-challenge", "quoi": "Dates et villes des grands tournois de la saison.", "langue": "fr"},
+  {"nom": "Ravensburger Play Hub", "url": "https://tcg.ravensburgerplay.com/events", "quoi": "Trouver un événement près de chez soi et s'y inscrire.", "langue": "en"}]},
+ {"titre": "Jouer en ligne", "liens": [
+  {"nom": "Duels.ink", "url": "https://duels.ink/", "quoi": "Parties contre des bots, entre amis ou classées, sans installation.", "langue": "en"},
+  {"nom": "LorcaHub", "url": "https://lorcahub.com/", "quoi": "Simulateur, constructeur de deck, équipes et suivi de matchs. Open source.", "langue": "fr"},
+  {"nom": "Lorcanito", "url": "https://play.lorcanito.com/", "quoi": "Simulateur pour s'entraîner et progresser.", "langue": "en"},
+  {"nom": "Ink Table", "url": "https://www.inktable.net/", "quoi": "Parties rapides en ligne.", "langue": "en"},
+  {"nom": "TCG Arena", "url": "https://tcg-arena.fr/", "quoi": "Simulateur pour plusieurs jeux de cartes.", "langue": "en"}]},
+ {"titre": "Construire un deck et suivre sa collection", "liens": [
+  {"nom": "Dreamborn", "url": "https://dreamborn.ink/fr", "quoi": "Constructeur de deck, collection et decks de la communauté.", "langue": "fr"},
+  {"nom": "Card Grid", "url": "https://hexastix.github.io/card-grid/", "quoi": "Mettre des images de cartes en page pour les imprimer.", "langue": "en"}]},
+ {"titre": "Méta et résultats", "liens": [
+  {"nom": "Lorcanahunter", "url": "https://lorcanahunter.com/", "quoi": "Tournois passés et à venir, decklists et méta.", "langue": "fr"},
+  {"nom": "InkDecks", "url": "https://inkdecks.com/lorcana-metagame", "quoi": "Part de chaque deck dans le méta et listes de tournoi.", "langue": "en"},
+  {"nom": "InkDecks, matrice des matchups", "url": "https://inkdecks.com/meta/winrate", "quoi": "Winrate de chaque deck contre les autres.", "langue": "en"},
+  {"nom": "Rarehunters", "url": "https://rarehunters.team/tierlists-decks", "quoi": "Classement des decks selon les résultats de tournoi.", "langue": "en"}]},
+ {"titre": "Suivre ses parties et ses tournois", "liens": [
+  {"nom": "InkTracker.net", "url": "https://inktracker.net/", "quoi": "Enregistrer ses parties et analyser ses decks.", "langue": "en"},
+  {"nom": "Inktracker.fr", "url": "https://inktracker.fr/", "quoi": "Statistiques de matchs en équipe et simulateur de top cut. Compte obligatoire.", "langue": "fr"},
+  {"nom": "MatchuPro", "url": "https://matchupro.com/", "quoi": "Organiser une équipe et suivre un tournoi en direct. Compte Discord obligatoire.", "langue": "fr"},
+  {"nom": "Lore Tracker", "url": "https://www.byronferguson.dev/lore-tracker/", "quoi": "Compteur de Lore pour la table.", "langue": "en"},
+  {"nom": "Swiss Triangle", "url": "http://www.bradleyjx.net/etc/swiss_triangle.php", "quoi": "Combien de joueurs finissent à chaque score en rondes suisses.", "langue": "en"}]},
+ {"titre": "Règles et arbitrage", "liens": [
+  {"nom": "Lorcana Judge", "url": "https://lorcanajudge.com/", "quoi": "Quiz de règles, du débutant au futur juge, et articles.", "langue": "fr"},
+  {"nom": "lorcana-errata", "url": "https://hexastix.github.io/lorcana-errata/", "quoi": "Les cartes dont le texte français est incorrect.", "langue": "fr"}]},
+ {"titre": "Nouveautés et communauté", "liens": [
+  {"nom": "MulliganTV", "url": "https://www.mulligantv.fr/fr", "quoi": "Tournois en France et Mulligan French League.", "langue": "fr"},
+  {"nom": "Souko", "url": "https://souko-hub.com/", "quoi": "Plateforme de tournois de jeux de cartes.", "langue": "fr"},
+  {"nom": "Lorcana Player", "url": "https://lorcanaplayer.com/", "quoi": "Actualités, guides et calendrier des sorties.", "langue": "en"},
+  {"nom": "Illumineer Tales", "url": "https://illumineertales.com/", "quoi": "Cartes dévoilées du prochain chapitre.", "langue": "en"},
+  {"nom": "Inkborn Heroes", "url": "https://inkbornheroes.com/card-trackers/", "quoi": "Suivi des cartes officiellement dévoilées, par encre.", "langue": "en"},
+  {"nom": "r/Lorcana", "url": "https://www.reddit.com/r/Lorcana", "quoi": "Le forum Reddit du jeu.", "langue": "en"}]},
+ {"titre": "Données ouvertes", "liens": [
+  {"nom": "LorcanaJSON", "url": "https://lorcanajson.org/", "quoi": "Toutes les cartes en JSON. Ce site s'en sert.", "langue": "en"}]}
+]

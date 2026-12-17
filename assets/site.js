@@ -6,6 +6,7 @@ const Lorcana = (() => {
     el.append(...enfants.filter(x => x !== null && x !== undefined));
     return el;
   };
+  const jour = iso => new Date(`${iso}T12:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const euros = v => v == null ? 'prix inconnu' : v.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
   let base = { images: '', sets: {} }, liste = [], position = 0, choix = 0;
@@ -42,13 +43,19 @@ const Lorcana = (() => {
       if (i.cm) ligne.append(creer('a', { href: i.cm, target: '_blank', rel: 'noopener', textContent: 'Cardmarket' }));
       return ligne;
     }));
+    const legalite = [c.ban?.Core ? `Bannie en Core depuis le ${jour(c.ban.Core)}` : c.core ? 'Légale en Core' : 'Pas légale en Core',
+      c.ban?.Infinity && `Bannie en Infinity depuis le ${jour(c.ban.Infinity)}`, c.univers && `Univers : ${c.univers}`].filter(Boolean).join('. ');
+    const errata = (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
+    const faq = c.faq ? [creer('details', {}, creer('summary', { textContent: `Questions de règles (${c.faq.length})` }),
+      ...c.faq.flatMap(([q, r]) => [creer('p', { className: 'question', textContent: q }), creer('p', { textContent: r })]))] : [];
     details.replaceChildren(
       creer('h2', { textContent: c.nom }),
       c.en !== c.nom ? creer('p', { className: 'info', textContent: c.en }) : null ?? '',
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
-      creer('p', { className: 'info', textContent: (c.core ? 'Légale en Core' : 'Pas légale en Core') + (c.univers ? `. Univers : ${c.univers}` : '') }),
+      ...errata, ...faq,
+      creer('p', { className: 'info', textContent: legalite }),
       creer('h3', { textContent: c.imp.length > 1 ? 'Versions et prix' : 'Version et prix' }), versions);
   }
   function aller(pas) {

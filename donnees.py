@@ -13,6 +13,7 @@ import collections
 import datetime
 import json
 import os
+import re
 import time
 import unicodedata
 import urllib.request
@@ -59,6 +60,33 @@ def texte(brut: str) -> str:
     return brut
 
 
+def mots_cles(c: dict) -> list:
+    """Mots-clés de la carte. « Alter Duo », « Alter universel »… comptent comme Alter."""
+    mots = [a["keyword"] for a in c.get("abilities") or [] if a.get("keyword")]
+    return sorted({"Alter" if m.startswith("Alter") else m for m in mots})
+
+
+def questions(versions: list) -> list:
+    """Questions et réponses de règles, sans doublon entre les impressions : [[question, réponse], …]."""
+    trouvees = []
+    for brut in dict.fromkeys(q for v in versions for q in v.get("clarifications") or []):
+        q, *rep = re.split(r"\n\s*[AR]\s*:\s*", re.sub(r"^Q\s*:\s*", "", texte(brut)), maxsplit=1)
+        trouvees.append([" ".join(q.split()), " ".join(rep[0].split()) if rep else ""])
+    return trouvees
+
+
+def errata(versions: list) -> list:
+    """Garde l'ancien et le nouveau texte, sans la formule de politesse."""
+    bruts = dict.fromkeys(x for v in versions for x in v.get("errata") or [])
+    return [x[max(x.find("Ancien"), 0):].replace("\\", "").strip() for x in map(texte, bruts)]
+
+
+def bannie(versions: list) -> dict:
+    """Formats où la carte est bannie aujourd'hui, avec la date. Une carte sortie par rotation n'est pas « bannie »."""
+    return {f: x["bannedSinceDate"] for v in versions for f, x in v["allowedInFormats"].items()
+            if f in ("Core", "Infinity") and x.get("bannedSinceDate") and not x["allowed"] and not x.get("allowedUntilDate")}
+
+
 def prix(p: dict | None, suffixe: str = "") -> float | None:
     """Tendance Cardmarket. 0 ou null veut dire « pas de vente connue », pas « gratuit »."""
     return (p or {}).get(f"trend{suffixe}") or (p or {}).get(f"avg30{suffixe}") or None
@@ -95,11 +123,15 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
             "cout": c["cost"], "encres": [x for x in c["color"].split("-") if x], "encrable": c["inkwell"],
             "type": c["type"], "sous": c.get("subtypes") or [], "univers": c.get("story") or "",
             "force": c.get("strength"), "volonte": c.get("willpower"), "lore": c.get("lore"), "depl": c.get("moveCost"),
-            "texte": texte(c["fullText"]), "max": next((v["maxCopiesInDeck"] or 99 for v in versions if "maxCopiesInDeck" in v), 4),   # null : sans limite
+            "texte": texte(c["fullText"]), "mots": mots_cles(c), "max": next((v["maxCopiesInDeck"] or 99 for v in versions if "maxCopiesInDeck" in v), 4),   # null : sans limite
            
             "core": any(v["allowedInFormats"]["Core"]["allowed"] for v in versions),
             "prix": min(connus) if connus else None, "imp": imp,
         })
+        # Champs rares : présents seulement s'ils servent, pour garder un fichier léger
+        for champ, valeur in (("faq", questions(versions)), ("errata", errata(versions)), ("ban", bannie(versions))):
+            if valeur:
+                cartes[-1][champ] = valeur
     return sorted(cartes, key=lambda c: (c["cout"], cle(c["nom"])))
 
 
@@ -125,6 +157,8 @@ def main() -> None:
         "cartes_du": fr["metadata"]["generatedOn"][:10], "prix_du": guide["createdAt"][:10],
         "fait_le": datetime.date.today().isoformat(), "images": IMAGES,
         "sets": {k: v["name"] for k, v in fr["sets"].items() if any(c["setCode"] == k for c in fr["cards"])},
+        "chapitres": [{"code": k, "nom": v["name"], "sortie": v["releaseDate"], "core": v["allowedInFormats"]["Core"]["allowed"]}
+                      for k, v in fr["sets"].items() if k.isdigit() and v.get("releaseDate")],
         "cartes": cartes,
     }
     SORTIE.parent.mkdir(exist_ok=True)

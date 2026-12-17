@@ -27,8 +27,20 @@ DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
 DECKS = ["leviathan-standard", "leviathan-sky"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
-MENU = [("guide.html", "Jouer le deck"), ("leviathan-standard.html", "Deck standard"), ("leviathan-sky.html", "Deck SKY"), ("comparer.html", "Comparer"),
-        ("pioche.html", "Pioche"), ("matchups.html", "Matchups"), ("journal.html", "Journal"), ("cartes.html", "Cartes")]   # l'accueil est le nom du site
+MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"),
+        ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
+# Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
+DOSSIERS = {"Leviathan Retro": [
+    ("guide.html", "Jouer le deck", "Le combo, la main de départ et les lignes de jeu."),
+    ("leviathan-standard.html", "Liste standard", ""),
+    ("leviathan-sky.html", "Liste de SKY", ""),
+    ("comparer.html", "Comparer", "Ce qui change entre les deux listes, et laquelle choisir."),
+    ("pioche.html", "Pioche", "Les chances de trouver tes cartes à chaque tour."),
+    ("matchups.html", "Matchups", "Onze adversaires, avec le plan et les pièges."),
+]}
+REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
+TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
+BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
 STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js"]           # écrits à la main dans assets/, copiés dans docs/
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
@@ -372,30 +384,131 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
 
 # ---------- autres pages ----------
 
-def page_accueil(decks: list, base: dict, prive: bool) -> str:
-    suivi = '\n<li><a href="journal.html">Suivre tes résultats</a> : winrates par adversaire et selon l\'ordre de jeu.</li>' if prive else ""
+def blocs_decks(decks: list, base: dict) -> str:
     blocs = ""
     for d in decks:
         vedettes = "".join(f'<img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512">'
                            for c in (next(c for _, c in d["liste"] if c["cle"] == cle(n)) for n in d["vedettes"]))
         blocs += (f'<a class="deck" href="{d["slug"]}.html"><span class="eventail">{vedettes}</span><span><strong>{e(d["titre"])}</strong>'
                   f'<span>{e(d["resume"])}</span><span class="info">{d["total"]} cartes, {euros(d["prix"])}</span></span></a>')
-    return f"""<h1>Mes decks Lorcana et toutes les cartes</h1>
+    return f'<div class="decks">{blocs}</div>'
+
+
+def page_accueil(decks: list, base: dict, prive: bool) -> str:
+    dernier = [c for c in base["chapitres"] if c["core"]][-1]
+    suivi = '\n<li><a href="journal.html">Journal</a> : mes winrates par adversaire et selon l\'ordre de jeu.</li>' if prive else ""
+    return f"""<h1>Disney Lorcana en français : cartes, règles et decks</h1>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte</label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…"><button>Chercher</button></div></form>
+<h2>Explorer</h2>
+<ul class="texte"><li><a href="cartes.html">Cartes</a> : {len(base["cartes"])} cartes avec leur texte, leur légalité et leur prix. Dernier chapitre : <a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>.</li>
+<li><a href="regles.html">Règles</a> : les mots-clés expliqués, les formats, les cartes bannies et les errata.</li>
+<li><a href="ressources.html">Ressources</a> : jouer en ligne, construire un deck, suivre le méta, trouver un tournoi.</li>{suivi}</ul>
 <h2>Decks</h2>
-<div class="decks">{blocs}</div>
-<h2>Préparer un tournoi</h2>
-<ul class="texte"><li><a href="guide.html">Apprendre à jouer le deck</a> : le combo, la main de départ et les lignes de jeu.</li>
-<li><a href="comparer.html">Comparer les deux listes</a> : ce qui change, et laquelle choisir.</li>
-<li><a href="pioche.html">Calculer tes chances de pioche</a> : avoir Olaf et Retro au tour 5, par exemple.</li>
-<li><a href="matchups.html">Réviser les matchups</a> : onze adversaires, avec le plan et les pièges.</li>{suivi}</ul>
-<h2>La base de cartes</h2>
-<p>{len(base["cartes"])} cartes différentes en français, du Premier Chapitre à {e(base["sets"][max((s for s in base["sets"] if s.isdigit()), key=int)])},
-avec leur texte, leur légalité en Core et leur prix. <a href="cartes.html">Parcourir les cartes</a></p>"""
+{blocs_decks(decks, base)}
+<p><a href="decks.html">Guide, matchups et outils du deck</a></p>"""
 
 
-def page_cartes(base: dict, version: str) -> str:
+def page_decks(decks: list, base: dict) -> str:
+    dossiers = ""
+    for nom, pages in DOSSIERS.items():
+        listes = [d for d in decks if f"{d['slug']}.html" in {f for f, _, _ in pages}]
+        outils = "".join(f'<li><a href="{f}">{e(libelle)}</a> : {e(phrase)}</li>' for f, libelle, phrase in pages if phrase)
+        dossiers += f"<h2>{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
+    return f"""<h1>Decks</h1>
+<p class="chapo">Les decks travaillés ici, avec leurs listes et de quoi les jouer.</p>
+{dossiers}"""
+
+
+def page_ressources(groupes: list) -> str:
+    corps = ""
+    for g in groupes:
+        liens = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["nom"])}</a>{"" if x["langue"] == "fr" else " <span class=info>en anglais</span>"}'
+                        f'<span>{e(x["quoi"])}</span></li>' for x in g["liens"])
+        corps += f'<section><h2>{e(g["titre"])}</h2><ul class="liens">{liens}</ul></section>'
+    return f"""<h1>Ressources Lorcana</h1>
+<p class="chapo">Les sites utiles pour jouer, construire un deck et suivre la compétition.</p>
+<div class="ressources">{corps}</div>
+<p class="note">Ces sites sont indépendants de celui-ci, et la plupart sont faits par des fans.</p>"""
+
+
+def page_regles(mots: list, base: dict) -> str:
+    cartes, cites = base["cartes"], []
+
+    def bouton(c):
+        cites.append(c)
+        return f'<button type="button" class="lien" data-i="{len(cites) - 1}">{e(c["nom"])}</button>'
+
+    inconnus = {m for c in cartes for m in c["mots"]} ^ {m["nom"] for m in mots}
+    if inconnus:
+        raise SystemExit(f"mots-cles.json ne correspond pas aux cartes : {', '.join(sorted(inconnus))}")
+    lexique = ""
+    for m in mots:
+        n = sum(m["nom"] in c["mots"] for c in cartes if c["core"])
+        lien = f'cartes.html?{urllib.parse.urlencode({"mot": m["nom"], "core": 1})}'
+        voir = f'<a href="{e(lien)}">{n} carte{"s" if n > 1 else ""} en Core</a>' if n else '<span class="info">aucune carte en Core</span>'
+        lexique += (f'<section id="{cle(m["nom"])}"><h3>{e(m["nom"])}{" " + m["valeur"] if "valeur" in m else ""} <span class="compte" lang="en">{e(m["en"])}</span></h3>'
+                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}</p></section>')
+    bannies = "".join(f"<li>{bouton(c)} : bannie en {f} depuis le {date_fr(d)}.</li>" for c in cartes for f, d in c.get("ban", {}).items())
+    aujourdhui = base["fait_le"]
+    chapitres = "".join(f'<tr><th scope="row"><a href="cartes.html?set={c["code"]}">{c["code"]}. {e(c["nom"])}</a></th><td>{date_fr(c["sortie"])}</td><td>{"Oui" if c["core"] else "Non"}</td></tr>'
+                        if c["sortie"] <= aujourdhui else
+                        f'<tr><th scope="row">{c["code"]}. {e(c["nom"])}</th><td>{date_fr(c["sortie"])}</td><td>À paraître</td></tr>' for c in reversed(base["chapitres"]))
+    corrigees = "".join(f'<li>{bouton(c)}<p class="effet">{e(x)}</p></li>' for c in sorted(cartes, key=lambda c: cle(c["nom"])) for x in c.get("errata", []))
+    questions = "".join(f"<li>{bouton(c)}</li>" for c in sorted(cartes, key=lambda c: cle(c["nom"])) if "faq" in c)
+    return f"""<h1>Règles de Disney Lorcana</h1>
+<p class="chapo">L'essentiel pour jouer, et les points qui font débat à table.</p>
+<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
+
+<h2 id="essentiel">L'essentiel</h2>
+<div class="duo">
+<div><h3>Gagner et perdre</h3><ul>
+<li>Tu gagnes dès que tu as 20 éclats de Lore.</li>
+<li>Tu perds si ta pioche est vide à la fin de ton tour.</li>
+<li>Au début, chacun pioche 7 cartes et peut changer sa main une fois : les cartes renvoyées vont sous la pioche, tu en repioches autant, puis tu mélanges.</li></ul>
+<h3>Construire un deck</h3><ul>
+<li>Au moins 60 cartes, et deux encres au maximum.</li>
+<li>Quatre exemplaires au plus de la même carte, nom et version compris. Quelques cartes ont leur propre limite.</li></ul></div>
+<div><h3>Ton tour</h3><ol>
+<li><strong>Redresser</strong> toutes tes cartes.</li>
+<li><strong>Vérifier</strong> : tes personnages déjà en jeu peuvent agir, et tes lieux rapportent leur Lore.</li>
+<li><strong>Piocher</strong> une carte, sauf le premier joueur à son premier tour.</li>
+<li><strong>Agir</strong>, dans l'ordre que tu veux : encrer une carte (une fois par tour), jouer des cartes, partir à l'aventure, défier, chanter, déplacer un personnage sur un lieu.</li></ol>
+<h3>Défier</h3><ul>
+<li>Ton personnage doit être redressé et en jeu depuis le début de ton tour. Le personnage adverse doit être épuisé.</li>
+<li>Les deux s'infligent leur force en même temps. Un personnage est banni quand ses dommages atteignent sa volonté.</li></ul></div>
+</div>
+
+<h2 id="mots">Les {len(mots)} mots-clés</h2>
+<div class="lexique">{lexique}</div>
+
+<h2 id="formats">Formats et cartes bannies</h2>
+<ul class="texte"><li><strong>Core</strong> : les chapitres récents seulement. Une ancienne carte reste jouable si elle est rééditée dans un chapitre légal.</li>
+<li><strong>Infinity</strong> : les cartes de tous les chapitres, avec sa propre liste de cartes bannies.</li></ul>
+<h3>Cartes bannies</h3>
+<ul class="texte">{bannies}</ul>
+<p class="note">Vérifie l'<a href="{BANS_FR}" target="_blank" rel="noopener">annonce officielle</a> avant un tournoi.</p>
+<h3>Chapitres</h3>
+<div class="tableau"><table class="comparatif"><thead><tr><th>Chapitre</th><th>Sortie</th><th>Légal en Core</th></tr></thead><tbody>{chapitres}</tbody></table></div>
+
+<h2 id="errata">Errata</h2>
+<p>Ces cartes se jouent avec le nouveau texte, même si la tienne porte l'ancien.</p>
+<ul class="texte corrections">{corrigees}</ul>
+<p class="note">Pour les autres erreurs de traduction : <a href="https://hexastix.github.io/lorcana-errata/" target="_blank" rel="noopener">lorcana-errata</a>.</p>
+
+<h2 id="questions">Questions de règles</h2>
+<p>Ces cartes ont des réponses détaillées. Ouvre une carte, puis « Questions de règles ».</p>
+<ul class="socle">{questions}</ul>
+
+<h2 id="documents">Documents officiels</h2>
+<ul class="texte"><li><a href="{REGLES_FR}" target="_blank" rel="noopener">Règles complètes</a> (PDF, version 2.3.0 du 16/10/2026)</li>
+<li><a href="{TOURNOI_FR}" target="_blank" rel="noopener">Règlement de tournoi</a> (PDF, 14/07/2026)</li>
+<li><a href="https://www.disneylorcana.com/fr-FR/resources" target="_blank" rel="noopener">Toutes les ressources</a>, dont les notes de chaque chapitre. En cas de doute, c'est la version de cette page qui compte.</li></ul>
+{donnees_page(cites, base)}"""
+
+
+def page_cartes(base: dict, version: str, mots: list) -> str:
+    cles = "".join(f'<option>{e(m["nom"])}</option>' for m in mots)
     encres = "".join(f'<label class="puce"><input type="checkbox" name="encre" value="{x}"><span class="encre {classe(x)}">{x}</span></label>' for x in ENCRES)
     sets = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in sorted(base["sets"].items(), key=lambda x: (x[0].startswith("Q"), -int(x[0].lstrip("Q")))))
     types = "".join(f"<option>{t}</option>" for t in ["Personnage", "Action", "Chanson", "Objet", "Lieu"])
@@ -405,11 +518,12 @@ def page_cartes(base: dict, version: str) -> str:
 <div class="champ large"><label for="q">Nom, texte, univers ou sous-type</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, Atlantide…"></div>
 <fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend>{encres}</fieldset>
 <div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option>{types}</select></div>
+<div class="champ"><label for="mot">Mot-clé</label><select id="mot" name="mot"><option value="">Tous</option>{cles}</select></div>
 <div class="champ"><label for="min">Coût min.</label><select id="min" name="min"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option>{sets}</select></div>
 <div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option></select></div>
-<div class="champ cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label></div>
+<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
 <ul class="grille" id="resultats"></ul>
@@ -418,7 +532,11 @@ def page_cartes(base: dict, version: str) -> str:
 
 
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool) -> str:
-    menu = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
+    dossier = next((n for n, pages in DOSSIERS.items() if fichier in {f for f, _, _ in pages}), None)
+    ici = {fichier: " aria-current=page"} | ({"decks.html": " aria-current=true"} if dossier else {})
+    menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
+    sous = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n, _ in DOSSIERS.get(dossier, []))
+    sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>\n' if dossier else ""
     scripts = ["site.js"] + [s for s in STATIQUES if s == fichier.replace(".html", ".js")]
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -437,7 +555,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 </head><body>
 <header><a class="marque" href="index.html">{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav></header>
 <main>
-{corps}
+{sous}{corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_fr(base["cartes_du"])}. Prix : Cardmarket, {date_fr(base["prix_du"])}.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
@@ -445,7 +563,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 """
 
 
-def generer(base: dict, brut: bytes, decks: list, matchups: dict, journal: list | None) -> dict:
+def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, journal: list | None) -> dict:
     """Toutes les pages d'une version du site. journal=None : version publique, sans aucune trace du journal."""
     prive = journal is not None
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
@@ -455,7 +573,10 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, journal: list 
     def ajouter(fichier, titre, corps, description):
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive)
 
-    ajouter("index.html", "Accueil", page_accueil(decks, base, prive), "Decks Disney Lorcana et recherche de cartes en français.")
+    ajouter("index.html", "Accueil", page_accueil(decks, base, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
+    ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
+    ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
+    ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
@@ -467,7 +588,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, journal: list 
     ajouter("matchups.html", "Matchups", page_matchups(matchups, base, journal or []), "Leviathan Retro contre les decks du format Core : plans et pièges.")
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
-    ajouter("cartes.html", "Cartes", page_cartes(base, hashlib.sha256(brut).hexdigest()[:8]), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
+    ajouter("cartes.html", "Cartes", page_cartes(base, hashlib.sha256(brut).hexdigest()[:8], mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
     return sorties
 
 
@@ -485,11 +606,12 @@ def main() -> None:
     for d in decks:
         print(f"{d['slug']} : valide, {d['total']} cartes, {d['encrables']} encrables, {euros(d['prix'])}")
     matchups = json.loads((ASSETS / "matchups.json").read_text(encoding="utf-8"))
+    mots, ressources = (json.loads((ASSETS / f).read_text(encoding="utf-8")) for f in ("mots-cles.json", "ressources.json"))
     journal = charger_journal(matchups)
     print(f"journal (privé) : {len(journal)} match(s)")
 
-    public = generer(base, brut, decks, matchups, None) | {".nojekyll": ""}   # GitHub Pages sert les fichiers tels quels
-    local = generer(base, brut, decks, matchups, journal) | {"cartes.json": brut.decode("utf-8")}
+    public = generer(base, brut, decks, matchups, mots, ressources, None) | {".nojekyll": ""}   # GitHub Pages sert les fichiers tels quels
+    local = generer(base, brut, decks, matchups, mots, ressources, journal) | {"cartes.json": brut.decode("utf-8")}
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
         print(f"{dossier.relative_to(RACINE)}/ : {', '.join(sorties)}")
         if a.dry_run:

@@ -3,6 +3,10 @@
 - [x] Étape 1 : données allégées (`donnees.py`)
 - [x] Étape 2 : pages de deck et recherche de cartes
 - [x] Étape 3 : comparaison standard / SKY, matchups, probabilités de pioche (2026-12-17)
+- [x] Lot 1 : base générale (menu, règles, ressources, fiches de cartes)
+- [ ] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
+- [ ] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur
+- [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup

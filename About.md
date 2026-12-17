@@ -17,7 +17,14 @@
 
 - **2026-12-17 (étape 5) :** publié sur https://alexpluch.github.io/lorcana-site/ (GitHub Pages, branche `main`, dossier `docs/`), dépôt public `AlexPluch/lorcana-site`.
 
+- **2026-12-17 (lot 1, base générale) :** menu Cartes / Règles / Ressources / Decks, et sous-menu par deck. Nouvelles pages `regles.html`, `ressources.html`, `decks.html`. Filtre par mot-clé. Fiches de cartes avec errata, questions de règles et bannissements.
+
 ## Décisions
+- **Le site n'est plus centré sur Leviathan Retro** : un deck = un dossier dans `DOSSIERS` (`site.py`). Les adresses des pages existantes n'ont pas changé.
+- **Mots-clés : lexique écrit ici**, contrôlé sur les règles complètes 2.3.0 (16/10/2026). Rejeté : les rappels imprimés sur les cartes, qui varient d'une carte à l'autre.
+- **Bannissements : LorcanaJSON**, confirmés par l'annonce officielle du 03/11/2026. Le règlement de tournoi de juillet 2026 ne les contient pas encore.
+- **Ressources : sites généralistes seulement.** Écartés : équipe, boutique, association, documents Google (privés ou révélant où je joue), Pixelborn (page disparue), Altercana (ne répond pas).
+- **Méta : des liens, pas de copie.** InkDecks bloque les scripts et les classements diffèrent d'un site à l'autre.
 - **La version qui compte est `assets/guide-corps.html`**, pas la copie de `lorcana-rubis-emeraude`. Le passage sur la boucle Roller Bob y est corrigé : le second Retro part d'un Olaf ou d'un Léviathan en jeu, car Roller Bob (3) ne mène pas au Léviathan (10).
 - **Journal saisi au terminal**, dans un fichier JSON : le site est statique, sans serveur pour enregistrer. Rejeté : formulaire dans le navigateur (données coincées dans un seul navigateur).
 - **Ordre de jeu noté par partie**, pas par match, et fourchette à 95 % (intervalle de Wilson) à côté de chaque winrate, pour ne pas conclure sur 3 parties.
