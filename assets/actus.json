@@ -1,0 +1,36 @@
+{
+ "editions": [
+  {"date": "2026-12-16",
+   "retenir": [
+    {"titre": "Jacob Frank est champion du monde 2026", "texte": "L'Autrichien a gagné le titre à Hawaï, début décembre. Le récapitulatif officiel (en anglais) détaille son deck et celui du finaliste.", "source": "Disney Lorcana", "url": "https://disneylorcana.com/fr/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/"},
+    {"titre": "Le Challenge de Tampa a lieu ce week-end", "texte": "Du 18 au 20 décembre. C'est le premier grand tournoi après les Worlds.", "source": "Disney Lorcana", "url": "https://www.disneylorcana.com/fr-FR/play/lorcana-challenge"},
+    {"titre": "Un nouveau livre illustré en février", "texte": "« A Visual Guide Through the Magical Realm » est annoncé pour le 5 février 2027.", "source": "LorcanaFr sur X", "url": "https://x.com/LorcanaFr/status/2131100287632822502"},
+    {"titre": "Une vente de carte record", "texte": "Campustech raconte la vente et la hausse des prix.", "source": "Campustech", "url": "https://www.campustech.fr/lorcana-une-vente-record/"}
+   ],
+   "videos": [
+    {"titre": "Lorcana's Best Deck Just Won a CCQ, Week 10 Meta Report", "auteur": "Dan Arnold Lorcana", "langue": "anglais", "url": "https://www.youtube.com/watch?v=8jVJ269Nrzs"},
+    {"titre": "Emerald Steel Hyperia City Metagame, DLC Tampa Prep", "auteur": "The Lore College", "langue": "anglais", "url": "https://www.youtube.com/watch?v=DULboVDeViM"},
+    {"titre": "How to Pick Your Deck for DLC Tampa", "auteur": "GranolaTCG", "langue": "anglais", "url": "https://www.youtube.com/watch?v=U-nndRfgMP8"},
+    {"titre": "Deck Test Tuesday, Hyperia City, Week 8", "auteur": "Rules of Villainy Podcast", "langue": "anglais", "url": "https://www.youtube.com/watch?v=2r24miOwUtg"},
+    {"titre": "O Meta de Hyperia City pós mundial", "auteur": "Sor Alan", "langue": "portugais", "url": "https://www.youtube.com/watch?v=M1G8rheLNMo"},
+    {"titre": "5 decks baratos do Hyperia City", "auteur": "Dartz Lorcana", "langue": "portugais", "url": "https://www.youtube.com/watch?v=Igxj5RryueQ"},
+    {"titre": "Die Meta nach den Worlds", "auteur": "Castle Lorcana", "langue": "allemand", "url": "https://www.youtube.com/watch?v=5h1J1Lg-_Dk"}
+   ],
+   "guides": [
+    {"titre": "Améthyste/Acier Midrange", "auteur": "JDRR", "langue": "anglais", "url": "https://metafy.gg/guides/view/set-14-purple-steel-midrange-guide-DWjHDRlJ8l3"},
+    {"titre": "Ambre/Saphir Détectives", "auteur": "xao", "langue": "anglais", "url": "https://metafy.gg/guides/view/xaos-set-14-yb-detectives-guide-Of9kXZGd6ig"},
+    {"titre": "Ambre/Émeraude Princesses aggro", "auteur": "JDRR", "langue": "anglais", "url": "https://metafy.gg/guides/view/set-14-green-yellow-princess-aggro-bG0MBBHYBuk"},
+    {"titre": "Ambre/Émeraude Circle of Life", "auteur": "MateusMs", "langue": "anglais", "url": "https://metafy.gg/guides/view/circle-of-life-amber-emerald-set-14-free-c-PJG1i6ysMIP"},
+    {"titre": "Circle of Life", "auteur": "G_able", "langue": "allemand", "url": "https://metafy.gg/guides/view/set-14-circle-of-life-meta-deck-guide-PbgVhCN8EGe"}
+   ]}
+ ],
+ "meta": {
+  "releve": "2026-12-17", "source": "Duels.ink", "url": "https://duels.ink/stats/core-bo3", "matchs": 331649, "premier": 53.3,
+  "archetypes": [
+   {"nom": "Midrange", "encres": ["Émeraude", "Acier"], "victoires": 54.8, "matchs": 79695},
+   {"nom": "Détectives", "encres": ["Ambre", "Saphir"], "victoires": 54.3, "matchs": 67081},
+   {"nom": "Circle of Life", "encres": ["Ambre", "Émeraude"], "victoires": 52.6, "matchs": 66237},
+   {"nom": "Midrange", "encres": ["Améthyste", "Acier"], "victoires": 52.6, "matchs": 43833},
+   {"nom": "Action Retro", "encres": ["Émeraude", "Rubis"], "victoires": 48.2, "matchs": 25576, "ici": "decks.html"}
+  ]}
+}

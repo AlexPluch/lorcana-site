@@ -3,9 +3,9 @@
   {"nom": "Ressources Disney Lorcana", "url": "https://www.disneylorcana.com/fr-FR/resources", "quoi": "Règles complètes, règlement de tournoi et notes de chaque chapitre.", "langue": "fr"},
   {"nom": "Actualités", "url": "https://www.disneylorcana.com/fr-FR/news/", "quoi": "Annonces de chapitres, de bannissements et d'événements.", "langue": "fr"},
   {"nom": "Lorcana Challenge", "url": "https://www.disneylorcana.com/fr-FR/play/lorcana-challenge", "quoi": "Dates et villes des grands tournois de la saison.", "langue": "fr"},
-  {"nom": "Ravensburger Play Hub", "url": "https://tcg.ravensburgerplay.com/events", "quoi": "Trouver un événement près de chez soi et s'y inscrire.", "langue": "en"}]},
+  {"nom": "Ravensburger Play Hub", "url": "https://tcg.ravensburgerplay.com/events", "quoi": "Trouver un événement et s'y inscrire.", "langue": "en"}]},
  {"titre": "Jouer en ligne", "liens": [
-  {"nom": "Duels.ink", "url": "https://duels.ink/", "quoi": "Parties contre des bots, entre amis ou classées, sans installation.", "langue": "en"},
+  {"nom": "Duels.ink", "url": "https://duels.ink/", "quoi": "Parties contre des bots, entre amis ou classées, sans installation.", "langue": "fr"},
   {"nom": "LorcaHub", "url": "https://lorcahub.com/", "quoi": "Simulateur, constructeur de deck, équipes et suivi de matchs. Open source.", "langue": "fr"},
   {"nom": "Lorcanito", "url": "https://play.lorcanito.com/", "quoi": "Simulateur pour s'entraîner et progresser.", "langue": "en"},
   {"nom": "Ink Table", "url": "https://www.inktable.net/", "quoi": "Parties rapides en ligne.", "langue": "en"},
@@ -15,6 +15,7 @@
   {"nom": "Card Grid", "url": "https://hexastix.github.io/card-grid/", "quoi": "Mettre des images de cartes en page pour les imprimer.", "langue": "en"}]},
  {"titre": "Méta et résultats", "liens": [
   {"nom": "Lorcanahunter", "url": "https://lorcanahunter.com/", "quoi": "Tournois passés et à venir, decklists et méta.", "langue": "fr"},
+  {"nom": "Duels.ink, statistiques", "url": "https://duels.ink/stats/core-bo3", "quoi": "Winrates par encres et par deck, et matrice des matchups.", "langue": "fr"},
   {"nom": "InkDecks", "url": "https://inkdecks.com/lorcana-metagame", "quoi": "Part de chaque deck dans le méta et listes de tournoi.", "langue": "en"},
   {"nom": "InkDecks, matrice des matchups", "url": "https://inkdecks.com/meta/winrate", "quoi": "Winrate de chaque deck contre les autres.", "langue": "en"},
   {"nom": "Rarehunters", "url": "https://rarehunters.team/tierlists-decks", "quoi": "Classement des decks selon les résultats de tournoi.", "langue": "en"}]},

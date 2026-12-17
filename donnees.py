@@ -157,7 +157,7 @@ def main() -> None:
         "cartes_du": fr["metadata"]["generatedOn"][:10], "prix_du": guide["createdAt"][:10],
         "fait_le": datetime.date.today().isoformat(), "images": IMAGES,
         "sets": {k: v["name"] for k, v in fr["sets"].items() if any(c["setCode"] == k for c in fr["cards"])},
-        "chapitres": [{"code": k, "nom": v["name"], "sortie": v["releaseDate"], "core": v["allowedInFormats"]["Core"]["allowed"]}
+        "chapitres": [{"code": k, "nom": v["name"], "avant": v.get("prereleaseDate"), "sortie": v["releaseDate"], "core": v["allowedInFormats"]["Core"]["allowed"]}
                       for k, v in fr["sets"].items() if k.isdigit() and v.get("releaseDate")],
         "cartes": cartes,
     }

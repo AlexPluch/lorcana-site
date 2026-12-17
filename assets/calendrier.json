@@ -1,0 +1,17 @@
+{
+ "verifie": "2026-12-17",
+ "source": "https://www.disneylorcana.com/fr-FR/play/lorcana-challenge",
+ "evenements": [
+  {"debut": "2026-12-18", "fin": "2026-12-20", "nom": "Challenge de Tampa", "type": "Challenge", "lieu": "États-Unis"},
+  {"debut": "2027-01-16", "fin": "2027-01-17", "nom": "Qualification de Wakefield", "type": "Qualification", "lieu": "Royaume-Uni", "europe": true},
+  {"debut": "2027-02-19", "fin": "2027-02-21", "nom": "Challenge de Milwaukee", "type": "Challenge", "lieu": "États-Unis"},
+  {"debut": "2027-03-05", "fin": "2027-03-07", "nom": "Challenge de Turin", "type": "Challenge", "lieu": "Italie", "europe": true},
+  {"debut": "2027-03-20", "fin": "2027-03-21", "nom": "Qualification de Zurich", "type": "Qualification", "lieu": "Suisse", "europe": true},
+  {"debut": "2027-04-09", "fin": "2027-04-11", "nom": "Challenge de Las Vegas", "type": "Challenge", "lieu": "États-Unis"},
+  {"debut": "2027-05-07", "fin": "2027-05-09", "nom": "Challenge de Lyon", "type": "Challenge", "lieu": "France", "europe": true},
+  {"debut": "2027-05-28", "fin": "2027-05-30", "nom": "Challenge d'Utrecht", "type": "Challenge", "lieu": "Pays-Bas", "europe": true},
+  {"debut": "2027-06-18", "fin": "2027-06-20", "nom": "Challenge de Portland", "type": "Challenge", "lieu": "États-Unis"},
+  {"debut": "2027-07-16", "fin": "2027-07-18", "nom": "Challenge de Toronto", "type": "Challenge", "lieu": "Canada"},
+  {"debut": "2027-07-23", "fin": "2027-07-25", "nom": "Challenge de Düsseldorf", "type": "Challenge", "lieu": "Allemagne", "europe": true}
+ ]
+}

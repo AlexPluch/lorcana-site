@@ -12,6 +12,10 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - `docs/` est généré : modifier `assets/` (style.css, site.js, cartes.js, deck-*.json) ou `site.py`, puis relancer `site.py`.
 - Un deck = `assets/deck-<nom>.json` (quantité + nom anglais complet), ajouté dans `DECKS` et `DOSSIERS` de `site.py`. `site.py` s'arrête si le deck est invalide.
 - Règles : `assets/mots-cles.json` ; `site.py` s'arrête si un mot-clé des cartes y manque. Liens officiels : constantes `REGLES_FR`, `TOURNOI_FR`, `BANS_FR`.
+- Tournois de la région : `python3 -I tournois.py --dry-run`, puis sans l'option, puis `site.py`. Ne pas ajouter « Fribourg » : le site désigne Freiburg (Allemagne).
+- Actualités : ajouter l'édition en tête de `editions` dans `assets/actus.json`. Duels.ink : jamais de script, relevé à la main dans `meta`.
+- Jamais ma commune ni mes boutiques habituelles dans le dépôt.
+- Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.
 - Matchups : `assets/matchups.json`. `{Nom anglais|libellé}` crée un lien vers la carte ; un nom inconnu arrête `site.py`. Chaque fiche cite ses sources publiques.
 - Page « Jouer le deck » : `assets/guide-corps.html` (HTML, même syntaxe `{Nom anglais|libellé}`) et `assets/guide.js`. Rien qui vienne seulement des guides Metafy.

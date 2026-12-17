@@ -4,7 +4,9 @@
 - [x] Étape 2 : pages de deck et recherche de cartes
 - [x] Étape 3 : comparaison standard / SKY, matchups, probabilités de pioche (2026-12-17)
 - [x] Lot 1 : base générale (menu, règles, ressources, fiches de cartes)
-- [ ] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
+- [x] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
+- [ ] Après chaque annonce officielle : mettre à jour `assets/calendrier.json`
+- [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink
 - [ ] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)

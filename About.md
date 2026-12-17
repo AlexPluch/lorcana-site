@@ -19,7 +19,19 @@
 
 - **2026-12-17 (lot 1, base générale) :** menu Cartes / Règles / Ressources / Decks, et sous-menu par deck. Nouvelles pages `regles.html`, `ressources.html`, `decks.html`. Filtre par mot-clé. Fiches de cartes avec errata, questions de règles et bannissements.
 
+- **2026-12-17 (lot 2, tournois) :** `tournois.html` (calendrier, score à viser en rondes suisses, fin de ronde) et `compteur.html` (Lore, parties gagnées, minuteur).
+
+- **2026-12-17 (actualités et région) :** `actus.html` (actualités, vidéos et guides gratuits tirés de la newsletter « Lorcana de la semaine », chiffres du méta) et tournois de la région dans `tournois.html` (`tournois.py` → `assets/region.json`).
+
 ## Décisions
+- **Région affichée « Alpes et Suisse romande », centrée sur Genève** : ne jamais écrire ma commune sur le site public ni dans le dépôt.
+- **Tournois : Lorcanahunter, région seulement.** Leur `robots.txt` autorise la lecture des pages ; on ne recopie pas leurs 367 championnats. Leur API demande un compte et une validation, et ne donne pas les tournois à venir.
+- **Duels.ink : chiffres relevés à la main, avec source et date.** Leur `robots.txt` interdit les robots et `/api/`. Rejeté : un script de récupération.
+- **Newsletter : reprise à la main dans `assets/actus.json`**, sans les tournois « autour de chez toi », les guides achetés ni le détail des posts X.
+- **Calendrier : dates recopiées à la main** dans `assets/calendrier.json` depuis la page officielle Lorcana Challenge (relevé du 2026-12-17). Les sorties de chapitres viennent de LorcanaJSON. Les dates passées sont masquées par le navigateur.
+- **Score à viser : moyenne sans match nul** (joueurs × C(rondes, défaites) / 2^rondes), barème du règlement du 14/07/2026. Rejeté : simuler les appariements, plus lourd pour une limite qui reste approximative.
+- **Compteur : tout reste dans le navigateur** (`localStorage`). Le minuteur se cale sur l'heure de fin, donc il reste juste si le téléphone se met en veille. Pas de sonnerie.
+- **Une seule session Claude à la fois sur ce dossier** : le commit `1244e21` a embarqué une partie du lot 2 sans ses nouveaux fichiers.
 - **Le site n'est plus centré sur Leviathan Retro** : un deck = un dossier dans `DOSSIERS` (`site.py`). Les adresses des pages existantes n'ont pas changé.
 - **Mots-clés : lexique écrit ici**, contrôlé sur les règles complètes 2.3.0 (16/10/2026). Rejeté : les rappels imprimés sur les cartes, qui varient d'une carte à l'autre.
 - **Bannissements : LorcanaJSON**, confirmés par l'annonce officielle du 03/11/2026. Le règlement de tournoi de juillet 2026 ne les contient pas encore.
