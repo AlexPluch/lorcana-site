@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Probabilités de pioche – Lorcana</title>
+<meta name="description" content="Les chances de trouver tes cartes à chaque tour, mulligan compris.">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Probabilités de pioche">
+<meta property="og:description" content="Les chances de trouver tes cartes à chaque tour, mulligan compris.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=77b2f406">
+<script src="site.js?v=86f633ef" defer></script><script src="pioche.js?v=e6cb916a" defer></script>
+</head><body>
+<header><a class="marque" href="index.html">Lorcana</a><nav aria-label="Principal"><a href="guide.html">Jouer le deck</a><a href="leviathan-standard.html">Deck standard</a><a href="leviathan-sky.html">Deck SKY</a><a href="comparer.html">Comparer</a><a href="pioche.html" aria-current=page>Pioche</a><a href="matchups.html">Matchups</a><a href="cartes.html">Cartes</a></nav></header>
+<main>
+<h1>Quelles chances de trouver tes cartes ?</h1>
+<p class="chapo">Choisis jusqu'à trois cartes : le tableau donne la probabilité de les avoir toutes vues à chaque tour.</p>
+<form id="pioche" data-depart='[&quot;olafsnowmanofaction&quot;, &quot;retroevolutiondevice&quot;]'>
+<div class="champ large"><label for="deck">Deck</label><select id="deck" name="deck"><option value="leviathan-standard">Leviathan Retro, liste standard</option><option value="leviathan-sky">Leviathan Retro, liste de SKY</option></select></div>
+<div class="champ carte-voulue"><label for="c1">Carte 1</label><select id="c1" name="carte"></select></div>
+<div class="champ"><label for="n1">Au moins</label><select id="n1" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div class="champ carte-voulue"><label for="c2">Carte 2</label><select id="c2" name="carte"></select></div>
+<div class="champ"><label for="n2">Au moins</label><select id="n2" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div class="champ carte-voulue"><label for="c3">Carte 3</label><select id="c3" name="carte"></select></div>
+<div class="champ"><label for="n3">Au moins</label><select id="n3" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="champ large"><label for="plus">Cartes piochées en plus à chaque tour, dès le tour 2 (Rox, Crois-moi j'ai vu pire…)</label><select id="plus" name="plus"><option value="0">Aucune</option><option value="1">1 par tour</option><option value="2">2 par tour</option></select></div>
+<div class="champ large cases"><label><input type="checkbox" name="mulligan" checked> Mulligan : renvoyer toutes les cartes sauf celles cherchées</label></div>
+</form>
+<p id="phrase" role="status"></p>
+<div class="tableau"><table id="resultat"><thead><tr><th>Au début du</th><th>En jouant premier</th><th>En jouant second</th></tr></thead><tbody></tbody></table></div>
+<noscript><p>Le calcul a besoin de JavaScript.</p></noscript>
+<h2>Comment lire ces chiffres</h2>
+<ul class="texte"><li>Le calcul est exact. Il compte la main de 7 cartes, le mulligan, puis la pioche de chaque tour. Le premier joueur ne pioche pas à son premier tour.</li>
+<li>« Vue » ne veut pas dire « jouable » : l'encre, les cartes défaussées et celles prises par l'adversaire ne sont pas comptées.</li>
+<li>Renvoyer toute ta main sauf les pièces du combo est un repère, pas un conseil. En vraie partie, une carte qui pioche vaut souvent la peine d'être gardée.</li></ul>
+<script type="application/json" id="decks">{"leviathan-standard":[{"cle":"piercingattack","nom":"Attaque perforante","qte":2,"type":"Action","cout":2},{"cle":"strikeagoodmatch","nom":"Crois-moi j'ai vu pire","qte":4,"type":"Action","cout":2},{"cle":"innerstrength","nom":"Force intérieure","qte":4,"type":"Action","cout":1},{"cle":"herculesyoungrescuer","nom":"Hercule - Jeune sauveur","qte":1,"type":"Personnage","cout":2},{"cle":"improvise","nom":"Improviser","qte":4,"type":"Action","cout":1},{"cle":"theleviathanguardianofatlantis","nom":"Le Léviathan - Gardien de l'Atlantide","qte":4,"type":"Personnage","cout":10},{"cle":"thetorncorner","nom":"Le coin déchiré","qte":4,"type":"Objet","cout":3},{"cle":"lyletiberiusrourkeadventurerforhire","nom":"Lyle Tiberius Rourke - Aventurier à engager","qte":2,"type":"Personnage","cout":2},{"cle":"maliciousmeanandscary","nom":"Malin, méchant, vilain","qte":4,"type":"Action","cout":3},{"cle":"maxgoofkaraokestar","nom":"Max Dingo - Star du karaoké","qte":3,"type":"Personnage","cout":3},{"cle":"olafsnowmanofaction","nom":"Olaf - Bonhomme d'action","qte":4,"type":"Personnage","cout":9},{"cle":"riverafamilyphoto","nom":"Photo de la famille Rivera","qte":2,"type":"Objet","cout":1},{"cle":"princephillipvanquisheroffoes","nom":"Prince Philippe - Pourfendeur d'ennemis","qte":3,"type":"Personnage","cout":9},{"cle":"rollerbobsidstoy","nom":"Roller Bob - Jouet de Sid","qte":3,"type":"Personnage","cout":3},{"cle":"todcleverfox","nom":"Rox - Renard rusé","qte":4,"type":"Personnage","cout":3},{"cle":"retroevolutiondevice","nom":"Rétro-fusil à évolution","qte":4,"type":"Objet","cout":3},{"cle":"sabotage","nom":"Sabotage","qte":1,"type":"Action","cout":3},{"cle":"stegmuttclumsydinosaur","nom":"Sigmund - Dinosaure maladroit","qte":1,"type":"Personnage","cout":8},{"cle":"anothertaletospin","nom":"Voilà Super Baloo","qte":4,"type":"Action","cout":2},{"cle":"strangethings","nom":"Étrange Bazar","qte":2,"type":"Action","cout":4}],"leviathan-sky":[{"cle":"strikeagoodmatch","nom":"Crois-moi j'ai vu pire","qte":4,"type":"Action","cout":2},{"cle":"innerstrength","nom":"Force intérieure","qte":4,"type":"Action","cout":1},{"cle":"improvise","nom":"Improviser","qte":4,"type":"Action","cout":1},{"cle":"towitheraflower","nom":"Je dessèche une fleur","qte":3,"type":"Action","cout":4},{"cle":"theleviathanguardianofatlantis","nom":"Le Léviathan - Gardien de l'Atlantide","qte":4,"type":"Personnage","cout":10},{"cle":"thetorncorner","nom":"Le coin déchiré","qte":2,"type":"Objet","cout":3},{"cle":"whiterabbitlateagain","nom":"Le lapin blanc - Encore en retard","qte":4,"type":"Personnage","cout":2},{"cle":"maliciousmeanandscary","nom":"Malin, méchant, vilain","qte":4,"type":"Action","cout":3},{"cle":"maxgoofkaraokestar","nom":"Max Dingo - Star du karaoké","qte":4,"type":"Personnage","cout":3},{"cle":"olafsnowmanofaction","nom":"Olaf - Bonhomme d'action","qte":4,"type":"Personnage","cout":9},{"cle":"dangerousplan","nom":"Plan dangereux","qte":2,"type":"Action","cout":1},{"cle":"princephillipvanquisheroffoes","nom":"Prince Philippe - Pourfendeur d'ennemis","qte":3,"type":"Personnage","cout":9},{"cle":"todcleverfox","nom":"Rox - Renard rusé","qte":4,"type":"Personnage","cout":3},{"cle":"landofthedeadmarigoldbridge","nom":"Royaume des ancêtres - Pont Marigold","qte":1,"type":"Lieu","cout":4},{"cle":"retroevolutiondevice","nom":"Rétro-fusil à évolution","qte":4,"type":"Objet","cout":3},{"cle":"vincenzosantoriniontherun","nom":"Vincenzo Santorini - En fuite","qte":1,"type":"Personnage","cout":4},{"cle":"anothertaletospin","nom":"Voilà Super Baloo","qte":4,"type":"Action","cout":2},{"cle":"strangethings","nom":"Étrange Bazar","qte":4,"type":"Action","cout":4}]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 17/12/2026.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

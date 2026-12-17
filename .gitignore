@@ -1,0 +1,16 @@
+# Liste blanche : tout est ignoré sauf ce qui est listé ici.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/About.md
+!/Roadmap.md
+!/donnees.py
+!/site.py
+!/journal.py
+!/assets/
+!/docs/
+# Téléchargements bruts (30 Mo) et visuels Disney : jamais dans le dépôt
+/assets/cache/
+*.webp
+*.png
+*.jpg

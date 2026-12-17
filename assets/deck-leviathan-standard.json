@@ -1,0 +1,93 @@
+{
+  "titre": "Leviathan Retro, liste standard",
+  "resume": "Combo-contrôle avec Roller Bob et Photo de la famille Rivera. Jouée à l'identique par Saddler hs et TT_Cav0 aux Worlds 2026.",
+  "format": "Core",
+  "source": "https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210745/deck",
+  "vedettes": [
+    "The Torn Corner",
+    "Olaf - Snowman of Action",
+    "The Leviathan - Guardian of Atlantis"
+  ],
+  "cartes": [
+    {
+      "qte": 4,
+      "en": "Tod - Clever Fox"
+    },
+    {
+      "qte": 4,
+      "en": "Olaf - Snowman of Action"
+    },
+    {
+      "qte": 4,
+      "en": "The Leviathan - Guardian of Atlantis"
+    },
+    {
+      "qte": 4,
+      "en": "Retro Evolution Device"
+    },
+    {
+      "qte": 4,
+      "en": "Improvise"
+    },
+    {
+      "qte": 4,
+      "en": "Inner Strength"
+    },
+    {
+      "qte": 4,
+      "en": "Another Tale to Spin"
+    },
+    {
+      "qte": 4,
+      "en": "Strike a Good Match"
+    },
+    {
+      "qte": 4,
+      "en": "Malicious, Mean, and Scary"
+    },
+    {
+      "qte": 4,
+      "en": "The Torn Corner"
+    },
+    {
+      "qte": 3,
+      "en": "Prince Phillip - Vanquisher of Foes"
+    },
+    {
+      "qte": 3,
+      "en": "Max Goof - Karaoke Star"
+    },
+    {
+      "qte": 2,
+      "en": "Strange Things"
+    },
+    {
+      "qte": 3,
+      "en": "Roller Bob - Sid's Toy"
+    },
+    {
+      "qte": 2,
+      "en": "Rivera Family Photo"
+    },
+    {
+      "qte": 2,
+      "en": "Lyle Tiberius Rourke - Adventurer for Hire"
+    },
+    {
+      "qte": 2,
+      "en": "Piercing Attack"
+    },
+    {
+      "qte": 1,
+      "en": "Sabotage"
+    },
+    {
+      "qte": 1,
+      "en": "Hercules - Young Rescuer"
+    },
+    {
+      "qte": 1,
+      "en": "Stegmutt - Clumsy Dinosaur"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# lorcana-site
+
+**But :** mini-site statique sur Disney Lorcana, sur le modèle de `mlp-tcg` mais avec plus de données : decks, recherche de cartes, préparation de tournoi.
+
+## État
+- **2026-12-17 :** première version.
+  - `donnees.py` : LorcanaJSON (FR + EN) et prix Cardmarket regroupés dans `docs/cartes.json` (2 784 cartes, 3 463 impressions, 2,5 Mo, environ 0,6 Mo compressé).
+  - `site.py` : accueil, 2 pages de deck (liste standard et liste de SKY, Worlds 2026), page de recherche.
+  - Vérifié dans le navigateur : ordinateur et mobile, thèmes clair et sombre, filtres, fenêtre de carte.
+- **2026-12-17 (étape 3) :** pages `comparer.html`, `pioche.html` et `matchups.html`.
+  - Probabilités : calcul exact (mulligan compris), vérifié contre 400 000 parties simulées sur 6 cas (écart inférieur à 0,1 point). Repère : Olaf + Retro au tour 5, 54,9 % en premier et 58,1 % en second, sans effet de pioche.
+  - 11 matchups. Verdicts à relire par Alexandre : seuls Détectives, Chansons aggro et Émeraude/Acier reposent sur des parties complètes.
+
+- **2026-12-17 (étape 4) :** `journal.py` (saisie au terminal) et page `journal.html` : winrates par adversaire, ordre de jeu et liste, historique. Mon bilan s'affiche aussi dans `matchups.html`. Testé avec 8 faux matchs sur une copie ; le vrai journal est vide.
+
+- **2026-12-17 (page « Jouer le deck ») :** `guide.html`, préparée par une autre session (`lorcana-rubis-emeraude/output/guide-public/`) et intégrée ici. Vérifiés : règles citées contre le texte des cartes, bilans des Worlds contre les notes, calcul du combo, affichage clair et sombre. Texte à relire par Alexandre.
+
+- **2026-12-17 (étape 5) :** publié sur https://alexpluch.github.io/lorcana-site/ (GitHub Pages, branche `main`, dossier `docs/`), dépôt public `AlexPluch/lorcana-site`.
+
+## Décisions
+- **La version qui compte est `assets/guide-corps.html`**, pas la copie de `lorcana-rubis-emeraude`. Le passage sur la boucle Roller Bob y est corrigé : le second Retro part d'un Olaf ou d'un Léviathan en jeu, car Roller Bob (3) ne mène pas au Léviathan (10).
+- **Journal saisi au terminal**, dans un fichier JSON : le site est statique, sans serveur pour enregistrer. Rejeté : formulaire dans le navigateur (données coincées dans un seul navigateur).
+- **Ordre de jeu noté par partie**, pas par match, et fourchette à 95 % (intervalle de Wilson) à côté de chaque winrate, pour ne pas conclure sur 3 parties.
+- **Journal privé** (2026-12-17) : `prive/` est hors de Git, la version publique n'a ni page Journal ni bilan. Rejeté : le publier (les adversaires de tournoi liraient les résultats). Conséquence : il n'est pas sauvegardé par Git.
+- **Matchups : sources publiques seulement**, c'est-à-dire les fiches W1 à W7 et les masterclass YouTube S3 et S4 de `lorcana-rubis-emeraude`. Écartés : tout ce qui ne vient que des guides Metafy S1 et S2 (notes sur 5, taux de victoire de Londres, matchup Pocahontas).
+- **Probabilités calculées, pas simulées** : résultat immédiat et identique à chaque fois.
+- **Générateur Python stdlib + pages statiques**, comme `mlp-tcg`. Rejeté : partir du code de [LorcaHub](https://github.com/XenoX/LorcaHub) (React, Express, PostgreSQL, Redis : il faut un serveur ; licence AGPL qui s'étendrait au site).
+- **LorcanaJSON comme source des cartes** : fait pour cet usage, en français, avec l'identifiant Cardmarket. Rejeté : l'API interne de lorcahub.com (pas prévue pour des tiers).
+- **Prix : fichier public de Cardmarket**, tendance, version la moins chère. Tous états et langues confondus.
+- **Une entrée par carte, pas par impression** : rééditions et versions enchantées sont dans la fenêtre de détail.
+- **Recherche dans le navigateur** : un seul fichier chargé une fois, pas de serveur.
+- **Listes des Worlds (publiques) plutôt que celle du guide Metafy** : le site est destiné à être public.
+- **Projet et dépôt séparés de `lorcana-rubis-emeraude`** : son historique Git contient des notes tirées de guides payants.
+- **Images affichées depuis Ravensburger**, pas hébergées. Aucune règle claire trouvée sur les sites de fans : le Community Code (10/05/2023) n'en parle pas.
+- **Nom « Lorcana »** (2026-12-17), constante `NOM_SITE` dans `site.py`. Remplace « Encre & Lore », provisoire.

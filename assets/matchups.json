@@ -1,0 +1,179 @@
+{
+  "deck": "leviathan-standard",
+  "sources": {
+    "w1": ["Worlds, top 8 : SKY contre Edmond Chiu", "https://youtu.be/2G9lSa-VvLY"],
+    "w1b": ["Le même match revu par Inquir Avenue", "https://youtu.be/ww26lrepLMk"],
+    "w3": ["Worlds, ronde 5 : SKY contre vVonderland", "https://youtu.be/ap5Ov38iiBk"],
+    "w5": ["Worlds, ronde 7 : Cavalli contre LeDoux", "https://youtu.be/PVXQJdde6eM"],
+    "w6": ["Test Lab Rats : liste de SKY contre Émeraude/Acier", "https://youtu.be/CCX3l_AVMNQ"],
+    "w7": ["DLC Bangkok, top 32 : Daniel contre Avery", "https://youtu.be/tEuj6RT8YzU"],
+    "s3": ["Masterclass de Boba Fett et Tuaphyx (28/10/2026)", "https://youtu.be/09isvfFcaEM"],
+    "s4": ["Parties commentées par Tchitcha et Tuaphyx", "https://youtu.be/59wnNtK8Sag"]
+  },
+  "matchups": [
+    {
+      "id": "detectives", "nom": "Détectives", "encres": ["Ambre", "Saphir"], "verdict": "Défavorable",
+      "observe": "1 partie gagnée sur 6 aux Worlds (0-3 pour SKY, 1-2 pour Cavalli).",
+      "resume": "Un seul balayage ne suffit pas : il en faut deux en trois tours, sinon leur moteur repart.",
+      "menaces": [
+        "{Elisa Maza - Hardworking Detective|Elisa Maza} regarde ta main et défausse Retro ou Le coin déchiré.",
+        "{Judy Hopps - On the Case|Judy, Sur l'affaire} met un objet déjà en jeu dans ton encrier. Toutes les listes ne la jouent pas.",
+        "{Gaston - Superior Archer|Gaston} et {Judy Hopps - Always Vigilant|Judy, Toujours vigilante} bannissent tes gros personnages dès le tour suivant."
+      ],
+      "plan": [
+        "Mulligan : Retro n'est pas une carte à garder seule, Elisa Maza arrive trop vite. Avec deux Retro, cela se défend.",
+        "Sans Judy casse-objet en face, pose {Retro Evolution Device|Retro} tôt : en jeu, Elisa Maza ne peut plus le prendre.",
+        "Garde {Max Goof - Karaoke Star|Max Dingo} redressé jusqu'au balayage, puis envoie-le à l'aventure pour 4 Lore avec cinq chansons en défausse.",
+        "Face à beaucoup de petits personnages, les 10 de force du {The Leviathan - Guardian of Atlantis|Léviathan} ne suffisent plus : prépare {Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}."
+      ],
+      "pieges": [
+        "Poser {Olaf - Snowman of Action|Olaf} seul quand ils ont un personnage avec Soutien : Soutien puis Gaston le bannissent.",
+        "Prendre un tour de mise en place au mauvais moment. Dans la ronde 7, il a coûté la dernière partie."
+      ],
+      "sources": ["w1", "w1b", "w5", "s3", "s4"]
+    },
+    {
+      "id": "reanimator", "nom": "Reanimator et chansons avec Milo", "encres": ["Ambre", "Émeraude"], "verdict": "Incertain",
+      "observe": "Match de Bangkok incomplet. Tuaphyx l'estimait à 60/40 pour nous fin octobre ; d'autres joueurs le jugent très mauvais quand la liste a aussi Aladdin. Le champion du monde Core joue Reanimator.",
+      "resume": "Milo a Hors d'atteinte : le Léviathan ne peut pas le choisir. La réponse est Malin, méchant, vilain puis Prince Philippe.",
+      "menaces": [
+        "{Milo Thatch - Getting His Hands Dirty|Milo Thatch} arrive tôt grâce à {Akood et Emuti} ou {Circle of Life|L'histoire de la vie}, et peut renvoyer le Léviathan en main.",
+        "{Aladdin - Doing His Part|Aladdin}, dans certaines listes, bannit Le coin déchiré ou Retro."
+      ],
+      "plan": [
+        "Construis le premier balayage autour de {Prince Phillip - Vanquisher of Foes|Prince Philippe} plutôt que du Léviathan.",
+        "Il suffit que Milo ait un dommage : un petit personnage qui le défie peut préparer Prince Philippe.",
+        "Garde les deux premiers {The Torn Corner|Le coin déchiré} : la partie est longue et demande beaucoup de cartes.",
+        "Si la liste n'a pas de casse-objet, pose Retro tôt."
+      ],
+      "pieges": [
+        "Meuler avec {Rivera Family Photo|Photo de la famille Rivera} : tu peux perdre Olaf ou Malin, méchant, vilain.",
+        "Paniquer parce que l'adversaire est haut en Lore. Calcule chaque tour s'il peut vraiment atteindre 20."
+      ],
+      "sources": ["w7", "w1b", "s3", "s4"]
+    },
+    {
+      "id": "chansons-aggro", "nom": "Chansons aggro", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt favorable",
+      "observe": "2 parties gagnées sur 3 aux Worlds : les deux en jouant premier, la défaite en jouant second.",
+      "resume": "Pas de casse-objet dans la liste vue : Retro en jeu tôt permet d'enchaîner les balayages.",
+      "menaces": [
+        "{Elinor - Renowned Diplomat|Elinor} donne du Lore, des dommages et une carte dès que trois personnages sont épuisés.",
+        "{Aurora - Delightful Musician|Aurore} profite de chaque chanson jouée.",
+        "{Mother Knows Best|N'écoute que moi} renvoie le Léviathan, ou le personnage que tu gardais pour Retro."
+      ],
+      "plan": [
+        "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {To Wither a Flower|Je dessèche une fleur} vers le tour 3 ou 4 nettoie leurs petits personnages (liste de SKY).",
+        "Avec le Léviathan, bannis d'abord les moteurs comme Elinor, pas forcément le plus gros personnage.",
+        "Enchaîne : le Léviathan en jeu peut être banni par {Retro Evolution Device|Retro} pour en jouer un autre, sans Olaf."
+      ],
+      "pieges": ["Compter sur un seul personnage pour activer Retro en jouant second : il repart souvent en main."],
+      "sources": ["w3"]
+    },
+    {
+      "id": "emeraude-acier", "nom": "Émeraude/Acier", "encres": ["Émeraude", "Acier"], "verdict": "Plutôt favorable",
+      "observe": "2-0 dans un test filmé, en jouant second. Fin octobre, Tuaphyx l'estimait à 70/30 en jouant premier, et au mieux égal en jouant second.",
+      "resume": "Deux balayages rapprochés. Après un seul, ils ont le temps de se stabiliser.",
+      "menaces": [
+        "{Toulouse - Rough and Tumble|Toulouse} t'empêche de jouer des actions pendant ton tour suivant.",
+        "{Elinor - Renowned Diplomat|Elinor} et {Mushu - Stealthy Dragon|Mushu} portent leur avance.",
+        "{Aladdin - Doing His Part|Aladdin} ou {Wildcat - Unconventional Mechanic|Turbo} cassent tes objets.",
+        "{Strength of a Raging Fire|Plus ardent que le feu des volcans} retire Olaf."
+      ],
+      "plan": [
+        "Le premier balayage vise Elinor et Mushu, le second finit le travail.",
+        "Contre Toulouse, remplis la défausse sans action : {Tod - Clever Fox|Rox}, Max Dingo, ou un petit personnage banni en défiant.",
+        "S'il faut exposer une pièce, choisis Retro plutôt qu'Olaf : ils ont plus de réponses aux personnages qu'aux objets.",
+        "Garde l'encre donnée par {Another Tale to Spin|Voilà super Baloo} pour le tour du combo."
+      ],
+      "pieges": ["Dépenser ton dernier Olaf sans nécessité. En garder un en main permet de relancer après leur réponse."],
+      "sources": ["w6", "s3", "s4"]
+    },
+    {
+      "id": "princesses", "nom": "Princesses aggro", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt défavorable",
+      "observe": "Aucune partie analysée. Tuaphyx l'estimait à 55/45 pour Princesses fin octobre.",
+      "resume": "L'ordre de jeu décide souvent : gagnable en premier, difficile en second.",
+      "menaces": ["{Rapunzel - Tower Defender|Raiponce} renvoie le Léviathan en main contre une carte défaussée."],
+      "plan": [
+        "En jouant second, {White Rabbit - Late Again|Le lapin blanc} est la meilleure ouverture : posé au tour 1, il chante au tour 2.",
+        "Garde une main rapide. C'est l'un des rares matchups où un Léviathan en main de départ se défend."
+      ],
+      "pieges": ["{Piercing Attack|Attaque perforante} arrive trop tard s'ils ont déjà quatre personnages au tour 2."],
+      "sources": ["s3"]
+    },
+    {
+      "id": "ambre-amethyste", "nom": "Contrôle Ambre/Améthyste", "encres": ["Ambre", "Améthyste"], "verdict": "Selon ta liste",
+      "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans.",
+      "resume": "Ils répondent mal aux objets. Photo de la famille Rivera donne du Lore chaque tour et finit par gagner.",
+      "menaces": [
+        "{Raging Storm|Tempête violente} bannit tous les personnages à partir de 8 encres.",
+        "{The Horseman Strikes!|Le Cavalier attaque !} bannit Prince Philippe, qui a Insaisissable.",
+        "{Merlin's Shop and Smithy - Magical Market|Chez Merlin} donne du Lore et des cartes quand on y déplace un personnage."
+      ],
+      "plan": [
+        "Installe {Rivera Family Photo|Photo de la famille Rivera}, puis prends du Lore dès que tu as 10 cartes en défausse.",
+        "Avance sans te presser, mais joue vite : ces parties sont longues et le temps de ronde compte.",
+        "Une fois devant, cherche le seul scénario qui te ferait perdre (leurs lieux, plus d'Olaf) et ferme-le."
+      ],
+      "pieges": ["Jouer la liste de SKY sans plan de rechange : elle n'a pas Photo."],
+      "sources": ["s3", "s4"]
+    },
+    {
+      "id": "ambre-rubis", "nom": "Contrôle Ambre/Rubis", "encres": ["Ambre", "Rubis"], "verdict": "Équilibré",
+      "observe": "Aucune partie analysée. Décrit comme ni gagnant ni perdant, avec des parties très longues.",
+      "resume": "Une guerre d'usure, où la boucle de Roller Bob te donne l'avantage.",
+      "menaces": [
+        "{Raging Storm|Tempête violente}, récupérée chaque tour grâce à {Hercules - Young Rescuer|Hercule}.",
+        "Les listes avec {Sulley - The New Boss|Sulli} qui récupèrent leurs personnages sont les plus dures."
+      ],
+      "plan": [
+        "N'encre ni Photo, ni Le coin déchiré, ni {Roller Bob - Sid's Toy|Roller Bob}. Un Olaf peut partir en encre.",
+        "Bannis tes propres Roller Bob avec Retro pour remettre Olaf et Léviathan dans la pioche.",
+        "Garde plusieurs Max Dingo redressés et laisse l'adversaire balayer en premier."
+      ],
+      "pieges": ["Poser tous tes personnages avant leur Tempête violente."],
+      "sources": ["s3"]
+    },
+    {
+      "id": "amethyste-emeraude", "nom": "Améthyste/Émeraude", "encres": ["Améthyste", "Émeraude"], "verdict": "Défavorable",
+      "observe": "Aucune partie Core analysée. Tuaphyx le compare à Détectives pour la version à quatre Aladdin.",
+      "resume": "Trop de casse-objets pour que Retro survive longtemps en jeu.",
+      "menaces": ["{Aladdin - Doing His Part|Aladdin}, en quatre exemplaires dans les versions lourdes, et d'autres effets du même type."],
+      "plan": ["Garde Retro en main et pose-le le tour même du combo, quand tu peux l'activer aussitôt."],
+      "pieges": ["Compter sur Le coin déchiré pour tenir une partie longue."],
+      "sources": ["s3"]
+    },
+    {
+      "id": "amethyste-acier", "nom": "Améthyste/Acier avec lieux", "encres": ["Améthyste", "Acier"], "verdict": "Favorable",
+      "observe": "Aucune partie analysée. Jugé très favorable par Tuaphyx fin octobre.",
+      "resume": "Balaye d'abord les personnages, occupe-toi des lieux ensuite.",
+      "menaces": ["{Merlin's Shop and Smithy - Magical Market|Chez Merlin} en plusieurs exemplaires."],
+      "plan": [
+        "Quand ils posent un lieu, ils ne posent pas de personnage : reste sur ton plan.",
+        "Après le balayage, nettoie les lieux, ou pose deux Max Dingo et termine en deux tours."
+      ],
+      "pieges": ["Dépenser Roller Bob et Improviser pour détruire un lieu avant le premier balayage."],
+      "sources": ["s3"]
+    },
+    {
+      "id": "saphir-acier", "nom": "Saphir/Acier avec Goliath", "encres": ["Saphir", "Acier"], "verdict": "Incertain",
+      "observe": "Aucune partie analysée.",
+      "resume": "Tout tourne autour de Goliath, qui vide ta main s'il reste en jeu.",
+      "menaces": ["{Goliath - Clan Leader|Goliath} te fait défausser jusqu'à deux cartes en main à la fin de chaque tour."],
+      "plan": [
+        "Garde une réponse pour le tour où il arrive. Tuaphyx joue {Mother Knows Best|N'écoute que moi} pour cela ; elle n'est dans aucune des deux listes du site.",
+        "Le Léviathan et Roller Bob nettoient ensuite les lieux."
+      ],
+      "pieges": ["Conserver une grosse main en attendant le combo parfait."],
+      "sources": ["s3"]
+    },
+    {
+      "id": "rubis-amethyste", "nom": "Midrange Rubis/Améthyste", "encres": ["Rubis", "Améthyste"], "verdict": "Favorable",
+      "observe": "Aucune partie analysée. Sans doute le meilleur matchup selon Tuaphyx.",
+      "resume": "Un adversaire lisible, sans défausse ni casse-objet : tu as le temps de dérouler ton plan.",
+      "menaces": [],
+      "plan": ["Privilégie une main qui pioche beaucoup. Les pièces du combo viendront ensuite."],
+      "pieges": ["Garder un Léviathan en main de départ : il n'y a aucune urgence."],
+      "sources": ["s3"]
+    }
+  ]
+}

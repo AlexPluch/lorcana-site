@@ -1,0 +1,129 @@
+<h1>Jouer Leviathan Retro</h1>
+<p class="chapo">Remplis ta défausse d'actions, pose Olaf presque gratuitement, transforme-le en Léviathan et vide le plateau adverse. Un balayage ne suffit presque jamais : prépare le deuxième avant de lancer le premier.</p>
+<p class="actions"><a href="#combo">Le combo</a><a href="#depart">Main de départ</a><a href="#rythme">Rythme</a><a href="#lignes">Lignes de jeu</a><a href="#bob">Boucle Roller Bob</a><a href="#tour">À chaque tour</a><a href="#worlds">Worlds 2026</a><a href="#entrainement">S'entraîner</a></p>
+
+<h2 id="combo">Le combo, étape par étape</h2>
+<div class="duo">
+<ol class="texte">
+<li>Mets une première carte en défausse : joue {Improvise}, chante une chanson, ou envoie un petit personnage défier et mourir.</li>
+<li>Joue {Olaf - Snowman of Action|Olaf}. Il coûte 9, moins 1 par action dans ta défausse (une chanson est une action), et l'adversaire perd 2 éclats de Lore.</li>
+<li>Active {Retro Evolution Device|Retro} pour 1 encre et bannis Olaf. C'est la deuxième carte en défausse du tour.</li>
+<li>Joue gratuitement {The Leviathan - Guardian of Atlantis|Le Léviathan} : il bannit des personnages adverses pour 10 de force au total, au maximum.</li>
+</ol>
+<form id="calcul">
+<div class="champ"><label for="actions">Actions dans ta défausse au début du tour : <output id="actions-n" for="actions">6</output></label><input type="range" id="actions" min="0" max="12" value="6"></div>
+<div class="champ"><label for="premiere">Première carte en défausse</label><select id="premiere"><option value="improviser">Improviser, payé 1 encre</option><option value="chanson">Une chanson chantée</option><option value="defi">Un personnage banni en défiant</option><option value="aucune">Aucune</option></select></div>
+<div class="champ cases"><label><input type="checkbox" id="retro" checked> Retro est déjà en jeu</label></div>
+<p id="cout" role="status"></p>
+<p class="info" id="detail"></p>
+<noscript><p>Le calcul a besoin de JavaScript.</p></noscript>
+</form>
+</div>
+<h3>Les pièges de règles</h3>
+<ul class="texte">
+<li>Le Léviathan choisit ses cibles : un personnage avec Hors d'atteinte, comme {Milo Thatch - Getting His Hands Dirty|Milo}, lui échappe. {Prince Phillip - Vanquisher of Foes|Prince Philippe} ne choisit pas : il bannit tous les personnages adverses qui ont un dommage.</li>
+<li>Improviser oblige à choisir un personnage. Si tu n'en as pas, le +1 va sur un adversaire et compte dans les 10 de force du Léviathan.</li>
+<li>Retro permet d'aller jusqu'à 2 encres de plus que le personnage banni. Olaf (9) mène au Léviathan (10) ou à Prince Philippe (9). {Vincenzo Santorini - On the Run|Vincenzo} (4) ne mène à aucun des deux.</li>
+<li>Un personnage ne peut pas chanter le tour où il est joué. Pour {Malicious, Mean, and Scary|Malin, méchant, vilain}, il faut un chanteur qui coûte au moins 3 ; pour {To Wither a Flower|Je dessèche une fleur}, au moins 4.</li>
+</ul>
+
+<h2 id="depart">Choisir ta main de départ</h2>
+<div class="duo">
+<div><h3>À garder</h3><ul>
+<li>Olaf, presque toujours.</li>
+<li>Retro surtout en jouant second. En premier, seulement si le reste de la main suit.</li>
+<li>{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : l'un au tour 2, l'autre au tour 3, c'est le meilleur départ.</li>
+<li>{White Rabbit - Late Again|Le lapin blanc} en jouant second : posé au tour 1 pour 1 encre, il chante dès le tour 2.</li>
+</ul></div>
+<div><h3>À renvoyer</h3><ul>
+<li>Le trio Olaf, Retro et Léviathan gardé ensemble : c'est trop gourmand, il ne reste plus assez de cartes pour piocher.</li>
+<li>Le Léviathan, sauf contre un deck très agressif.</li>
+<li>{Rivera Family Photo|Photo de la famille Rivera} : elle prend un tour, et chaque Olaf meulé est un balayage de moins.</li>
+<li>Retro contre Détectives : Elisa Maza te le fait défausser. Avec deux Retro, garder les deux se défend.</li>
+</ul></div>
+</div>
+<p class="note">Conseils de Tuaphyx dans les deux vidéos citées en bas de page. Pour chiffrer tes chances, utilise la page <a href="pioche.html">Pioche</a>.</p>
+
+<h2 id="rythme">Tenir le rythme</h2>
+<ul class="texte">
+<li><strong>Vise le tour 5 ou 6.</strong> Le tour 5 demande presque toujours de poser Retro et de s'en servir dès le tour 4, donc contre un deck qui ne casse pas les objets.</li>
+<li><strong>Le Lore adverse est une ressource.</strong> Tant qu'il ne peut pas atteindre 20 au prochain tour, continue à piocher et à te mettre en place.</li>
+<li><strong>Garde la goutte d'encre</strong> de {Another Tale to Spin|Voilà Super Baloo} pour le tour du combo. Avec l'action en défausse, elle vaut 2 encres de moins sur Olaf.</li>
+<li><strong>Chaque défausse est un choix</strong> entre une action, qui réduit Olaf, et une carte qui te fera piocher plus tard.</li>
+</ul>
+<div class="duo">
+<div><h3>Quand poser Retro</h3><ul>
+<li>Pas de casse-objet en face : dès que possible. C'est ce que font SKY et Daniele Stella aux Worlds, et les balayages s'enchaînent.</li>
+<li>Des casse-objets en face : joue-le le tour où tu t'en sers.</li>
+<li>En second contre un deck rapide, il faut parfois accepter le risque et le poser quand même.</li>
+</ul></div>
+<div><h3>Quand poser Olaf</h3><ul>
+<li>Le tour du combo, en général.</li>
+<li>Plus tôt pour retirer 2 éclats de Lore, si l'adversaire menace de gagner au prochain tour.</li>
+<li>Pas seul face à un personnage avec Soutien et à un Gaston : il sera banni.</li>
+</ul></div>
+</div>
+
+<h2 id="lignes">Les lignes de jeu à connaître</h2>
+<h3>Léviathan, Retro, Léviathan</h3>
+<p class="texte-libre">Un Léviathan déjà en jeu peut être banni par Retro pour en jouer un autre. Il compte comme une carte en défausse : il n'en faut plus qu'une. Pas besoin d'un nouvel Olaf. Vu aux Worlds en <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a> et en <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>.</p>
+<h3>Malin, méchant, vilain, puis Prince Philippe</h3>
+<p class="texte-libre">La chanson met un dommage à tout le monde, et Prince Philippe bannit tous les blessés, sans limite de force. C'est la réponse à Hors d'atteinte. Un Olaf posé au tour précédent peut chanter lui-même, puis être banni par Retro : vu au <a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok</a>.</p>
+<h3>Payer Prince Philippe sans Retro</h3>
+<p class="texte-libre">À 9 encres, tu peux jouer Prince Philippe normalement après Malin, méchant, vilain. À 10, c'est le tour du Léviathan. Cela arrive plus souvent qu'on ne le croit : continue à encrer.</p>
+<h3>Le petit personnage qui défie</h3>
+<p class="texte-libre">Rox ou Le lapin blanc défie et meurt : voilà ta première carte en défausse, sans jouer d'action. C'est la réponse à Toulouse, et la ligne préférée de SKY en <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a>.</p>
+<h3>Retro sur un petit personnage</h3>
+<p class="texte-libre">Transforme Rox en {Max Goof - Karaoke Star|Max Dingo}, au même coût, pour piocher de nouveau. Alessandro Cavalli le fait en <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>.</p>
+<h3>Finir avec Max Dingo</h3>
+<p class="texte-libre">Avec cinq chansons en défausse, Max Dingo rapporte 4 éclats de Lore par aventure. Garde-le redressé jusqu'au balayage, puis envoie-le.</p>
+
+<h2 id="bob">La boucle Roller Bob</h2>
+<p class="texte-libre">Elle ne concerne que la <a href="leviathan-standard.html">liste standard</a>. Elle sert dans les parties très longues, pour ne jamais manquer d'Olaf ni de Léviathan.</p>
+<ul class="texte">
+<li>{Roller Bob - Sid's Toy|Roller Bob} remet deux personnages de ta défausse sous ta pioche : par exemple l'autre Roller Bob et un Olaf.</li>
+<li>Avec deux Retro en jeu, le premier transforme un Roller Bob en un autre, le second transforme un Olaf ou un Léviathan déjà en jeu en un nouveau Léviathan. Les deux bannissements remplissent sa condition, même sans carte en main.</li>
+<li>La boucle est bien plus souple avec les trois Roller Bob : évite de les encrer contre les decks contrôle.</li>
+<li>En urgence, Retro peut aussi amener un Roller Bob avec Charge, qui défie tout de suite.</li>
+</ul>
+
+<h2 id="tour">À vérifier à chaque tour</h2>
+<ol class="texte">
+<li>Combien de Lore l'adversaire peut-il gagner au maximum à son prochain tour, effets compris ?</li>
+<li>S'il peut atteindre 20 : balayage, Olaf pour 2 éclats de Lore, ou {Strange Things|Étrange Bazar} sur ses deux meilleurs personnages.</li>
+<li>S'il ne peut pas : pioche, prépare tes pièces et garde tes réponses.</li>
+<li>Avant de jouer Improviser, sur qui va le +1, et le Léviathan reste-t-il sous 10 ?</li>
+<li>Si tu lances le balayage maintenant, avec quoi fais-tu le suivant ?</li>
+<li>Si tu es en train de gagner, quel est le seul scénario qui te fait perdre ? Ferme-le.</li>
+</ol>
+
+<h2 id="worlds">Les Rubis/Émeraude aux Worlds 2026</h2>
+<p class="texte-libre">Six listes sur les 38 publiées en Core, pour 10 victoires et 16 défaites. Seul SKY finit avec un bilan positif.</p>
+<div class="tableau"><table class="comparatif"><thead><tr><th>Joueur</th><th>Bilan en Core</th><th>Roller Bob</th><th>Photo</th><th>Coin déchiré</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210773/deck" target="_blank" rel="noopener">SKY</a></th><td>3-2</td><td>–</td><td>–</td><td>2</td></tr>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210745/deck" target="_blank" rel="noopener">Saddler hs</a></th><td>2-3</td><td>3</td><td>2</td><td>4</td></tr>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210740/deck" target="_blank" rel="noopener">TT_Cav0</a></th><td>2-2</td><td>3</td><td>2</td><td>4</td></tr>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210744/deck" target="_blank" rel="noopener">Clement Fusade</a></th><td>2-2</td><td>3</td><td>2</td><td>4</td></tr>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210759/deck" target="_blank" rel="noopener">LamChopss</a></th><td>1-3</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><th scope="row"><a href="https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship/player/210755/deck" target="_blank" rel="noopener">Alphos</a></th><td>0-4</td><td>–</td><td>3</td><td>4</td></tr>
+</tbody></table></div>
+<p class="note">Bilans et listes relevés sur lorcanahunter le 12/12/2026. Quatre ou cinq matchs par joueur, c'est trop peu pour dire quelle liste est la meilleure.</p>
+
+<h2 id="entrainement">S'entraîner</h2>
+<ul class="texte cases-liste" id="suivi">
+<li><label><input type="checkbox" id="e-combo"> Jouer le tour du combo avec chacune des trois premières cartes possibles</label></li>
+<li><label><input type="checkbox" id="e-double"> Enchaîner deux balayages en trois tours</label></li>
+<li><label><input type="checkbox" id="e-milo"> Balayer un plateau avec Milo, par Prince Philippe</label></li>
+<li><label><input type="checkbox" id="e-second"> Jouer une série de parties en second contre un deck agressif</label></li>
+<li><label><input type="checkbox" id="e-detectives"> Jouer une série de parties contre Détectives, avec et sans casse-objet</label></li>
+<li><label><input type="checkbox" id="e-bob"> Monter la boucle Roller Bob avec deux Retro</label></li>
+<li><label><input type="checkbox" id="e-revoir"> Revoir une défaite en comptant les cartes vues à chaque tour</label></li>
+</ul>
+<p class="note">Tes cases restent dans ce navigateur. Pour les plans contre chaque deck, va sur la page <a href="matchups.html">Matchups</a>.</p>
+
+<h2>Sources</h2>
+<ul class="texte">
+<li><a href="https://youtu.be/09isvfFcaEM" target="_blank" rel="noopener">Masterclass de Boba Fett et Tuaphyx</a> (28/10/2026) et <a href="https://youtu.be/59wnNtK8Sag" target="_blank" rel="noopener">parties commentées par Tchitcha et Tuaphyx</a> : main de départ, rythme, boucle Roller Bob.</li>
+<li>Worlds 2026 : <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a>, <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>, <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>, <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a> et <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">son analyse par Inquir Avenue</a>.</li>
+<li><a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok, top 32</a>. Les parties ont été relevées à partir des commentaires des vidéos, qui peuvent contenir des erreurs.</li>
+</ul>

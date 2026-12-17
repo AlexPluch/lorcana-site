@@ -1,0 +1,30 @@
+# lorcana-site
+
+Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tournoi (site statique, Python stdlib)
+
+## Commandes
+- Données (cartes et prix) : `python3 -I donnees.py --dry-run`, puis sans `--dry-run`. `--forcer` ignore le cache de 20 h. Écrit `docs/cartes.json`.
+- Pages : `python3 -I site.py --dry-run`, puis sans `--dry-run`. À relancer après `donnees.py`.
+- Aperçu local complet, avec le journal : `python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site`, puis http://127.0.0.1:8767/ (ouvrir le fichier directement ne marche pas : la recherche charge `cartes.json`).
+
+## Règles
+- Deux versions générées : `docs/` (publique, sans journal) et `prive/site/` (locale, avec le journal). `prive/` ne va jamais dans Git.
+- `docs/` est généré : modifier `assets/` (style.css, site.js, cartes.js, deck-*.json) ou `site.py`, puis relancer `site.py`.
+- Un deck = `assets/deck-<nom>.json` (quantité + nom anglais complet), ajouté dans `DECKS` et `MENU` de `site.py`. `site.py` s'arrête si le deck est invalide.
+- Matchups : `assets/matchups.json`. `{Nom anglais|libellé}` crée un lien vers la carte ; un nom inconnu arrête `site.py`. Chaque fiche cite ses sources publiques.
+- Page « Jouer le deck » : `assets/guide-corps.html` (HTML, même syntaxe `{Nom anglais|libellé}`) et `assets/guide.js`. Rien qui vienne seulement des guides Metafy.
+- Journal : `python3 -I journal.py <adversaire> 1G 2P 1G [--liste …] [--dry-run]`, puis `python3 -I site.py`. Données dans `prive/journal.json`, un match par ligne. Ne jamais y mettre de fausses parties : tester sur une copie.
+- `assets/pioche.js` : calcul exact. Après une modification, le comparer à une simulation au hasard.
+- Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
+- Tout script qui modifie quelque chose propose `--dry-run`.
+
+## Interdits
+- Jamais de secret dans un fichier (variables d'environnement). Ne pas lire les fichiers `.env*`.
+- Ne rien reprendre des guides Metafy payants (notes S1 et S2 de `lorcana-rubis-emeraude`) : ce site est public.
+- Ne pas copier de code de LorcaHub (licence AGPL) : reprendre l'idée et réécrire.
+- Aucun visuel Disney dans git : les images s'affichent depuis le serveur de Ravensburger.
+- Ne pas pousser sans l'accord d'Alexandre : chaque push met le site en ligne.
+- Commits avec l'adresse « noreply » de GitHub (réglée dans `.git/config`), jamais une adresse personnelle.
+
+## Suivi
+- Suivi : `About.md` (état, décisions et leur raison) ; tâches : `Roadmap.md`.

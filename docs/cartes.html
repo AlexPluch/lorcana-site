@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Cartes – Lorcana</title>
+<meta name="description" content="Toutes les cartes Disney Lorcana en français : texte, légalité, prix.">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cartes">
+<meta property="og:description" content="Toutes les cartes Disney Lorcana en français : texte, légalité, prix.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=77b2f406">
+<script src="site.js?v=86f633ef" defer></script><script src="cartes.js?v=4e5bff92" defer></script>
+</head><body>
+<header><a class="marque" href="index.html">Lorcana</a><nav aria-label="Principal"><a href="guide.html">Jouer le deck</a><a href="leviathan-standard.html">Deck standard</a><a href="leviathan-sky.html">Deck SKY</a><a href="comparer.html">Comparer</a><a href="pioche.html">Pioche</a><a href="matchups.html">Matchups</a><a href="cartes.html" aria-current=page>Cartes</a></nav></header>
+<main>
+<h1>Cartes</h1>
+<form id="filtres" role="search" data-source="cartes.json?v=3379483a">
+<div class="champ large"><label for="q">Nom, texte, univers ou sous-type</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, Atlantide…"></div>
+<fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend><label class="puce"><input type="checkbox" name="encre" value="Ambre"><span class="encre ambre">Ambre</span></label><label class="puce"><input type="checkbox" name="encre" value="Améthyste"><span class="encre amethyste">Améthyste</span></label><label class="puce"><input type="checkbox" name="encre" value="Émeraude"><span class="encre emeraude">Émeraude</span></label><label class="puce"><input type="checkbox" name="encre" value="Rubis"><span class="encre rubis">Rubis</span></label><label class="puce"><input type="checkbox" name="encre" value="Saphir"><span class="encre saphir">Saphir</span></label><label class="puce"><input type="checkbox" name="encre" value="Acier"><span class="encre acier">Acier</span></label></fieldset>
+<div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option><option>Personnage</option><option>Action</option><option>Chanson</option><option>Objet</option><option>Lieu</option></select></div>
+<div class="champ"><label for="min">Coût min.</label><select id="min" name="min"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option><option value="14">14. Hyperia City</option><option value="13">13. Invasion Épineuse !</option><option value="12">12. Contrées Inconnues</option><option value="11">11. Givresort</option><option value="10">10. Lueurs dans les Profondeurs</option><option value="9">9. Fabuleux</option><option value="8">8. Le Règne de Jafar</option><option value="7">7. L&#x27;île d&#x27;Archazia</option><option value="6">6. La Mer Azurite</option><option value="5">5. Ciel Scintillant</option><option value="4">4. Le Retour d&#x27;Ursula</option><option value="3">3. Les Terres d&#x27;Encres</option><option value="2">2. L&#x27;Ascension des Floodborn</option><option value="1">1. Premier Chapitre</option><option value="Q3">Q3. Quête des Illumineurs: Équipe Miel à la rescousse</option><option value="Q2">Q2. Quête des Illumineurs: Vol au Palais</option><option value="Q1">Q1. Quête des Illumineurs - Menace des profondeurs</option></select></div>
+<div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option></select></div>
+<div class="champ cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label></div>
+</form>
+<p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
+<ul class="grille" id="resultats"></ul>
+<p class="centre"><button type="button" id="plus" hidden>Afficher plus de cartes</button></p>
+<noscript><p>La recherche a besoin de JavaScript.</p></noscript>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 17/12/2026.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>
