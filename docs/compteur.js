@@ -98,7 +98,10 @@
   });
   $('reglages').addEventListener('click', ev => {
     if (ev.target.id === 'partie') { noter(); e.lore = zeros(); }
-    else if (ev.target.id === 'sort') { e.premier = crypto.getRandomValues(new Uint32Array(1))[0] % e.joueurs; $('table').scrollIntoView({ block: 'nearest' }); }
+    else if (ev.target.id === 'sort') {
+      tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encre: e.encres[i][0] })), i => { e.premier = i; dessiner(); });
+      return;
+    }
     else if (ev.target.id === 'ronde') {
       if ((e.fin !== null || e.lore.some(Boolean) || e.parties.some(Boolean)) && !confirm('Remettre les scores et le minuteur à zéro ?')) return;
       e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres, joueurs: e.joueurs, noms: e.noms };

@@ -20,7 +20,11 @@
 
   // « 12/P3 » ou « /D23 » : montrer la version promo, pas la version normale
   let promo = '';
-  const version = c => promo ? Math.max(0, c.imp.findIndex(i => i.promo && plat(`${i.num}/${i.promo}`).includes(promo))) : 0;
+  // Rareté : une carte existe souvent en plusieurs raretés. On montre la version qui répond aux filtres ; les promos n'ont pas de rang.
+  const RANGS = ['Spécial', 'Commune', 'Inhabituelle', 'Rare', 'Très Rare', 'Légendaire', 'Épique', 'Enchantée', 'Iconique'];
+  const rang = i => RANGS.indexOf(i.rarete);
+  let vues = new Map(), parRarete = false;
+  const version = c => vues.get(c) ?? 0, prix = c => { const i = c.imp[version(c)]; return parRarete ? i.prix ?? i.foil : c.prix; };
   let trouvees = [], affichees = 0, construire = false;
 
   // Barre du deck en construction, en bas de l'écran
@@ -48,23 +52,33 @@
     bilan();
     const encres = f.getAll('encre');
     const mots = plat(f.get('q')).split(' ').filter(Boolean);
-    const type = f.get('type'), set = f.get('set'), mot = f.get('mot');
+    const type = f.get('type'), set = f.get('set'), mot = f.get('mot'), rarete = f.get('rarete'), tri = f.get('tri');
     const min = f.get('min') === '' ? -Infinity : Number(f.get('min')), max = f.get('max') === '' ? Infinity : Number(f.get('max'));
     const tout = collection.lire();
     promo = mots.find(m => m.includes('/')) ?? '';
+    parRarete = !!rarete || tri === 'rare' || tri === 'commune';
+    vues = new Map();
+    const convient = c => {                                    // une même version doit répondre au chapitre, à la rareté et au code promo
+      const bonnes = c.imp.flatMap((i, n) => (!set || i.set === set) && (!rarete || i.rarete === rarete) && (!promo || (i.promo && plat(`${i.num}/${i.promo}`).includes(promo))) ? [n] : []);
+      if (!bonnes.length) return promo && !set && !rarete;     // « / » peut aussi venir du texte d'une carte
+      vues.set(c, tri === 'rare' ? bonnes.reduce((a, b) => rang(c.imp[b]) > rang(c.imp[a]) ? b : a) : bonnes[0]);
+      return true;
+    };
     trouvees = base.cartes.filter(c =>
       mots.every(m => c.index.includes(m)) &&
       (!encres.length || (c.encres.length > 0 && c.encres.every(x => encres.includes(x)))) &&
       (!type || (type === 'Chanson' ? c.sous.includes('Chanson') : c.type === type)) &&
       c.cout >= min && c.cout <= max &&
       (!mot || c.mots.includes(mot)) &&
-      (!set || c.imp.some(i => i.set === set)) &&
+      convient(c) &&
       (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable) &&
       (!f.get('possede') || collection.total(c, tout) > 0));
-    const tri = f.get('tri'), dansNom = c => mots.length > 0 && mots.every(m => c.noms.includes(m));
+    const dansNom = c => mots.length > 0 && mots.every(m => c.noms.includes(m));
     if (tri === 'nom') trouvees.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-    else if (tri === 'cher') trouvees.sort((a, b) => (b.prix ?? -1) - (a.prix ?? -1));
-    else if (tri === 'prix') trouvees.sort((a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity));
+    else if (tri === 'cher') trouvees.sort((a, b) => (prix(b) ?? -1) - (prix(a) ?? -1));
+    else if (tri === 'prix') trouvees.sort((a, b) => (prix(a) ?? Infinity) - (prix(b) ?? Infinity));
+    else if (tri === 'rare') trouvees.sort((a, b) => rang(b.imp[version(b)]) - rang(a.imp[version(a)]));
+    else if (tri === 'commune') trouvees.sort((a, b) => (rang(a.imp[version(a)]) || 99) - (rang(b.imp[version(b)]) || 99));   // promos à la fin
     else trouvees.sort((a, b) => dansNom(b) - dansNom(a));   // tri stable : le coût reste l'ordre secondaire
 
     // L'adresse garde les filtres : on peut partager une recherche ou revenir en arrière
@@ -84,7 +98,7 @@
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[version(c)].mini })),
         creer('span', { className: 'nom', textContent: c.nom }),
-        creer('span', { className: 'info', textContent: `Coût ${c.cout}, ${Lorcana.euros(c.prix)}` }),
+        creer('span', { className: 'info', textContent: `${parRarete ? c.imp[version(c)].rarete.replace('Spécial', 'Promo') : `Coût ${c.cout}`}, ${Lorcana.euros(prix(c))}` }),
         jai ? creer('span', { className: 'manque', textContent: `Tu en as ${jai}` }) : null);
       b.addEventListener('click', () => Lorcana.ouvrir(trouvees, i, version(trouvees[i])));
       return creer('li', {}, b, construire ? Lorcana.auDeck(c) : null);

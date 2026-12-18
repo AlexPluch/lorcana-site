@@ -33,7 +33,11 @@
 
 - **2026-12-18 (retours après le lot 4) :** reflet brillant refait, car il était invisible (masque très sombre multiplié par des couleurs sombres) ; il se promène seul à l'ouverture. Compteur : deux encres par joueur. Compteur à 4 jugé lisible sur téléphone par Alexandre.
 
+- **2026-12-18 (rareté et tirage au sort) :** filtre et tris par rareté dans la recherche ; tirage du premier joueur au doigt (idée de l'application Chwazi) ou par roulette (`assets/tirage.js`). Prix corrigés pour les versions qui n'existent qu'en brillant (238 concernées). Non testé avec plusieurs vrais doigts.
+
 ## Décisions
+- **Rareté : la recherche montre la version qui répond au filtre**, avec son prix. Une carte Commune peut donc apparaître en Enchantée. Les promos n'ont pas de rang.
+- **Tirage : symboles d'encre dessinés ici**, pas ceux du jeu (marques déposées), et rien de copié de Chwazi. Au doigt, le résultat n'est relié à aucun nom : le site ne sait pas à qui est le doigt.
 - **Animations réduites respectées** : si le système les désactive (c'est le cas de mon PC, réglage GNOME), la carte ne penche pas et le reflet ne bouge que sous la souris.
 - **Compteur : une ou deux encres par joueur**, la troisième choisie remplace la plus ancienne. Une seule reste possible (deck d'une seule encre).
 - **Reflet brillant : deux images superposées** (la carte et le masque de Ravensburger) mélangées en CSS. Rejeté : `mask-image` et canvas, car leur serveur refuse les requêtes CORS.

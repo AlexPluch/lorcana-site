@@ -25,6 +25,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Code commun du navigateur (recherche sans accent, chargement, collection) : `assets/site.js`. Clé de collection = `imp.id`, jamais chapitre + numéro.
 - Deck en construction et souhaits : `Lorcana.deck` et `Lorcana.souhaits` dans `assets/site.js`, événements `deck` et `collection`. Nouvelle série promo : la nommer dans `PROMOS` (`site.py`).
 - Page « Apprendre à jouer » : `page_apprendre` (`site.py`) ; contrôler les chiffres des exemples si une carte change.
+- Nouvelle rareté : l'ajouter dans `page_cartes` (`site.py` s'arrête sinon) et dans `RANGS` (`assets/cartes.js`).
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
 - Tout script qui modifie quelque chose propose `--dry-run`.
 

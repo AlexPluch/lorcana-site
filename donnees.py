@@ -95,7 +95,7 @@ def prix(p: dict | None, suffixe: str = "") -> float | None:
 def impression(c: dict, guide: dict) -> dict:
     liens, p = c["externalLinks"], guide.get(c["externalLinks"].get("cardmarketId"))
     i = {
-        "id": c["id"], "set": c["setCode"], "num": c["number"], "rarete": c["rarity"],
+        "id": c["id"], "set": c["setCode"], "num": c["number"], "rarete": c["rarity"].replace("Special", "Spécial"),
         "img": c["images"]["full"].removeprefix(IMAGES),
         "mini": c["images"]["thumbnail"].removeprefix(IMAGES),
         "prix": prix(p), "foil": prix(p, "-foil"), "cm": liens.get("cardmarketUrl"),
@@ -104,6 +104,8 @@ def impression(c: dict, guide: dict) -> dict:
     if "foilMask" in c["images"]:
         i["masque"] = c["images"]["foilMask"].removeprefix(IMAGES)
     if c.get("foilTypes") and "None" not in c["foilTypes"]:
+        if i["foil"]:                                        # brillante seulement : le prix « normal » de Cardmarket ne veut rien dire
+            i["prix"] = None
         i["brillante"] = True
     if c.get("promoGrouping"):
         i["promo"] = c["promoGrouping"]
