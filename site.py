@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import unicodedata
 import urllib.parse
 from html import escape as e
@@ -40,6 +41,7 @@ DOSSIERS = {"Leviathan Retro": [
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
+    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
@@ -62,6 +64,9 @@ RUBRIQUES = {
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'
+# Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
+PROMOS = {"P4": "Promos, année 4", "P3": "Promos, année 3", "P2": "Promos, année 2", "P1": "Promos, année 1", "PD1": "Promos de produits", "RPH": "Ravensburger Play Hub",
+          "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
 
@@ -441,7 +446,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
         + (f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512" loading="lazy">' if image else "") + "</a>"
         for f, nom, phrase, encre, image in [
             ("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist"),
-            ("regles.html", "Règles", "Les mots-clés, les formats, les bannies et les errata.", "saphir", ""),
+            ("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", ""),
             ("decks.html", "Decks", "Les listes, le guide et les matchups.", "rubis", ""),
             ("collection.html", "Ma collection", "Compte tes cartes, chapitre par chapitre.", "amethyste", ""),
             ("testeur.html", "Testeur de deck", "Colle une liste : légalité, courbe, prix.", "rubis", ""),
@@ -593,6 +598,78 @@ def page_regles(mots: list, base: dict) -> str:
 {donnees_page(cites, base)}"""
 
 
+def page_apprendre(base: dict) -> str:
+    """Six étapes illustrées. Zones de la carte légendée : position du repère en % de la largeur et de la hauteur."""
+    par_cle, montrees = {c["cle"]: c for c in base["cartes"]}, []
+
+    def carte(en: str, legende: str) -> str:
+        c = par_cle.get(cle(en)) or sys.exit(f"apprendre : carte inconnue : {en}")
+        montrees.append(c)
+        return (f'<figure class="exemple-carte"><button type="button" class="carte" data-i="{len(montrees) - 1}" aria-label="Voir {e(c["nom"])} en grand">'
+                f'<img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy"></button><figcaption>{legende}</figcaption></figure>')
+
+    fred = par_cle[cle("Fred - Big Stomper")]
+    zones = [(23, 7.6, "Le coût", "5 encres pour jouer cette carte. L'anneau doré autour du chiffre veut dire que la carte peut aussi servir d'encre."),
+             (40, 57.5, "Le nom et la version", "Fred, version « Grand piétineur ». Quatre exemplaires au plus de ce couple dans un deck."),
+             (78, 50, "La force", "Les dommages qu'il inflige dans un défi : 5."),
+             (90, 50, "La volonté", "Les dommages qu'il peut encaisser : à 4, il est banni."),
+             (17, 65, "L'encre", "Le symbole et la couleur : ici, Émeraude. Un deck en mélange deux au plus."),
+             (75, 65, "Les sous-types", "D'autres cartes s'en servent, par exemple « vos personnages Super »."),
+             (50, 70.5, "La capacité", "Ce que la carte fait en plus. En cas de conflit avec les règles, c'est la carte qui a raison."),
+             (92, 72, "La Lore", "Un losange par Lore gagnée quand il part à l'aventure : 2.")]
+    reperes = "".join(f'<span class="repere" style="left:{x}%;top:{y}%" aria-hidden="true">{i}</span>' for i, (x, y, _, _) in enumerate(zones, 1))
+    legende = "".join(f"<li><strong>{e(t)}</strong> {e(p)}</li>" for _, _, t, p in zones)
+    return f"""<h1>Apprendre à jouer</h1>
+<p class="chapo">Le jeu en six étapes. Compte dix minutes de lecture, puis lance une partie : c'est là que tout s'éclaire.</p>
+<ol class="etapes">
+<li><h2>Le but : 20 éclats de Lore</h2>
+<p>Tu es un Illumineur : tu fais apparaître des personnages Disney avec de l'encre magique. Tes personnages partent à l'aventure et rapportent de la <strong>Lore</strong>. Le premier joueur à 20 gagne aussitôt.</p>
+<p>Tu perds aussi si ta pioche est vide à la fin de ton tour, mais c'est rare.</p></li>
+<li><h2>Lire une carte</h2>
+<div class="anatomie"><div class="planche"><img src="{e(base["images"] + fred["imp"][0]["img"])}" alt="Carte {e(fred["nom"])}, avec huit repères numérotés" width="1468" height="2048">{reperes}</div>
+<ol class="legende-carte">{legende}</ol></div>
+<h3>Les quatre types de cartes</h3>
+<div class="exemples">
+{carte("Abuelita - Loving Grandmother", "<strong>Personnage.</strong> Il reste en jeu, part à l'aventure et défie.")}
+{carte("Inner Strength", "<strong>Action.</strong> Tu appliques son effet, puis elle part à la défausse.")}
+{carte("Plunger Crossbow", "<strong>Objet.</strong> Il reste en jeu et sert à plusieurs reprises.")}
+{carte("Paradise Falls - Exotic Destination", "<strong>Lieu.</strong> Il rapporte de la Lore au début de ton tour, s'il en affiche.")}
+</div></li>
+<li><h2>Préparer la partie</h2>
+<ul class="texte"><li>Chacun a son deck : 60 cartes au moins, deux encres au plus.</li>
+<li>Mélange, puis pioche 7 cartes.</li>
+<li>Tu peux changer ta main <strong>une seule fois</strong> : place les cartes dont tu ne veux pas sous la pioche, repioches-en autant, puis mélange. Garde de quoi jouer pendant les trois premiers tours.</li>
+<li>Tirez au sort qui commence.</li></ul></li>
+<li><h2>Poser de l'encre et jouer une carte</h2>
+<p>Une fois par tour, tu peux montrer une carte à <strong>anneau doré</strong>, puis la poser face cachée devant toi : c'est ta réserve d'encre. Elle y reste toute la partie. Chaque carte de la réserve paie 1 encre par tour : pour payer, tu la tournes sur le côté.</p>
+<div class="exemples">
+{carte("Fred - Big Stomper", "<strong>Avec anneau doré :</strong> elle peut devenir de l'encre, ou être jouée pour 5.")}
+{carte("You Broke My Smolder", "<strong>Sans anneau :</strong> elle ne peut pas aller dans la réserve.")}
+</div>
+<p>Le conseil de base : pose une encre à chaque tour au début de la partie.</p></li>
+<li><h2>Ton tour, dans l'ordre</h2>
+<ol class="texte"><li><strong>Redresse</strong> toutes tes cartes.</li>
+<li><strong>Vérifie</strong> le début de tour : tes lieux rapportent leur Lore.</li>
+<li><strong>Pioche</strong> une carte, sauf si tu joues le tout premier tour.</li>
+<li><strong>Agis</strong> autant que tu peux, dans l'ordre que tu veux : encrer, jouer des cartes, envoyer tes personnages à l'aventure, défier.</li></ol>
+<p>Un personnage qui vient d'arriver doit attendre ton prochain tour pour partir à l'aventure, défier ou chanter : son encre sèche.</p></li>
+<li><h2>Aventure, défi ou chanson</h2>
+<p>Chaque personnage prêt peut faire <strong>une</strong> de ces actions : il s'épuise, tu le tournes sur le côté.</p>
+<ul class="texte"><li><strong>Partir à l'aventure :</strong> tu gagnes autant de Lore que ses losanges. Mais il est épuisé, donc on peut le défier au tour suivant.</li>
+<li><strong>Défier :</strong> il attaque un personnage adverse <strong>épuisé</strong>. Les deux s'infligent leur force en même temps, et les dommages restent d'un tour à l'autre.</li>
+<li><strong>Chanter :</strong> il joue une chanson gratuitement, si son coût atteint celui que la chanson demande.</li></ul>
+<div class="exemples defi">
+{carte("Fred - Big Stomper", "<strong>Fred défie Abuelita.</strong> Il inflige 5 et reçoit 3. Avec 4 en volonté, il survit.")}
+{carte("Abuelita - Loving Grandmother", "<strong>Abuelita reçoit 5.</strong> Elle a 3 en volonté : elle est bannie.")}
+{carte("Strike a Good Match", "<strong>Une chanson.</strong> Paie 2 encres, ou fais-la chanter par un personnage qui coûte 2 ou plus.")}
+</div>
+<p>Tout l'art du jeu est là : avancer vers 20, ou freiner l'autre ?</p></li>
+</ol>
+<h2>Et maintenant ?</h2>
+<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a></p>
+{donnees_page(montrees, base)}"""
+
+
 def page_tournois(agenda: dict, region: dict, base: dict) -> str:
     sorties = []
     for c in base["chapitres"]:
@@ -664,23 +741,26 @@ def page_compteur() -> str:
 
     def encres(i, nom):
         choix = "".join(f'<label class="{classe(x)}"><input type="radio" name="encre{i}" value="{classe(x)}"><span>{x}</span></label>' for x in ENCRES)
-        return f'<fieldset class="nuancier"><legend>{nom}</legend>{choix}</fieldset>'
+        return (f'<div class="reglage-joueur" data-joueur="{i}"><div class="champ"><label for="nom{i}">{nom}</label><input id="nom{i}" maxlength="14" autocomplete="off" placeholder="Nom"></div>'
+                f'<fieldset class="nuancier"><legend>Encre</legend>{choix}</fieldset></div>')
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}
 <div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler">Annuler</button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
 {joueur(0, "Toi")}
+{joueur(2, "Joueur 3")}
+{joueur(3, "Joueur 4")}
 </div>
 <noscript><p>Le compteur a besoin de JavaScript.</p></noscript>
 <div id="reglages">
 <p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
-{encres(0, "Ton encre")}
-{encres(1, "Encre de l'adversaire")}
+<div class="champ"><label for="joueurs">Nombre de joueurs</label><select id="joueurs"><option>2</option><option>3</option><option>4</option></select></div>
+{"".join(encres(i, n) for i, n in enumerate(("Toi", "Adversaire", "Joueur 3", "Joueur 4")))}
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
 <div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
-<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire quand les deux camps sont l'un au-dessus de l'autre</label></div>
+<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner les joueurs d'en face</label></div>
 </div>
-<p class="note">Touche la moitié droite d'un camp pour ajouter une Lore, la moitié gauche pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
+<p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
 
 
 def page_testeur(decks: list, version: str) -> str:
@@ -689,6 +769,7 @@ def page_testeur(decks: list, version: str) -> str:
 <p class="chapo">Colle une liste, en français ou en anglais. Le résultat se met à jour tout seul.</p>
 <div class="atelier"><form id="testeur" data-source="cartes.json?v={version}">
 <label for="liste">Ta liste, une carte par ligne</label>
+<p class="info">Ou <a href="cartes.html?deck=1&amp;core=1">ajoute tes cartes depuis la recherche</a>, une par une.</p>
 <textarea id="liste" rows="16" spellcheck="false" autocomplete="off" placeholder="4 Olaf - Snowman of Action&#10;4 Tod - Clever Fox"></textarea>
 <p class="actions">Essayer avec {exemples}</p>
 <p class="actions"><button type="button" class="second" id="vider">Vider</button></p></form>
@@ -699,22 +780,28 @@ def page_testeur(decks: list, version: str) -> str:
 
 
 def page_collection(base: dict, version: str) -> str:
-    options = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in ordre_sets(base)) + '<option value="promos">Promos</option>'
+    options = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in ordre_sets(base))
+    presents = {i["promo"] for c in base["cartes"] for i in c["imp"] if "promo" in i}
+    if presents != set(PROMOS):
+        raise SystemExit(f"séries promo à nommer dans PROMOS : {presents ^ set(PROMOS)}")
+    promos = "".join(f'<option value="{k}">{k}. {e(n)}</option>' for k, n in PROMOS.items())
+    options = f'<optgroup label="Chapitres">{options}</optgroup><optgroup label="Promos">{promos}</optgroup><option value="">Tout ensemble</option>'
     return f"""<h1>Ma collection</h1>
-<p class="chapo">Compte tes cartes, vois ce qui te manque, et ce que vaut ton classeur.</p>
+<p class="chapo">Compte tes cartes, marque celles que tu cherches, et vois ce que vaut ton classeur.</p>
 <div id="resume" class="chiffres ligne"></div>
 <form id="classeur" data-source="cartes.json?v={version}">
 <div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
-<div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option></select></div>
+<div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option><option value="cherche">Celles que je cherche</option></select></div>
 <div class="champ"><label for="q">Nom ou numéro</label><input type="search" id="q" autocomplete="off"></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span></p>
 <ul class="grille" id="cartes"></ul>
+<p class="centre"><button type="button" id="plus" hidden>Afficher plus de cartes</button></p>
 <h2>Avancement par chapitre</h2>
 <div id="chapitres"></div>
 <h2>Sauvegarder ou importer</h2>
 <p class="texte-libre">Ta collection est enregistrée dans ce navigateur, sur cet appareil. Si tu effaces ses données, elle disparaît : télécharge une copie de temps en temps.</p>
-<p class="actions"><button type="button" id="exporter">Télécharger ma collection</button><label class="fichier"><input type="file" id="importer" accept=".csv,text/csv"><span>Importer un fichier CSV</span></label></p>
+<p class="actions"><button type="button" class="second" id="copier" hidden>Copier ma liste de souhaits</button><button type="button" id="exporter">Télécharger ma collection</button><label class="fichier"><input type="file" id="importer" accept=".csv,text/csv"><span>Importer un fichier CSV</span></label></p>
 <p id="retour-import" role="status"></p>
 <p class="note">Le fichier a besoin de trois colonnes : le chapitre (« set »), le numéro (« number » ou « card number ») et la quantité (« quantity », ou « normal » et « foil »). Les brillantes sont additionnées aux normales.</p>
 <noscript><p>La collection a besoin de JavaScript.</p></noscript>"""
@@ -732,7 +819,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
     couts = "".join(f"<option>{n}</option>" for n in range(0, 11))
     return f"""<h1>Cartes</h1>
 <form id="filtres" role="search" data-source="cartes.json?v={version}">
-<div class="champ large"><label for="q">Nom, texte, univers ou sous-type</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, Atlantide…"></div>
+<div class="champ large"><label for="q">Nom, texte, univers, sous-type ou numéro de promo</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, 12/P3…"></div>
 <fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend>{encres}</fieldset>
 <div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option>{types}</select></div>
 <div class="champ"><label for="mot">Mot-clé</label><select id="mot" name="mot"><option value="">Tous</option>{cles}</select></div>
@@ -740,11 +827,12 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option>{sets}</select></div>
 <div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option></select></div>
-<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label></div>
+<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
 <ul class="grille" id="resultats"></ul>
 <p class="centre"><button type="button" id="plus" hidden>Afficher plus de cartes</button></p>
+<div id="mondeck" role="status" hidden><strong></strong><span></span><a href="testeur.html">Voir le deck</a></div>
 <noscript><p>La recherche a besoin de JavaScript.</p></noscript>"""
 
 
@@ -805,6 +893,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
+    ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")

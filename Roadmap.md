@@ -8,7 +8,8 @@
 - [ ] Après chaque annonce officielle : mettre à jour `assets/calendrier.json`
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink
 - [x] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur (2026-12-18)
-- [ ] Essayer le compteur et l'import de collection sur mon téléphone
+- [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
+- [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)

@@ -11,8 +11,8 @@
 <meta property="og:description" content="Toutes les cartes Disney Lorcana en français : texte, légalité, prix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15b1e711">
-<script src="site.js?v=79cdfe54" defer></script><script src="cartes.js?v=f5498c46" defer></script>
+<link rel="stylesheet" href="style.css?v=e46e3ec3">
+<script src="site.js?v=72d4fcf5" defer></script><script src="cartes.js?v=63be0ae4" defer></script>
 </head><body class="amethyste">
 <div class="tete">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html" aria-current=page>Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav></header>
@@ -21,8 +21,8 @@
 <nav class="sous" aria-label="Cartes"><a href="cartes.html" aria-current=page>Recherche</a><a href="collection.html">Ma collection</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set13/231_9fc427074e134b1555d71255bc46326b70f1ed87.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/226_7d6e399a256fdf78082a41a0812b2ed30fe1bd86.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/209_d024862f0e3340662be731377115b0a7806a8189.jpg" alt="" width="367" height="512"></div></div>
 </div>
 <main>
-<form id="filtres" role="search" data-source="cartes.json?v=832c795c">
-<div class="champ large"><label for="q">Nom, texte, univers ou sous-type</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, Atlantide…"></div>
+<form id="filtres" role="search" data-source="cartes.json?v=0b0b2d33">
+<div class="champ large"><label for="q">Nom, texte, univers, sous-type ou numéro de promo</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, 12/P3…"></div>
 <fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend><label class="puce"><input type="checkbox" name="encre" value="Ambre"><span class="encre ambre">Ambre</span></label><label class="puce"><input type="checkbox" name="encre" value="Améthyste"><span class="encre amethyste">Améthyste</span></label><label class="puce"><input type="checkbox" name="encre" value="Émeraude"><span class="encre emeraude">Émeraude</span></label><label class="puce"><input type="checkbox" name="encre" value="Rubis"><span class="encre rubis">Rubis</span></label><label class="puce"><input type="checkbox" name="encre" value="Saphir"><span class="encre saphir">Saphir</span></label><label class="puce"><input type="checkbox" name="encre" value="Acier"><span class="encre acier">Acier</span></label></fieldset>
 <div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option><option>Personnage</option><option>Action</option><option>Chanson</option><option>Objet</option><option>Lieu</option></select></div>
 <div class="champ"><label for="mot">Mot-clé</label><select id="mot" name="mot"><option value="">Tous</option><option>À l&#x27;unisson</option><option>Agilité</option><option>Alter</option><option>Appel de l&#x27;aventure</option><option>Boost</option><option>Charge</option><option>Combattant</option><option>Dissipation</option><option>Hors d&#x27;atteinte</option><option>Insaisissable</option><option>Mélomane</option><option>Offensif</option><option>Rempart</option><option>Résistance</option><option>Soutien</option></select></div>
@@ -30,13 +30,14 @@
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option><option value="14">14. Hyperia City</option><option value="13">13. Invasion Épineuse !</option><option value="12">12. Contrées Inconnues</option><option value="11">11. Givresort</option><option value="10">10. Lueurs dans les Profondeurs</option><option value="9">9. Fabuleux</option><option value="8">8. Le Règne de Jafar</option><option value="7">7. L&#x27;île d&#x27;Archazia</option><option value="6">6. La Mer Azurite</option><option value="5">5. Ciel Scintillant</option><option value="4">4. Le Retour d&#x27;Ursula</option><option value="3">3. Les Terres d&#x27;Encres</option><option value="2">2. L&#x27;Ascension des Floodborn</option><option value="1">1. Premier Chapitre</option><option value="Q3">Q3. Quête des Illumineurs: Équipe Miel à la rescousse</option><option value="Q2">Q2. Quête des Illumineurs: Vol au Palais</option><option value="Q1">Q1. Quête des Illumineurs - Menace des profondeurs</option></select></div>
 <div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option></select></div>
-<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label></div>
+<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
 <ul class="grille" id="resultats"></ul>
 <p class="centre"><button type="button" id="plus" hidden>Afficher plus de cartes</button></p>
+<div id="mondeck" role="status" hidden><strong></strong><span></span><a href="testeur.html">Voir le deck</a></div>
 <noscript><p>La recherche a besoin de JavaScript.</p></noscript>
 </main>
-<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 17/12/2026.</p>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 18/12/2026.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
 </body></html>

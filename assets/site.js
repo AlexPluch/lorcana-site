@@ -31,39 +31,136 @@ const Lorcana = (() => {
     },
     total(carte, tout = this.lire()) { return carte.imp.reduce((n, i) => n + (tout[this.cle(i)] ?? 0), 0); },
   };
-  // Boutons − et + d'une version de carte. Tous ceux de la page se mettent à jour ensemble.
-  function quantite(version, nom) {
-    const cle = collection.cle(version), boite = creer('span', { className: 'possede' }), n = creer('output');
-    const changer = (texte, aria, pas) => {
+  // Liste de souhaits : { identifiant de la version: 1 }
+  const souhaits = {
+    lire() { try { return JSON.parse(localStorage.getItem('lorcana-souhaits')) ?? {}; } catch { return {}; } },
+    garder(tout) {
+      let ok = true;
+      try { localStorage.setItem('lorcana-souhaits', JSON.stringify(tout)); } catch { ok = false; }
+      document.dispatchEvent(new Event('collection'));
+      return ok;
+    },
+  };
+
+  /* Deck en construction : le texte du testeur, une ligne par carte. Les boutons + et − modifient ce texte,
+     donc une liste collée et un deck construit carte par carte sont la même chose. */
+  const deck = {
+    serrer: t => plat(t).replace(/[^\p{L}\p{N}]/gu, ''),
+    lire() { try { return localStorage.getItem('lorcana-testeur') ?? ''; } catch { return ''; } },
+    garder(texte) {
+      let ok = true;
+      try { localStorage.setItem('lorcana-testeur', texte); } catch { ok = false; }
+      document.dispatchEvent(new Event('deck'));
+      return ok;
+    },
+    // « 4 Nom », « 4x Nom », « Nom x4 », avec ou sans « (12-34) » à la fin. q vaut null sans quantité.
+    ligne(brute) {
+      const t = brute.trim(), avant = t.match(/^(\d{1,3})\s*[x×]?\s+(.+)$/i), apres = t.match(/^(.+?)\s+[x×]\s*(\d{1,3})$/i);
+      const [q, nom] = avant ? [Number(avant[1]), avant[2]] : apres ? [Number(apres[2]), apres[1]] : [null, t];
+      return { q, nom, court: nom.replace(/\s*[([][^)\]]*[)\]]\s*$/, '') };
+    },
+    est(c, { nom, court }) {
+      const cles = c.homonyme ? [this.serrer(c.en)] : [this.serrer(c.nom), this.serrer(c.en)];
+      return cles.includes(this.serrer(nom)) || cles.includes(this.serrer(court));
+    },
+    quantite(c) { return this.lire().split('\n').map(l => this.ligne(l)).filter(l => this.est(c, l)).reduce((n, l) => n + (l.q ?? 1), 0); },
+    changer(c, pas) {
+      const lignes = this.lire().split('\n').filter(l => l.trim()), i = lignes.findIndex(l => this.est(c, this.ligne(l)));
+      const q = (i < 0 ? 0 : this.ligne(lignes[i]).q ?? 1) + pas;
+      if (i < 0) { if (q > 0) lignes.push(`${q} ${c.homonyme ? c.en : c.nom}`); }
+      else if (q > 0) lignes[i] = `${q} ${this.ligne(lignes[i]).nom}`;
+      else lignes.splice(i, 1);
+      return this.garder(lignes.join('\n'));
+    },
+  };
+  const refus = () => alert('Ton navigateur bloque l’enregistrement : rien ne peut être gardé.');
+
+  // Boutons − et +. Tous ceux de la page se mettent à jour ensemble.
+  function compteur(nom, lire, ajouter, max = 999) {
+    const boite = creer('span', { className: 'possede' }), n = creer('output');
+    const bouton = (texte, aria, pas) => {
       const b = creer('button', { type: 'button', textContent: texte });
       b.setAttribute('aria-label', aria);
-      b.addEventListener('click', () => {
-        const tout = collection.lire(), q = Math.min(999, Math.max(0, (tout[cle] ?? 0) + pas));
-        if (q) tout[cle] = q; else delete tout[cle];
-        if (!collection.garder(tout)) alert('Ton navigateur bloque l’enregistrement : la collection ne peut pas être gardée.');
-      });
+      b.addEventListener('click', () => { if (!ajouter(pas)) refus(); });
       return b;
     };
-    boite.dataset.version = cle;
-    boite.append(changer('−', `Retirer un exemplaire, ${nom}`, -1), n, changer('+', `Ajouter un exemplaire, ${nom}`, 1));
-    afficher(boite, collection.lire());
+    boite.append(bouton('−', `Retirer un exemplaire, ${nom}`, -1), n, bouton('+', `Ajouter un exemplaire, ${nom}`, 1));
+    boite.maj = () => {
+      const q = lire();
+      n.textContent = q;
+      boite.classList.toggle('oui', q > 0);
+      boite.firstChild.disabled = q === 0;
+      boite.lastChild.disabled = q >= max;
+    };
+    boite.maj();
     return boite;
   }
-  function afficher(boite, tout) {
-    const n = tout[boite.dataset.version] ?? 0;
-    boite.querySelector('output').textContent = n;
-    boite.classList.toggle('oui', n > 0);
-    boite.firstChild.disabled = n === 0;
+  function quantite(version, nom) {
+    const cle = collection.cle(version);
+    return compteur(nom, () => collection.lire()[cle] ?? 0, pas => {
+      const tout = collection.lire(), q = Math.max(0, (tout[cle] ?? 0) + pas);
+      if (q) tout[cle] = q; else delete tout[cle];
+      return collection.garder(tout);
+    });
   }
-  document.addEventListener('collection', () => {
-    const tout = collection.lire();
-    for (const b of document.querySelectorAll('.possede')) afficher(b, tout);
+  const auDeck = c => compteur(`${c.nom}, dans le deck`, () => deck.quantite(c), pas => deck.changer(c, pas), c.max ?? 99);
+  function souhait(version, nom) {
+    const cle = collection.cle(version), b = creer('button', { type: 'button', className: 'souhait', title: 'Je la cherche' });
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.2-8.5 11.2Z"/></svg>';
+    b.setAttribute('aria-label', `Je la cherche, ${nom}`);
+    b.maj = () => b.setAttribute('aria-pressed', cle in souhaits.lire());
+    b.addEventListener('click', () => {
+      const tout = souhaits.lire();
+      if (cle in tout) delete tout[cle]; else tout[cle] = 1;
+      if (!souhaits.garder(tout)) refus();
+    });
+    b.maj();
+    return b;
+  }
+  for (const type of ['collection', 'deck'])
+    document.addEventListener(type, () => { for (const b of document.querySelectorAll('.possede, .souhait')) b.maj(); });
+  addEventListener('storage', ev => {                          // changement fait dans un autre onglet
+    if (['lorcana-collection', 'lorcana-souhaits'].includes(ev.key)) document.dispatchEvent(new Event('collection'));
+    if (ev.key === 'lorcana-testeur') document.dispatchEvent(new Event('deck'));
   });
-  addEventListener('storage', ev => { if (ev.key === 'lorcana-collection') document.dispatchEvent(new Event('collection')); });
 
   let base = { images: '', sets: {} }, liste = [], position = 0, choix = 0;
 
   const image = creer('img', { alt: '' });
+  /* Brillance : un reflet coloré, multiplié par le masque de Ravensburger (blanc = brille), puis posé en lumière sur la carte.
+     Le serveur refuse les lectures CORS, donc pas de mask-image : une superposition d'images ordinaires. */
+  const masque = creer('img', { alt: '' }), eclat = creer('span', { className: 'eclat', hidden: true }, masque), holo = creer('span', { className: 'holo' }, image, eclat);
+  masque.addEventListener('error', () => { eclat.hidden = true; });
+  let brillant = false;
+  const basculer = creer('button', { type: 'button', className: 'second', textContent: 'Voir en brillant' });
+  basculer.addEventListener('click', () => { brillant = !brillant; briller(); });
+  const pencher = (x, y) => {                                  // 0 à 1 ; 0,5 = carte à plat
+    holo.style.setProperty('--x', x); holo.style.setProperty('--y', y);
+  };
+  holo.addEventListener('pointermove', ev => {
+    const r = holo.parentElement.getBoundingClientRect(), borne = v => Math.min(1, Math.max(0, v));
+    holo.classList.add('suit');
+    pencher(borne((ev.clientX - r.left) / r.width), borne((ev.clientY - r.top) / holo.offsetHeight));
+  });
+  holo.addEventListener('pointerleave', () => { holo.classList.remove('suit'); pencher(0.5, 0.5); });
+  // Téléphone : la carte suit l'inclinaison. Sur iPhone il faudrait une autorisation : le doigt suffit.
+  let repos = null;
+  addEventListener('deviceorientation', ev => {
+    if (!fenetre.open || eclat.hidden || ev.gamma === null || holo.classList.contains('suit')) return;
+    repos ??= [ev.gamma, ev.beta];
+    const v = (a, b) => Math.min(1, Math.max(0, 0.5 + (a - b) / 50));
+    pencher(v(ev.gamma, repos[0]), v(ev.beta, repos[1]));
+  });
+  function briller() {
+    const v = liste[position].imp[choix], oui = !!v.masque && (brillant || !!v.brillante);
+    if (oui && !masque.src.endsWith(v.masque)) masque.src = base.images + v.masque;
+    eclat.hidden = !oui;
+    eclat.classList.toggle('arc', !!v.brillante);
+    holo.classList.toggle('actif', oui);
+    basculer.hidden = !v.masque || !!v.brillante;
+    basculer.setAttribute('aria-pressed', brillant);
+    basculer.textContent = brillant ? 'Voir la version normale' : 'Voir en brillant';
+  }
   const details = creer('div', { className: 'details' });
   const bouton = (texte, aria, action, classe = 'second') => {
     const b = creer('button', { type: 'button', textContent: texte, className: classe });
@@ -72,7 +169,7 @@ const Lorcana = (() => {
     return b;
   };
   const fenetre = creer('dialog', { id: 'apercu' },
-    creer('div', { className: 'contenu' }, image, details),
+    creer('div', { className: 'contenu' }, creer('div', { className: 'vue' }, holo, basculer), details),
     creer('div', { className: 'commandes' },
       bouton('←', 'Carte précédente', () => aller(-1)),
       bouton('→', 'Carte suivante', () => aller(1)),
@@ -84,14 +181,16 @@ const Lorcana = (() => {
     const c = liste[position], v = c.imp[choix];
     image.src = base.images + v.img;
     image.alt = c.nom;
+    briller();
     const stats = [`Coût ${c.cout}`, c.encrable ? 'encrable' : 'non encrable',
       c.force != null && `force ${c.force}`, c.volonte != null && `volonté ${c.volonte}`,
       c.lore != null && `Lore ${c.lore}`, c.depl != null && `déplacement ${c.depl}`].filter(Boolean).join(', ');
     const versions = creer('ul', { className: 'versions' }, ...c.imp.map((i, n) => {
-      const b = bouton(`${base.sets[i.set] ?? i.set}, n° ${i.num} (${i.rarete})`, '', () => { choix = n; dessiner(); }, 'lien');
+      const nom = i.promo ? `Promo ${i.num}/${i.promo}${i.vo ? ', en anglais' : ''}` : `${base.sets[i.set] ?? i.set}${i.num == null ? '' : `, n° ${i.num}`} (${i.rarete})`;
+      const b = bouton(nom, '', () => { choix = n; dessiner(); }, 'lien');
       b.setAttribute('aria-pressed', n === choix);
       const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ') || 'prix inconnu';
-      const ligne = creer('li', {}, quantite(i, `${c.nom}, ${base.sets[i.set] ?? i.set}`), b, creer('span', {}, prix));
+      const ligne = creer('li', {}, quantite(i, `${c.nom}, ${nom}`), souhait(i, `${c.nom}, ${nom}`), b, creer('span', {}, prix));
       if (i.cm) ligne.append(creer('a', { href: i.cm, target: '_blank', rel: 'noopener', textContent: 'Cardmarket' }));
       return ligne;
     }));
@@ -106,6 +205,7 @@ const Lorcana = (() => {
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
+      creer('p', { className: 'au-deck' }, auDeck(c), ' dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' })),
       ...errata, ...faq,
       creer('p', { className: 'info', textContent: legalite }),
       creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et exemplaires que tu as' : 'Version, prix et exemplaires que tu as' }), versions);
@@ -119,6 +219,7 @@ const Lorcana = (() => {
   function ouvrir(cartes, i, version = 0) {
     liste = cartes; position = i; choix = version;
     dessiner();
+    repos = null; pencher(0.5, 0.5);
     fenetre.showModal();
   }
   fenetre.addEventListener('click', ev => { if (ev.target === fenetre) fenetre.close(); });   // clic hors de la fenêtre
@@ -127,7 +228,7 @@ const Lorcana = (() => {
     if (ev.key === 'ArrowRight') aller(1);
   });
 
-  return { creer, euros, plat, charger, collection, quantite, ouvrir, configurer: d => { base = d; } };
+  return { creer, euros, plat, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger

@@ -94,12 +94,20 @@ def prix(p: dict | None, suffixe: str = "") -> float | None:
 
 def impression(c: dict, guide: dict) -> dict:
     liens, p = c["externalLinks"], guide.get(c["externalLinks"].get("cardmarketId"))
-    return {
+    i = {
         "id": c["id"], "set": c["setCode"], "num": c["number"], "rarete": c["rarity"],
         "img": c["images"]["full"].removeprefix(IMAGES),
         "mini": c["images"]["thumbnail"].removeprefix(IMAGES),
         "prix": prix(p), "foil": prix(p, "-foil"), "cm": liens.get("cardmarketUrl"),
     }
+    # Champs rares : masque (en blanc, les zones qui brillent), brillante (pas de version normale), code de la série promo
+    if "foilMask" in c["images"]:
+        i["masque"] = c["images"]["foilMask"].removeprefix(IMAGES)
+    if c.get("foilTypes") and "None" not in c["foilTypes"]:
+        i["brillante"] = True
+    if c.get("promoGrouping"):
+        i["promo"] = c["promoGrouping"]
+    return i
 
 
 def ordre(c: dict) -> tuple:
@@ -112,12 +120,19 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
     groupes = collections.defaultdict(list)
     for c in fr:
         groupes[cle(noms_en.get(c["id"], c["fullName"]))].append(c)
+    # Promos jamais imprimées en français (C1, C2, D23…) : ajoutées à la carte française, sans compter dans son prix
+    connues, anglaises = {c["id"] for c in fr}, collections.defaultdict(list)
+    for c in en:
+        if c["id"] not in connues:
+            anglaises[cle(c["fullName"]).replace("vaiana", "moana")].append(impression(c, guide) | {"vo": True})
+    partages = collections.Counter(c["fullName"] for c in (v[0] for v in groupes.values()))
     cartes = []
     for k, versions in groupes.items():
         versions.sort(key=ordre)
         c = versions[0]
         imp = [impression(v, guide) for v in versions]
         connus = [x for i in imp for x in (i["prix"], i["foil"]) if x]
+        imp += sorted(anglaises.pop(k, []), key=lambda i: (i.get("promo", ""), i["num"] or 0))
         cartes.append({
             "cle": k, "nom": c["fullName"], "en": noms_en.get(c["id"], c["fullName"]),
             "cout": c["cost"], "encres": [x for x in c["color"].split("-") if x], "encrable": c["inkwell"],
@@ -128,10 +143,14 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
             "core": any(v["allowedInFormats"]["Core"]["allowed"] for v in versions),
             "prix": min(connus) if connus else None, "imp": imp,
         })
+        if partages[c["fullName"]] > 1:
+            cartes[-1]["homonyme"] = True               # deux cartes ont ce nom français : l'écrire en anglais dans un deck
         # Champs rares : présents seulement s'ils servent, pour garder un fichier léger
         for champ, valeur in (("faq", questions(versions)), ("errata", errata(versions)), ("ban", bannie(versions))):
             if valeur:
                 cartes[-1][champ] = valeur
+    if anglaises:
+        print(f"cartes sans version française, ignorées : {', '.join(sorted(anglaises))}")
     return sorted(cartes, key=lambda c: (c["cout"], cle(c["nom"])))
 
 

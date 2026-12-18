@@ -126,6 +126,7 @@ details { margin-top: 10px; font-size: 14px; } summary { cursor: pointer; color:
 .champ { min-width: 0; border: 0; margin: 0; padding: 0; } .large { grid-column: 1 / -1; }
 .puce { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; margin-right: 12px; cursor: pointer; }
 .cases { display: flex; flex-direction: column; justify-content: end; gap: 4px; } .cases label { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--texte); font-size: 15px; }
+.cases.large { flex-flow: row wrap; justify-content: start; gap: 8px 24px; }
 .bilan { display: flex; align-items: center; gap: 14px; min-height: 42px; margin: 18px 0; } .centre { text-align: center; margin-top: 30px; }
 
 #apercu { width: min(94vw, 860px); max-height: 94dvh; padding: 22px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--texte); overflow-y: auto; }
@@ -260,3 +261,34 @@ h2[id] { scroll-margin-top: 12px; }
   .tuile { min-height: 132px; padding: 15px; } .tuile strong { font-size: 21px; } .tuile.large { padding-right: 130px; } .tuile img { width: 104px; right: 16px; }
 }
 @media (max-width: 380px) { header nav a { padding-inline: 6px; } }
+
+/* Carte en grand : elle penche, et son reflet suit la souris, le doigt ou le téléphone */
+.vue { display: grid; justify-items: center; gap: 12px; } .holo { --x: .5; --y: .5; position: relative; display: block; width: 100%; isolation: isolate; border-radius: 4.5% / 3.2%; overflow: hidden; touch-action: pan-y; }
+.holo img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; object-fit: contain; background: var(--trait); }
+.eclat { position: absolute; inset: 0; mix-blend-mode: color-dodge; pointer-events: none;
+  background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #ffffff70, #fff0 42%), linear-gradient(115deg, #222 8%, #5d626c 26%, #1c1c22 42%, #666672 58%, #202028 74%, #555 92%) calc(var(--x) * 100%) calc(var(--y) * 100%) / 260% 260%; }
+.eclat.arc { background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #ffffff90, #fff0 42%), linear-gradient(115deg, #a33a5a, #a8803a, #4c9a55, #3a8fa8, #5a52b0, #a0489a, #a33a5a) calc(var(--x) * 100%) calc(var(--y) * 100%) / 300% 300%; }
+.eclat img { position: absolute; inset: 0; mix-blend-mode: multiply; background: none; }
+@media (prefers-reduced-motion: no-preference) { .holo.actif { transform: perspective(900px) rotateX(calc((.5 - var(--y)) * 14deg)) rotateY(calc((var(--x) - .5) * 14deg)); transition: transform .4s cubic-bezier(.16, 1, .3, 1); } .holo.actif.suit { transition: none; } }
+@media (max-width: 760px) { .vue { max-width: 250px; width: 100%; margin: 0 auto; } }
+.au-deck { display: flex; align-items: center; gap: 8px; } .possede button:disabled { opacity: .35; }
+.souhait { width: 40px; min-height: 40px; padding: 8px; border: 0; background: none; } .souhait svg { display: block; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; } .souhait:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); filter: none; } .souhait[aria-pressed=true] svg { fill: var(--accent); }
+.outils-carte { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; } .grille .outils-carte .possede { margin-top: 0; }
+#mondeck { position: sticky; bottom: 12px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; width: fit-content; max-width: 100%; margin: 24px auto 0; padding: 12px 22px; border-radius: 22px; background: var(--texte); color: var(--fond); box-shadow: var(--ombre); } #mondeck strong { font: 700 20px/1.2 var(--titre); } #mondeck a { color: inherit; font-weight: 600; }
+
+/* Apprendre à jouer */
+.etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; } .etapes > li { counter-increment: etape; padding-left: 68px; position: relative; } .etapes > li + li { margin-top: 52px; }
+.etapes > li::before { content: counter(etape); position: absolute; left: 0; top: -6px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--b); color: var(--sb); font: 700 24px/1 var(--titre); }
+.etapes h2 { margin-top: 0; } .etapes p { max-width: 68ch; }
+.anatomie { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 20px; } .planche { position: relative; } .planche img { display: block; width: 100%; height: auto; border-radius: 4.5% / 3.2%; box-shadow: var(--ombre); }
+.repere, .legende-carte li::before { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ffc24a; color: #2e1a2c; font: 700 17px/1 var(--titre); } .repere { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 2px #2e1a2c, 0 3px 8px #0007; }
+.legende-carte { list-style: none; counter-reset: zone; margin: 0; padding: 0; display: grid; gap: 12px; } .legende-carte li { counter-increment: zone; display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; } .legende-carte li::before { content: counter(zone); grid-row: span 2; } .legende-carte strong { font-family: var(--titre); font-size: 18px; }
+.exemples { display: flex; flex-wrap: wrap; gap: 22px; margin: 18px 0; } .exemple-carte { margin: 0; width: 170px; } .exemple-carte img { display: block; width: 100%; height: auto; border-radius: 4.5% / 3.2%; } .exemple-carte figcaption { margin-top: 10px; font-size: 15px; }
+.bouton { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border-radius: 22px; background: var(--accent); color: var(--sur-accent); font-weight: 600; text-decoration: none; }
+@media (max-width: 760px) { .reglage-joueur { grid-template-columns: 78px 1fr !important; gap: 10px !important; } .etapes > li { padding-left: 0; } .etapes > li::before { position: static; margin-bottom: 10px; } .anatomie { grid-template-columns: minmax(0, 1fr); gap: 22px; } .planche { max-width: 310px; } .exemples { gap: 18px 14px; } .exemple-carte { width: calc(50% - 7px); } }
+
+/* Compteur à 3 ou 4 joueurs : deux en face, un ou deux de ton côté */
+.reglage-joueur { display: grid; grid-template-columns: 104px 1fr; gap: 14px; align-items: end; } .reglage-joueur .nuancier { white-space: nowrap; } .nuancier input { width: 34px; height: 34px; } .nuancier label { margin-right: 4px; }
+#table:is([data-joueurs="3"], [data-joueurs="4"]) { grid-template: "j1 j2" 1fr "barre barre" auto "j0 j3" 1fr / 1fr 1fr; } #table[data-joueurs="3"] { grid-template-areas: "j1 j2" "barre barre" "j0 j0"; }
+#table:is([data-joueurs="3"], [data-joueurs="4"]) { & .minuteur { grid-area: barre; } & #joueur0 { grid-area: j0; } & #joueur1 { grid-area: j1; } & #joueur2 { grid-area: j2; } & #joueur3 { grid-area: j3; } & .joueur { border-radius: 22px; } & .retour { rotate: 180deg; } & .parties { display: none; } & .compter { top: auto; bottom: 14px; } & .joueur output { font-size: min(40cqw, 50cqh); } }
+@container (max-width: 260px) { #table .joueur .compter { bottom: 62px; padding-inline: 10px; font-size: 15px; } .joueur [data-pas] { position: absolute; inset: 0 0 50%; height: 50%; align-items: flex-end; justify-content: center !important; } .joueur [data-pas="-1"] { inset: 50% 0 0; align-items: flex-start; } .joueur [data-pas] span { width: 44px; height: 44px; margin: 0; } .joueur [data-pas="1"] { align-items: flex-start; padding-top: 48px; } .joueur [data-pas="-1"] { align-items: flex-end; padding-bottom: 18px; } }

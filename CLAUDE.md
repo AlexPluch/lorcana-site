@@ -23,6 +23,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - `assets/pioche.js` : calcul exact. Après une modification, le comparer à une simulation au hasard.
 - Design : couleurs de rubrique en tête de `assets/style.css`, cartes des bandeaux dans `RUBRIQUES` (`site.py`, noms anglais). Garder un contraste d'au moins 4,5 pour le texte.
 - Code commun du navigateur (recherche sans accent, chargement, collection) : `assets/site.js`. Clé de collection = `imp.id`, jamais chapitre + numéro.
+- Deck en construction et souhaits : `Lorcana.deck` et `Lorcana.souhaits` dans `assets/site.js`, événements `deck` et `collection`. Nouvelle série promo : la nommer dans `PROMOS` (`site.py`).
+- Page « Apprendre à jouer » : `page_apprendre` (`site.py`) ; contrôler les chiffres des exemples si une carte change.
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
 - Tout script qui modifie quelque chose propose `--dry-run`.
 

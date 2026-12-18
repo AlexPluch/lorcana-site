@@ -1,10 +1,10 @@
 // Testeur de deck : lit une liste collée, vérifie la légalité, calcule courbe, prix et chances de pioche.
 // Copié de assets/ vers docs/ par site.py : modifier la version de assets/.
 (async () => {
-  const { creer, euros, plat, collection } = Lorcana;
+  const { creer, euros, plat, collection, deck } = Lorcana;
   const $ = id => document.getElementById(id);
   const form = $('testeur'), champ = $('liste'), bilan = $('bilan'), suite = $('suite');
-  const CLE = 'lorcana-testeur', ENCRES = ['Ambre', 'Améthyste', 'Émeraude', 'Rubis', 'Saphir', 'Acier'];
+  const ENCRES = ['Ambre', 'Améthyste', 'Émeraude', 'Rubis', 'Saphir', 'Acier'];
   const classe = x => plat(x), nombre = (n, d = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
@@ -13,7 +13,7 @@
     $('etat').textContent = 'Les cartes n’ont pas pu être chargées. Recharge la page pour réessayer.';
     return;
   }
-  const serrer = t => plat(t).replace(/[^\p{L}\p{N}]/gu, '');
+  const { serrer } = deck;
   const parNom = new Map(), parVersion = new Map();
   for (const c of base.cartes) {
     for (const n of [c.nom, c.en]) {
@@ -30,11 +30,9 @@
     for (const brute of texte.split('\n')) {
       const ligne = brute.trim();
       if (!ligne || /^(#|\/\/)/.test(ligne)) continue;
-      const avant = ligne.match(/^(\d{1,3})\s*[x×]?\s+(.+)$/i), apres = ligne.match(/^(.+?)\s+[x×]\s*(\d{1,3})$/i);
-      // « 4 » devant un nom qui commence lui-même par un nombre (« 99 Puzzles ») : on essaie d'abord la ligne entière
-      const entiere = parNom.get(serrer(ligne));
-      const [q, nom] = entiere ? [1, ligne] : avant ? [Number(avant[1]), avant[2]] : apres ? [Number(apres[2]), apres[1]] : [null, ligne];
-      const version = nom.match(/\((\w+)[-\s#]+(\d+)\)\s*$/), court = nom.replace(/\s*[([][^)\]]*[)\]]\s*$/, '');
+      // « 99 Puzzles » : un nom peut commencer par un nombre, on essaie d'abord la ligne entière
+      const entiere = parNom.get(serrer(ligne)), { q, nom, court } = entiere ? { q: 1, nom: ligne, court: ligne } : deck.ligne(ligne);
+      const version = nom.match(/\((\w+)[-\s#]+(\d+)\)\s*$/);
       const c = parNom.get(serrer(nom)) ?? parNom.get(serrer(court)) ?? (version && parVersion.get(`${version[1]}-${version[2]}`));
       if (c && q) cartes.set(c, (cartes.get(c) ?? 0) + q);
       else if (q !== null) inconnues.push([ligne, q, proche(court)]);
@@ -140,7 +138,7 @@
   let courante = [];
   function analyser() {
     const { liste, inconnues } = lire(champ.value);
-    try { localStorage.setItem(CLE, champ.value); } catch { /* navigation privée */ }
+    try { localStorage.setItem('lorcana-testeur', champ.value); } catch { /* navigation privée */ }
     const vide = !liste.length;
     suite.hidden = vide;
     const soucis = inconnues.length ? [creer('h3', { textContent: inconnues.length > 1 ? `${inconnues.length} lignes non reconnues` : 'Une ligne non reconnue' }),
@@ -154,7 +152,7 @@
         return li;
       }))] : [];
     if (vide) {
-      bilan.replaceChildren(creer('p', { id: 'etat', textContent: inconnues.length ? 'Aucune carte reconnue pour l’instant.' : 'Colle ta liste, ou essaie un deck du site : la légalité, la courbe et le prix s’affichent ici.' }), ...soucis);
+      bilan.replaceChildren(creer('p', { id: 'etat', textContent: inconnues.length ? 'Aucune carte reconnue pour l’instant.' : 'Colle ta liste, essaie un deck du site ou ajoute des cartes depuis la recherche : la légalité, la courbe et le prix s’affichent ici.' }), ...soucis);
       courante = [];
       return;
     }
@@ -182,7 +180,7 @@
             creer('span', { className: 'nom', textContent: c.nom }), creer('span', { className: 'info', textContent: `Coût ${c.cout}, ${euros(c.prix)}` }));
           b.addEventListener('click', () => Lorcana.ouvrir(cartes, cartes.indexOf(c)));
           const manque = trous.find(x => x[1] === c)?.[0] ?? 0;
-          return creer('li', {}, b, aDeja ? creer('span', { className: `manque${manque ? ' trou' : ''}`, textContent: manque ? `Il t’en manque ${manque}` : 'Tu les as' }) : null);
+          return creer('li', {}, b, Lorcana.auDeck(c), aDeja ? creer('span', { className: `manque${manque ? ' trou' : ''}`, textContent: manque ? `Il t’en manque ${manque}` : 'Tu les as' }) : null);
         }))];
     });
     suite.replaceChildren(creer('h2', { textContent: 'Courbe d’encre' }), courbe(liste),
@@ -203,6 +201,15 @@
     analyser();
   });
   document.addEventListener('collection', analyser);
-  try { if (!champ.value) champ.value = localStorage.getItem(CLE) ?? ''; } catch { /* navigation privée */ }
+  // Boutons + et − : le texte a changé, on relit tout, puis on rend le curseur au même bouton
+  document.addEventListener('deck', () => {
+    const actif = document.activeElement?.closest('#suite .possede') && document.activeElement, ici = actif?.getAttribute('aria-label');
+    const rang = actif ? [...suite.querySelectorAll('.possede button')].indexOf(actif) : -1;
+    champ.value = deck.lire();
+    analyser();
+    const boutons = [...suite.querySelectorAll('.possede button')];   // carte retirée du deck : le bouton voisin prend le relais
+    if (ici) (boutons.find(b => b.getAttribute('aria-label') === ici && !b.disabled) ?? boutons[Math.min(rang, boutons.length - 1)])?.focus({ preventScroll: true });
+  });
+  champ.value = deck.lire() || champ.value;
   analyser();
 })();

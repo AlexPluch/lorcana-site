@@ -4,7 +4,7 @@
   const PAR_PAGE = 60;
   const form = document.getElementById('filtres'), grille = document.getElementById('resultats');
   const compte = document.getElementById('compte'), plus = document.getElementById('plus'), effacer = document.getElementById('effacer');
-  const { plat, collection } = Lorcana;
+  const { plat, collection, deck } = Lorcana;
 
   let base;
   try {
@@ -15,17 +15,43 @@
   }
   for (const c of base.cartes) {
     c.noms = plat(`${c.nom} ${c.en}`);
-    c.index = plat([c.nom, c.en, c.texte, c.univers, c.type, ...c.sous, ...c.encres].join(' '));
+    c.index = plat([c.nom, c.en, c.texte, c.univers, c.type, ...c.sous, ...c.encres, ...c.imp.filter(i => i.promo).map(i => `${i.num}/${i.promo}`)].join(' '));
   }
 
-  let trouvees = [], affichees = 0;
+  // « 12/P3 » ou « /D23 » : montrer la version promo, pas la version normale
+  let promo = '';
+  const version = c => promo ? Math.max(0, c.imp.findIndex(i => i.promo && plat(`${i.num}/${i.promo}`).includes(promo))) : 0;
+  let trouvees = [], affichees = 0, construire = false;
+
+  // Barre du deck en construction, en bas de l'écran
+  const barre = document.getElementById('mondeck'), parNom = new Map();
+  for (const c of base.cartes) for (const n of c.homonyme ? [c.en] : [c.nom, c.en]) parNom.set(deck.serrer(n), c);
+  function bilan() {
+    barre.hidden = !construire;
+    if (!construire) return;
+    let total = 0;
+    const encres = new Set();
+    for (const t of deck.lire().split('\n')) {
+      const l = deck.ligne(t), c = parNom.get(deck.serrer(l.nom)) ?? parNom.get(deck.serrer(l.court));
+      if (!c) continue;
+      total += l.q ?? 1;
+      for (const x of c.encres) encres.add(x);
+    }
+    barre.querySelector('strong').textContent = `${total} carte${total > 1 ? 's' : ''} sur 60`;
+    barre.querySelector('span').textContent = encres.size ? `${[...encres].join(', ')}${encres.size > 2 ? ' : 2 encres au maximum' : ''}` : 'Touche + sous une carte';
+  }
+  document.addEventListener('deck', bilan);
 
   function filtrer() {
-    const f = new FormData(form), encres = f.getAll('encre');
+    const f = new FormData(form);
+    construire = !!f.get('deck');
+    bilan();
+    const encres = f.getAll('encre');
     const mots = plat(f.get('q')).split(' ').filter(Boolean);
     const type = f.get('type'), set = f.get('set'), mot = f.get('mot');
     const min = f.get('min') === '' ? -Infinity : Number(f.get('min')), max = f.get('max') === '' ? Infinity : Number(f.get('max'));
     const tout = collection.lire();
+    promo = mots.find(m => m.includes('/')) ?? '';
     trouvees = base.cartes.filter(c =>
       mots.every(m => c.index.includes(m)) &&
       (!encres.length || (c.encres.length > 0 && c.encres.every(x => encres.includes(x)))) &&
@@ -56,12 +82,12 @@
     grille.append(...trouvees.slice(affichees, affichees + PAR_PAGE).map((c, n) => {
       const i = affichees + n, jai = collection.total(c, tout);
       const b = creer('button', { type: 'button', className: 'carte' },
-        creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[0].mini })),
+        creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[version(c)].mini })),
         creer('span', { className: 'nom', textContent: c.nom }),
         creer('span', { className: 'info', textContent: `Coût ${c.cout}, ${Lorcana.euros(c.prix)}` }),
         jai ? creer('span', { className: 'manque', textContent: `Tu en as ${jai}` }) : null);
-      b.addEventListener('click', () => Lorcana.ouvrir(trouvees, i));
-      return creer('li', {}, b);
+      b.addEventListener('click', () => Lorcana.ouvrir(trouvees, i, version(trouvees[i])));
+      return creer('li', {}, b, construire ? Lorcana.auDeck(c) : null);
     }));
     affichees = Math.min(affichees + PAR_PAGE, trouvees.length);
     plus.hidden = affichees >= trouvees.length;

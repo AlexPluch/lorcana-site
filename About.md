@@ -27,7 +27,15 @@
   - Vérifié dans le navigateur : ordinateur et téléphone, clair et sombre, contrastes de toutes les pages, export puis import. Pioche comparée à 400 000 tirages sur 5 cas (écart inférieur à 0,2 point).
   - Non testé : vrai téléphone (plein écran, vibration, veille de l'écran), import d'un vrai fichier Dreamborn.
 
+- **2026-12-18 (lot 4, idées de l'application officielle Companion) :** reflet brillant sur les cartes, « Construire un deck » depuis la recherche, promos par code et liste de souhaits dans la collection, page `apprendre.html`, compteur à 2, 3 ou 4 joueurs avec noms.
+  - Vérifié dans le navigateur : 17 pages à 1280, 820 et 375 px, en clair et en sombre (contrastes, débordements), liens internes, export puis import avec souhaits, ancien état du compteur relu.
+  - Non testé : vrai téléphone (reflet au doigt et à l'inclinaison, compteur à 4).
+
 ## Décisions
+- **Reflet brillant : deux images superposées** (la carte et le masque de Ravensburger) mélangées en CSS. Rejeté : `mask-image` et canvas, car leur serveur refuse les requêtes CORS.
+- **Un seul deck en construction**, le même texte que le testeur (`lorcana-testeur`). Rejeté : plusieurs decks enregistrés, tant que le besoin n'existe pas.
+- **Promos absentes des données françaises** (C1, C2, D23, CC1…) : ajoutées depuis les données anglaises, marquées « en anglais ». Noms des séries dans `PROMOS` (`site.py`), déduits de Cardmarket ; le sens de CC1 n'est pas connu. `site.py` s'arrête si une nouvelle série apparaît.
+- **Companion : idées reprises, rien de copié.** Rejetés : l'habillage (galaxie, cadres dorés), les alertes (il faut un serveur) et le scan de cartes.
 - **Design : une encre par rubrique** (`RUBRIQUES` dans `site.py`, couleurs en tête de `style.css`). Rejeté : le gris-bleu d'origine, jugé trop austère.
 - **Police Manjari hébergée sur le site** (licence OFL jointe, 15 Ko) : pas d'appel à Google Fonts, donc rien n'est envoyé à un tiers.
 - **Compteur inspiré de Lore Tracker** (deux camps colorés, moitié d'écran à toucher, étoiles de parties), dessiné et codé ici. Ajout à nous : l'encre monte avec la Lore. Rejeté : copier leur code ou leurs images.

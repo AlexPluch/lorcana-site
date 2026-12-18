@@ -3,9 +3,13 @@
 (() => {
   const CLE = 'lorcana-compteur', TOURS = 5;
   const $ = id => document.getElementById(id);
-  const neuf = () => ({ lore: [0, 0], parties: [0, 0], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: ['rubis', 'saphir'], premier: null });
+  const NOMS = ['Toi', 'Adversaire', 'Joueur 3', 'Joueur 4'], zeros = () => [0, 0, 0, 0];
+  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: ['rubis', 'saphir', 'emeraude', 'ambre'], premier: null });
   let e = neuf(), verrou = null;
   try { e = { ...e, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage bloqué ou illisible : on repart de zéro */ }
+  const quatre = (t, defaut) => defaut.map((x, i) => t?.[i] ?? x);   // état enregistré quand le compteur n'avait que 2 joueurs
+  e.lore = quatre(e.lore, zeros()); e.parties = quatre(e.parties, zeros()); e.encres = quatre(e.encres, neuf().encres);
+  const nom = i => e.noms[i] || NOMS[i];
 
   const restant = () => e.fin === null ? e.reste : Math.max(0, e.fin - Date.now());
   // Mode plein écran : le compteur couvre la page. Sur iPhone, où le vrai plein écran n'existe pas, cela suffit.
@@ -35,18 +39,27 @@
     $('marche').hidden = e.tour !== null;
     $('tour').hidden = e.tour === null || e.tour > TOURS;
     $('tour').textContent = e.tour === TOURS ? 'Finir la ronde' : 'Tour suivant';
-    const [a, b] = e.parties;
-    const consigne = e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : e.premier === 0 ? 'Tu commences.' : 'Ton adversaire commence.') : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
+    const haut = Math.max(...e.parties), premiers = e.parties.flatMap((n, i) => n === haut && i < e.joueurs ? [i] : []);
+    const consigne = e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : `Premier joueur : ${nom(e.premier)}`) : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
       : e.tour <= TOURS ? `Tour ${e.tour} sur ${TOURS}`
-      : `Ronde terminée : ${a === b ? 'match nul' : a > b ? 'tu gagnes le match' : 'ton adversaire gagne le match'}.`;
+      : `Ronde terminée : ${premiers.length > 1 ? 'match nul' : `victoire de ${nom(premiers[0])}`}.`;
     if ($('consigne').textContent !== consigne) $('consigne').textContent = consigne;   // évite de répéter l'annonce vocale
   }
 
   function dessiner() {
+    $('table').dataset.joueurs = e.joueurs;
     e.lore.forEach((n, i) => {
       const bloc = $(`joueur${i}`), gagne = n >= e.but;
       const nombre = bloc.querySelector('output'), parties = bloc.querySelector('.parties');
-      bloc.className = `joueur ${e.encres[i]}${i === 1 && e.retour ? ' retour' : ''}`;
+      bloc.className = `joueur ${e.encres[i]}${(i === 1 || i === 2) && e.retour ? ' retour' : ''}`;
+      bloc.hidden = i >= e.joueurs;
+      for (const x of document.querySelectorAll(`[data-joueur="${i}"]`)) x.hidden = i >= e.joueurs;
+      bloc.querySelector('h2').textContent = nom(i);
+      bloc.setAttribute('aria-label', nom(i));
+      bloc.querySelector('[data-pas="1"]').setAttribute('aria-label', `Ajouter 1 Lore, ${nom(i)}`);
+      bloc.querySelector('[data-pas="-1"]').setAttribute('aria-label', `Retirer 1 Lore, ${nom(i)}`);
+      nombre.setAttribute('aria-label', `Lore, ${nom(i)}`);
+      if (document.activeElement !== $(`nom${i}`)) $(`nom${i}`).value = e.noms[i];
       bloc.style.setProperty('--plein', Math.min(100, n / e.but * 100));   // hauteur de l'encre
       if (nombre.textContent !== String(n)) {
         nombre.textContent = n;
@@ -58,6 +71,7 @@
       bloc.querySelector('[data-pas="-1"]').disabled = n === 0;
       bloc.querySelector('.compter').hidden = !gagne;
     });
+    $('joueurs').value = e.joueurs;
     $('retour').checked = e.retour;
     $('but').value = e.but; $('minutes').value = e.minutes;
     $('annuler').disabled = !e.avant.length;
@@ -71,21 +85,21 @@
       const i = Number(bloc.id.at(-1));
       noter();
       if (b.dataset.pas) e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
-      else { e.parties[i]++; e.lore = [0, 0]; e.premier = null; }
+      else { e.parties[i]++; e.lore = zeros(); e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
     } else if (b.id === 'tour') e.tour++;
-    else if (b.id === 'annuler') [e.lore, e.parties] = e.avant.pop();
+    else if (b.id === 'annuler') [e.lore, e.parties] = e.avant.pop().map(t => quatre(t, zeros()));
     else if (b.id === 'plein') { jeu(!$('table').classList.contains('jeu')); return; }
     dessiner();
   });
   $('reglages').addEventListener('click', ev => {
-    if (ev.target.id === 'partie') { noter(); e.lore = [0, 0]; }
-    else if (ev.target.id === 'sort') { e.premier = crypto.getRandomValues(new Uint8Array(1))[0] % 2; $('table').scrollIntoView({ block: 'nearest' }); }
+    if (ev.target.id === 'partie') { noter(); e.lore = zeros(); }
+    else if (ev.target.id === 'sort') { e.premier = crypto.getRandomValues(new Uint32Array(1))[0] % e.joueurs; $('table').scrollIntoView({ block: 'nearest' }); }
     else if (ev.target.id === 'ronde') {
       if ((e.fin !== null || e.lore.some(Boolean) || e.parties.some(Boolean)) && !confirm('Remettre les scores et le minuteur à zéro ?')) return;
-      e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres };
+      e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres, joueurs: e.joueurs, noms: e.noms };
       veiller();
     }
     else return;
@@ -93,6 +107,7 @@
   });
   $('reglages').addEventListener('change', ev => {
     if (ev.target.name?.startsWith('encre')) e.encres[ev.target.name.at(-1)] = ev.target.value;
+    if (ev.target.id === 'joueurs') { e.joueurs = Number(ev.target.value); e.premier = null; }
     if (ev.target.id === 'retour') e.retour = ev.target.checked;
     if (ev.target.id === 'but') e.but = Number(ev.target.value);
     if (ev.target.id === 'minutes') {                        // garde le temps déjà écoulé
@@ -101,6 +116,9 @@
       if (e.tour === null) { if (e.fin !== null) e.fin += ecart; else e.reste = Math.max(0, e.reste + ecart); }
     }
     dessiner();
+  });
+  $('reglages').addEventListener('input', ev => {
+    if (ev.target.id.startsWith('nom')) { e.noms[ev.target.id.at(-1)] = ev.target.value.trim(); dessiner(); }
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) jeu(false); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('table').classList.contains('jeu')) jeu(false); });
