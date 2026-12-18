@@ -144,10 +144,21 @@ const Lorcana = (() => {
   });
   holo.addEventListener('pointerleave', () => { holo.classList.remove('suit'); pencher(0.5, 0.5); });
   // Téléphone : la carte suit l'inclinaison. Sur iPhone il faudrait une autorisation : le doigt suffit.
-  let repos = null;
+  let repos = null, incline = -1e4;
+  // Sans souris, doigt ni inclinaison, le reflet se promène doucement : on voit tout de suite que la carte brille.
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  let boucle = 0;
+  function promener(t) {
+    boucle = 0;
+    if (!fenetre.open || eclat.hidden || calme.matches) return;
+    if (!holo.classList.contains('suit') && t - incline > 1500) pencher(0.5 + 0.42 * Math.sin(t / 1100), 0.5 + 0.3 * Math.sin(t / 1700));
+    boucle = requestAnimationFrame(promener);
+  }
   addEventListener('deviceorientation', ev => {
     if (!fenetre.open || eclat.hidden || ev.gamma === null || holo.classList.contains('suit')) return;
     repos ??= [ev.gamma, ev.beta];
+    if (Math.hypot(ev.gamma - repos[0], ev.beta - repos[1]) < 4) return;   // téléphone immobile
+    incline = performance.now();
     const v = (a, b) => Math.min(1, Math.max(0, 0.5 + (a - b) / 50));
     pencher(v(ev.gamma, repos[0]), v(ev.beta, repos[1]));
   });
@@ -157,6 +168,7 @@ const Lorcana = (() => {
     eclat.hidden = !oui;
     eclat.classList.toggle('arc', !!v.brillante);
     holo.classList.toggle('actif', oui);
+    if (oui && !boucle) boucle = requestAnimationFrame(promener);
     basculer.hidden = !v.masque || !!v.brillante;
     basculer.setAttribute('aria-pressed', brillant);
     basculer.textContent = brillant ? 'Voir la version normale' : 'Voir en brillant';

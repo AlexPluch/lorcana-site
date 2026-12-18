@@ -4,11 +4,11 @@
   const CLE = 'lorcana-compteur', TOURS = 5;
   const $ = id => document.getElementById(id);
   const NOMS = ['Toi', 'Adversaire', 'Joueur 3', 'Joueur 4'], zeros = () => [0, 0, 0, 0];
-  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: ['rubis', 'saphir', 'emeraude', 'ambre'], premier: null });
+  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: [['rubis', 'emeraude'], ['amethyste', 'saphir'], ['ambre', 'acier'], ['emeraude', 'saphir']], premier: null });
   let e = neuf(), verrou = null;
   try { e = { ...e, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage bloqué ou illisible : on repart de zéro */ }
   const quatre = (t, defaut) => defaut.map((x, i) => t?.[i] ?? x);   // état enregistré quand le compteur n'avait que 2 joueurs
-  e.lore = quatre(e.lore, zeros()); e.parties = quatre(e.parties, zeros()); e.encres = quatre(e.encres, neuf().encres);
+  e.lore = quatre(e.lore, zeros()); e.parties = quatre(e.parties, zeros()); e.encres = quatre(e.encres, neuf().encres).map(x => [x].flat());   // et une seule encre par joueur
   const nom = i => e.noms[i] || NOMS[i];
 
   const restant = () => e.fin === null ? e.reste : Math.max(0, e.fin - Date.now());
@@ -51,8 +51,10 @@
     e.lore.forEach((n, i) => {
       const bloc = $(`joueur${i}`), gagne = n >= e.but;
       const nombre = bloc.querySelector('output'), parties = bloc.querySelector('.parties');
-      bloc.className = `joueur ${e.encres[i]}${(i === 1 || i === 2) && e.retour ? ' retour' : ''}`;
+      bloc.className = `joueur${(i === 1 || i === 2) && e.retour ? ' retour' : ''}`;
       bloc.hidden = i >= e.joueurs;
+      const [a, b = a] = e.encres[i];
+      for (const [k, v] of [['--f1', `f-${a}`], ['--f2', `f-${b}`], ['--n1', `n-${a}`], ['--n2', `n-${b}`]]) bloc.style.setProperty(k, `var(--${v})`);
       for (const x of document.querySelectorAll(`[data-joueur="${i}"]`)) x.hidden = i >= e.joueurs;
       bloc.querySelector('h2').textContent = nom(i);
       bloc.setAttribute('aria-label', nom(i));
@@ -67,7 +69,7 @@
       }
       parties.setAttribute('aria-label', `Parties gagnées : ${e.parties[i]}`);
       parties.querySelectorAll('svg').forEach((etoile, k) => etoile.classList.toggle('gagnee', k < e.parties[i]));
-      document.querySelector(`[name=encre${i}][value=${e.encres[i]}]`).checked = true;
+      for (const x of document.querySelectorAll(`[name=encre${i}]`)) x.checked = e.encres[i].includes(x.value);
       bloc.querySelector('[data-pas="-1"]').disabled = n === 0;
       bloc.querySelector('.compter').hidden = !gagne;
     });
@@ -106,7 +108,10 @@
     dessiner();
   });
   $('reglages').addEventListener('change', ev => {
-    if (ev.target.name?.startsWith('encre')) e.encres[ev.target.name.at(-1)] = ev.target.value;
+    if (ev.target.name?.startsWith('encre')) {              // deux encres au plus : la troisième remplace la plus ancienne
+      const i = ev.target.name.at(-1), autres = e.encres[i].filter(x => x !== ev.target.value);
+      e.encres[i] = ev.target.checked ? [...autres, ev.target.value].slice(-2) : autres.length ? autres : e.encres[i];
+    }
     if (ev.target.id === 'joueurs') { e.joueurs = Number(ev.target.value); e.premier = null; }
     if (ev.target.id === 'retour') e.retour = ev.target.checked;
     if (ev.target.id === 'but') e.but = Number(ev.target.value);

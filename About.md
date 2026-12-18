@@ -31,7 +31,11 @@
   - Vérifié dans le navigateur : 17 pages à 1280, 820 et 375 px, en clair et en sombre (contrastes, débordements), liens internes, export puis import avec souhaits, ancien état du compteur relu.
   - Non testé : vrai téléphone (reflet au doigt et à l'inclinaison, compteur à 4).
 
+- **2026-12-18 (retours après le lot 4) :** reflet brillant refait, car il était invisible (masque très sombre multiplié par des couleurs sombres) ; il se promène seul à l'ouverture. Compteur : deux encres par joueur. Compteur à 4 jugé lisible sur téléphone par Alexandre.
+
 ## Décisions
+- **Animations réduites respectées** : si le système les désactive (c'est le cas de mon PC, réglage GNOME), la carte ne penche pas et le reflet ne bouge que sous la souris.
+- **Compteur : une ou deux encres par joueur**, la troisième choisie remplace la plus ancienne. Une seule reste possible (deck d'une seule encre).
 - **Reflet brillant : deux images superposées** (la carte et le masque de Ravensburger) mélangées en CSS. Rejeté : `mask-image` et canvas, car leur serveur refuse les requêtes CORS.
 - **Un seul deck en construction**, le même texte que le testeur (`lorcana-testeur`). Rejeté : plusieurs decks enregistrés, tant que le besoin n'existe pas.
 - **Promos absentes des données françaises** (C1, C2, D23, CC1…) : ajoutées depuis les données anglaises, marquées « en anglais ». Noms des séries dans `PROMOS` (`site.py`), déduits de Cardmarket ; le sens de CC1 n'est pas connu. `site.py` s'arrête si une nouvelle série apparaît.

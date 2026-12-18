@@ -732,17 +732,16 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 
 def page_compteur() -> str:
     etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg>'
-    vague = '<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q30-12 60 0t60 0 60 0 60 0v7H0Z"/></svg>'
 
     def joueur(i, nom):
-        return f"""<section class="joueur" id="joueur{i}" aria-label="{nom}"><div class="niveau">{vague}</div><h2>{nom}</h2>
+        return f"""<section class="joueur" id="joueur{i}" aria-label="{nom}"><div class="niveau"></div><h2>{nom}</h2>
 <button type="button" data-pas="-1" aria-label="Retirer 1 Lore, {nom}"><span>−</span></button><output aria-label="Lore, {nom}">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, {nom}"><span>+</span></button>
 <p class="parties" role="img">{etoile * 2}</p><button type="button" class="compter" hidden>Compter la victoire</button></section>"""
 
     def encres(i, nom):
-        choix = "".join(f'<label class="{classe(x)}"><input type="radio" name="encre{i}" value="{classe(x)}"><span>{x}</span></label>' for x in ENCRES)
+        choix = "".join(f'<label class="{classe(x)}"><input type="checkbox" name="encre{i}" value="{classe(x)}"><span>{x}</span></label>' for x in ENCRES)
         return (f'<div class="reglage-joueur" data-joueur="{i}"><div class="champ"><label for="nom{i}">{nom}</label><input id="nom{i}" maxlength="14" autocomplete="off" placeholder="Nom"></div>'
-                f'<fieldset class="nuancier"><legend>Encre</legend>{choix}</fieldset></div>')
+                f'<fieldset class="nuancier"><legend>Encres (2 au plus)</legend>{choix}</fieldset></div>')
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}

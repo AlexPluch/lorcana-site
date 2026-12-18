@@ -204,11 +204,12 @@ h2[id] { scroll-margin-top: 12px; }
 /* Compteur de partie : un camp par joueur, l'encre monte avec la Lore */
 #table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #1b0f1c; padding: 10px; border-radius: 30px; height: clamp(420px, calc(100svh - 245px), 720px); grid-template-rows: auto 1fr; user-select: none; }
 #table .minuteur { grid-row: 1; grid-column: 1 / -1; } #joueur0 { order: -1; }
-.joueur { --b: #43204f; --b2: #93304c; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; place-items: center; background: var(--b); color: #fff; border-radius: 22px; isolation: isolate; container-type: size; }
+.joueur { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; place-items: center; background: linear-gradient(90deg, var(--f1) 38%, var(--f2) 62%); color: #fff; border-radius: 22px; isolation: isolate; container-type: size; }
 #joueur0 { border-bottom-right-radius: 34% 46%; } #joueur1 { border-top-left-radius: 34% 46%; }
-.joueur.ambre { --b: #7a4205; --b2: #b96a08; } .joueur.amethyste { --b: #482059; --b2: #8a4b9e; } .joueur.emeraude { --b: #114a2a; --b2: #2b833d; } .joueur.rubis { --b: #751027; --b2: #c92543; } .joueur.saphir { --b: #084564; --b2: #0e78a9; } .joueur.acier { --b: #333e48; --b2: #677480; }
-.niveau { position: absolute; z-index: -1; inset: 100% 0 0; top: calc(100% - var(--plein, 0) * 1%); background: var(--b2); transition: top .6s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
-.niveau svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 16px; fill: var(--b2); }
+/* Deux encres par deck : côte à côte, foncées au fond (--f), claires pour le niveau (--n), fondues au milieu */
+#table { --f-ambre: #7a4205; --n-ambre: #b96a08; --f-amethyste: #482059; --n-amethyste: #8a4b9e; --f-emeraude: #114a2a; --n-emeraude: #2b833d; --f-rubis: #751027; --n-rubis: #c92543; --f-saphir: #084564; --n-saphir: #0e78a9; --f-acier: #333e48; --n-acier: #677480; }
+.niveau { position: absolute; z-index: -1; inset: 0; top: calc(100% - var(--plein, 0) * 1% - 16px); background: linear-gradient(90deg, var(--n1) 38%, var(--n2) 62%); transition: top .6s cubic-bezier(.16, 1, .3, 1); pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6q30-12 60 0t60 0v7H0Z'/%3E%3C/svg%3E") 0 0 / 100% 16px no-repeat, linear-gradient(#000, #000) 0 15px / 100% 100% no-repeat; }
 .joueur h2 { position: absolute; top: 18px; left: 0; right: 0; margin: 0; text-align: center; font-size: 22px; pointer-events: none; }
 .joueur [data-pas] { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; touch-action: manipulation; display: flex; align-items: center; justify-content: flex-start; font-size: 44px; filter: none; }
 .joueur [data-pas="1"] { grid-column: 2; grid-row: 1; justify-content: flex-end; } .joueur [data-pas="-1"] { grid-column: 1; grid-row: 1; }
@@ -265,10 +266,11 @@ h2[id] { scroll-margin-top: 12px; }
 /* Carte en grand : elle penche, et son reflet suit la souris, le doigt ou le téléphone */
 .vue { display: grid; justify-items: center; gap: 12px; } .holo { --x: .5; --y: .5; position: relative; display: block; width: 100%; isolation: isolate; border-radius: 4.5% / 3.2%; overflow: hidden; touch-action: pan-y; }
 .holo img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; object-fit: contain; background: var(--trait); }
-.eclat { position: absolute; inset: 0; mix-blend-mode: color-dodge; pointer-events: none;
-  background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #ffffff70, #fff0 42%), linear-gradient(115deg, #222 8%, #5d626c 26%, #1c1c22 42%, #666672 58%, #202028 74%, #555 92%) calc(var(--x) * 100%) calc(var(--y) * 100%) / 260% 260%; }
-.eclat.arc { background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), #ffffff90, #fff0 42%), linear-gradient(115deg, #a33a5a, #a8803a, #4c9a55, #3a8fa8, #5a52b0, #a0489a, #a33a5a) calc(var(--x) * 100%) calc(var(--y) * 100%) / 300% 300%; }
-.eclat img { position: absolute; inset: 0; mix-blend-mode: multiply; background: none; }
+/* Le masque est très sombre : sans l'éclaircir (brightness), le reflet ne se voit pas. */
+.eclat { --bandes: #445, #aab6cc 7%, #445 14%, #c8b4c4 21%, #445 28%, #a8c8c8 35%, #445 42%; --halo: #fffb; position: absolute; inset: 0; mix-blend-mode: color-dodge; opacity: .75; pointer-events: none;
+  background: radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), var(--halo), #fff0 38%), repeating-linear-gradient(115deg, var(--bandes)) calc(var(--x) * 100%) calc(var(--y) * 100%) / 250% 250%; }
+.eclat.arc { --bandes: #f03a70, #d8a020 7%, #30c860 14%, #20a8e0 21%, #6048e8 28%, #d838b8 35%, #f03a70 42%; }
+.eclat img { position: absolute; inset: 0; mix-blend-mode: multiply; filter: brightness(2.1); background: none; }
 @media (prefers-reduced-motion: no-preference) { .holo.actif { transform: perspective(900px) rotateX(calc((.5 - var(--y)) * 14deg)) rotateY(calc((var(--x) - .5) * 14deg)); transition: transform .4s cubic-bezier(.16, 1, .3, 1); } .holo.actif.suit { transition: none; } }
 @media (max-width: 760px) { .vue { max-width: 250px; width: 100%; margin: 0 auto; } }
 .au-deck { display: flex; align-items: center; gap: 8px; } .possede button:disabled { opacity: .35; }
