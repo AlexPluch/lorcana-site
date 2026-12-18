@@ -3,17 +3,17 @@
 // Usage : tirage(joueurs, fin) avec joueurs = [{ nom, encre }] ; fin(i) est appelé seulement par la roulette, qui connaît les noms.
 const tirage = (() => {
   const ATTENTE = 2500;
-  // Symboles dessinés pour ce site (pas ceux du jeu), dans un hexagone
+  // Symboles redessinés pour ce site d'après les motifs des encres du jeu. p = forme pleine, t = ruban, f = son contour, couleur de l'encre
   const FORMES = {
-    ambre: 'M32 17v6M32 41v6M17 32h6M41 32h6M21.5 21.5l4 4M38.500 38.500l4 4M42.500 21.500l-4 4M25.500 38.500l-4 4M26 32a6 6 0 1 0 12 0a6 6 0 1 0-12 0',
-    amethyste: 'M32 32c0-3 5-3 5 1 0 6-11 6-11-1 0-10 17-10 17 1 0 8-6 13-13 13',
-    emeraude: 'M20 44c-1-16 8-25 25-25 0 17-9 26-25 25ZM20 44l14-14',
-    rubis: 'M32 17c2 8 11 11 11 20a11 11 0 0 1-22 0c0-5 3-7 5-11 1 3 2 4 4 5 2-4 3-8 2-14Z',
-    saphir: 'M22 21h20l6 8-16 18-16-18ZM16 29h32M26 29l6 18 6-18',
-    acier: 'M32 17l13 5v9c0 8-5 13-13 16-8-3-13-8-13-16v-9ZM32 17v30',
+    ambre: '<path class="f" stroke-width="6.4" d="M20.5 22.5L18.5 24V30L23 36"/><path class="t" stroke-width="3.4" d="M20.5 22.5L18.5 24V30L23 36"/><path class="f" stroke-width="6.4" d="M43.5 22.5L45.5 24V30L41 36"/><path class="t" stroke-width="3.4" d="M43.5 22.5L45.5 24V30L41 36"/><path class="f" stroke-width="6.8" d="M19.5 45.5L36.5 29.5C40.5 25 37.5 18.5 32 14.5C26.5 18.5 23.5 25 27.5 29.5L44.5 45.5"/><path class="t" stroke-width="3.8" d="M19.5 45.5L36.5 29.5C40.5 25 37.5 18.5 32 14.5C26.5 18.5 23.5 25 27.5 29.5L44.5 45.5"/><path class="f" stroke-width="6.8" d="M25.5 39.850L36.5 29.5"/><path class="t" stroke-width="3.8" d="M25.5 39.850L36.5 29.5"/><path class="f" stroke-width="6.4" d="M25.5 43.5L32 49.5L38.5 43.5"/><path class="t" stroke-width="3.4" d="M25.5 43.5L32 49.5L38.5 43.5"/><path class="p" d="M32 22l3 3.5-3 3-3-3Z"/>',
+    amethyste: '<path class="p" d="M32 32C25 29 24 18 33 14.5C40 12 47 17 48.5 24C44 19.5 38 19 36 23C34.5 26 35.5 29.5 32 32Z" transform="rotate(0 32 32)"/><path class="p" d="M32 32C25 29 24 18 33 14.5C40 12 47 17 48.5 24C44 19.5 38 19 36 23C34.5 26 35.5 29.5 32 32Z" transform="rotate(90 32 32)"/><path class="p" d="M32 32C25 29 24 18 33 14.5C40 12 47 17 48.5 24C44 19.5 38 19 36 23C34.5 26 35.5 29.5 32 32Z" transform="rotate(180 32 32)"/><path class="p" d="M32 32C25 29 24 18 33 14.5C40 12 47 17 48.5 24C44 19.5 38 19 36 23C34.5 26 35.5 29.5 32 32Z" transform="rotate(270 32 32)"/>',
+    emeraude: '<path class="p" d="M32 12.5C32.600 17 34 18.5 38 19.5C34 20.5 32.600 22 32 27C31.400 22 30 20.5 26 19.5C30 18.5 31.400 17 32 12.5Z"/><path class="p" d="M17 30C24 26 31 30 31 39V50.5L24 46.5C29 43 29 35 23.5 34.5C20 34.5 18.5 38 20 43.5L17 42Z"/><path class="p" d="M47 24.5V42L33.5 50V39C33.5 33 36 30.5 40.5 30C38 34 41 37 44 35.5C47 33 44.5 25.5 39.5 22.5C42 22 45 22.5 47 24.5Z"/>',
+    rubis: '<path class="p" d="M32 13.5L48 22.7V41.300L30 51.5C37 47 41.5 42.5 43.5 36.5C34 36.5 25 39 17 44.5C21 37.5 28.5 32 34 23.5C28 22.5 22 23.5 16.5 26.5V22.7Z"/><path class="p" d="M36.5 40.5C33.5 45 30 47.5 25.5 48.800L21.5 46.300C26 43 31 41.200 36.5 40.5Z"/>',
+    saphir: '<path class="p" d="M32 11.5L36.5 18.5L32 21L27.5 18.5Z"/><path class="p" d="M32 52.5L36.5 45.5L32 43L27.5 45.5Z"/><path class="f" stroke-width="6.2" d="M19.200 23C23 17.5 34 21.5 40.5 29C47 36.5 48.5 44 44.800 46C41 48 30 43 23.5 35.5C18.5 29.5 17 25.5 19.200 23Z"/><path class="t" stroke-width="3.2" d="M19.200 23C23 17.5 34 21.5 40.5 29C47 36.5 48.5 44 44.800 46C41 48 30 43 23.5 35.5C18.5 29.5 17 25.5 19.200 23Z"/><path class="f" stroke-width="6.2" d="M44.800 23C41 17.5 30 21.5 23.5 29C17 36.5 15.5 44 19.200 46C23 48 34 43 40.5 35.5C45.5 29.5 47 25.5 44.800 23Z"/><path class="t" stroke-width="3.2" d="M44.800 23C41 17.5 30 21.5 23.5 29C17 36.5 15.5 44 19.200 46C23 48 34 43 40.5 35.5C45.5 29.5 47 25.5 44.800 23Z"/><path class="p" d="M32 25.5C32.600 30.5 33.5 31.5 37 32.5C33.5 33.5 32.600 34.5 32 39.5C31.400 34.5 30.5 33.5 27 32.5C30.5 31.5 31.400 30.5 32 25.5Z"/>',
+    acier: '<path class="p" d="M30.7 14.5V31L28.7 38.5L21 33.5L25.5 41.5L30.7 44.5V50.5L17 42.5V36L19 34V29L17 27V21L22.5 18V33H25V17Z"/><path class="p" d="M30.7 14.5V31L28.7 38.5L21 33.5L25.5 41.5L30.7 44.5V50.5L17 42.5V36L19 34V29L17 27V21L22.5 18V33H25V17Z" transform="matrix(-1 0 0 1 64 0)"/>',
   };
   const NOMS = { ambre: 'Ambre', amethyste: 'Améthyste', emeraude: 'Émeraude', rubis: 'Rubis', saphir: 'Saphir', acier: 'Acier' };
-  const embleme = encre => `<svg viewBox="0 0 64 64" aria-hidden="true"><path class="hexa" d="M32 4l24 14v28L32 60 8 46V18Z"/><path d="${FORMES[encre]}"/></svg>`;
+  const embleme = encre => `<svg viewBox="0 0 64 64" aria-hidden="true"><path class="hexa" d="M32 4l24 14v28L32 60 8 46V18Z"/>${FORMES[encre]}</svg>`;
   const hasard = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 
   const boite = document.createElement('dialog');
