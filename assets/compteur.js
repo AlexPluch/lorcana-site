@@ -3,11 +3,19 @@
 (() => {
   const CLE = 'lorcana-compteur', TOURS = 5;
   const $ = id => document.getElementById(id);
-  const neuf = () => ({ lore: [0, 0], parties: [0, 0], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: false, avant: [] });
+  const neuf = () => ({ lore: [0, 0], parties: [0, 0], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: ['rubis', 'saphir'], premier: null });
   let e = neuf(), verrou = null;
   try { e = { ...e, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage bloqué ou illisible : on repart de zéro */ }
 
   const restant = () => e.fin === null ? e.reste : Math.max(0, e.fin - Date.now());
+  // Mode plein écran : le compteur couvre la page. Sur iPhone, où le vrai plein écran n'existe pas, cela suffit.
+  function jeu(oui) {
+    $('table').classList.toggle('jeu', oui);
+    $('plein').textContent = oui ? 'Quitter' : 'Plein écran';
+    if (oui) document.documentElement.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen();
+  }
+
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch { /* navigation privée */ } };
   const noter = () => { e.avant.push([[...e.lore], [...e.parties]]); e.avant = e.avant.slice(-50); };
 
@@ -28,7 +36,7 @@
     $('tour').hidden = e.tour === null || e.tour > TOURS;
     $('tour').textContent = e.tour === TOURS ? 'Finir la ronde' : 'Tour suivant';
     const [a, b] = e.parties;
-    const consigne = e.tour === null ? '' : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
+    const consigne = e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : e.premier === 0 ? 'Tu commences.' : 'Ton adversaire commence.') : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
       : e.tour <= TOURS ? `Tour ${e.tour} sur ${TOURS}`
       : `Ronde terminée : ${a === b ? 'match nul' : a > b ? 'tu gagnes le match' : 'ton adversaire gagne le match'}.`;
     if ($('consigne').textContent !== consigne) $('consigne').textContent = consigne;   // évite de répéter l'annonce vocale
@@ -37,13 +45,19 @@
   function dessiner() {
     e.lore.forEach((n, i) => {
       const bloc = $(`joueur${i}`), gagne = n >= e.but;
-      bloc.classList.toggle('gagne', gagne);
-      bloc.querySelector('output').textContent = n;
-      bloc.querySelector('.parties').textContent = `${e.parties[i]} partie${e.parties[i] > 1 ? 's' : ''} gagnée${e.parties[i] > 1 ? 's' : ''}`;
+      const nombre = bloc.querySelector('output'), parties = bloc.querySelector('.parties');
+      bloc.className = `joueur ${e.encres[i]}${i === 1 && e.retour ? ' retour' : ''}`;
+      bloc.style.setProperty('--plein', Math.min(100, n / e.but * 100));   // hauteur de l'encre
+      if (nombre.textContent !== String(n)) {
+        nombre.textContent = n;
+        nombre.classList.remove('bond'); void nombre.offsetWidth; nombre.classList.add('bond');   // relance l'animation
+      }
+      parties.setAttribute('aria-label', `Parties gagnées : ${e.parties[i]}`);
+      parties.querySelectorAll('svg').forEach((etoile, k) => etoile.classList.toggle('gagnee', k < e.parties[i]));
+      document.querySelector(`[name=encre${i}][value=${e.encres[i]}]`).checked = true;
       bloc.querySelector('[data-pas="-1"]').disabled = n === 0;
       bloc.querySelector('.compter').hidden = !gagne;
     });
-    $('joueur1').classList.toggle('retour', e.retour);
     $('retour').checked = e.retour;
     $('but').value = e.but; $('minutes').value = e.minutes;
     $('annuler').disabled = !e.avant.length;
@@ -57,25 +71,28 @@
       const i = Number(bloc.id.at(-1));
       noter();
       if (b.dataset.pas) e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
-      else { e.parties[i]++; e.lore = [0, 0]; }
+      else { e.parties[i]++; e.lore = [0, 0]; e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
     } else if (b.id === 'tour') e.tour++;
     else if (b.id === 'annuler') [e.lore, e.parties] = e.avant.pop();
+    else if (b.id === 'plein') { jeu(!$('table').classList.contains('jeu')); return; }
     dessiner();
   });
   $('reglages').addEventListener('click', ev => {
     if (ev.target.id === 'partie') { noter(); e.lore = [0, 0]; }
+    else if (ev.target.id === 'sort') { e.premier = crypto.getRandomValues(new Uint8Array(1))[0] % 2; $('table').scrollIntoView({ block: 'nearest' }); }
     else if (ev.target.id === 'ronde') {
       if ((e.fin !== null || e.lore.some(Boolean) || e.parties.some(Boolean)) && !confirm('Remettre les scores et le minuteur à zéro ?')) return;
-      e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour };
+      e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres };
       veiller();
-    } else if (ev.target.id === 'plein') { $('table').requestFullscreen(); return; }
+    }
     else return;
     dessiner();
   });
   $('reglages').addEventListener('change', ev => {
+    if (ev.target.name?.startsWith('encre')) e.encres[ev.target.name.at(-1)] = ev.target.value;
     if (ev.target.id === 'retour') e.retour = ev.target.checked;
     if (ev.target.id === 'but') e.but = Number(ev.target.value);
     if (ev.target.id === 'minutes') {                        // garde le temps déjà écoulé
@@ -85,7 +102,8 @@
     }
     dessiner();
   });
-  $('plein').hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) jeu(false); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('table').classList.contains('jeu')) jeu(false); });
   document.addEventListener('visibilitychange', () => { veiller(); temps(); });
   setInterval(temps, 250);
   veiller(); dessiner();

@@ -9,31 +9,37 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Compteur de partie">
 <meta property="og:description" content="Compteur de Lore à deux joueurs, avec le minuteur de ronde.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=645abd5e">
-<script src="site.js?v=b53b74a6" defer></script><script src="compteur.js?v=e7fedb41" defer></script>
-</head><body>
-<header><a class="marque" href="index.html">Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a></nav></header>
-<main>
-<nav class="sous" aria-label="Tournois"><a href="tournois.html">Calendrier et rondes</a><a href="compteur.html" aria-current=page>Compteur de partie</a></nav>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=15b1e711">
+<script src="site.js?v=79cdfe54" defer></script><script src="compteur.js?v=e6758e94" defer></script>
+</head><body class="ambre">
+<div class="tete court">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a></nav></header>
+<div class="bandeau"><div class="intro">
 <h1>Compteur de partie</h1>
+<nav class="sous" aria-label="Tournois"><a href="tournois.html">Calendrier et rondes</a><a href="compteur.html" aria-current=page>Compteur de partie</a></nav></div></div>
+</div>
+<main>
 <div id="table">
-<section class="joueur" id="joueur1" aria-label="Adversaire"><h2>Adversaire <span class="info parties"></span></h2>
-<div class="lore"><button type="button" class="second" data-pas="-1" aria-label="Retirer 1 Lore, Adversaire">−</button><output aria-label="Lore, Adversaire">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, Adversaire">+</button></div>
-<button type="button" class="compter" hidden>Partie gagnée, suivante</button></section>
-<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" class="second" id="annuler">Annuler</button><p id="consigne" role="status"></p></div>
-<section class="joueur" id="joueur0" aria-label="Toi"><h2>Toi <span class="info parties"></span></h2>
-<div class="lore"><button type="button" class="second" data-pas="-1" aria-label="Retirer 1 Lore, Toi">−</button><output aria-label="Lore, Toi">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, Toi">+</button></div>
-<button type="button" class="compter" hidden>Partie gagnée, suivante</button></section>
+<section class="joueur" id="joueur1" aria-label="Adversaire"><div class="niveau"><svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q30-12 60 0t60 0 60 0 60 0v7H0Z"/></svg></div><h2>Adversaire</h2>
+<button type="button" data-pas="-1" aria-label="Retirer 1 Lore, Adversaire"><span>−</span></button><output aria-label="Lore, Adversaire">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, Adversaire"><span>+</span></button>
+<p class="parties" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg></p><button type="button" class="compter" hidden>Compter la victoire</button></section>
+<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler">Annuler</button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
+<section class="joueur" id="joueur0" aria-label="Toi"><div class="niveau"><svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q30-12 60 0t60 0 60 0 60 0v7H0Z"/></svg></div><h2>Toi</h2>
+<button type="button" data-pas="-1" aria-label="Retirer 1 Lore, Toi"><span>−</span></button><output aria-label="Lore, Toi">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, Toi"><span>+</span></button>
+<p class="parties" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg></p><button type="button" class="compter" hidden>Compter la victoire</button></section>
 </div>
 <noscript><p>Le compteur a besoin de JavaScript.</p></noscript>
 <div id="reglages">
-<p class="actions"><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button><button type="button" class="second" id="plein" hidden>Plein écran</button></p>
+<p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
+<fieldset class="nuancier"><legend>Ton encre</legend><label class="ambre"><input type="radio" name="encre0" value="ambre"><span>Ambre</span></label><label class="amethyste"><input type="radio" name="encre0" value="amethyste"><span>Améthyste</span></label><label class="emeraude"><input type="radio" name="encre0" value="emeraude"><span>Émeraude</span></label><label class="rubis"><input type="radio" name="encre0" value="rubis"><span>Rubis</span></label><label class="saphir"><input type="radio" name="encre0" value="saphir"><span>Saphir</span></label><label class="acier"><input type="radio" name="encre0" value="acier"><span>Acier</span></label></fieldset>
+<fieldset class="nuancier"><legend>Encre de l'adversaire</legend><label class="ambre"><input type="radio" name="encre1" value="ambre"><span>Ambre</span></label><label class="amethyste"><input type="radio" name="encre1" value="amethyste"><span>Améthyste</span></label><label class="emeraude"><input type="radio" name="encre1" value="emeraude"><span>Émeraude</span></label><label class="rubis"><input type="radio" name="encre1" value="rubis"><span>Rubis</span></label><label class="saphir"><input type="radio" name="encre1" value="saphir"><span>Saphir</span></label><label class="acier"><input type="radio" name="encre1" value="acier"><span>Acier</span></label></fieldset>
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes"><option value="30">30 minutes</option><option value="40">40 minutes</option><option value="50">50 minutes</option><option value="60">60 minutes</option><option value="70">70 minutes</option></select></div>
 <div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
-<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire</label></div>
+<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire quand les deux camps sont l'un au-dessus de l'autre</label></div>
 </div>
-<p class="note">Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>
+<p class="note">Touche la moitié droite d'un camp pour ajouter une Lore, la moitié gauche pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 17/12/2026.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>

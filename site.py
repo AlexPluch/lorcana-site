@@ -40,12 +40,28 @@ DOSSIERS = {"Leviathan Retro": [
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
+    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "compteur.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
+POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
+SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"]}             # en plus de site.js et du script qui porte le nom de la page
+# Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
+RUBRIQUES = {
+    "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
+    "cartes.html": ("amethyste", ["Merida - Wisp Conjurer", "Rapunzel - Outgoing Artist", "Tinker Bell - Curious Fairy"]),
+    "regles.html": ("saphir", ["Zipper - Big Helper", "Ariel - Collector of Oddities", "Baymax - Amped Up"]),
+    "ressources.html": ("emeraude", ["Max Goof - Karaoke Star", "Belle - Exceptional Writer", "Tod & Copper - Best of Friends"]),
+    "decks.html": ("rubis", ["Pepita - Imelda's Right Hand", "Mulan - Martial Arts Master", "Jack-Jack Parr - Incredible Potential"]),
+    "tournois.html": ("ambre", ["Aurora - Delightful Musician", "Miguel Rivera - Street Musician", "Jessie - Lively Cowgirl"]),
+    "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
+}
+SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
+LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
 
@@ -396,6 +412,15 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
 
 # ---------- autres pages ----------
 
+def visuel(base: dict, en: str) -> str:
+    """Adresse de la plus belle version d'une carte : enchantée, sinon épique, sinon la première."""
+    c = next((c for c in base["cartes"] if c["cle"] == cle(en)), None)
+    if not c:
+        raise SystemExit(f"bandeau : carte inconnue : {en}")
+    rang = {"Enchantée": 0, "Épique": 1}
+    return base["images"] + min(c["imp"], key=lambda i: rang.get(i["rarete"], 2))["mini"]
+
+
 def blocs_decks(decks: list, base: dict) -> str:
     blocs = ""
     for d in decks:
@@ -410,19 +435,32 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     edition = actus["editions"][0]
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
     dernier = [c for c in base["chapitres"] if c["core"]][-1]
-    suivi = '\n<li><a href="journal.html">Journal</a> : mes winrates par adversaire et selon l\'ordre de jeu.</li>' if prive else ""
-    return f"""<h1>Disney Lorcana en français : cartes, règles et decks</h1>
+    cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
+    tuiles = "".join(
+        f'<a class="tuile {encre}{" large" if image else ""}" href="{f}"><span><strong>{e(nom)}</strong><span>{e(phrase)}</span></span>'
+        + (f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512" loading="lazy">' if image else "") + "</a>"
+        for f, nom, phrase, encre, image in [
+            ("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist"),
+            ("regles.html", "Règles", "Les mots-clés, les formats, les bannies et les errata.", "saphir", ""),
+            ("decks.html", "Decks", "Les listes, le guide et les matchups.", "rubis", ""),
+            ("collection.html", "Ma collection", "Compte tes cartes, chapitre par chapitre.", "amethyste", ""),
+            ("testeur.html", "Testeur de deck", "Colle une liste : légalité, courbe, prix.", "rubis", ""),
+            ("compteur.html", "Compteur de partie", "La Lore des deux joueurs et le temps de la ronde.", "ambre", "Aurora - Delightful Musician"),
+            ("tournois.html", "Tournois", "Le calendrier, et le score à viser pour le top cut.", "ambre", "Jessie - Lively Cowgirl"),
+            ("ressources.html", "Ressources", "Jouer en ligne, suivre le méta, trouver un tournoi.", "emeraude", "Max Goof - Karaoke Star"),
+        ] + ([("journal.html", "Journal", "Mes winrates par adversaire et selon l'ordre de jeu.", "acier", "Marie - Caught in the Act")] if prive else []))
+    return f"""<h1>Bienvenue chez les Illumineurs</h1>
+<p class="chapo">Les cartes, les règles et les decks de Disney Lorcana, en français.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte</label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…"><button>Chercher</button></div></form>
-<h2>Explorer</h2>
-<ul class="texte"><li><a href="cartes.html">Cartes</a> : {len(base["cartes"])} cartes avec leur texte, leur légalité et leur prix. Dernier chapitre : <a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>.</li>
-<li><a href="regles.html">Règles</a> : les mots-clés expliqués, les formats, les cartes bannies et les errata.</li>
-<li><a href="ressources.html">Ressources</a> : jouer en ligne, construire un deck, suivre le méta, trouver un tournoi.</li>
-<li><a href="tournois.html">Tournois</a> : le calendrier, et le score à viser pour le top cut.</li>
-<li><a href="compteur.html">Compteur de partie</a> : la Lore des deux joueurs et le temps de la ronde.</li>{suivi}</ul>
-<h2>Actualités du {date_fr(edition["date"])}</h2>
+<div class="tuiles">{tuiles}</div>
+<div class="duo">
+<section><h2>Actualités du {date_fr(edition["date"])}</h2>
 <ul class="texte">{nouvelles}</ul>
-<p><a href="actus.html">Lire les actualités et les chiffres du méta</a></p>
+<p><a href="actus.html">Lire les actualités et les chiffres du méta</a></p></section>
+<section><h2>Dernier chapitre</h2>
+<p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.</p></section>
+</div>
 <h2>Decks</h2>
 {blocs_decks(decks, base)}
 <p><a href="decks.html">Guide, matchups et outils du deck</a></p>"""
@@ -616,30 +654,80 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 
 
 def page_compteur() -> str:
+    etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg>'
+    vague = '<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q30-12 60 0t60 0 60 0 60 0v7H0Z"/></svg>'
+
     def joueur(i, nom):
-        return f"""<section class="joueur" id="joueur{i}" aria-label="{nom}"><h2>{nom} <span class="info parties"></span></h2>
-<div class="lore"><button type="button" class="second" data-pas="-1" aria-label="Retirer 1 Lore, {nom}">−</button><output aria-label="Lore, {nom}">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, {nom}">+</button></div>
-<button type="button" class="compter" hidden>Partie gagnée, suivante</button></section>"""
+        return f"""<section class="joueur" id="joueur{i}" aria-label="{nom}"><div class="niveau">{vague}</div><h2>{nom}</h2>
+<button type="button" data-pas="-1" aria-label="Retirer 1 Lore, {nom}"><span>−</span></button><output aria-label="Lore, {nom}">0</output><button type="button" data-pas="1" aria-label="Ajouter 1 Lore, {nom}"><span>+</span></button>
+<p class="parties" role="img">{etoile * 2}</p><button type="button" class="compter" hidden>Compter la victoire</button></section>"""
+
+    def encres(i, nom):
+        choix = "".join(f'<label class="{classe(x)}"><input type="radio" name="encre{i}" value="{classe(x)}"><span>{x}</span></label>' for x in ENCRES)
+        return f'<fieldset class="nuancier"><legend>{nom}</legend>{choix}</fieldset>'
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}
-<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" class="second" id="annuler">Annuler</button><p id="consigne" role="status"></p></div>
+<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler">Annuler</button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
 {joueur(0, "Toi")}
 </div>
 <noscript><p>Le compteur a besoin de JavaScript.</p></noscript>
 <div id="reglages">
-<p class="actions"><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button><button type="button" class="second" id="plein" hidden>Plein écran</button></p>
+<p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
+{encres(0, "Ton encre")}
+{encres(1, "Encre de l'adversaire")}
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
 <div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
-<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire</label></div>
+<div class="champ cases"><label><input type="checkbox" id="retour"> Retourner le côté de l'adversaire quand les deux camps sont l'un au-dessus de l'autre</label></div>
 </div>
-<p class="note">Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
+<p class="note">Touche la moitié droite d'un camp pour ajouter une Lore, la moitié gauche pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
+
+
+def page_testeur(decks: list, version: str) -> str:
+    exemples = "".join(f'<button type="button" class="second exemple" data-texte="{e(chr(10).join(f"{q} " + c["nom"] for q, c in d["liste"]))}">{e(d["titre"])}</button>' for d in decks)
+    return f"""<h1>Testeur de deck</h1>
+<p class="chapo">Colle une liste, en français ou en anglais. Le résultat se met à jour tout seul.</p>
+<div class="atelier"><form id="testeur" data-source="cartes.json?v={version}">
+<label for="liste">Ta liste, une carte par ligne</label>
+<textarea id="liste" rows="16" spellcheck="false" autocomplete="off" placeholder="4 Olaf - Snowman of Action&#10;4 Tod - Clever Fox"></textarea>
+<p class="actions">Essayer avec {exemples}</p>
+<p class="actions"><button type="button" class="second" id="vider">Vider</button></p></form>
+<div id="bilan"><p id="etat" role="status">Chargement des cartes…</p></div></div>
+<div id="suite" hidden></div>
+<noscript><p>Le testeur a besoin de JavaScript.</p></noscript>
+<p class="note">Ta liste reste dans ton navigateur. Les prix prennent la version la moins chère de chaque carte, hors frais de port.</p>"""
+
+
+def page_collection(base: dict, version: str) -> str:
+    options = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in ordre_sets(base)) + '<option value="promos">Promos</option>'
+    return f"""<h1>Ma collection</h1>
+<p class="chapo">Compte tes cartes, vois ce qui te manque, et ce que vaut ton classeur.</p>
+<div id="resume" class="chiffres ligne"></div>
+<form id="classeur" data-source="cartes.json?v={version}">
+<div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
+<div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option></select></div>
+<div class="champ"><label for="q">Nom ou numéro</label><input type="search" id="q" autocomplete="off"></div>
+</form>
+<p class="bilan"><span id="compte" role="status">Chargement des cartes…</span></p>
+<ul class="grille" id="cartes"></ul>
+<h2>Avancement par chapitre</h2>
+<div id="chapitres"></div>
+<h2>Sauvegarder ou importer</h2>
+<p class="texte-libre">Ta collection est enregistrée dans ce navigateur, sur cet appareil. Si tu effaces ses données, elle disparaît : télécharge une copie de temps en temps.</p>
+<p class="actions"><button type="button" id="exporter">Télécharger ma collection</button><label class="fichier"><input type="file" id="importer" accept=".csv,text/csv"><span>Importer un fichier CSV</span></label></p>
+<p id="retour-import" role="status"></p>
+<p class="note">Le fichier a besoin de trois colonnes : le chapitre (« set »), le numéro (« number » ou « card number ») et la quantité (« quantity », ou « normal » et « foil »). Les brillantes sont additionnées aux normales.</p>
+<noscript><p>La collection a besoin de JavaScript.</p></noscript>"""
+
+
+def ordre_sets(base: dict) -> list:
+    return sorted(base["sets"].items(), key=lambda x: (x[0].startswith("Q"), -int(x[0].lstrip("Q"))))
 
 
 def page_cartes(base: dict, version: str, mots: list) -> str:
     cles = "".join(f'<option>{e(m["nom"])}</option>' for m in mots)
     encres = "".join(f'<label class="puce"><input type="checkbox" name="encre" value="{x}"><span class="encre {classe(x)}">{x}</span></label>' for x in ENCRES)
-    sets = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in sorted(base["sets"].items(), key=lambda x: (x[0].startswith("Q"), -int(x[0].lstrip("Q")))))
+    sets = "".join(f'<option value="{e(k)}">{e(k)}. {e(n)}</option>' for k, n in ordre_sets(base))
     types = "".join(f"<option>{t}</option>" for t in ["Personnage", "Action", "Chanson", "Objet", "Lieu"])
     couts = "".join(f"<option>{n}</option>" for n in range(0, 11))
     return f"""<h1>Cartes</h1>
@@ -652,7 +740,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option>{sets}</select></div>
 <div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option></select></div>
-<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label></div>
+<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
 <ul class="grille" id="resultats"></ul>
@@ -665,8 +753,15 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n, _ in freres)
-    sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>\n' if dossier else ""
-    scripts = ["site.js"] + [s for s in STATIQUES if s == fichier.replace(".html", ".js")]
+    sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>' if dossier else ""
+    nom_script = fichier.replace(".html", ".js")
+    scripts = ["site.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
+    # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
+    intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
+    encre, vedettes = RUBRIQUES[parent or fichier]
+    eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512">' for n in vedettes)
+    eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
+    icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGO}</svg>')
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -678,13 +773,19 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
-<link rel="icon" href="data:,">
+<link rel="icon" href="{icone}">
+<link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={versions["style.css"]}">
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
-</head><body>
-<header><a class="marque" href="index.html">{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav></header>
+</head><body class="{encre}">
+<div class="tete{"" if eventail else " court"}">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg>{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav></header>
+<div class="bandeau"><div class="intro">
+{intro.strip()}
+{sous}</div>{eventail}</div>
+</div>
 <main>
-{sous}{corps}
+{corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_fr(base["cartes_du"])}. Prix : Cardmarket, {date_fr(base["prix_du"])}.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
@@ -709,6 +810,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore à deux joueurs, avec le minuteur de ronde.")
+    v_cartes = hashlib.sha256(brut).hexdigest()[:8]
+    ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
+    ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
@@ -720,7 +824,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("matchups.html", "Matchups", page_matchups(matchups, base, journal or []), "Leviathan Retro contre les decks du format Core : plans et pièges.")
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
-    ajouter("cartes.html", "Cartes", page_cartes(base, hashlib.sha256(brut).hexdigest()[:8], mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
+    ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
     return sorties
 
 
@@ -749,6 +853,8 @@ def main() -> None:
         if a.dry_run:
             continue
         dossier.mkdir(parents=True, exist_ok=True)
+        for f in POLICES:
+            (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
         for f, t in sorties.items():
             (dossier / f).write_text(t, encoding="utf-8")
     print("(simulation : rien n'a été écrit)" if a.dry_run else "ok : python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site")

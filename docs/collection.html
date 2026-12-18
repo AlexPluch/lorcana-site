@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Ma collection – Lorcana</title>
+<meta name="description" content="Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ma collection">
+<meta property="og:description" content="Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=15b1e711">
+<script src="site.js?v=79cdfe54" defer></script><script src="collection.js?v=f471a9dd" defer></script>
+</head><body class="amethyste">
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html" aria-current=true>Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav></header>
+<div class="bandeau"><div class="intro">
+<h1>Ma collection</h1>
+<p class="chapo">Compte tes cartes, vois ce qui te manque, et ce que vaut ton classeur.</p>
+<nav class="sous" aria-label="Cartes"><a href="cartes.html">Recherche</a><a href="collection.html" aria-current=page>Ma collection</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set13/231_9fc427074e134b1555d71255bc46326b70f1ed87.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/226_7d6e399a256fdf78082a41a0812b2ed30fe1bd86.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/209_d024862f0e3340662be731377115b0a7806a8189.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main>
+<div id="resume" class="chiffres ligne"></div>
+<form id="classeur" data-source="cartes.json?v=832c795c">
+<div class="champ"><label for="set">Chapitre</label><select id="set"><option value="14">14. Hyperia City</option><option value="13">13. Invasion Épineuse !</option><option value="12">12. Contrées Inconnues</option><option value="11">11. Givresort</option><option value="10">10. Lueurs dans les Profondeurs</option><option value="9">9. Fabuleux</option><option value="8">8. Le Règne de Jafar</option><option value="7">7. L&#x27;île d&#x27;Archazia</option><option value="6">6. La Mer Azurite</option><option value="5">5. Ciel Scintillant</option><option value="4">4. Le Retour d&#x27;Ursula</option><option value="3">3. Les Terres d&#x27;Encres</option><option value="2">2. L&#x27;Ascension des Floodborn</option><option value="1">1. Premier Chapitre</option><option value="Q3">Q3. Quête des Illumineurs: Équipe Miel à la rescousse</option><option value="Q2">Q2. Quête des Illumineurs: Vol au Palais</option><option value="Q1">Q1. Quête des Illumineurs - Menace des profondeurs</option><option value="promos">Promos</option></select></div>
+<div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option></select></div>
+<div class="champ"><label for="q">Nom ou numéro</label><input type="search" id="q" autocomplete="off"></div>
+</form>
+<p class="bilan"><span id="compte" role="status">Chargement des cartes…</span></p>
+<ul class="grille" id="cartes"></ul>
+<h2>Avancement par chapitre</h2>
+<div id="chapitres"></div>
+<h2>Sauvegarder ou importer</h2>
+<p class="texte-libre">Ta collection est enregistrée dans ce navigateur, sur cet appareil. Si tu effaces ses données, elle disparaît : télécharge une copie de temps en temps.</p>
+<p class="actions"><button type="button" id="exporter">Télécharger ma collection</button><label class="fichier"><input type="file" id="importer" accept=".csv,text/csv"><span>Importer un fichier CSV</span></label></p>
+<p id="retour-import" role="status"></p>
+<p class="note">Le fichier a besoin de trois colonnes : le chapitre (« set »), le numéro (« number » ou « card number ») et la quantité (« quantity », ou « normal » et « foil »). Les brillantes sont additionnées aux normales.</p>
+<noscript><p>La collection a besoin de JavaScript.</p></noscript>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du 08/11/2026. Prix : Cardmarket, 17/12/2026.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

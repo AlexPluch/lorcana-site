@@ -21,6 +21,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Page « Jouer le deck » : `assets/guide-corps.html` (HTML, même syntaxe `{Nom anglais|libellé}`) et `assets/guide.js`. Rien qui vienne seulement des guides Metafy.
 - Journal : `python3 -I journal.py <adversaire> 1G 2P 1G [--liste …] [--dry-run]`, puis `python3 -I site.py`. Données dans `prive/journal.json`, un match par ligne. Ne jamais y mettre de fausses parties : tester sur une copie.
 - `assets/pioche.js` : calcul exact. Après une modification, le comparer à une simulation au hasard.
+- Design : couleurs de rubrique en tête de `assets/style.css`, cartes des bandeaux dans `RUBRIQUES` (`site.py`, noms anglais). Garder un contraste d'au moins 4,5 pour le texte.
+- Code commun du navigateur (recherche sans accent, chargement, collection) : `assets/site.js`. Clé de collection = `imp.id`, jamais chapitre + numéro.
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
 - Tout script qui modifie quelque chose propose `--dry-run`.
 

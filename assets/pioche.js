@@ -51,7 +51,7 @@ const Pioche = (() => {
   return { calculer };
 })();
 
-if (typeof document !== 'undefined') (() => {
+if (typeof document !== 'undefined' && document.getElementById('pioche')) (() => {
   const form = document.getElementById('pioche'), decks = JSON.parse(document.getElementById('decks').textContent);
   const corps = document.querySelector('#resultat tbody'), phrase = document.getElementById('phrase');
   const choix = [...form.querySelectorAll('select[name=carte]')], nombres = [...form.querySelectorAll('select[name=nombre]')];

@@ -9,15 +9,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Probabilités de pioche">
 <meta property="og:description" content="Les chances de trouver tes cartes à chaque tour, mulligan compris.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=645abd5e">
-<script src="site.js?v=b53b74a6" defer></script><script src="pioche.js?v=e6cb916a" defer></script>
-</head><body>
-<header><a class="marque" href="index.html">Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html" aria-current=true>Decks</a><a href="tournois.html">Tournois</a></nav></header>
-<main>
-<nav class="sous" aria-label="Leviathan Retro"><a href="guide.html">Jouer le deck</a><a href="leviathan-standard.html">Liste standard</a><a href="leviathan-sky.html">Liste de SKY</a><a href="comparer.html">Comparer</a><a href="pioche.html" aria-current=page>Pioche</a><a href="matchups.html">Matchups</a></nav>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=15b1e711">
+<script src="site.js?v=79cdfe54" defer></script><script src="pioche.js?v=f604d402" defer></script>
+</head><body class="rubis">
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html" aria-current=true>Decks</a><a href="tournois.html">Tournois</a></nav></header>
+<div class="bandeau"><div class="intro">
 <h1>Quelles chances de trouver tes cartes ?</h1>
 <p class="chapo">Choisis jusqu'à trois cartes : le tableau donne la probabilité de les avoir toutes vues à chaque tour.</p>
+<nav class="sous" aria-label="Leviathan Retro"><a href="guide.html">Jouer le deck</a><a href="leviathan-standard.html">Liste standard</a><a href="leviathan-sky.html">Liste de SKY</a><a href="comparer.html">Comparer</a><a href="pioche.html" aria-current=page>Pioche</a><a href="matchups.html">Matchups</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/233_da9eeb81c1821cb999cd1ee885b8d3e66e32d916.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/234_43f224e6f09c524e094155a20e595abe70bc3a6f.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/232_38f583257d62f618b5f53186072a78ff35685d67.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main>
 <form id="pioche" data-depart='[&quot;olafsnowmanofaction&quot;, &quot;retroevolutiondevice&quot;]'>
 <div class="champ large"><label for="deck">Deck</label><select id="deck" name="deck"><option value="leviathan-standard">Leviathan Retro, liste standard</option><option value="leviathan-sky">Leviathan Retro, liste de SKY</option></select></div>
 <div class="champ carte-voulue"><label for="c1">Carte 1</label><select id="c1" name="carte"></select></div>

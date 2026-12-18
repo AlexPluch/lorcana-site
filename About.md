@@ -23,7 +23,16 @@
 
 - **2026-12-17 (actualités et région) :** `actus.html` (actualités, vidéos et guides gratuits tirés de la newsletter « Lorcana de la semaine », chiffres du méta) et tournois de la région dans `tournois.html` (`tournois.py` → `assets/region.json`).
 
+- **2026-12-18 (design, compteur, lot 3) :** nouveau design (une encre par rubrique, cartes en éventail, titres en Manjari), compteur graphique, `testeur.html` (légalité Core et Infinity, courbe, prix, chances de pioche de n'importe quelle liste) et `collection.html` (quantité par version, avancement par chapitre, export et import CSV).
+  - Vérifié dans le navigateur : ordinateur et téléphone, clair et sombre, contrastes de toutes les pages, export puis import. Pioche comparée à 400 000 tirages sur 5 cas (écart inférieur à 0,2 point).
+  - Non testé : vrai téléphone (plein écran, vibration, veille de l'écran), import d'un vrai fichier Dreamborn.
+
 ## Décisions
+- **Design : une encre par rubrique** (`RUBRIQUES` dans `site.py`, couleurs en tête de `style.css`). Rejeté : le gris-bleu d'origine, jugé trop austère.
+- **Police Manjari hébergée sur le site** (licence OFL jointe, 15 Ko) : pas d'appel à Google Fonts, donc rien n'est envoyé à un tiers.
+- **Compteur inspiré de Lore Tracker** (deux camps colorés, moitié d'écran à toucher, étoiles de parties), dessiné et codé ici. Ajout à nous : l'encre monte avec la Lore. Rejeté : copier leur code ou leurs images.
+- **Collection : une quantité par version, clé = identifiant LorcanaJSON.** Le couple chapitre + numéro ne suffit pas : 118 numéros sont partagés, surtout avec des promos. Normales et brillantes ne sont pas distinguées. Promos rangées à part.
+- **Collection et listes testées dans le navigateur** (`localStorage`), rien n'est envoyé ; la sauvegarde passe par l'export CSV.
 - **Région affichée « Alpes et Suisse romande », centrée sur Genève** : ne jamais écrire ma commune sur le site public ni dans le dépôt.
 - **Tournois : Lorcanahunter, région seulement.** Leur `robots.txt` autorise la lecture des pages ; on ne recopie pas leurs 367 championnats. Leur API demande un compte et une validation, et ne donne pas les tournois à venir.
 - **Duels.ink : chiffres relevés à la main, avec source et date.** Leur `robots.txt` interdit les robots et `/api/`. Rejeté : un script de récupération.

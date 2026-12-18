@@ -4,19 +4,15 @@
   const PAR_PAGE = 60;
   const form = document.getElementById('filtres'), grille = document.getElementById('resultats');
   const compte = document.getElementById('compte'), plus = document.getElementById('plus'), effacer = document.getElementById('effacer');
-  // « Émeraude » et « emeraude », « cœur » et « coeur » doivent se trouver pareil
-  const plat = t => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').replaceAll('’', "'").normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
+  const { plat, collection } = Lorcana;
 
   let base;
   try {
-    const r = await fetch(form.dataset.source);
-    if (!r.ok) throw new Error(r.status);
-    base = await r.json();
+    base = await Lorcana.charger(form.dataset.source);
   } catch {
     compte.textContent = 'Les cartes n’ont pas pu être chargées. Recharge la page pour réessayer.';
     return;
   }
-  Lorcana.configurer(base);
   for (const c of base.cartes) {
     c.noms = plat(`${c.nom} ${c.en}`);
     c.index = plat([c.nom, c.en, c.texte, c.univers, c.type, ...c.sous, ...c.encres].join(' '));
@@ -29,6 +25,7 @@
     const mots = plat(f.get('q')).split(' ').filter(Boolean);
     const type = f.get('type'), set = f.get('set'), mot = f.get('mot');
     const min = f.get('min') === '' ? -Infinity : Number(f.get('min')), max = f.get('max') === '' ? Infinity : Number(f.get('max'));
+    const tout = collection.lire();
     trouvees = base.cartes.filter(c =>
       mots.every(m => c.index.includes(m)) &&
       (!encres.length || (c.encres.length > 0 && c.encres.every(x => encres.includes(x)))) &&
@@ -36,7 +33,8 @@
       c.cout >= min && c.cout <= max &&
       (!mot || c.mots.includes(mot)) &&
       (!set || c.imp.some(i => i.set === set)) &&
-      (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable));
+      (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable) &&
+      (!f.get('possede') || collection.total(c, tout) > 0));
     const tri = f.get('tri'), dansNom = c => mots.length > 0 && mots.every(m => c.noms.includes(m));
     if (tri === 'nom') trouvees.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (tri === 'cher') trouvees.sort((a, b) => (b.prix ?? -1) - (a.prix ?? -1));
@@ -54,13 +52,14 @@
   }
 
   function suite() {
-    const { creer } = Lorcana;
+    const { creer } = Lorcana, tout = collection.lire();
     grille.append(...trouvees.slice(affichees, affichees + PAR_PAGE).map((c, n) => {
-      const i = affichees + n;
+      const i = affichees + n, jai = collection.total(c, tout);
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[0].mini })),
         creer('span', { className: 'nom', textContent: c.nom }),
-        creer('span', { className: 'info', textContent: `Coût ${c.cout}, ${Lorcana.euros(c.prix)}` }));
+        creer('span', { className: 'info', textContent: `Coût ${c.cout}, ${Lorcana.euros(c.prix)}` }),
+        jai ? creer('span', { className: 'manque', textContent: `Tu en as ${jai}` }) : null);
       b.addEventListener('click', () => Lorcana.ouvrir(trouvees, i));
       return creer('li', {}, b);
     }));
