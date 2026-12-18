@@ -37,7 +37,7 @@
 
 ## Décisions
 - **Rareté : la recherche montre la version qui répond au filtre**, avec son prix. Une carte Commune peut donc apparaître en Enchantée. Les promos n'ont pas de rang.
-- **Tirage : symboles redessinés en vectoriel d'après les motifs des encres du jeu** (demande d'Alexandre), sans reprendre les fichiers officiels. Rien de copié de Chwazi. À revoir si le site est promu au public : les icônes officielles appartiennent à Disney et Ravensburger. Au doigt, le résultat n'est relié à aucun nom : le site ne sait pas à qui est le doigt.
+- **Tirage : symboles redessinés à la main en vectoriel, presque identiques aux icônes d'encre du jeu** (demande d'Alexandre), sans reprendre les fichiers officiels. Rien de copié de Chwazi. À revoir si le site est promu au public : les icônes officielles appartiennent à Disney et Ravensburger. Au doigt, le résultat n'est relié à aucun nom : le site ne sait pas à qui est le doigt.
 - **Animations réduites respectées** : si le système les désactive (c'est le cas de mon PC, réglage GNOME), la carte ne penche pas et le reflet ne bouge que sous la souris.
 - **Compteur : une ou deux encres par joueur**, la troisième choisie remplace la plus ancienne. Une seule reste possible (deck d'une seule encre).
 - **Reflet brillant : deux images superposées** (la carte et le masque de Ravensburger) mélangées en CSS. Rejeté : `mask-image` et canvas, car leur serveur refuse les requêtes CORS.
