@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-9d57fc37d4';
+const CACHE = 'lorcana-d71cb7156e';
 const FICHIERS = [
  "./",
  "404.html",
@@ -72,7 +72,8 @@ self.addEventListener('fetch', ev => {
     ev.respondWith(new Promise(servir => {
       const secours = () => copie(req).then(r => r && servir(r));
       const delai = setTimeout(secours, ATTENTE);
-      fetch(req).then(r => { clearTimeout(delai); servir(garder(req, r)); })
+      // no-cache : demander au serveur si la page a changé (réponse 304 légère), plutôt qu'une copie du cache HTTP
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { clearTimeout(delai); servir(garder(req, r)); })
         .catch(() => { clearTimeout(delai); copie(req).then(r => servir(r || Response.error())); });
     }));
     return;

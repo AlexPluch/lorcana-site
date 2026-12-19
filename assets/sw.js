@@ -31,7 +31,8 @@ self.addEventListener('fetch', ev => {
     ev.respondWith(new Promise(servir => {
       const secours = () => copie(req).then(r => r && servir(r));
       const delai = setTimeout(secours, ATTENTE);
-      fetch(req).then(r => { clearTimeout(delai); servir(garder(req, r)); })
+      // no-cache : demander au serveur si la page a changé (réponse 304 légère), plutôt qu'une copie du cache HTTP
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { clearTimeout(delai); servir(garder(req, r)); })
         .catch(() => { clearTimeout(delai); copie(req).then(r => servir(r || Response.error())); });
     }));
     return;

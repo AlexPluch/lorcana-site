@@ -478,6 +478,8 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
             ("compteur.html", "Compteur de partie", "La Lore des deux joueurs et le temps de la ronde.", "ambre", "Aurora - Delightful Musician"),
             ("tournois.html", "Tournois", "Le calendrier, et le score à viser pour le top cut.", "ambre", "Jessie - Lively Cowgirl"),
             ("ressources.html", "Ressources", "Jouer en ligne, suivre le méta, trouver un tournoi.", "emeraude", "Max Goof - Karaoke Star"),
+            ("meta.html", "Le méta", "Les tournois et les decks qui gagnent en ce moment.", "rubis", ""),
+            ("actus.html", "Actualités", "Les nouvelles de la semaine et les chiffres du méta.", "emeraude", ""),
         ] + ([("journal.html", "Journal", "Mes winrates par adversaire et selon l'ordre de jeu.", "acier", "Marie - Caught in the Act")] if prive else []))
     return f"""<h1>Bienvenue chez les Illumineurs</h1>
 <p class="chapo">Les cartes, les règles et les decks de Disney Lorcana, en français.</p>
