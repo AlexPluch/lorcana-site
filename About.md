@@ -40,7 +40,7 @@
   - Non testé : installation sur un vrai téléphone, salle sans réseau.
   - Decklists Rubis/Émeraude de Tampa : pas encore publiées le 19/12 (jour 1 en cours) ; meilleur Rubis/Émeraude 14ᵉ (Clement Fusade, 7-1).
 
-- **2026-12-19 après-midi (mission en autonomie) :** sept commits locaux, non poussés.
+- **2026-12-19 après-midi (mission en autonomie) :** neuf commits, poussés le soir même avec l'accord d'Alexandre.
   - **Magie de l'encre** (`assets/magie.js`) : poussière de Glimmers dans le bandeau, traînée d'étincelles, gerbes au clic et à la victoire au compteur, transitions entre pages, titre d'accueil illuminé. Interrupteur « Magie » dans l'en-tête. Mesuré dans Chrome : 60 images par seconde, environ 0,7 % du processeur.
   - **`chroniques.html`** (Règles → Histoire de Lorcana) : lexique du royaume, six encres, chronologie des 15 chapitres et de Cosmic Quest, avec les Enchantées les plus chères de chaque chapitre. Prochain chapitre (Entrez en Encresombre, 12/02/2027) sur l'accueil.
   - **`meta.html`** (Decks → Méta du chapitre) : palmarès de la saison, 9 archétypes, qui bat qui, leçons. Repris des synthèses Obsidian de vidéos (`YouTube/Lorcana set 14/_Synthèse…`), chaque fiche cite ses vidéos.
@@ -48,8 +48,18 @@
   - **`404.html`** « Emportée par l'encre », et **`verifier.py`** (lecture seule) : âge des relevés, chapitres sans histoire, liens morts.
   - Vérifié : 21 pages sans lien interne cassé ni débordement à 390 px, aucune erreur de console, jeu gagné et perdu, chronologie et fenêtre de carte, 53 liens externes.
   - Non testé : vrai téléphone, transitions entre pages dans Safari et Firefox (seul Chrome les fait pour l'instant ; ailleurs, la page change sans effet).
+- **2026-12-19 soir (relecture et propositions) :** commits locaux sur `main`, non poussés, et une branche d'essai.
+  - Relecture : lexique sans doublon anglais (« Glimmer Glimmer »), une phrase corrigée dans le méta.
+  - **`tresors.html`** (Cartes → Trésors) : les 24 cartes les plus chères pour les collectionneurs (meilleure version), les 16 cartes Core les plus chères même dans leur version la moins chère.
+  - **Fenêtre de carte** : toutes les cartes du même personnage en vignettes, et « Copier le lien de la carte » (`cartes.html?carte=<clé>`).
+  - **`quiz.html`** (Règles → Quiz des mots-clés) : dix définitions, quatre réponses, explication et lien vers la règle ; le nom du mot-clé est masqué dans sa définition.
+  - **Aperçu des liens partagés** : `og:url`, `og:image` (icône), langue.
+  - **Branche `refonte-illuminarium`** (non fusionnée) : thème « Grand Illuminarium », parchemin le jour, nuit étoilée le soir, bandeaux étoilés, titres ivoire et or, tuiles à cadre doré, filets dorés. Seul `assets/style.css` change. Captures avant/après : `prive/captures/`.
 
 ## Décisions
+- **Refonte graphique sur une branche à part** : c'est un choix de goût, Alexandre compare les captures avant de fusionner. Pour l'adopter : `git merge refonte-illuminarium`, puis `site.py`. Rejeté : la fusionner d'office.
+- **Trésors : prix « tendance » de Cardmarket, toutes langues**, pas le prix d'une carte française (le fichier de prix ne distingue pas les langues). Les promos d'événement restent dans le classement, avec un avertissement (peu de ventes).
+- **Inspirations du marché (Dreamborn, Inkdex)** : reprises les idées de « cartes les plus chères » et de « toutes les versions d'un personnage ». Rejeté pour l'instant : une page statique par carte (2 784 pages ; à revoir si le site s'ouvre au public, voir la feuille de route).
 
 - **Magie : interrupteur dans l'en-tête**, qui suit d'abord le réglage « animations réduites » du système, puis le choix gardé dans le navigateur. Sans lui, Alexandre ne verrait aucun effet (GNOME les réduit sur son PC). Moteur maison en canvas, sans bibliothèque. Les animations d'avant (éventail, compteur) suivent toujours le réglage du système.
 - **Histoire : résumés écrits ici** d'après les pages produit officielles (la section « story » du site officiel a disparu : 404). Termes français repris du site officiel (Grand Illuminarium, Illumineur, Lueurs, Terres d'Encres).

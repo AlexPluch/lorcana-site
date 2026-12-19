@@ -31,6 +31,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Part du méta des matchups : `meta` dans `assets/matchups.json`, relevé à la main (paires d'encres d'un grand tournoi), avec source et date.
 - À quoi faut-il toucher ? `python3 -I verifier.py` (lecture seule ; `--hors-ligne` sans tester les liens).
 - Histoire : `assets/chroniques.json` (un résumé par chapitre, `site.py` s'arrête s'il en manque un). Méta du chapitre : `assets/meta.json` (palmarès, archétypes, vidéos sources, même syntaxe `{Nom anglais|libellé}`).
+- Quiz : `assets/quiz.js`, données tirées de `mots-cles.json` (rien à faire pour un nouveau mot-clé). Lien direct vers une carte : `cartes.html?carte=<clé>`.
 - Effets : `assets/magie.js`, seulement si `<html data-magie="on">`. Toute nouvelle animation passe par `[data-magie="on"]` ou `Magie.active()`.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
