@@ -10,6 +10,18 @@
     "s3": ["Masterclass de Boba Fett et Tuaphyx (28/10/2026)", "https://youtu.be/09isvfFcaEM"],
     "s4": ["Parties commentées par Tchitcha et Tuaphyx", "https://youtu.be/59wnNtK8Sag"]
   },
+  "meta": {
+    "source": "InkDecks, DLC de Tampa",
+    "url": "https://inkdecks.com/lorcana-tournaments/dlc-tampa-main-event-disney-lorcana-challenge-tournament-decks-364629",
+    "releve": "2026-12-19",
+    "decks": 1384,
+    "paires": {
+      "Ambre/Émeraude": 24.7, "Ambre/Saphir": 16.7, "Améthyste/Acier": 10.5, "Ambre/Améthyste": 9.0,
+      "Émeraude/Acier": 8.3, "Améthyste/Émeraude": 6.1, "Ambre/Acier": 5.9, "Émeraude/Rubis": 5.6,
+      "Améthyste/Rubis": 3.8, "Émeraude/Saphir": 2.0, "Ambre/Rubis": 1.8, "Saphir/Acier": 1.8,
+      "Améthyste/Saphir": 1.5, "Rubis/Acier": 1.4, "Rubis/Saphir": 1.1
+    }
+  },
   "matchups": [
     {
       "id": "detectives", "nom": "Détectives", "encres": ["Ambre", "Saphir"], "verdict": "Défavorable",

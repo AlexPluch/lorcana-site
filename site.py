@@ -51,6 +51,8 @@ TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
 STATIQUES = ["style.css", "site.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
+ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
+COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
@@ -89,6 +91,17 @@ def nombre(v: float) -> str:
 
 def date_fr(iso: str) -> str:
     return datetime.date.fromisoformat(iso).strftime("%d/%m/%Y")
+
+
+def date_age(iso: str, seuil: int = 0) -> str:
+    """Date d'un relevé ; site.js ajoute « il y a N jours », et le signale au-delà de seuil jours (0 : jamais)."""
+    attente = f' data-seuil="{seuil}"' if seuil else ""
+    return f'<time class="age" datetime="{iso}"{attente}>{date_fr(iso)}</time>'
+
+
+def paire(encres: list) -> str:
+    """« Émeraude/Acier » : les deux encres dans l'ordre de ENCRES, comme dans matchups.json → meta.paires."""
+    return "/".join(sorted(encres, key=ENCRES.index))
 
 
 def classe(encre: str) -> str:
@@ -397,7 +410,12 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
     def bloc(titre, points):
         return f"<h3>{titre}</h3><ul>{''.join(f'<li>{texte(x)}</li>' for x in points)}</ul>" if points else ""
 
-    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"])}</a></th><td>{pastilles(x["encres"])}</td><td>{e(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in m["matchups"])
+    meta = m["meta"]
+    for x in m["matchups"]:
+        if paire(x["encres"]) not in meta["paires"]:
+            raise SystemExit(f"matchups.json : paire {paire(x['encres'])} absente de meta.paires")
+    part = lambda x: f'<td class="nombre">{nombre(meta["paires"][paire(x["encres"])])} %</td>'
+    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"])}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{e(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in m["matchups"])
     fiches = ""
     for x in m["matchups"]:
         sources = ", ".join(f'<a href="{e(m["sources"][s][1])}" target="_blank" rel="noopener">{e(m["sources"][s][0])}</a>' for s in x["sources"])
@@ -410,7 +428,8 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
 """
     return f"""<h1>Matchups de Leviathan Retro</h1>
 <p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques.</p>
-<div class="tableau"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
+<div class="tableau"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Méta</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
+<p class="note">Méta : part de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus (les trois matchups Ambre/Émeraude ont donc la même part). Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026.</p>
 {fiches}{donnees_page(citees, base)}"""
 
@@ -509,14 +528,14 @@ def page_actus(actus: dict) -> str:
     lignes = "".join(f"""<tr><th scope="row">{f'<a href="{x["ici"]}">{e(x["nom"])}</a>' if "ici" in x else e(x["nom"])} <span class="encres">{pastilles(x["encres"])}</span></th>
 <td>{nombre(x["victoires"])} %</td><td>{milliers(x["matchs"])}</td></tr>""" for x in m["archetypes"])
     return f"""<h1>Actualités et méta</h1>
-<p class="chapo">Ce qu'il faut retenir de la semaine du {date_fr(derniere["date"])}, et l'état du méta Core.</p>
+<p class="chapo">Ce qu'il faut retenir de la semaine du {date_age(derniere["date"], 10)}, et l'état du méta Core.</p>
 <h2>À retenir</h2>
 {edition(derniere)}
 {archives}
 <h2 id="meta">Le méta en chiffres</h2>
 <p class="texte-libre">Sur {e(m["source"])}, celui qui commence la première partie gagne {nombre(m["premier"])} % des matchs. Voici les quatre decks les plus joués, et Action Retro, l'archétype le plus proche de <a href="decks.html">Leviathan Retro</a>.</p>
 <div class="tableau"><table class="comparatif"><thead><tr><th>Deck</th><th>Victoires</th><th>Matchs</th></tr></thead><tbody>{lignes}</tbody></table></div>
-<p class="note">Source : <a href="{e(m["url"])}" target="_blank" rel="noopener">{e(m["source"])}</a>, format Core en deux manches gagnantes, {milliers(m["matchs"])} matchs, relevé du {date_fr(m["releve"])}. Ce sont des parties en ligne : le méta en boutique peut être différent.</p>
+<p class="note">Source : <a href="{e(m["url"])}" target="_blank" rel="noopener">{e(m["source"])}</a>, format Core en deux manches gagnantes, {milliers(m["matchs"])} matchs, relevé du {date_age(m["releve"], 10)}. Ce sont des parties en ligne : le méta en boutique peut être différent.</p>
 <p class="actions"><a href="https://lorcanahunter.com/meta-hub" target="_blank" rel="noopener">Tier list des tournois</a><a href="{e(m["url"])}" target="_blank" rel="noopener">Matrice des matchups</a></p>"""
 
 
@@ -701,11 +720,11 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
 <p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
 <h2 id="region">{e(region["nom"])}</h2>
 <ul class="agenda">{proches}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>
-<p class="note">Relevé du {date_fr(region["releve"])} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
+<p class="note">Relevé du {date_age(region["releve"], 30)} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
 <h2 id="calendrier">Grands tournois et sorties</h2>
 {liste(sorties + europe)}
 <details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
-<p class="note">Dates relevées le {date_fr(agenda["verifie"])} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
+<p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
 Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
 
 <h2 id="rondes">Quel score viser ?</h2>
@@ -866,6 +885,9 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <link rel="icon" href="{icone}">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="{ICONES[0]}">
+<meta name="theme-color" content="{COULEUR_APPLI}">
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={versions["style.css"]}">
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
@@ -879,7 +901,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <main>
 {corps}
 </main>
-<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_fr(base["cartes_du"])}. Prix : Cardmarket, {date_fr(base["prix_du"])}.</p>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
 </body></html>
 """
@@ -918,7 +940,27 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
+    sorties["manifest.webmanifest"] = json.dumps(manifeste(), ensure_ascii=False, indent=1)
+    sorties["sw.js"] = service_worker(sorties, versions, v_cartes)
     return sorties
+
+
+def manifeste() -> dict:
+    """Ce qu'il faut au navigateur pour proposer « Installer l'application » (écran d'accueil du téléphone)."""
+    return {"name": NOM_SITE, "short_name": NOM_SITE, "description": "Cartes, decks, compteur et outils de tournoi Disney Lorcana, en français.",
+            "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone",
+            "background_color": "#fcf1ec", "theme_color": COULEUR_APPLI,
+            "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": "any maskable"} for f, t in zip(ICONES, (192, 512))]}
+
+
+def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
+    """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
+    pages = sorted(f for f in sorties if f.endswith(".html"))
+    fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}"]
+                + [POLICES[0], "manifest.webmanifest"] + ICONES)
+    modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
+    empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties)).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
+    return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
 
 
 def main() -> None:
@@ -948,6 +990,8 @@ def main() -> None:
         dossier.mkdir(parents=True, exist_ok=True)
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
+        for f in ICONES:
+            (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():
             (dossier / f).write_text(t, encoding="utf-8")
     print("(simulation : rien n'a été écrit)" if a.dry_run else "ok : python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site")

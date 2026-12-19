@@ -35,7 +35,16 @@
 
 - **2026-12-18 (rareté et tirage au sort) :** filtre et tris par rareté dans la recherche ; tirage du premier joueur au doigt (idée de l'application Chwazi) ou par roulette (`assets/tirage.js`). Prix corrigés pour les versions qui n'existent qu'en brillant (238 concernées). Non testé avec plusieurs vrais doigts.
 
+- **2026-12-19 (hors ligne, méta, âge des données) :** le site marche sans réseau et s'installe sur l'écran d'accueil (`manifest.webmanifest`, `sw.js` complété par `site.py` depuis `assets/sw.js`, icônes `assets/icones/`). Colonne « Méta » dans les matchups (paires d'encres du DLC de Tampa, `matchups.json` → `meta`). Dates de relevé suivies de « il y a N jours », signalées au-delà d'un seuil (10 jours pour prix, actualités et méta Duels.ink, 30 pour tournois et matchups).
+  - Vérifié dans le navigateur : 33 fichiers gardés, compteur et recherche (2 784 cartes) servis serveur coupé, ancienne copie jetée à la nouvelle version, contraste du signal « dépassé » (11,7 en clair, 12,3 en sombre), tableau des matchups à 375 px.
+  - Non testé : installation sur un vrai téléphone, salle sans réseau.
+  - Decklists Rubis/Émeraude de Tampa : pas encore publiées le 19/12 (jour 1 en cours) ; meilleur Rubis/Émeraude 14ᵉ (Clement Fusade, 7-1).
+
 ## Décisions
+
+- **Hors ligne : pages lues sur le réseau d'abord (copie après 4 s), styles, scripts et `cartes.json` depuis la copie** (leur adresse `?v=…` change avec le contenu). Installation avec `cache: 'reload'`, sinon le cache HTTP du navigateur (10 min sur GitHub Pages) glisse d'anciennes pages. Images des cartes jamais gardées (Ravensburger, trop lourdes). Chaque visiteur télécharge donc `cartes.json` (environ 0,6 Mo compressé) à la première visite. Rejeté : un *service worker* écrit à la main avec la liste des fichiers (oubli assuré à chaque nouvelle page).
+- **Icônes PNG de l'appli dessinées depuis le logo** (Chrome sans interface, une fois) : exception dans `.gitignore`, qui exclut tous les `.png` pour les visuels Disney.
+- **Part du méta : celle de la paire d'encres en tournoi (InkDecks, relevé à la main)**, pas Duels.ink (parties en ligne) ni par archétype (InkDecks ne le donne pas : les trois matchups Ambre/Émeraude ont la même part). `site.py` s'arrête si une paire des matchups manque.
 - **Rareté : la recherche montre la version qui répond au filtre**, avec son prix. Une carte Commune peut donc apparaître en Enchantée. Les promos n'ont pas de rang.
 - **Tirage : symboles redessinés à la main en vectoriel, presque identiques aux icônes d'encre du jeu** (demande d'Alexandre), sans reprendre les fichiers officiels. Rien de copié de Chwazi. À revoir si le site est promu au public : les icônes officielles appartiennent à Disney et Ravensburger. Au doigt, le résultat n'est relié à aucun nom : le site ne sait pas à qui est le doigt.
 - **Animations réduites respectées** : si le système les désactive (c'est le cas de mon PC, réglage GNOME), la carte ne penche pas et le reflet ne bouge que sous la souris.

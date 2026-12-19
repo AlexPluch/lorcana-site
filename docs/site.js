@@ -265,3 +265,16 @@ for (const b of document.querySelectorAll('.copier')) {
     setTimeout(() => { b.textContent = libelle; }, 2500);
   });
 }
+
+// Âge des relevés (prix, méta, actualités) : « il y a N jours », signalé au-delà de data-seuil jours
+for (const t of document.querySelectorAll('time.age')) {
+  const midi = new Date(); midi.setHours(12, 0, 0, 0);
+  const jours = Math.round((midi - new Date(`${t.dateTime}T12:00`)) / 864e5);
+  if (jours < 0) continue;
+  const vieux = t.dataset.seuil && jours > Number(t.dataset.seuil);
+  const quand = jours === 0 ? 'aujourd’hui' : jours === 1 ? 'hier' : `il y a ${jours} jours`;
+  t.after(' ', Lorcana.creer('span', { className: vieux ? 'age vieux' : 'age', textContent: `(${quand}${vieux ? ', peut-être dépassé' : ''})` }));
+}
+
+// Mode hors ligne (sw.js) : en salle de tournoi, le site reste utilisable sans réseau
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

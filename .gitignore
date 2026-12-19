@@ -15,3 +15,6 @@
 *.webp
 *.png
 *.jpg
+# Exception : icônes de l'appli, dessinées depuis le logo du site (aucun visuel Disney)
+!/assets/icones/icone-*.png
+!/docs/icone-*.png

@@ -27,6 +27,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Page « Apprendre à jouer » : `page_apprendre` (`site.py`) ; contrôler les chiffres des exemples si une carte change.
 - Nouvelle rareté : l'ajouter dans `page_cartes` (`site.py` s'arrête sinon) et dans `RANGS` (`assets/cartes.js`).
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
+- Hors ligne : `assets/sw.js` est un modèle, `site.py` y écrit la version et la liste des fichiers (pages, `STATIQUES`, `cartes.json`). Rien à faire pour une nouvelle page. Icônes : `ICONES`, `assets/icones/`.
+- Part du méta des matchups : `meta` dans `assets/matchups.json`, relevé à la main (paires d'encres d'un grand tournoi), avec source et date.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

@@ -1,0 +1,25 @@
+{
+ "name": "Lorcana",
+ "short_name": "Lorcana",
+ "description": "Cartes, decks, compteur et outils de tournoi Disney Lorcana, en français.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fcf1ec",
+ "theme_color": "#43204f",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

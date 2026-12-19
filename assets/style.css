@@ -164,7 +164,7 @@ li button.lien, p button.lien { display: inline; white-space: normal; overflow-w
 /* Téléphone : pastilles seules, pour que le verdict tienne. Le nom reste lu par les lecteurs d'écran, et visible dans chaque fiche. */
 @media (max-width: 480px) { .gauche .encre { font-size: 0; gap: 0; margin-right: 4px; } .gauche td:nth-child(2) { white-space: nowrap; } }
 /* Téléphone : colonnes plus serrées, pour que les tableaux des Worlds et de Comparer tiennent sans défiler. */
-@media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 8px; } .comparatif :is(th, td):last-child { padding-right: 0; } .courbe .tableau :is(th, td) { padding-inline: 6px; } }
+@media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 5px; } .comparatif :is(th, td):last-child { padding-right: 0; } .courbe .tableau :is(th, td) { padding-inline: 6px; } }
 
 /* Journal */
 .chiffres.ligne { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 44px; }
@@ -308,3 +308,5 @@ h2[id] { scroll-margin-top: 12px; }
 .ligne { position: absolute; inset: 120px 16px 100px; display: flex; flex-wrap: wrap; gap: 28px 40px; place-content: center; } .jeton { display: grid; justify-items: center; gap: 12px; width: 140px; opacity: .35; font: 700 22px/1.2 var(--titre); text-align: center; } .jeton svg { width: 116px; height: 116px; } .jeton:is(.vise, .elu) { opacity: 1; } .jeton.vise .hexa { stroke: #ffd463; stroke-width: 4; } .jeton.perdu { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) { @keyframes pose { from { scale: .4; } } .rond { animation: pose .35s cubic-bezier(.16, 1, .3, 1); } @keyframes battre { 50% { scale: 1.08; } } .compte .rond svg { animation: battre .8s ease-in-out infinite; } .jeton { transition: scale .1s; } .jeton.vise { scale: 1.12; } :is(.rond, .jeton).elu svg { animation: battre .9s ease-in-out infinite; } }
 @media (prefers-reduced-motion: reduce) { .flaque.monte { transition: none; } }
+td.nombre { white-space: nowrap; }
+span.age { white-space: nowrap; } span.age.vieux { color: var(--texte); font-weight: 600; background: color-mix(in srgb, var(--non) 18%, transparent); border-radius: 4px; padding: 0 4px; }
