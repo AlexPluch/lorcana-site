@@ -326,7 +326,7 @@ button.magie[aria-pressed="true"] { background: #0003; } button.magie[aria-press
 .ambre button.magie[aria-pressed="true"] svg { color: #4a1a3c; filter: none; }
 
 /* Le titre d'accueil s'illumine : un éclat doré traverse le texte de temps en temps */
-[data-magie="on"] .accueil h1 { background: linear-gradient(100deg, currentColor 40%, #ffe7a8 48%, #fff 50%, #ffe7a8 52%, currentColor 60%) 0 0 / 300% 100% no-repeat;
+[data-magie="on"] .accueil h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 38%, #fff 50%, #ffe7a6 52%, #fff3d0 62%) 0 0 / 300% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s infinite; }
 @keyframes illumine { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0 0; } }
 
@@ -431,8 +431,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 body { background: transparent; }
 
 /* Bandeau : la couleur de la rubrique plonge dans la nuit, une lueur en haut à droite, un filet d'or en bas */
-.tete { background: radial-gradient(ellipse 55% 130% at 88% -10%, #ffffff2e, transparent 62%),
-  linear-gradient(105deg, color-mix(in srgb, var(--b) 82%, #0b0a1f) 25%, var(--b2)); }
+.tete { --nuit: #0b0a1f;
+  background:
+    radial-gradient(1.3px 1.3px at 30px 40px, #fff9 50%, transparent 52%), radial-gradient(1px 1px at 140px 110px, #fff7 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 210px 30px, #ffe9a8cc 50%, transparent 52%), radial-gradient(1px 1px at 90px 170px, #fff6 50%, transparent 52%),
+    radial-gradient(ellipse 50% 120% at 85% -15%, #ffffff30, transparent 60%),
+    linear-gradient(105deg, color-mix(in srgb, var(--b) 62%, var(--nuit)) 20%, color-mix(in srgb, var(--b2) 85%, var(--nuit)));
+  background-size: 240px 200px, 240px 200px, 240px 200px, 240px 200px, auto, auto; }
+/* Le bandeau ambre garde sa lumière : texte foncé dessus */
+body.ambre .tete { background: radial-gradient(ellipse 50% 120% at 85% -15%, #fff6, transparent 60%), linear-gradient(105deg, var(--b) 30%, var(--b2)); }
+/* Grands titres : encre ivoire et or */
+.tete h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 70%, #fff3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.ambre .tete h1 { background: none; color: var(--sb); }
 .tete::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--or-clair) 30%, #fff6d8 50%, var(--or-clair) 70%, transparent); opacity: .85; }
 
@@ -445,7 +455,10 @@ main h2::after { content: ""; display: block; width: 54px; height: 3px; margin-t
 @media (prefers-color-scheme: dark) { .deck, .recit, .archetype { background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 90%, #6b4fd0)); } }
 
 /* Tuiles de l'accueil : cadre lumineux et reflet de carte Enchantée au survol */
-.tuile { border: 1px solid #ffffff38; box-shadow: var(--ombre), inset 0 1px 0 #ffffff40; }
+.tuile { border: 1px solid color-mix(in srgb, var(--or-clair) 45%, transparent); box-shadow: var(--ombre), inset 0 1px 0 #ffffff40, inset 0 0 0 3px #ffffff0d;
+  background: radial-gradient(ellipse 70% 90% at 100% 0%, #ffffff26, transparent 60%), linear-gradient(140deg, color-mix(in srgb, var(--b) 78%, #0b0a1f), var(--b2)); }
+.tuile.ambre { background: radial-gradient(ellipse 70% 90% at 100% 0%, #fff5, transparent 60%), linear-gradient(140deg, var(--b), var(--b2)); }
+.tuile strong { text-shadow: 0 1px 12px #0004; } .tuile.ambre strong { text-shadow: none; }
 .tuile::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
   background: radial-gradient(ellipse 80% 60% at 0% 100%, #00000030, transparent 70%); }
 .tuile > * { position: relative; z-index: 1; }
