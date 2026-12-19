@@ -52,6 +52,7 @@ BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-
 STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
+ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
@@ -1091,6 +1092,10 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{ADRESSE}{"" if fichier == "index.html" else fichier}">
+<meta property="og:image" content="{ADRESSE}{ICONES[-1]}">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="{icone}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="{ICONES[0]}">
