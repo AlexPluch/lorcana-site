@@ -431,7 +431,7 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
 <p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques.</p>
 <div class="tableau"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Méta</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
 <p class="note">Méta : part de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus (les trois matchups Ambre/Émeraude ont donc la même part). Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
-<p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026.</p>
+<p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
 {fiches}{donnees_page(citees, base)}"""
 
 
@@ -545,7 +545,7 @@ def page_actus(actus: dict) -> str:
 <p class="texte-libre">Sur {e(m["source"])}, celui qui commence la première partie gagne {nombre(m["premier"])} % des matchs. Voici les quatre decks les plus joués, et Action Retro, l'archétype le plus proche de <a href="decks.html">Leviathan Retro</a>.</p>
 <div class="tableau"><table class="comparatif"><thead><tr><th>Deck</th><th>Victoires</th><th>Matchs</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <p class="note">Source : <a href="{e(m["url"])}" target="_blank" rel="noopener">{e(m["source"])}</a>, format Core en deux manches gagnantes, {milliers(m["matchs"])} matchs, relevé du {date_age(m["releve"], 10)}. Ce sont des parties en ligne : le méta en boutique peut être différent.</p>
-<p class="actions"><a href="https://lorcanahunter.com/meta-hub" target="_blank" rel="noopener">Tier list des tournois</a><a href="{e(m["url"])}" target="_blank" rel="noopener">Matrice des matchups</a></p>"""
+<p class="actions"><a href="meta.html">Le méta du chapitre, deck par deck</a><a href="https://lorcanahunter.com/meta-hub" target="_blank" rel="noopener">Tier list des tournois</a><a href="{e(m["url"])}" target="_blank" rel="noopener">Matrice des matchups</a></p>"""
 
 
 def page_regles(mots: list, base: dict) -> str:
@@ -788,7 +788,7 @@ def page_apprendre(base: dict) -> str:
 <p>Tout l'art du jeu est là : avancer vers 20, ou freiner l'autre ?</p></li>
 </ol>
 <h2>Et maintenant ?</h2>
-<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a></p>
+<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
 {donnees_page(montrees, base)}"""
 
 
