@@ -41,7 +41,7 @@ DOSSIERS = {"Leviathan Retro": [
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
-    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", "")]),
+    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
@@ -49,7 +49,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
@@ -458,7 +458,10 @@ def blocs_decks(decks: list, base: dict) -> str:
 def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     edition = actus["editions"][0]
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
-    dernier = [c for c in base["chapitres"] if c["core"]][-1]
+    dernier = [c for c in base["chapitres"] if c["sortie"] <= base["fait_le"]][-1]
+    suivant = next((c for c in base["chapitres"] if c["sortie"] > base["fait_le"]), None)
+    prochain = (f' Prochain : <a href="chroniques.html">{e(suivant["nom"])}</a>, le {date_fr(suivant["sortie"])}'
+                f' (avant-premières le {date_fr(suivant["avant"])}).' if suivant else "")
     cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
     tuiles = "".join(
         f'<a class="tuile {encre}{" large" if image else ""}" href="{f}"><span><strong>{e(nom)}</strong><span>{e(phrase)}</span></span>'
@@ -466,6 +469,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
         for f, nom, phrase, encre, image in [
             ("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist"),
             ("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", ""),
+            ("chroniques.html", "L'histoire de Lorcana", "Le Grand Illuminarium, les Glimmers et chaque chapitre.", "saphir", ""),
             ("decks.html", "Decks", "Les listes, le guide et les matchups.", "rubis", ""),
             ("collection.html", "Ma collection", "Compte tes cartes, chapitre par chapitre.", "amethyste", ""),
             ("testeur.html", "Testeur de deck", "Colle une liste : légalité, courbe, prix.", "rubis", ""),
@@ -483,7 +487,8 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <ul class="texte">{nouvelles}</ul>
 <p><a href="actus.html">Lire les actualités et les chiffres du méta</a></p></section>
 <section><h2>Dernier chapitre</h2>
-<p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.</p></section>
+<p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
+<p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
 </div>
 <h2>Decks</h2>
 {blocs_decks(decks, base)}
@@ -615,6 +620,56 @@ def page_regles(mots: list, base: dict) -> str:
 <a class="haut" href="#">↑ Haut de page</a>
 </div>
 {donnees_page(cites, base)}"""
+
+
+def page_chroniques(base: dict, chro: dict) -> str:
+    """L'histoire du royaume (assets/chroniques.json) et un chapitre par étape, illustré par ses Enchantées les plus recherchées."""
+    citees = []
+    rang = {"Enchantée": 0, "Iconique": 1, "Épique": 2, "Légendaire": 3}
+
+    def vignettes(code):
+        imps = sorted(((i, c) for c in base["cartes"] for i in c["imp"] if i["set"] == code and i["rarete"] in rang),
+                      key=lambda x: (rang[x[0]["rarete"]], -(x[0]["prix"] or x[0]["foil"] or 0)))
+        choisies = []
+        for i, c in imps:
+            if all(c is not d for _, d in choisies):
+                choisies.append((i, c))
+            if len(choisies) == 3:
+                break
+        boutons = ""
+        for i, c in choisies:
+            if c not in citees:
+                citees.append(c)
+            boutons += (f'<button type="button" class="vignette" data-i="{citees.index(c)}" aria-label="{e(c["nom"])}">'
+                        f'<img src="{e(base["images"] + i["mini"])}" alt="" width="367" height="512" loading="lazy"></button>')
+        return f'<div class="vignettes">{boutons}</div>' if boutons else ""
+
+    lexique = "".join(f'<div><dt>{e(x["terme"])} <span lang="en">{e(x["en"])}</span></dt><dd>{e(x["texte"])}</dd></div>' for x in chro["lexique"])
+    encres = "".join(f'<li class="{classe(x["encre"])}"><span class="encre {classe(x["encre"])}">{e(x["encre"])}</span> {e(x["texte"])}</li>' for x in chro["encres"])
+    etapes = ""
+    for c in base["chapitres"]:
+        x = chro["chapitres"].get(c["code"]) or sys.exit(f"chroniques.json : chapitre {c['code']} ({c['nom']}) sans résumé")
+        futur = c["sortie"] > base["fait_le"]
+        quand = f'Chapitre {c["code"]} · {"sortie prévue le " if futur else ""}{date_fr(c["sortie"])}'
+        liens = (f'<a href="cartes.html?set={c["code"]}">Voir ses cartes</a>' if not futur else "") + f'<a href="{e(x["url"])}" target="_blank" rel="noopener">Page officielle</a>'
+        etapes += f"""<li class="etape{" a-venir" if futur else ""}"><span class="astre" aria-hidden="true"></span><div class="recit">
+<p class="quand">{quand}</p><h3>{e(c["nom"])}</h3><p class="accroche">{e(x["titre"])}</p><p>{e(x["resume"])}</p>{vignettes(c["code"])}<p class="liens">{liens}</p></div></li>
+"""
+    for x in chro["a_venir"]:
+        etapes += f"""<li class="etape a-venir"><span class="astre" aria-hidden="true"></span><div class="recit">
+<p class="quand">Ensuite · {e(x["quand"])}</p><h3>{e(x["nom"])}</h3><p class="accroche">{e(x["titre"])}</p><p>{e(x["resume"])}</p><p class="liens"><a href="{e(x["url"])}" target="_blank" rel="noopener">Page officielle</a></p></div></li>
+"""
+    return f"""<h1>L'histoire de Lorcana</h1>
+<p class="chapo">Le Grand Illuminarium, ses Illumineurs et les chapitres de l'histoire, chacun avec ses cartes les plus recherchées.</p>
+<h2>Le royaume en quelques mots</h2>
+<dl class="lexique">{lexique}</dl>
+<h2>Les six encres</h2>
+<ul class="six-encres">{encres}</ul>
+<h2>Les chapitres</h2>
+<p class="texte-libre">Chaque chapitre est une extension d'environ 200 cartes. Les images montrent ses Enchantées les plus chères chez Cardmarket : touche-les pour les voir en grand.</p>
+<ol class="chronique">{etapes}</ol>
+<p class="note">{e(chro["quetes"])} Résumés écrits pour ce site d'après les <a href="{e(chro["source"])}" target="_blank" rel="noopener">pages officielles</a> de chaque chapitre.</p>
+{donnees_page(citees, base)}"""
 
 
 def page_apprendre(base: dict) -> str:
@@ -911,6 +966,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, agenda: dict, region: dict, actus: dict, journal: list | None) -> dict:
     """Toutes les pages d'une version du site. journal=None : version publique, sans aucune trace du journal."""
     prive = journal is not None
+    chroniques = json.loads((ASSETS / "chroniques.json").read_text(encoding="utf-8"))
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
     # Suffixe ?v=… : le navigateur recharge un fichier dès que son contenu change.
     versions = {f: hashlib.sha256(t.encode()).hexdigest()[:8] for f, t in sorties.items()}
@@ -920,6 +976,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
+    ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
