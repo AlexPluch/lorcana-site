@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Quiz des mots-clés – Lorcana</title>
+<meta name="description" content="Un quiz pour apprendre les mots-clés de Disney Lorcana : une définition, quatre réponses.">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quiz des mots-clés">
+<meta property="og:description" content="Un quiz pour apprendre les mots-clés de Disney Lorcana : une définition, quatre réponses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=d963b20b">
+<script src="site.js?v=26151adc" defer></script><script src="magie.js?v=f3d1fcc1" defer></script><script src="quiz.js?v=932958f6" defer></script>
+</head><body class="saphir">
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html" aria-current=true>Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<div class="bandeau"><div class="intro">
+<h1>Le défi des Illumineurs</h1>
+<p class="chapo">Dix définitions, quatre réponses à chaque fois : reconnais-tu les mots-clés de Disney Lorcana ?</p>
+<nav class="sous" aria-label="Règles"><a href="regles.html">Toutes les règles</a><a href="apprendre.html">Apprendre à jouer</a><a href="chroniques.html">Histoire de Lorcana</a><a href="quiz.html" aria-current=page>Quiz des mots-clés</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/235_03c0d0b443723352fd9503654af8f728b8394f2f.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/236_0c68d420d44211ed59a52f98441a61d2b45f3adc.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/237_6c1968470e07aef6d25132615db902b9b31259c5.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main>
+<div class="quiz" id="quiz">
+<p class="progression"><span id="numero">Question 1 sur 10</span> · <span id="score">0 bonne réponse</span></p>
+<blockquote id="definition" class="definition"></blockquote>
+<div id="choix" class="choix" role="group" aria-label="Réponses possibles"></div>
+<p id="retour" class="message" role="status" aria-live="polite"></p>
+<p id="detail" class="note"></p>
+<p class="actions"><button type="button" id="suivante" hidden>Question suivante</button></p>
+</div>
+<p class="note">Toutes les définitions sont sur la page <a href="regles.html">des règles</a>. Ton meilleur score reste dans ce navigateur.</p>
+<script type="application/json" id="mots">[{"nom":"À l'unisson","en":"Sing Together","definition":"Au lieu de payer la chanson, épuise un ou plusieurs personnages dont les coûts additionnés atteignent N.","detail":"Les personnages de tes coéquipiers comptent aussi.","ancre":"alunisson"},{"nom":"Agilité","en":"Alert","definition":"Ce personnage peut défier les personnages avec Insaisissable.","detail":"Il ne devient pas insaisissable lui-même : tout le monde peut le défier.","ancre":"agilite"},{"nom":"Alter","en":"Shift","definition":"Paie N au lieu du coût normal pour poser ce personnage sur l'un des tiens qui porte le même nom.","detail":"Il garde les dommages et l'état, épuisé ou redressé, de la carte du dessous. Si elle était là au début de ton tour, il peut agir tout de suite. Des variantes existent : Alter universel, Alter Duo, Alter Combo, Alter temporaire, ou Alter sur une classification.","ancre":"alter"},{"nom":"Appel de l'aventure","en":"Adventurous","definition":"Ce personnage ne peut pas défier. Tu ne peux pas finir ton tour tant qu'il est redressé et peut partir à l'aventure.","detail":"Tu peux quand même l'épuiser pour chanter ou pour une capacité.","ancre":"appeldelaventure"},{"nom":"Boost","en":"Boost","definition":"Une fois pendant ton tour, paie N encres pour placer la carte du dessus de ta pioche face cachée sous cette carte.","detail":"Personne ne peut regarder cette carte, pas même toi. Elle n'est pas en jeu et ne compte pas comme jouée.","ancre":"boost"},{"nom":"Charge","en":"Rush","definition":"Ce personnage peut défier le tour où il est joué.","detail":"Seulement défier : il ne peut ni partir à l'aventure ni chanter ce tour-là.","ancre":"charge"},{"nom":"Combattant","en":"Reckless","definition":"Ce personnage ne peut pas partir à l'aventure. Tu ne peux pas finir ton tour s'il est redressé et qu'il a une cible à défier.","detail":"Tu peux quand même l'épuiser pour chanter ou pour une capacité.","ancre":"combattant"},{"nom":"Dissipation","en":"Vanish","definition":"Si un adversaire choisit ce personnage avec une action, il est banni.","detail":"L'action se termine d'abord, puis le personnage est banni.","ancre":"dissipation"},{"nom":"Hors d'atteinte","en":"Ward","definition":"Tes adversaires ne peuvent pas choisir cette carte avec un effet.","detail":"Ils peuvent toujours la défier. Les effets qui ne choisissent pas, comme « tous les personnages », la touchent.","ancre":"horsdatteinte"},{"nom":"Insaisissable","en":"Evasive","definition":"Seuls les personnages avec Insaisissable peuvent défier ce personnage.","detail":"Agilité permet aussi de le défier.","ancre":"insaisissable"},{"nom":"Mélomane","en":"Singer","definition":"Ce personnage chante comme s'il coûtait N.","detail":"Seulement pour chanter : son coût réel ne change pas pour les autres effets.","ancre":"melomane"},{"nom":"Offensif","en":"Challenger","definition":"Ce personnage gagne N en force quand il défie.","detail":"Il ne gagne rien quand c'est lui qui est défié. Plusieurs Offensif s'additionnent.","ancre":"offensif"},{"nom":"Rempart","en":"Bodyguard","definition":"Ce personnage peut entrer en jeu épuisé. Un personnage adverse qui défie doit choisir un personnage avec Rempart s'il le peut.","detail":"Il protège des défis, pas des effets.","ancre":"rempart"},{"nom":"Résistance","en":"Resist","definition":"Les dommages infligés à cette carte sont réduits de N.","detail":"Les dommages « placés » ou « déplacés » ne sont pas réduits. Plusieurs Résistance s'additionnent.","ancre":"resistance"},{"nom":"Soutien","en":"Support","definition":"Quand ce personnage part à l'aventure, tu peux ajouter sa force à celle d'un autre personnage jusqu'à la fin du tour.","detail":"Pars à l'aventure avec lui avant de défier avec l'autre.","ancre":"soutien"}]</script>
+<noscript><p>Le quiz a besoin de JavaScript.</p></noscript>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-18" data-seuil="10">18/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

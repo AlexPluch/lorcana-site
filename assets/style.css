@@ -412,3 +412,13 @@ button.petit { min-height: 36px; padding: 4px 14px; font-size: 14px; }
 .tresors .rang { position: absolute; top: -8px; left: -8px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; display: grid; place-items: center;
   background: linear-gradient(135deg, #ffd977, #e0a02a); color: #3a2000; font: 700 15px/1 var(--titre); box-shadow: 0 2px 6px #0005; z-index: 1; }
 @media (max-width: 480px) { .tresors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Quiz des mots-clés (quiz.html) */
+.quiz { max-width: 720px; padding: 20px 22px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); }
+.quiz .progression { margin: 0 0 10px; color: var(--doux); font-size: 14px; font-weight: 600; }
+.definition { margin: 0 0 18px; padding: 14px 18px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 12px 12px 0; font-size: 19px; line-height: 1.45; }
+.choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choix button { text-align: center; } .choix button:disabled { opacity: 1; }
+.choix button.juste { background: #1d6b3a; border-color: #1d6b3a; color: #fff; }
+.choix button.faux { background: #a81a35; border-color: #a81a35; color: #fff; }
+@media (max-width: 480px) { .choix { grid-template-columns: 1fr; } }
