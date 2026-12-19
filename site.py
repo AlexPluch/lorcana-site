@@ -692,7 +692,9 @@ def page_chroniques(base: dict, chro: dict) -> str:
                         f'<img src="{e(base["images"] + i["mini"])}" alt="" width="367" height="512" loading="lazy"></button>')
         return f'<div class="vignettes">{boutons}</div>' if boutons else ""
 
-    lexique = "".join(f'<div><dt>{e(x["terme"])} <span lang="en">{e(x["en"])}</span></dt><dd>{e(x["texte"])}</dd></div>' for x in chro["lexique"])
+    # Le terme anglais n'est montré que s'il diffère du français (« Glimmer » se dit pareil)
+    en = lambda x: "" if cle(x["en"]) in cle(x["terme"]) else f' <span lang="en">{e(x["en"])}</span>'
+    lexique = "".join(f'<div><dt>{e(x["terme"])}{en(x)}</dt><dd>{e(x["texte"])}</dd></div>' for x in chro["lexique"])
     encres = "".join(f'<li class="{classe(x["encre"])}"><span class="encre {classe(x["encre"])}">{e(x["encre"])}</span> {e(x["texte"])}</li>' for x in chro["encres"])
     etapes = ""
     for c in base["chapitres"]:
