@@ -366,3 +366,15 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 [data-magie="on"] .etape { opacity: .25; translate: 0 18px; transition: opacity .8s, translate .8s cubic-bezier(.16, 1, .3, 1); }
 [data-magie="on"] .etape.eclaire { opacity: 1; translate: 0 0; }
 @media (max-width: 480px) { .chronique { padding-left: 34px; } .chronique::before { left: 9px; } .astre { left: -34px; } .vignette { width: 84px; } }
+
+/* ---------- Méta du chapitre (meta.html) ---------- */
+.palmares tr.detail td { border-bottom: 1px solid var(--trait); padding-top: 0; color: var(--doux); font-size: 14px; } .palmares tbody tr:not(.detail) :is(td, th) { border-bottom: 0; }
+.palmares .encres, .archetype .encres { white-space: nowrap; }
+.sommaire-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.sommaire-meta a { border: 1px solid var(--trait); border-radius: 20px; padding: 5px 12px; text-decoration: none; color: var(--texte); background: var(--surface); }
+.sommaire-meta a:hover { border-color: var(--accent); }
+.archetype { background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); padding: 14px 20px; margin: 0 0 16px; scroll-margin-top: 16px; }
+.archetype h3 { margin: 0 0 6px; font-size: 24px; } .archetype h4 { margin: 4px 0; font-size: 16px; }
+.archetype p, .archetype li { max-width: 80ch; }
+.duels .fleche { color: var(--accent); font-weight: 700; }
+.sommaire-meta .encre { font-size: 0; gap: 0; } .sommaire-meta .encre::before { font-size: 16px; } .sommaire-meta a { display: inline-flex; align-items: center; gap: 4px; }

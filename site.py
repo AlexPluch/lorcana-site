@@ -43,7 +43,7 @@ DOSSIERS = {"Leviathan Retro": [
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("testeur.html", "Testeur de deck", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -622,6 +622,50 @@ def page_regles(mots: list, base: dict) -> str:
 {donnees_page(cites, base)}"""
 
 
+def page_meta(base: dict, m: dict) -> str:
+    """Méta du chapitre en cours (assets/meta.json) : palmarès, archétypes, qui bat qui, leçons. Sources : vidéos publiques."""
+    lien, citees = liens_cartes(base, "meta.json")
+
+    def texte(t):
+        return "".join(re.sub(r"^\{(.+)\}$", lien, x) if x.startswith("{") else e(x) for x in re.split(r"(\{[^}]+\})", t))
+
+    def video(i):
+        titre, chaine = m["videos"].get(i) or sys.exit(f"meta.json : vidéo inconnue : {i}")
+        return f'<a href="https://www.youtube.com/watch?v={e(i)}" target="_blank" rel="noopener">{e(titre)}</a> ({e(chaine)})'
+
+    lignes = ""
+    for x in m["palmares"]:
+        deck = f'{e(x["deck"])} <span class="encres">{pastilles(x["encres"])}</span>' if x["deck"] else "–"
+        plus = f' <a href="{e(x["lien"])}">Voir</a>' if x.get("lien") else (f" Source : {video(x['source'])}." if x.get("source") else "")
+        lignes += (f'<tr><td>{date_fr(x["date"])}</td><th scope="row">{e(x["nom"])}</th><td class="nombre">{milliers(x["joueurs"])}</td>'
+                   f'<td>{e(x["vainqueur"]) or "en cours"}</td><td>{deck}</td></tr><tr class="detail"><td></td><td colspan="4">{e(x["note"])}{plus}</td></tr>')
+    sommaire = "".join(f'<a href="#{x["id"]}">{pastilles(x["encres"])} {e(x["nom"])}</a>' for x in m["archetypes"])
+    fiches = ""
+    for x in m["archetypes"]:
+        ici = f'<p><a href="{e(x["lien"])}">Le deck détaillé sur ce site</a></p>' if x.get("lien") else ""
+        fiches += f"""<section class="archetype" id="{x["id"]}"><h3>{e(x["nom"])} <span class="encres">{pastilles(x["encres"])}</span></h3>
+<p>{texte(x["idee"])}</p><div class="duo"><div><h4>Résultats</h4><ul>{"".join(f"<li>{texte(r)}</li>" for r in x["resultats"])}</ul></div>
+<div><h4>Ce qu'en disent les joueurs</h4><p>{texte(x["avis"])}</p>{ici}</div></div>
+<p class="note">Sources : {" ; ".join(video(i) for i in x["sources"])}.</p></section>
+"""
+    duels = "".join(f'<li><strong>{e(a)}</strong> <span class="fleche" aria-label="contre">→</span> <strong>{e(b)}</strong> : {e(c)}</li>' for a, b, c in m["duels"])
+    lecons = "".join(f"<li>{texte(x)}</li>" for x in m["lecons"])
+    return f"""<h1>Le méta du chapitre {e(m["chapitre"])}</h1>
+<p class="chapo">Ce qui gagne en Core depuis Hyperia City : les tournois, les decks et les avis des joueurs.</p>
+<p class="texte-libre">{e(m["intro"])} Relevé du {date_age(m["releve"], 21)}.</p>
+<h2>Les grands tournois</h2>
+<div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
+<h2>Les archétypes</h2>
+<nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
+{fiches}
+<h2>Qui bat qui</h2>
+<ul class="texte duels">{duels}</ul>
+<p class="note">Tendances relevées dans les vidéos, pas des statistiques : pour les chiffres, voir la <a href="https://duels.ink/stats/core-bo3" target="_blank" rel="noopener">matrice de Duels.ink</a>. Pour Leviathan Retro, les fiches détaillées sont dans les <a href="matchups.html">matchups</a>.</p>
+<h2>Ce que les joueurs répètent</h2>
+<ul class="texte">{lecons}</ul>
+{donnees_page(citees, base)}"""
+
+
 def page_chroniques(base: dict, chro: dict) -> str:
     """L'histoire du royaume (assets/chroniques.json) et un chapitre par étape, illustré par ses Enchantées les plus recherchées."""
     citees = []
@@ -967,6 +1011,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     """Toutes les pages d'une version du site. journal=None : version publique, sans aucune trace du journal."""
     prive = journal is not None
     chroniques = json.loads((ASSETS / "chroniques.json").read_text(encoding="utf-8"))
+    meta = json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
     # Suffixe ?v=… : le navigateur recharge un fichier dès que son contenu change.
     versions = {f: hashlib.sha256(t.encode()).hexdigest()[:8] for f, t in sorties.items()}
@@ -976,6 +1021,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
+    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
