@@ -41,7 +41,7 @@ DOSSIERS = {"Leviathan Retro": [
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
-    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", "")]),
+    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
@@ -49,7 +49,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
@@ -790,7 +790,7 @@ def page_apprendre(base: dict) -> str:
 <p>Tout l'art du jeu est là : avancer vers 20, ou freiner l'autre ?</p></li>
 </ol>
 <h2>Et maintenant ?</h2>
-<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
+<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="quiz.html">Tester tes mots-clés</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
 {donnees_page(montrees, base)}"""
 
 
@@ -852,6 +852,24 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <li>Si la partie n'est pas finie, elle compte comme nulle. Celui qui a gagné le plus de parties gagne le match.</li>
 <li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, celui qui a le plus de Lore gagne.</li></ol>
 <p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
+
+
+def page_quiz(mots: list) -> str:
+    """Quiz des mots-clés (assets/quiz.js) : une définition, quatre noms, dix questions."""
+    donnees = [{"nom": m["nom"], "en": m["en"], "definition": m["definition"], "detail": m.get("detail", ""), "ancre": cle(m["nom"])} for m in mots]
+    return f"""<h1>Le défi des Illumineurs</h1>
+<p class="chapo">Dix définitions, quatre réponses à chaque fois : reconnais-tu les mots-clés de Disney Lorcana ?</p>
+<div class="quiz" id="quiz">
+<p class="progression"><span id="numero">Question 1 sur 10</span> · <span id="score">0 bonne réponse</span></p>
+<blockquote id="definition" class="definition"></blockquote>
+<div id="choix" class="choix" role="group" aria-label="Réponses possibles"></div>
+<p id="retour" class="message" role="status" aria-live="polite"></p>
+<p id="detail" class="note"></p>
+<p class="actions"><button type="button" id="suivante" hidden>Question suivante</button></p>
+</div>
+<p class="note">Toutes les définitions sont sur la page <a href="regles.html">des règles</a>. Ton meilleur score reste dans ce navigateur.</p>
+<script type="application/json" id="mots">{json_page(donnees)}</script>
+<noscript><p>Le quiz a besoin de JavaScript.</p></noscript>"""
 
 
 def page_tresors(base: dict) -> str:
@@ -1121,6 +1139,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
     ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
+    ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Un quiz pour apprendre les mots-clés de Disney Lorcana : une définition, quatre réponses.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
