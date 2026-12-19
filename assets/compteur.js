@@ -50,6 +50,13 @@
     $('table').dataset.joueurs = e.joueurs;
     e.lore.forEach((n, i) => {
       const bloc = $(`joueur${i}`), gagne = n >= e.but;
+      // Victoire : une gerbe d'encre aux couleurs du joueur (seulement au moment où il atteint le but, pas en rechargeant la page)
+      if (gagne && bloc.dataset.gagne === '' && typeof Magie !== 'undefined') {
+        const r = bloc.getBoundingClientRect(), [a, b = a] = e.encres[i], s = getComputedStyle(document.body);
+        const couleurs = [s.getPropertyValue(`--n-${a}`).trim(), s.getPropertyValue(`--n-${b}`).trim(), '#ffc24a', '#ffffff'];
+        for (const k of [0, 1, 2]) setTimeout(() => Magie.gerbe(r.left + r.width * (0.3 + 0.2 * k), r.top + r.height * 0.45, { n: 40, force: 340, grand: 1.5, couleurs }), k * 180);
+      }
+      bloc.dataset.gagne = gagne ? '1' : '';
       const nombre = bloc.querySelector('output'), parties = bloc.querySelector('.parties');
       bloc.className = `joueur${(i === 1 || i === 2) && e.retour ? ' retour' : ''}`;
       bloc.hidden = i >= e.joueurs;

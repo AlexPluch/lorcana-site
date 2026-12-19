@@ -1,0 +1,146 @@
+// Magie de l'encre : poussière de Glimmers dans le bandeau, traînée d'étincelles, gerbes au clic.
+// Copié de assets/ vers docs/ par site.py : modifier la version de assets/.
+// « Magie » allumée ou éteinte : <html data-magie>, posé dans <head> (choix gardé, sinon réglage « animations réduites » du système).
+const Magie = (() => {
+  const racine = document.documentElement;
+  const OR = '#ffc24a';
+  const active = () => racine.dataset.magie === 'on';
+
+  // Une étincelle est dessinée une fois par couleur sur un petit canvas, puis recopiée : bien moins coûteux qu'un flou par image.
+  const sprites = new Map();
+  function sprite(couleur, etoile) {
+    const cle = couleur + etoile;
+    if (sprites.has(cle)) return sprites.get(cle);
+    const t = 64, c = Object.assign(document.createElement('canvas'), { width: t, height: t }), g = c.getContext('2d');
+    const halo = g.createRadialGradient(t / 2, t / 2, 0, t / 2, t / 2, t / 2);
+    halo.addColorStop(0, '#fff'); halo.addColorStop(0.12, couleur); halo.addColorStop(0.4, couleur + '55'); halo.addColorStop(1, couleur + '00');
+    g.fillStyle = halo; g.fillRect(0, 0, t, t);
+    if (etoile) {   // l'étoile à quatre branches du logo
+      g.fillStyle = '#fff';
+      g.beginPath(); g.moveTo(t / 2, 4);
+      for (const [x, y] of [[36, 28], [60, 32], [36, 36], [32, 60], [28, 36], [4, 32], [28, 28]]) g.lineTo(x, y);
+      g.closePath(); g.globalAlpha = 0.85; g.fill();
+    }
+    sprites.set(cle, c);
+    return c;
+  }
+
+  // Un « feu » : un canvas et ses particules. fond = poussière permanente (bandeau) ; sans fond, il s'éteint quand tout est retombé.
+  function feu(canvas, { fond = false, couleurs = () => [OR] } = {}) {
+    const g = canvas.getContext('2d');
+    let largeur = 0, hauteur = 0, parts = [], boucle = 0, avant = 0, visible = true;
+    const taille = () => {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      largeur = r.width; hauteur = r.height;
+      canvas.width = Math.round(largeur * dpr); canvas.height = Math.round(hauteur * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (fond) semer();
+    };
+    const hasard = (a, b) => a + Math.random() * (b - a);
+    const choisir = l => hexa(l[Math.floor(Math.random() * l.length)]);
+    function poussiere(y = hasard(0, hauteur)) {
+      return { x: hasard(0, largeur), y, vx: 0, vy: -hasard(6, 22), r: hasard(5, 13), phase: hasard(0, 7), vitesse: hasard(1, 3),
+               couleur: choisir(couleurs()), vie: Infinity, age: 0, derive: hasard(8, 26), etoile: Math.random() < 0.12, fond: true };
+    }
+    function semer() {
+      const n = Math.max(14, Math.min(80, Math.round(largeur * hauteur / 9000)));
+      parts = parts.filter(p => !p.fond);
+      for (let i = 0; i < n; i++) parts.push(poussiere());
+    }
+    function etincelles(x, y, n, { force = 120, gravite = 60, cols = couleurs(), grand = 1 } = {}) {
+      for (let i = 0; i < n; i++) {
+        const angle = Math.random() * Math.PI * 2, v = hasard(0.25, 1) * force;
+        parts.push({ x, y, vx: Math.cos(angle) * v, vy: Math.sin(angle) * v - force * 0.3, r: hasard(6, 16) * grand, phase: 0, vitesse: 0,
+                     couleur: choisir(cols), vie: hasard(0.6, 1.3), age: 0, gravite, etoile: Math.random() < 0.4 });
+      }
+      lancer();
+    }
+    function image(t) {
+      boucle = 0;
+      const dt = Math.min(0.05, (t - (avant || t)) / 1000); avant = t;
+      g.clearRect(0, 0, largeur, hauteur);
+      g.globalCompositeOperation = 'lighter';
+      for (const p of parts) {
+        p.age += dt;
+        if (p.fond) {
+          p.y += p.vy * dt; p.x += Math.sin(t / 1000 * 0.6 + p.phase) * p.derive * dt;
+          if (p.y < -20) Object.assign(p, poussiere(hauteur + 10));
+          g.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t / 1000 * p.vitesse + p.phase));
+        } else {
+          p.vy += (p.gravite ?? 0) * dt; p.vx *= 0.98; p.x += p.vx * dt; p.y += p.vy * dt;
+          g.globalAlpha = Math.max(0, 1 - p.age / p.vie);
+        }
+        const s = p.r * (p.etoile ? 2.2 : 1);
+        g.drawImage(sprite(p.couleur, p.etoile), p.x - s / 2, p.y - s / 2, s, s);
+      }
+      parts = parts.filter(p => p.age < p.vie);
+      if (parts.length && visible && !document.hidden && active()) lancer();
+      else if (!parts.length || !active()) g.clearRect(0, 0, largeur, hauteur);
+    }
+    function lancer() { if (!boucle && active()) { avant = 0; boucle = requestAnimationFrame(image); } }
+    new ResizeObserver(taille).observe(canvas);
+    new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) lancer(); }).observe(canvas);
+    document.addEventListener('visibilitychange', lancer);
+    taille();
+    return { etincelles, lancer, effacer: () => { g.clearRect(0, 0, largeur, hauteur); } };
+  }
+
+  // Couleurs de la rubrique : texte du bandeau, fin du dégradé, et l'or du logo
+  const hexa = v => /^#[0-9a-f]{6}$/i.test(v) ? v : '#ffffff';   // les sprites ajoutent une opacité en suffixe
+  const rubrique = el => [OR, OR, hexa(getComputedStyle(el).getPropertyValue('--ad').trim()), '#ffffff'];
+
+  let bandeau = null, voile = null;
+  const tete = document.querySelector('.tete');
+  if (tete) {
+    const c = Object.assign(document.createElement('canvas'), { className: 'poussiere' });
+    c.setAttribute('aria-hidden', 'true');
+    tete.prepend(c);
+    bandeau = feu(c, { fond: true, couleurs: () => rubrique(document.body) });
+    let dernier = 0;
+    tete.addEventListener('pointermove', ev => {   // traînée d'encre qui suit la souris ou le doigt
+      if (!active() || ev.timeStamp - dernier < 30) return;
+      dernier = ev.timeStamp;
+      const r = c.getBoundingClientRect();
+      bandeau.etincelles(ev.clientX - r.left, ev.clientY - r.top, 2, { force: 40, gravite: -30 });
+    });
+  }
+
+  // Gerbes au-dessus de toute la page (clic, victoire au compteur) : un canvas posé seulement le temps qu'il faut
+  function gerbe(x, y, { n = 18, couleurs, force = 160, grand = 1 } = {}) {
+    if (!active()) return;
+    if (!voile) {
+      const c = Object.assign(document.createElement('canvas'), { className: 'voile-magie' });
+      c.setAttribute('aria-hidden', 'true');
+      document.body.append(c);
+      voile = feu(c);
+    }
+    voile.etincelles(x, y, n, { force, gravite: 220, cols: couleurs ?? rubrique(document.body), grand });
+  }
+  document.addEventListener('pointerdown', ev => {
+    const cible = ev.target.closest('button, .tuile, .actions a, nav a');
+    if (cible && !cible.disabled) gerbe(ev.clientX, ev.clientY, { n: 10, force: 110 });
+  });
+
+  // Interrupteur dans l'en-tête
+  const bouton = document.getElementById('magie');
+  function appliquer(oui, garder) {
+    racine.dataset.magie = oui ? 'on' : 'off';
+    if (garder) try { localStorage.setItem('lorcana-magie', racine.dataset.magie); } catch {}
+    if (bouton) {
+      bouton.setAttribute('aria-pressed', oui);
+      bouton.title = oui ? 'Éteindre la magie de l’encre' : 'Allumer la magie de l’encre';
+    }
+    if (oui) bandeau?.lancer(); else bandeau?.effacer();
+    document.dispatchEvent(new Event('magie'));
+  }
+  if (bouton) {
+    bouton.hidden = false;
+    bouton.addEventListener('click', ev => {
+      appliquer(!active(), true);
+      if (active()) { const r = bouton.getBoundingClientRect(); gerbe(r.left + r.width / 2, r.top + r.height / 2, { n: 28, force: 200, couleurs: [OR, '#fff'] }); }
+    });
+  }
+  appliquer(active(), false);
+
+  return { active, gerbe };
+})();

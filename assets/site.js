@@ -146,7 +146,7 @@ const Lorcana = (() => {
   // Téléphone : la carte suit l'inclinaison. Sur iPhone il faudrait une autorisation : le doigt suffit.
   let repos = null, incline = -1e4;
   // Sans souris, doigt ni inclinaison, le reflet se promène doucement : on voit tout de suite que la carte brille.
-  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const calme = { get matches() { return document.documentElement.dataset.magie !== 'on'; } };   // interrupteur « Magie » (magie.js)
   let boucle = 0;
   function promener(t) {
     boucle = 0;
