@@ -2,8 +2,10 @@
 @font-face { font-family: Manjari; src: url(manjari-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; ascent-override: 84%; descent-override: 24%; line-gap-override: 0%; }
 :root {
   color-scheme: light dark;
-  --fond: #fcf1ec; --surface: #fffaf7; --trait: #e6d0c9; --texte: #2e1a2c; --doux: #6b5164; --oui: #1f6fb5; --non: #c4612a;
-  --ombre: 0 2px 4px #5a24401a, 0 10px 24px -8px #5a244033; --titre: Manjari, "Trebuchet MS", system-ui, sans-serif;
+  /* Thème « Grand Illuminarium » : parchemin le jour, nuit d'encre étoilée le soir, filets dorés */
+  --fond: #f5eedf; --surface: #fffcf5; --trait: #e0cfae; --texte: #221c35; --doux: #5e5672; --oui: #1f6fb5; --non: #c4612a;
+  --ombre: 0 1px 2px #3a2a0a14, 0 10px 26px -10px #3a2a0a45; --titre: Manjari, "Trebuchet MS", system-ui, sans-serif;
+  --or: #b8862a; --or-clair: #f1cf7a; --filet: #b8862a40;
 }
 /* Une encre par rubrique. --b : bandeau, --b2 : fin du dégradé, --sb : texte posé dessus, --al / --ad : liens et boutons en clair et en sombre */
 .accueil { --b: #43204f; --b2: #93304c; --sb: #fff; --al: #8d2d4b; --ad: #f7a8b8; }
@@ -15,7 +17,7 @@ body.ambre, .tuile.ambre { --b: #f2a52b; --b2: #ffc95c; --sb: #33190a; --al: #8a
 body.acier, .tuile.acier { --b: #3d4954; --b2: #667480; --sb: #fff; --al: #4a5864; --ad: #c0ccd6; }
 body { --accent: var(--al); --sur-accent: #fff; }
 @media (prefers-color-scheme: dark) {
-  :root { --fond: #1e1320; --surface: #2b1c2d; --trait: #4d3850; --texte: #f7ebf0; --doux: #cdb6c6; --oui: #3f8fd6; --non: #cf6a35; --ombre: 0 2px 4px #0005, 0 10px 24px -8px #0008; }
+  :root { --fond: #0d0c1f; --surface: #18172f; --trait: #312d55; --texte: #f4efe3; --doux: #bdb6d4; --oui: #3f8fd6; --non: #cf6a35; --ombre: 0 2px 4px #0006, 0 12px 28px -10px #000b; --filet: #f1cf7a33; }
   body { --accent: var(--ad); --sur-accent: #26101f; }
 }
 * { box-sizing: border-box; }
@@ -324,7 +326,7 @@ button.magie[aria-pressed="true"] { background: #0003; } button.magie[aria-press
 .ambre button.magie[aria-pressed="true"] svg { color: #4a1a3c; filter: none; }
 
 /* Le titre d'accueil s'illumine : un éclat doré traverse le texte de temps en temps */
-[data-magie="on"] .accueil h1 { background: linear-gradient(100deg, currentColor 40%, #ffe7a8 48%, #fff 50%, #ffe7a8 52%, currentColor 60%) 0 0 / 300% 100% no-repeat;
+[data-magie="on"] .accueil h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 38%, #fff 50%, #ffe7a6 52%, #fff3d0 62%) 0 0 / 300% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s infinite; }
 @keyframes illumine { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0 0; } }
 
@@ -413,6 +415,64 @@ button.petit { min-height: 36px; padding: 4px 14px; font-size: 14px; }
   background: linear-gradient(135deg, #ffd977, #e0a02a); color: #3a2000; font: 700 15px/1 var(--titre); box-shadow: 0 2px 6px #0005; z-index: 1; }
 @media (max-width: 480px) { .tresors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+
+/* ---------- Thème « Grand Illuminarium » ---------- */
+/* Fond : lueurs de parchemin le jour ; nébuleuses et étoiles la nuit (calque fixe, peint une seule fois) */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(1100px 520px at 8% -8%, #fff8e3, transparent 62%), radial-gradient(900px 480px at 108% 6%, #efdcf6aa, transparent 60%), var(--fond); }
+@media (prefers-color-scheme: dark) {
+  body::before { background:
+    radial-gradient(1.2px 1.2px at 22px 34px, #fffbe9cc 50%, transparent 52%), radial-gradient(1px 1px at 118px 92px, #fff9 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 164px 18px, #f1cf7acc 50%, transparent 52%), radial-gradient(1px 1px at 72px 150px, #fff8 50%, transparent 52%),
+    radial-gradient(900px 600px at 12% 0%, #3b1f5f88, transparent 65%), radial-gradient(800px 520px at 100% 40%, #12406a66, transparent 65%),
+    radial-gradient(700px 500px at 40% 110%, #5a1f4a55, transparent 65%), var(--fond);
+    background-size: 190px 170px, 190px 170px, 190px 170px, 190px 170px, auto, auto, auto, auto; }
+}
+body { background: transparent; }
+
+/* Bandeau : la couleur de la rubrique plonge dans la nuit, une lueur en haut à droite, un filet d'or en bas */
+.tete { --nuit: #0b0a1f;
+  background:
+    radial-gradient(1.3px 1.3px at 30px 40px, #fff9 50%, transparent 52%), radial-gradient(1px 1px at 140px 110px, #fff7 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 210px 30px, #ffe9a8cc 50%, transparent 52%), radial-gradient(1px 1px at 90px 170px, #fff6 50%, transparent 52%),
+    radial-gradient(ellipse 50% 120% at 85% -15%, #ffffff30, transparent 60%),
+    linear-gradient(105deg, color-mix(in srgb, var(--b) 62%, var(--nuit)) 20%, color-mix(in srgb, var(--b2) 85%, var(--nuit)));
+  background-size: 240px 200px, 240px 200px, 240px 200px, 240px 200px, auto, auto; }
+/* Le bandeau ambre garde sa lumière : texte foncé dessus */
+body.ambre .tete { background: radial-gradient(ellipse 50% 120% at 85% -15%, #fff6, transparent 60%), linear-gradient(105deg, var(--b) 30%, var(--b2)); }
+/* Grands titres : encre ivoire et or */
+.tete h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 70%, #fff3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.ambre .tete h1 { background: none; color: var(--sb); }
+.tete::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--or-clair) 30%, #fff6d8 50%, var(--or-clair) 70%, transparent); opacity: .85; }
+
+/* Titres de section : un trait d'encre dorée */
+main h2::after { content: ""; display: block; width: 54px; height: 3px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--or), var(--or-clair)); }
+
+/* Blocs posés sur la page : un filet doré, comme le cadre d'une carte */
+.courbe, .deck, #filtres, #pioche, #calcul, #bilan, .lexique > div, .recit, .archetype, #apercu, .resume .chiffres, .sommaire-meta a, .quiz, .mystere { border: 1px solid var(--filet); }
+.deck, .recit, .archetype { background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 100%, transparent), color-mix(in srgb, var(--surface) 88%, var(--or-clair))); }
+@media (prefers-color-scheme: dark) { .deck, .recit, .archetype { background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 90%, #6b4fd0)); } }
+
+/* Tuiles de l'accueil : cadre lumineux et reflet de carte Enchantée au survol */
+.tuile { border: 1px solid color-mix(in srgb, var(--or-clair) 45%, transparent); box-shadow: var(--ombre), inset 0 1px 0 #ffffff40, inset 0 0 0 3px #ffffff0d;
+  background: radial-gradient(ellipse 70% 90% at 100% 0%, #ffffff26, transparent 60%), linear-gradient(140deg, color-mix(in srgb, var(--b) 78%, #0b0a1f), var(--b2)); }
+.tuile.ambre { background: radial-gradient(ellipse 70% 90% at 100% 0%, #fff5, transparent 60%), linear-gradient(140deg, var(--b), var(--b2)); }
+.tuile strong { text-shadow: 0 1px 12px #0004; } .tuile.ambre strong { text-shadow: none; }
+.tuile::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
+  background: radial-gradient(ellipse 80% 60% at 0% 100%, #00000030, transparent 70%); }
+.tuile > * { position: relative; z-index: 1; }
+[data-magie="on"] .tuile::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(115deg, transparent 38%, #fff6 48%, #ffe9a855 52%, transparent 62%); translate: -110% 0; transition: translate .8s cubic-bezier(.16, 1, .3, 1); }
+[data-magie="on"] .tuile:hover::after { translate: 110% 0; }
+
+/* Boutons principaux : un léger relief */
+button:not(.second):not(.lien):not(.vignette):not(.mini):not(.magie) { box-shadow: inset 0 1px 0 #ffffff40, 0 2px 6px -2px #0005; }
+
+/* Pied de page : une étoile entre deux filets */
+footer { border-top: 0; position: relative; padding-top: 34px; }
+footer::before { content: "✦"; position: absolute; top: 0; left: 50%; translate: -50% -50%; padding: 0 14px; color: var(--or); font-size: 15px; background: var(--fond); }
+footer::after { content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; z-index: -1; background: linear-gradient(90deg, transparent, var(--filet) 20%, var(--or) 50%, var(--filet) 80%, transparent); }
 /* Quiz des mots-clés (quiz.html) */
 .quiz { max-width: 720px; padding: 20px 22px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); }
 .quiz .progression { margin: 0 0 10px; color: var(--doux); font-size: 14px; font-weight: 600; }
