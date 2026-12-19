@@ -9,6 +9,10 @@
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink ; après un grand tournoi, `meta` de `matchups.json`
 - [ ] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes, une fois publiées
 - [ ] Essayer le mode hors ligne et l'installation sur mon téléphone
+- [x] Magie de l'encre, histoire de Lorcana, méta du chapitre 14, carte mystère, page 404, `verifier.py` (2026-12-19)
+- [ ] Relire les textes de `chroniques.json` et `meta.json`
+- [ ] Après Tampa : palmarès et archétypes de `meta.json` ; au chapitre 15, refaire `meta.json`
+- [ ] Nom français de Cosmic Quest dès qu'il est annoncé (`chroniques.json` → `a_venir`)
 - [x] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur (2026-12-18)
 - [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone

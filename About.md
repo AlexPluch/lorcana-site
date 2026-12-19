@@ -40,7 +40,22 @@
   - Non testé : installation sur un vrai téléphone, salle sans réseau.
   - Decklists Rubis/Émeraude de Tampa : pas encore publiées le 19/12 (jour 1 en cours) ; meilleur Rubis/Émeraude 14ᵉ (Clement Fusade, 7-1).
 
+- **2026-12-19 après-midi (mission en autonomie) :** sept commits locaux, non poussés.
+  - **Magie de l'encre** (`assets/magie.js`) : poussière de Glimmers dans le bandeau, traînée d'étincelles, gerbes au clic et à la victoire au compteur, transitions entre pages, titre d'accueil illuminé. Interrupteur « Magie » dans l'en-tête. Mesuré dans Chrome : 60 images par seconde, environ 0,7 % du processeur.
+  - **`chroniques.html`** (Règles → Histoire de Lorcana) : lexique du royaume, six encres, chronologie des 15 chapitres et de Cosmic Quest, avec les Enchantées les plus chères de chaque chapitre. Prochain chapitre (Entrez en Encresombre, 12/02/2027) sur l'accueil.
+  - **`meta.html`** (Decks → Méta du chapitre) : palmarès de la saison, 9 archétypes, qui bat qui, leçons. Repris des synthèses Obsidian de vidéos (`YouTube/Lorcana set 14/_Synthèse…`), chaque fiche cite ses vidéos.
+  - **`jeu.html`** (Cartes → Carte mystère) : retrouver une carte d'après son illustration et six indices ; carte du jour identique pour tous.
+  - **`404.html`** « Emportée par l'encre », et **`verifier.py`** (lecture seule) : âge des relevés, chapitres sans histoire, liens morts.
+  - Vérifié : 21 pages sans lien interne cassé ni débordement à 390 px, aucune erreur de console, jeu gagné et perdu, chronologie et fenêtre de carte, 53 liens externes.
+  - Non testé : vrai téléphone, transitions entre pages dans Safari et Firefox (seul Chrome les fait pour l'instant ; ailleurs, la page change sans effet).
+
 ## Décisions
+
+- **Magie : interrupteur dans l'en-tête**, qui suit d'abord le réglage « animations réduites » du système, puis le choix gardé dans le navigateur. Sans lui, Alexandre ne verrait aucun effet (GNOME les réduit sur son PC). Moteur maison en canvas, sans bibliothèque. Les animations d'avant (éventail, compteur) suivent toujours le réglage du système.
+- **Histoire : résumés écrits ici** d'après les pages produit officielles (la section « story » du site officiel a disparu : 404). Termes français repris du site officiel (Grand Illuminarium, Illumineur, Lueurs, Terres d'Encres).
+- **Méta : synthèses Obsidian d'Alexandre, sans rien sur ses lieux de jeu.** Écartés : le débrief LorcaLyle (tournois d'Aigle et de Berne, trop proches de chez lui) et la vidéo « Free Metafy ». Liens de cartes seulement quand la version est certaine.
+- **Carte mystère : seulement l'illustration pendant la partie** (le nom est écrit sur la carte). Rejeté : un serveur pour un classement commun.
+- **Pages revalidées par le service worker (`cache: 'no-cache'`)** : sinon une page peut rester vieille de 10 minutes après un push.
 
 - **Hors ligne : pages lues sur le réseau d'abord (copie après 4 s), styles, scripts et `cartes.json` depuis la copie** (leur adresse `?v=…` change avec le contenu). Installation avec `cache: 'reload'`, sinon le cache HTTP du navigateur (10 min sur GitHub Pages) glisse d'anciennes pages. Images des cartes jamais gardées (Ravensburger, trop lourdes). Chaque visiteur télécharge donc `cartes.json` (environ 0,6 Mo compressé) à la première visite. Rejeté : un *service worker* écrit à la main avec la liste des fichiers (oubli assuré à chaque nouvelle page).
 - **Icônes PNG de l'appli dessinées depuis le logo** (Chrome sans interface, une fois) : exception dans `.gitignore`, qui exclut tous les `.png` pour les visuels Disney.
