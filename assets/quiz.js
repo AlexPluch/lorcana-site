@@ -16,7 +16,9 @@
     const bon = ordre[n];
     repondu = false;
     $('numero').textContent = `Question ${n + 1} sur ${QUESTIONS}`;
-    $('definition').textContent = bon.definition;
+    // Le nom du mot-clé ne doit pas apparaître dans sa propre définition (« … avec Rempart … »)
+    const motif = new RegExp(bon.nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    $('definition').textContent = bon.definition.replace(motif, '…');
     $('retour').textContent = ''; $('detail').replaceChildren();
     $('suivante').hidden = true;
     const propositions = melanger([bon, ...melanger(mots.filter(m => m !== bon)).slice(0, 3)]);
