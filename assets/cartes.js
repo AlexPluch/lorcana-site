@@ -121,5 +121,9 @@
   form.addEventListener('submit', ev => { ev.preventDefault(); filtrer(); });
   plus.addEventListener('click', suite);
   effacer.addEventListener('click', () => { form.reset(); filtrer(); form.elements.q.focus(); });
+  // Lien direct vers une carte : cartes.html?carte=<clé> (lu avant filtrer(), qui réécrit l'adresse)
+  const demandee = new URLSearchParams(location.search).get('carte');
   filtrer();
+  const n = demandee ? base.cartes.findIndex(c => c.cle === demandee) : -1;
+  if (n >= 0) Lorcana.ouvrir(base.cartes, n);
 })();

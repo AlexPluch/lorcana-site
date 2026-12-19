@@ -394,3 +394,21 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 .message { font: 700 20px/1.3 var(--titre); min-height: 1.3em; margin: 14px 0 8px; }
 .indices { padding-left: 22px; } .indices li { margin: 3px 0; } .indices li::marker { color: var(--accent); }
 @media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { max-width: 340px; margin-inline: auto; } }
+
+/* Fenêtre de carte : toutes les cartes du personnage, lien direct */
+.famille { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.famille .mini { padding: 0; min-height: 0; border: 2px solid transparent; border-radius: 6px; background: none; display: block; width: 100%; }
+.famille .mini img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.famille .mini[aria-current] { border-color: var(--accent); }
+.famille .mini:hover { filter: brightness(1.1); transform: translateY(-2px); }
+button.petit { min-height: 36px; padding: 4px 14px; font-size: 14px; }
+
+/* Les trésors du royaume */
+.tresors { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; counter-reset: none; }
+.tresors li { position: relative; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.tresors .vignette { width: 100%; margin-bottom: 6px; }
+.tresors strong { font-size: 15px; line-height: 1.25; }
+.tresors .prix { font-weight: 700; color: var(--accent); font-size: 16px; }
+.tresors .rang { position: absolute; top: -8px; left: -8px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #ffd977, #e0a02a); color: #3a2000; font: 700 15px/1 var(--titre); box-shadow: 0 2px 6px #0005; z-index: 1; }
+@media (max-width: 480px) { .tresors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

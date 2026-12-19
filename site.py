@@ -42,7 +42,7 @@ DOSSIERS = {"Leviathan Retro": [
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", "")]),
-    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("jeu.html", "Carte mystère", "")]),
+    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
@@ -854,6 +854,60 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
 
 
+def page_tresors(base: dict) -> str:
+    """Les cartes les plus chères chez Cardmarket : pour les collectionneurs (meilleure version) et pour les joueurs (version la moins chère)."""
+    citees = []
+    connu = lambda x: x if x else None   # un prix à 0 veut dire « inconnu »
+
+    def nom_version(i):
+        return f'Promo {i["num"]}/{i["promo"]}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
+
+    def grille(lignes, legende):
+        html = ""
+        for rang, (c, i, prix) in enumerate(lignes, 1):
+            citees.append(c)
+            n, v = len(citees) - 1, c["imp"].index(i)
+            html += (f'<li><button type="button" class="vignette" data-i="{n}" data-v="{v}" aria-label="{e(c["nom"])}, {e(nom_version(i))}">'
+                     f'<img src="{e(base["images"] + i["mini"])}" alt="" width="367" height="512" loading="lazy"></button>'
+                     f'<span class="rang">{rang}</span><strong>{e(c["nom"])}</strong><span class="info">{e(nom_version(i))}</span>'
+                     f'<span class="prix">{euros(prix)}{legende(i)}</span></li>')
+        return f'<ol class="tresors">{html}</ol>'
+
+    # 1. Collection : la version la plus chère de chaque carte (brillante ou non)
+    collec = []
+    for c in base["cartes"]:
+        vals = [(max(connu(i["prix"]) or 0, connu(i.get("foil")) or 0), i) for i in c["imp"] if i.get("mini")]
+        vals = [x for x in vals if x[0]]
+        if vals:
+            prix, i = max(vals, key=lambda x: x[0])
+            collec.append((c, i, prix))
+    collec.sort(key=lambda x: -x[2])
+    brillant = lambda i: " en brillant" if connu(i.get("foil")) and (connu(i["prix"]) or 0) < i["foil"] else ""
+
+    # 2. Jeu : cartes légales en Core, au prix de leur version la moins chère
+    jeu = []
+    for c in base["cartes"]:
+        if not c["core"] or (c.get("ban") or {}).get("Core"):
+            continue
+        vals = [(connu(i["prix"]), i) for i in c["imp"] if connu(i["prix"]) and i.get("mini")]
+        if vals:
+            prix, i = min(vals, key=lambda x: x[0])
+            jeu.append((c, i, prix))
+    jeu.sort(key=lambda x: -x[2])
+
+    return f"""<h1>Les trésors du royaume</h1>
+<p class="chapo">Les cartes les plus recherchées, au prix de Cardmarket. De quoi rêver… ou prévoir son budget.</p>
+<p class="info">Prix du {date_age(base["prix_du"], 10)}, tendance Cardmarket, toutes langues confondues. Touche une carte pour voir toutes ses versions.</p>
+<h2>Pour les collectionneurs</h2>
+<p class="texte-libre">La version la plus chère de chaque carte, souvent une Enchantée ou une Iconique.</p>
+{grille(collec[:24], brillant)}
+<h2>Pour les joueurs : le prix d'entrée en Core</h2>
+<p class="texte-libre">Les cartes légales en Core les plus chères, même dans leur version la moins chère : celles qui pèsent sur le prix d'un deck.</p>
+{grille(jeu[:16], lambda i: "")}
+<p class="note">Un prix inconnu chez Cardmarket est ignoré. Les promos d'événement se vendent rarement : leur prix repose sur peu de ventes. Les prix bougent vite à la sortie d'un chapitre.</p>
+{donnees_page(citees, base)}"""
+
+
 def page_jeu(version: str) -> str:
     """La carte mystère : retrouver une carte dont on ne voit d'abord qu'un peu d'illustration (assets/jeu.js)."""
     return f"""<h1>La carte mystère</h1>
@@ -1067,6 +1121,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
     ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
+    ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")

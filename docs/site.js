@@ -211,6 +211,22 @@ const Lorcana = (() => {
     const errata = (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
     const faq = c.faq ? [creer('details', {}, creer('summary', { textContent: `Questions de règles (${c.faq.length})` }),
       ...c.faq.flatMap(([q, r]) => [creer('p', { className: 'question', textContent: q }), creer('p', { textContent: r })]))] : [];
+    // Les autres cartes du même personnage (toutes ses versions), comme sur les grandes bases de cartes
+    const perso = c.nom.split(' - ')[0];
+    const famille = (base.cartes ?? []).filter(x => x.nom.split(' - ')[0] === perso);
+    const autres = famille.length > 1 ? [creer('h3', { textContent: `Toutes les cartes ${/^[aeiouyhàâéèêîïôœ]/i.test(perso) ? 'd’' : 'de '}${perso} (${famille.length})` }),
+      creer('ul', { className: 'famille' }, ...famille.map((x, n) => {
+        const v = x.imp.find(i => i.mini) ?? x.imp[0];
+        const b = creer('button', { type: 'button', className: 'mini' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + v.mini }));
+        b.setAttribute('aria-label', x.nom);
+        if (x === c) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => { liste = famille; position = n; choix = 0; dessiner(); fenetre.scrollTop = 0; });
+        return creer('li', {}, b);
+      }))] : [];
+    const lien = new URL(`cartes.html?carte=${encodeURIComponent(c.cle)}`, location.href).href;
+    const partager = bouton('Copier le lien de la carte', '', async ev => {
+      try { await navigator.clipboard.writeText(lien); ev.target.textContent = 'Lien copié'; } catch { prompt('Lien de la carte :', lien); }
+    }, 'second petit');
     details.replaceChildren(
       creer('h2', { textContent: c.nom }),
       c.en !== c.nom ? creer('p', { className: 'info', textContent: c.en }) : null ?? '',
@@ -220,7 +236,8 @@ const Lorcana = (() => {
       creer('p', { className: 'au-deck' }, auDeck(c), ' dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' })),
       ...errata, ...faq,
       creer('p', { className: 'info', textContent: legalite }),
-      creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et exemplaires que tu as' : 'Version, prix et exemplaires que tu as' }), versions);
+      creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et exemplaires que tu as' : 'Version, prix et exemplaires que tu as' }), versions,
+      ...autres, creer('p', {}, partager));
   }
   function aller(pas) {
     position = (position + pas + liste.length) % liste.length;
@@ -249,7 +266,7 @@ if (donnees) {
   const d = JSON.parse(donnees.textContent);
   Lorcana.configurer(d);
   for (const b of document.querySelectorAll('[data-i]'))
-    b.addEventListener('click', () => Lorcana.ouvrir(d.cartes, Number(b.dataset.i)));
+    b.addEventListener('click', () => Lorcana.ouvrir(d.cartes, Number(b.dataset.i), Number(b.dataset.v ?? 0)));
 }
 
 for (const b of document.querySelectorAll('.copier')) {
