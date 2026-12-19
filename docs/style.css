@@ -378,3 +378,19 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 .archetype p, .archetype li { max-width: 80ch; }
 .duels .fleche { color: var(--accent); font-weight: 700; }
 .sommaire-meta .encre { font-size: 0; gap: 0; } .sommaire-meta .encre::before { font-size: 16px; } .sommaire-meta a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- La carte mystère (jeu.html) ---------- */
+.jeu { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 28px; align-items: start; }
+.mystere { background: radial-gradient(circle at 50% 40%, #2a1640, #120a1c); border-radius: 22px; padding: 18px; box-shadow: var(--ombre); }
+.cadre { --flou: 16px; --ouverture: 22%; aspect-ratio: 367 / 290; overflow: hidden; border-radius: 12px; transition: aspect-ratio .6s; cursor: default; }
+.cadre img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; object-fit: cover; filter: blur(var(--flou)) saturate(1.2);
+  -webkit-mask: radial-gradient(circle at 50% 38%, #000 calc(var(--ouverture) - 12%), transparent var(--ouverture));
+  mask: radial-gradient(circle at 50% 38%, #000 calc(var(--ouverture) - 12%), transparent var(--ouverture));
+  transition: filter .8s, -webkit-mask .8s, mask .8s; }
+.cadre.revelee { aspect-ratio: 367 / 512; cursor: zoom-in; } .cadre.revelee img { -webkit-mask: none; mask: none; }
+.partie .mode { display: flex; gap: 8px; margin: 0 0 10px; } .partie .mode [aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
+.partie .case { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--doux); margin-bottom: 12px; } .partie .case input { width: auto; min-height: 0; }
+#deviner > div { display: flex; gap: 8px; } #deviner label { display: block; font-weight: 600; margin-bottom: 4px; }
+.message { font: 700 20px/1.3 var(--titre); min-height: 1.3em; margin: 14px 0 8px; }
+.indices { padding-left: 22px; } .indices li { margin: 3px 0; } .indices li::marker { color: var(--accent); }
+@media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { max-width: 340px; margin-inline: auto; } }

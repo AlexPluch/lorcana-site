@@ -42,14 +42,14 @@ DOSSIERS = {"Leviathan Retro": [
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("chroniques.html", "Histoire de Lorcana", "")]),
-    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", "")]),
+    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("testeur.html", "Testeur de deck", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
@@ -472,6 +472,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
             ("chroniques.html", "L'histoire de Lorcana", "Le Grand Illuminarium, les Glimmers et chaque chapitre.", "saphir", ""),
             ("decks.html", "Decks", "Les listes, le guide et les matchups.", "rubis", ""),
             ("collection.html", "Ma collection", "Compte tes cartes, chapitre par chapitre.", "amethyste", ""),
+            ("jeu.html", "La carte mystère", "Une carte s'est perdue dans l'encre : retrouve-la.", "amethyste", ""),
             ("testeur.html", "Testeur de deck", "Colle une liste : légalité, courbe, prix.", "rubis", ""),
             ("compteur.html", "Compteur de partie", "La Lore des deux joueurs et le temps de la ronde.", "ambre", "Aurora - Delightful Musician"),
             ("tournois.html", "Tournois", "Le calendrier, et le score à viser pour le top cut.", "ambre", "Jessie - Lively Cowgirl"),
@@ -848,6 +849,26 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
 
 
+def page_jeu(version: str) -> str:
+    """La carte mystère : retrouver une carte dont on ne voit d'abord qu'un peu d'illustration (assets/jeu.js)."""
+    return f"""<h1>La carte mystère</h1>
+<p class="chapo">Une carte s'est perdue dans l'encre. Chaque indice éclaircit l'image : trouve son nom avec le moins d'indices possible.</p>
+<div class="jeu" id="jeu" data-source="cartes.json?v={version}">
+<div class="mystere"><div class="cadre" id="cadre"><img id="image" alt="Illustration de la carte mystère, encore floue" width="367" height="512"></div></div>
+<div class="partie">
+<p class="mode" role="group" aria-label="Partie"><button type="button" id="du-jour" class="second" aria-pressed="true">Carte du jour</button><button type="button" id="libre" class="second" aria-pressed="false">Partie libre</button></p>
+<label class="case"><input type="checkbox" id="toutes"> Toutes les cartes (sinon : personnages légaux en Core)</label>
+<form id="deviner" autocomplete="off"><label for="reponse">Ta réponse</label>
+<div><input id="reponse" list="noms" placeholder="Nom de la carte, en français" required><button>Valider</button></div></form>
+<datalist id="noms"></datalist>
+<p class="actions"><button type="button" id="indice" class="second">Un indice</button><button type="button" id="abandon" class="second">Révéler</button><button type="button" id="encore" hidden>Nouvelle carte</button></p>
+<p id="message" class="message" role="status" aria-live="polite">Chargement des cartes…</p>
+<ol id="indices" class="indices"></ol>
+<p id="bilan" class="note"></p>
+</div></div>
+<noscript><p>Le jeu a besoin de JavaScript.</p></noscript>"""
+
+
 def page_compteur() -> str:
     etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg>'
 
@@ -1031,6 +1052,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore à deux joueurs, avec le minuteur de ronde.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
+    ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
     for d in decks:
