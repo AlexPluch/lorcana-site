@@ -8,6 +8,7 @@
 !/tournois.py
 !/site.py
 !/journal.py
+!/verifier.py
 !/assets/
 !/docs/
 # Téléchargements bruts (30 Mo) et visuels Disney : jamais dans le dépôt
