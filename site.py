@@ -62,6 +62,7 @@ RUBRIQUES = {
     "ressources.html": ("emeraude", ["Max Goof - Karaoke Star", "Belle - Exceptional Writer", "Tod & Copper - Best of Friends"]),
     "decks.html": ("rubis", ["Pepita - Imelda's Right Hand", "Mulan - Martial Arts Master", "Jack-Jack Parr - Incredible Potential"]),
     "tournois.html": ("ambre", ["Aurora - Delightful Musician", "Miguel Rivera - Street Musician", "Jessie - Lively Cowgirl"]),
+    "404.html": ("amethyste", ["Gaston - Created by the Vine", "Scar - Created by the Vine", "Ariel - Collector of Oddities"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -869,6 +870,15 @@ def page_jeu(version: str) -> str:
 <noscript><p>Le jeu a besoin de JavaScript.</p></noscript>"""
 
 
+def page_perdue() -> str:
+    """404.html : GitHub Pages la sert pour toute adresse inconnue."""
+    return """<h1>Emportée par l'encre</h1>
+<p class="chapo">Cette page a disparu dans l'inondation, comme les éclats de Lore du deuxième chapitre.</p>
+<div class="perdue"><p class="texte-libre">L'adresse est peut-être mal tapée, ou la page a changé de nom. Les Illumineurs ont retrouvé ces chemins :</p>
+<ul class="liens texte"><li><a href="index.html">L'accueil</a></li><li><a href="cartes.html">Chercher une carte</a></li>
+<li><a href="decks.html">Les decks</a></li><li><a href="chroniques.html">L'histoire de Lorcana</a></li><li><a href="jeu.html">La carte mystère</a></li></ul></div>"""
+
+
 def page_compteur() -> str:
     etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg>'
 
@@ -1052,6 +1062,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore à deux joueurs, avec le minuteur de ronde.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
+    ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
