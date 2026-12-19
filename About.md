@@ -54,10 +54,10 @@
   - **Fenêtre de carte** : toutes les cartes du même personnage en vignettes, et « Copier le lien de la carte » (`cartes.html?carte=<clé>`).
   - **`quiz.html`** (Règles → Quiz des mots-clés) : dix définitions, quatre réponses, explication et lien vers la règle ; le nom du mot-clé est masqué dans sa définition.
   - **Aperçu des liens partagés** : `og:url`, `og:image` (icône), langue.
-  - **Branche `refonte-illuminarium`** (non fusionnée) : thème « Grand Illuminarium », parchemin le jour, nuit étoilée le soir, bandeaux étoilés, titres ivoire et or, tuiles à cadre doré, filets dorés. Seul `assets/style.css` change. Captures avant/après : `prive/captures/`.
+  - **Branche `refonte-illuminarium`** (fusionnée dans main et publiée le 20/12, commit 371a28a) : thème « Grand Illuminarium », parchemin le jour, nuit étoilée le soir, bandeaux étoilés, titres ivoire et or, tuiles à cadre doré, filets dorés. Seul `assets/style.css` change. Captures avant/après : `prive/captures/`.
 
 ## Décisions
-- **Refonte graphique sur une branche à part** : c'est un choix de goût, Alexandre compare les captures avant de fusionner. Pour l'adopter : `git merge refonte-illuminarium`, puis `site.py`. Rejeté : la fusionner d'office.
+- **Refonte graphique sur une branche à part** : c'est un choix de goût, Alexandre compare les captures avant de fusionner. Pour l'adopter : `git merge refonte-illuminarium`, puis `site.py`. Alexandre l'a choisie le 20/12. Rejeté : la fusionner d'office.
 - **Trésors : prix « tendance » de Cardmarket, toutes langues**, pas le prix d'une carte française (le fichier de prix ne distingue pas les langues). Les promos d'événement restent dans le classement, avec un avertissement (peu de ventes).
 - **Inspirations du marché (Dreamborn, Inkdex)** : reprises les idées de « cartes les plus chères » et de « toutes les versions d'un personnage ». Rejeté pour l'instant : une page statique par carte (2 784 pages ; à revoir si le site s'ouvre au public, voir la feuille de route).
 
