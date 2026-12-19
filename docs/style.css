@@ -450,7 +450,7 @@ body.ambre .tete h1 { background: none; color: var(--sb); }
 main h2::after { content: ""; display: block; width: 54px; height: 3px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--or), var(--or-clair)); }
 
 /* Blocs posés sur la page : un filet doré, comme le cadre d'une carte */
-.courbe, .deck, #filtres, #pioche, #calcul, #bilan, .lexique > div, .recit, .archetype, #apercu, .resume .chiffres, .sommaire-meta a { border: 1px solid var(--filet); }
+.courbe, .deck, #filtres, #pioche, #calcul, #bilan, .lexique > div, .recit, .archetype, #apercu, .resume .chiffres, .sommaire-meta a, .quiz, .mystere { border: 1px solid var(--filet); }
 .deck, .recit, .archetype { background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 100%, transparent), color-mix(in srgb, var(--surface) 88%, var(--or-clair))); }
 @media (prefers-color-scheme: dark) { .deck, .recit, .archetype { background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 90%, #6b4fd0)); } }
 
