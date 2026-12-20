@@ -524,7 +524,7 @@ def visuel(base: dict, en: str) -> str:
 def blocs_decks(decks: list, base: dict) -> str:
     blocs = ""
     for d in decks:
-        vedettes = "".join(f'<img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512">'
+        vedettes = "".join(f'<img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy" decoding="async">'
                            for c in (next(c for _, c in d["liste"] if c["cle"] == cle(n)) for n in d["vedettes"]))
         blocs += (f'<a class="deck" href="{d["slug"]}.html"><span class="eventail">{vedettes}</span><span><strong>{e(d["titre"])}</strong>'
                   f'<span>{e(d["resume"])}</span><span class="info">{d["total"]} cartes, {euros(d["prix"])}</span></span></a>')
@@ -540,7 +540,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
                 f' (avant-premières le {date_fr(suivant["avant"])}).' if suivant else "")
     cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
     def tuile(f, nom, phrase, encre, image=""):
-        img = f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512" loading="lazy">' if image else ""
+        img = f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512">' if image else ""   # tuiles du premier écran : chargées tout de suite
         return f'<a class="tuile {encre}{" large" if image else ""}" href="{f}"><span><strong>{e(nom)}</strong><span>{e(phrase)}</span></span>{img}</a>'
 
     def liens(*paires):

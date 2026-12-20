@@ -563,6 +563,7 @@ main :is(p, li) { max-width: 65ch; }                 /* lignes lisibles, même d
 .evitement { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 10px; background: var(--texte); color: var(--fond); font-weight: 600; text-decoration: none; }
 .evitement:focus { top: 12px; }
 #contenu:focus { outline: none; }
+#contenu:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 10px; border-radius: 14px; }   /* après « Aller au contenu » au clavier : un repère discret, jamais au clic */
 .texte-libre + :is(ol, ul) { margin-top: 10px; }
 
 /* Aperçu d'une carte au survol de son nom (site.js) */
@@ -629,3 +630,6 @@ kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding:
 /* Mot de l'encyclopédie dans un guide : souligné en pointillé, définition au survol, lien vers la fiche */
 a.mot { color: inherit; text-decoration: underline dotted color-mix(in srgb, var(--accent) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; }
 a.mot:hover { color: var(--accent); text-decoration-style: solid; }
+
+/* Nombre impair de decks : le dernier prend toute la ligne au lieu de rester seul dans sa colonne */
+@media (min-width: 900px) { .decks > .deck:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
