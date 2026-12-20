@@ -69,7 +69,9 @@ def main() -> None:
         print("\n".join(f"{i:20} {n}" for i, n in connus.items()))
         return
     if a.adversaire not in connus:
-        proches = difflib.get_close_matches(a.adversaire, connus, cutoff=0.4)
+        # D'abord les adversaires dont le nom contient le mot tapé (« circle » → les deux Circle of Life), sinon l'orthographe la plus proche
+        mot = a.adversaire.casefold().replace("-", " ")
+        proches = [i for i, n in connus.items() if mot in n.casefold() or mot in i.replace("-", " ")] or difflib.get_close_matches(a.adversaire, connus, cutoff=0.4)
         p.error(f"adversaire inconnu : {a.adversaire}." + (f" Tu voulais dire {' ou '.join(proches)} ?" if proches else " Voir --adversaires."))
     if not a.parties:
         p.error("il manque les parties, par exemple : 1G 2P 1G")

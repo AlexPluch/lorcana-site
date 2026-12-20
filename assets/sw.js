@@ -21,6 +21,8 @@ const garder = (req, r) => {
   if (r.ok) { const copie = r.clone(); caches.open(CACHE).then(c => c.put(req, copie)); }
   return r;
 };
+// Une page se garde une seule fois, sans « ?a=…&b=… » : comparer.html?a=x&b=y ne crée pas une copie par paire
+const sansQuestion = req => { const u = new URL(req.url); u.search = ''; return u.href; };
 const copie = req => caches.match(req, { ignoreSearch: true });
 
 self.addEventListener('fetch', ev => {
@@ -32,7 +34,7 @@ self.addEventListener('fetch', ev => {
       const secours = () => copie(req).then(r => r && servir(r));
       const delai = setTimeout(secours, ATTENTE);
       // no-cache : demander au serveur si la page a changé (réponse 304 légère), plutôt qu'une copie du cache HTTP
-      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { clearTimeout(delai); servir(garder(req, r)); })
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { clearTimeout(delai); servir(garder(sansQuestion(req), r)); })
         .catch(() => { clearTimeout(delai); copie(req).then(r => servir(r || Response.error())); });
     }));
     return;
