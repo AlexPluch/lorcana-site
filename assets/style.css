@@ -168,6 +168,7 @@ li button.lien, p button.lien { display: inline; white-space: normal; overflow-w
 /* Téléphone : colonnes plus serrées, pour que les tableaux des Worlds et de Comparer tiennent sans défiler. */
 @media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 5px; } .comparatif :is(th, td):last-child { padding-right: 0; } .courbe .tableau :is(th, td) { padding-inline: 6px; } }
 @media (max-width: 400px) { .comparatif { font-size: 15px; } }   /* matchups : le tableau tient sans défilement sur un petit téléphone */
+.comparatif.fiches { max-width: 62rem; }   /* guides : la colonne « Le plan » garde des lignes lisibles sur grand écran */
 
 /* Journal */
 .chiffres.ligne { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 44px; }

@@ -27,7 +27,7 @@ ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
@@ -43,6 +43,10 @@ DOSSIERS = {"Leviathan Retro": [
     ("guide-detectives.html", "Jouer le deck", "Le plan, la main de départ, les cibles à bannir et les matchups."),
     ("detectives-doug.html", "Liste de Doug Rice", ""),
     ("detectives-scott.html", "Liste de Scott", ""),
+], "Circle of Life": [
+    ("guide-circle.html", "Jouer le deck", "Les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups."),
+    ("circle-casemind.html", "Liste de Casemind", ""),
+    ("circle-haymak3r.html", "Liste de Haymak3r", ""),
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
@@ -72,6 +76,9 @@ RUBRIQUES = {
     "guide-detectives.html": ("saphir", ["Judy Hopps - Day Camp Instructor", "Nick Wilde - Toy Drive Officer", "Judy Hopps - Lead Detective"]),
     "detectives-doug.html": ("saphir", ["Pluto - Friendly Pooch", "Judy Hopps - Uncovering Clues", "Belle - Snowfield Strategist"]),
     "detectives-scott.html": ("saphir", ["Grandmother Willow - Ancient Advisor", "Elisa Maza - Hardworking Detective", "Gaston - Superior Archer"]),
+    "guide-circle.html": ("emeraude", ["Prince Phillip - Vanquisher of Foes", "Ursula - Vanessa", "Milo Thatch - Getting His Hands Dirty"]),
+    "circle-casemind.html": ("emeraude", ["Angel - Siren Singer", "Max Goof - Chart Topper", "Chernabog - Unnatural Force"]),
+    "circle-haymak3r.html": ("emeraude", ["Aurora - Delightful Musician", "Max Goof - Rebellious Teen", "Don Karnage - Debonair Pirate"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -1209,6 +1216,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
     ajouter("guide-detectives.html", "Jouer Detectives", page_guide(base, "guide-detectives-corps.html"),
             "Detectives (Ambre/Saphir) : le moteur de pioche, la main de départ, les cibles à bannir et les matchups.")
+    ajouter("guide-circle.html", "Jouer Circle of Life", page_guide(base, "guide-circle-corps.html"),
+            "Circle of Life (Ambre/Émeraude) : les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
     par_slug = {d["slug"]: d for d in decks}

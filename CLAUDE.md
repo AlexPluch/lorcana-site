@@ -19,7 +19,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.
 - Matchups : `assets/matchups.json`. `{Nom anglais|libellé}` crée un lien vers la carte ; un nom inconnu arrête `site.py`. Chaque fiche cite ses sources publiques. Champ `archetype` = identifiant d'un archétype de `meta.json` (`site.py` s'arrête s'il est inconnu) ; même nom que dans le méta. Verdicts possibles : `VERDICTS` dans `site.py`.
 - Page « Jouer le deck » : `assets/guide-corps.html` (HTML, même syntaxe `{Nom anglais|libellé}`) et `assets/guide.js`. Rien qui vienne seulement des guides Metafy.
-- Autre deck : un dossier dans `DOSSIERS`, ses listes dans `DECKS`, son guide `assets/guide-<nom>-corps.html` par `page_guide(base, source)`, son bandeau par page dans `RUBRIQUES`. Exemple : Detectives.
+- Autre deck : un dossier dans `DOSSIERS`, ses listes dans `DECKS`, son guide `assets/guide-<nom>-corps.html` par `page_guide(base, source)`, son bandeau par page dans `RUBRIQUES`. Exemples : Detectives, Circle of Life. Lien du méta vers un guide : champ `lien` de l'archétype dans `meta.json`.
 - Journal : `python3 -I journal.py <adversaire> 1G 2P 1G [--liste …] [--dry-run]`, puis `python3 -I site.py`. Données dans `prive/journal.json`, un match par ligne. Ne jamais y mettre de fausses parties : tester sur une copie.
 - `assets/pioche.js` : calcul exact. Après une modification, le comparer à une simulation au hasard.
 - Design : couleurs de rubrique en tête de `assets/style.css`, cartes des bandeaux dans `RUBRIQUES` (`site.py`, noms anglais). Garder un contraste d'au moins 4,5 pour le texte.

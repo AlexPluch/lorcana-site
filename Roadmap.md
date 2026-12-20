@@ -23,6 +23,8 @@
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
 - [ ] Suite de la critique impeccable du 20/12 : accueil en trois zones avec un chemin « Je débute », sous-menu défilant sur une ligne et barre d'ancres collante sur téléphone, raccourci `/` pour chercher ; puis relancer `/impeccable critique`
+- [ ] Critique du 20/12 (26/40) : bloc « Jour de tournoi » en tête de l'accueil, bandeau compact sur téléphone, même sous-menu pour chaque deck (Jouer, Listes, Matchups, Pioche), colonne « Méta » renommée « Paire d'encres »
+- [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
 - [ ] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup
 - [x] Étape 5 : publication (dépôt public, GitHub Pages)

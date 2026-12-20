@@ -10,12 +10,12 @@
     {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1515, "vainqueur": "", "deck": "", "encres": [], "note": "Top 8 pas encore joué après 15 rondes. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "leviathan-tampa.html"}
   ],
   "archetypes": [
-    {"id": "circle", "nom": "Circle of Life et chansons", "encres": ["Ambre", "Émeraude"],
+    {"id": "circle", "nom": "Circle of Life et chansons", "encres": ["Ambre", "Émeraude"], "lien": "guide-circle.html",
      "idee": "Des chanteurs, beaucoup de chansons et une pioche qui ne s'arrête pas. Le deck nettoie le plateau avec la combo {Prince Phillip - Vanquisher of Foes|Prince Philippe} + {Malicious, Mean, and Scary|Malveillante, méchante et effrayante}. Une variante plus rapide, « aggro songs », mise sur Miguel Rivera, Aurore et Angel.",
      "resultats": ["Gagne Bangkok, puis le Main Event 2 de Londres ; 2e du Main Event 1.", "Le plus joué à Londres (23,4 %) et à Tampa (Ambre/Émeraude : 24,6 %).", "Fin novembre, 12 des 40 places de top 8 de cinq tournois ; {Above the Crowd} entre dans les listes."],
      "avis": "La menace centrale du format. Certains le croyaient en baisse après Londres, mais il revient dès qu'un autre deck le freine moins.",
      "sources": ["waZPcdkY0cY", "L2Aj_jfQSSA", "jMVxXv8Ympg", "3EddHa1A7Lw", "WzLfmIg1e60"]},
-    {"id": "detectives", "nom": "Detectives", "encres": ["Ambre", "Saphir"],
+    {"id": "detectives", "nom": "Detectives", "encres": ["Ambre", "Saphir"], "lien": "guide-detectives.html",
      "idee": "Pioche passive, retrait et récursion autour des Détectives : Nick Wilde, {Judy Hopps - Day Camp Instructor|Judy Hopps}, Gaston et {Mowgli - Man Cub|Mowgli}. Un « couteau suisse » qui joue bien contre presque tout.",
      "resultats": ["Gagne le Main Event 1 de Londres (Kurt Spice, 16-2-1).", "3e deck le plus joué à Bangkok, avec 53 % de victoires en ligne.", "En tête des statistiques en ligne dès la 3e semaine (55,5 %)."],
      "avis": "Le choix le plus sûr pour faire un bon parcours, mais tout le monde s'y prépare. Pire adversaire des decks à objets (Rétro, Leviathan).",
