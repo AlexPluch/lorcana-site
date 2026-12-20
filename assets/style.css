@@ -167,6 +167,7 @@ li button.lien, p button.lien { display: inline; white-space: normal; overflow-w
 @media (max-width: 480px) { .gauche .encre { font-size: 0; gap: 0; margin-right: 4px; } .gauche td:nth-child(2) { white-space: nowrap; } }
 /* Téléphone : colonnes plus serrées, pour que les tableaux des Worlds et de Comparer tiennent sans défiler. */
 @media (max-width: 480px) { .comparatif :is(th, td) { padding-right: 5px; } .comparatif :is(th, td):last-child { padding-right: 0; } .courbe .tableau :is(th, td) { padding-inline: 6px; } }
+@media (max-width: 400px) { .comparatif { font-size: 15px; } }   /* matchups : le tableau tient sans défilement sur un petit téléphone */
 
 /* Journal */
 .chiffres.ligne { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 44px; }
@@ -372,6 +373,16 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 /* ---------- Méta du chapitre (meta.html) ---------- */
 .palmares tr.detail td { border-bottom: 1px solid var(--trait); padding-top: 0; color: var(--doux); font-size: 14px; } .palmares tbody tr:not(.detail) :is(td, th) { border-bottom: 0; }
 .palmares .encres, .archetype .encres { white-space: nowrap; }
+@media (max-width: 600px) {   /* palmarès en fiches empilées sur téléphone : plus de défilement horizontal */
+  .palmares thead, .palmares tr.detail td:first-child { display: none; }
+  .palmares, .palmares tbody, .palmares tr, .palmares :is(td, th) { display: block; width: auto; }
+  .palmares tbody tr:not(.detail) { padding-top: 14px; }
+  .palmares tbody tr:not(.detail) :is(td, th) { padding: 1px 0; }
+  .palmares tbody tr:not(.detail) td:first-child { color: var(--doux); font-size: 14px; }
+  .palmares td.nombre { text-align: left; } .palmares td.nombre::after { content: " joueurs"; }
+  .palmares tr.detail td { padding: 4px 0 14px; white-space: normal; }
+  .palmares.gauche tr :is(td, th) { white-space: normal; }
+}
 .sommaire-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .sommaire-meta a { border: 1px solid var(--trait); border-radius: 20px; padding: 5px 12px; text-decoration: none; color: var(--texte); background: var(--surface); }
 .sommaire-meta a:hover { border-color: var(--accent); }
@@ -448,6 +459,7 @@ body.ambre .tete h1 { background: none; color: var(--sb); }
 
 /* Titres de section : un trait d'encre dorée */
 main h2::after { content: ""; display: block; width: 54px; height: 3px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--or), var(--or-clair)); }
+.joueur h2::after { content: none; }   /* pas de filet dans les panneaux du compteur */
 
 /* Blocs posés sur la page : un filet doré, comme le cadre d'une carte */
 .courbe, .deck, #filtres, #pioche, #calcul, #bilan, .lexique > div, .recit, .archetype, #apercu, .resume .chiffres, .sommaire-meta a, .quiz, .mystere { border: 1px solid var(--filet); }

@@ -28,7 +28,7 @@ const Magie = (() => {
   // Un « feu » : un canvas et ses particules. fond = poussière permanente (bandeau) ; sans fond, il s'éteint quand tout est retombé.
   function feu(canvas, { fond = false, couleurs = () => [OR] } = {}) {
     const g = canvas.getContext('2d');
-    let largeur = 0, hauteur = 0, parts = [], boucle = 0, avant = 0, visible = true;
+    let largeur = 0, hauteur = 0, parts = [], boucle = 0, avant = 0, visible = true, trace = [], couleurTrace = OR;
     const taille = () => {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
       largeur = r.width; hauteur = r.height;
@@ -59,6 +59,7 @@ const Magie = (() => {
       boucle = 0;
       const dt = Math.min(0.05, (t - (avant || t)) / 1000); avant = t;
       g.clearRect(0, 0, largeur, hauteur);
+      ruban(t);
       g.globalCompositeOperation = 'lighter';
       for (const p of parts) {
         p.age += dt;
@@ -74,15 +75,44 @@ const Magie = (() => {
         g.drawImage(sprite(p.couleur, p.etoile), p.x - s / 2, p.y - s / 2, s, s);
       }
       parts = parts.filter(p => p.age < p.vie);
-      if (parts.length && visible && !document.hidden && active()) lancer();
+      if ((parts.length || trace.length) && visible && !document.hidden && active()) lancer();
       else if (!parts.length || !active()) g.clearRect(0, 0, largeur, hauteur);
+    }
+    // Traînée : un ruban d'encre lissé qui suit les 420 dernières ms du pointeur, s'affine et s'efface par la queue.
+    const DUREE = 420;
+    function ruban(t) {
+      const maintenant = performance.now();
+      trace = trace.filter(q => maintenant - q.t < DUREE);
+      if (trace.length < 2) return;
+      g.globalCompositeOperation = 'source-over';
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      for (const [largeurMax, couleur, opacite] of [[16, couleurTrace, 0.16], [7, couleurTrace, 0.5], [2.4, couleurTrace === OR ? '#fff8e0' : '#ffe9b0', 0.95]]) {
+        g.strokeStyle = couleur;
+        for (let i = 1; i < trace.length - 1; i++) {   // milieu à milieu, courbe par le point : pas d'angle visible
+          const a = trace[i - 1], b = trace[i], c = trace[i + 1];
+          const jeunesse = 1 - (maintenant - b.t) / DUREE;    // 1 à la tête, 0 à la queue
+          g.globalAlpha = opacite * jeunesse;
+          g.lineWidth = Math.max(0.5, largeurMax * jeunesse);
+          g.beginPath();
+          g.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+          g.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+          g.stroke();
+        }
+      }
+    }
+    function suivre(x, y) {
+      const der = trace[trace.length - 1];
+      if (der && Math.hypot(x - der.x, y - der.y) < 3) return;
+      trace.push({ x, y, t: performance.now() });
+      if (trace.length > 64) trace.shift();
+      lancer();
     }
     function lancer() { if (!boucle && active()) { avant = 0; boucle = requestAnimationFrame(image); } }
     new ResizeObserver(taille).observe(canvas);
     new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) lancer(); }).observe(canvas);
     document.addEventListener('visibilitychange', lancer);
     taille();
-    return { etincelles, lancer, effacer: () => { g.clearRect(0, 0, largeur, hauteur); } };
+    return { etincelles, suivre, teinte: c => { couleurTrace = hexa(c); }, lancer, effacer: () => { trace = []; g.clearRect(0, 0, largeur, hauteur); } };
   }
 
   // Couleurs de la rubrique : texte du bandeau, fin du dégradé, et l'or du logo
@@ -96,13 +126,17 @@ const Magie = (() => {
     c.setAttribute('aria-hidden', 'true');
     tete.prepend(c);
     bandeau = feu(c, { fond: true, couleurs: () => rubrique(document.body) });
+    bandeau.teinte(document.body.classList.contains('ambre') ? '#7a2e0e' : OR);   // bandeau ambre clair : encre brune, sinon or
     let dernier = 0;
-    tete.addEventListener('pointermove', ev => {   // traînée d'encre qui suit la souris ou le doigt
-      if (!active() || ev.timeStamp - dernier < 30) return;
+    tete.addEventListener('pointermove', ev => {   // ruban d'encre qui suit la souris ou le doigt, et quelques paillettes qui s'en détachent
+      if (!active()) return;
+      const r = c.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      bandeau.suivre(x, y);
+      if (ev.timeStamp - dernier < 90) return;
       dernier = ev.timeStamp;
-      const r = c.getBoundingClientRect();
-      bandeau.etincelles(ev.clientX - r.left, ev.clientY - r.top, 2, { force: 40, gravite: -30 });
+      bandeau.etincelles(x, y, 1, { force: 18, gravite: 25, grand: 0.55 });
     });
+    tete.addEventListener('pointerleave', () => bandeau.lancer());
   }
 
   // Gerbes au-dessus de toute la page (clic, victoire au compteur) : un canvas posé seulement le temps qu'il faut
