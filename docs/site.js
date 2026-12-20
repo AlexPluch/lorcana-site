@@ -189,6 +189,24 @@ const Lorcana = (() => {
   fenetre.setAttribute('aria-label', 'Détail de la carte');
   document.body.append(fenetre);
 
+  // « Jouée dans » : les listes du site qui jouent la carte (jouees.json, chargé à la première fiche ouverte)
+  let jouees = null;
+  function jouee(c) {
+    const bloc = creer('div', { className: 'jouee' });
+    bloc.hidden = true;
+    const adresse = document.querySelector('meta[name="jouees"]')?.content;
+    if (!adresse) return bloc;
+    jouees ??= fetch(adresse).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    jouees.then(t => {
+      const l = t[c.cle];
+      if (!l?.length) return;
+      bloc.replaceChildren(creer('h3', { textContent: `Jouée dans ${l.length} liste${l.length > 1 ? 's' : ''} du site` }),
+        creer('ul', {}, ...l.map(([slug, titre, q]) => creer('li', {}, creer('a', { href: `${slug}.html`, textContent: titre }), ` : ${q} exemplaire${q > 1 ? 's' : ''}`))));
+      bloc.hidden = false;
+    });
+    return bloc;
+  }
+
   function dessiner() {
     const c = liste[position], v = c.imp[choix];
     image.src = base.images + v.img;
@@ -236,6 +254,7 @@ const Lorcana = (() => {
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
       creer('p', { className: 'au-deck' }, creer('span', { className: 'nom-compteur' }, 'Dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' }), ' :'), auDeck(c)),
+      jouee(c),
       ...errata, ...faq,
       creer('p', { className: 'info', textContent: legalite }),
       creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et ma collection' : 'Version, prix et ma collection' }), versions,

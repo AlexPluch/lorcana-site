@@ -1359,6 +1359,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <script>try {{ document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); }} catch {{ document.documentElement.dataset.magie = "off"; }}</script>
 <title>{e(titre)} – {e(NOM_SITE)}</title>
 <meta name="description" content="{e(description)}">
+<meta name="jouees" content="jouees.json?v={versions["jouees.json"]}">
 <meta property="og:site_name" content="{e(NOM_SITE)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(titre)}">
@@ -1396,6 +1397,12 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     chroniques = json.loads((ASSETS / "chroniques.json").read_text(encoding="utf-8"))
     meta = json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
+    # Dans quelles listes du site chaque carte est jouée : la fiche d'une carte le montre (site.js, chargé à la demande)
+    jouees = {}
+    for d in decks:
+        for q, c in d["liste"]:
+            jouees.setdefault(c["cle"], []).append([d["slug"], d["titre"], q])
+    sorties["jouees.json"] = json.dumps(jouees, ensure_ascii=False, separators=(",", ":"))
     # Suffixe ?v=… : le navigateur recharge un fichier dès que son contenu change.
     versions = {f: hashlib.sha256(t.encode()).hexdigest()[:8] for f, t in sorties.items()}
 
@@ -1459,7 +1466,7 @@ def manifeste() -> dict:
 def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
-    fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}"]
+    fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
                 + [POLICES[0], "manifest.webmanifest"] + ICONES)
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties)).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
