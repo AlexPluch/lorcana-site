@@ -27,7 +27,7 @@ ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
-DECKS = ["leviathan-standard", "leviathan-sky"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
@@ -35,7 +35,8 @@ DOSSIERS = {"Leviathan Retro": [
     ("guide.html", "Jouer le deck", "Le combo, la main de départ et les lignes de jeu."),
     ("leviathan-standard.html", "Liste standard", ""),
     ("leviathan-sky.html", "Liste de SKY", ""),
-    ("comparer.html", "Comparer", "Ce qui change entre les deux listes, et laquelle choisir."),
+    ("leviathan-tampa.html", "Liste de Tampa", ""),
+    ("comparer.html", "Comparer", "Ce qui change entre la liste standard et celle de SKY, et laquelle choisir."),
     ("pioche.html", "Pioche", "Les chances de trouver tes cartes à chaque tour."),
     ("matchups.html", "Matchups", "Onze adversaires, avec le plan et les pièges."),
 ]}

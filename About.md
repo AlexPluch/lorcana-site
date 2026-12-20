@@ -55,6 +55,7 @@
   - **`quiz.html`** (Règles → Quiz des mots-clés) : dix définitions, quatre réponses, explication et lien vers la règle ; le nom du mot-clé est masqué dans sa définition.
   - **Aperçu des liens partagés** : `og:url`, `og:image` (icône), langue.
   - **Branche `refonte-illuminarium`** (fusionnée dans main et publiée le 20/12, commit 371a28a) : thème « Grand Illuminarium », parchemin le jour, nuit étoilée le soir, bandeaux étoilés, titres ivoire et or, tuiles à cadre doré, filets dorés. Seul `assets/style.css` change. Captures avant/après : `prive/captures/`.
+- **2026-12-20 (Tampa) :** 12 listes Rubis/Émeraude du Main Event lues sur Lorcanahunter (InkDecks bloque les lectures enchaînées par Cloudflare : ne pas insister). 77 decks R/É (5,5 %), meilleur 11ᵉ (KaiKami, 12-3-0). Tendances : Lapin Blanc et *Though I Have to Say Goodbye* entrent, Piercing Attack, Lyle et les cartes à un exemplaire sortent. Troisième deck ajouté : `deck-leviathan-tampa.json` (liste hybride de Xenulous et vVonderland, 11-4-0) ; `meta.json` mis à jour. La page Comparer reste standard contre SKY.
 
 ## Décisions
 - **Refonte graphique sur une branche à part** : c'est un choix de goût, Alexandre compare les captures avant de fusionner. Pour l'adopter : `git merge refonte-illuminarium`, puis `site.py`. Alexandre l'a choisie le 20/12. Rejeté : la fusionner d'office.

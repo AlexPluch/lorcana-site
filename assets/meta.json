@@ -1,13 +1,13 @@
 {
   "chapitre": "14",
-  "releve": "2026-12-19",
+  "releve": "2026-12-20",
   "intro": "Tiré de près de 200 vidéos publiques (bilans de tournois, présentations de decks, podcasts), résumées pour ce site : chaque fiche cite ses vidéos.",
   "palmares": [
     {"date": "2026-10-31", "nom": "DLC de Bangkok", "joueurs": 778, "vainqueur": "Avery (Quest For Two)", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Émeraude/Acier est le plus joué (environ 24 %), Circle of Life convertit le mieux (31 %).", "source": "waZPcdkY0cY"},
     {"date": "2026-11-13", "nom": "DLC de Londres, Main Event 1", "joueurs": 1633, "vainqueur": "Kurt Spice (Maelstrom)", "deck": "Detectives", "encres": ["Ambre", "Saphir"], "note": "Finale gagnée contre Circle of Life ; trois Rétro et un Ambre/Acier aggro (3e) dans le top 8.", "source": "TynvMCxs2Yo"},
     {"date": "2026-11-14", "nom": "DLC de Londres, Main Event 2", "joueurs": 345, "vainqueur": "TT_LeXtreme", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Onze rondes suisses sans top 8 ; Émeraude/Acier y a la meilleure conversion.", "source": "_qmyrc7kXb8"},
     {"date": "2026-12-04", "nom": "Championnat du monde, Hawaï", "joueurs": 38, "vainqueur": "Jacob Frank", "deck": "", "encres": [], "note": "38 invités de 14 pays, en scellé, Core et Infinity. Une seule liste Rubis/Émeraude au top 8 : celle de SKY.", "lien": "leviathan-sky.html"},
-    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1515, "vainqueur": "", "deck": "", "encres": [], "note": "En cours. Ambre/Émeraude représente 24,7 % des decks, Ambre/Saphir 16,7 %, Améthyste/Acier 10,5 %.", "lien": "matchups.html"}
+    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1515, "vainqueur": "", "deck": "", "encres": [], "note": "Top 8 pas encore joué après 15 rondes. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "leviathan-tampa.html"}
   ],
   "archetypes": [
     {"id": "circle", "nom": "Circle of Life et chansons", "encres": ["Ambre", "Émeraude"],
@@ -32,7 +32,7 @@
      "sources": ["xdnjumD32YY", "6f0UpnTRGWs", "3V0Nixklil8"]},
     {"id": "leviathan", "nom": "Leviathan Retro", "encres": ["Rubis", "Émeraude"],
      "idee": "{Olaf - Snowman of Action|Olaf} et {Retro Evolution Device|l'objet Rétro} font arriver presque gratuitement {The Leviathan - Guardian of Atlantis|le Léviathan}, qui vide le plateau adverse. {Rivera Family Photo|La Photo de famille Rivera}, {The Torn Corner|le Coin déchiré} et {Roller Bob - Sid's Toy|Roller Bob} remplissent la défausse.",
-     "resultats": ["Top 4 du QWIC avec SKY ; seule liste Rubis/Émeraude du top 8 des Worlds.", "Excellent au jour 2 de Londres (19 listes sur 73), puis éliminé au top cut.", "Quatre joueurs à 6-1-1 ou mieux au jour 1 de Tampa."],
+     "resultats": ["Top 4 du QWIC avec SKY ; seule liste Rubis/Émeraude du top 8 des Worlds.", "Excellent au jour 2 de Londres (19 listes sur 73), puis éliminé au top cut.", "À Tampa, 77 decks (5,5 %), meilleur classement 11e ; une liste hybride avec {White Rabbit - Late Again|le Lapin blanc} et {Though I Have to Say Goodbye|Je vais devoir m'en aller} y apparaît, {Piercing Attack} et les cartes à un exemplaire disparaissent."],
      "avis": "Le combo le plus puissant du format, mais polarisé : très bon contre les chansons, en difficulté contre Detectives et les decks qui détruisent les objets.",
      "lien": "decks.html",
      "sources": ["59wnNtK8Sag", "8JwRPanB-fM", "TynvMCxs2Yo", "WzLfmIg1e60"]},

@@ -7,13 +7,13 @@
 - [x] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
 - [ ] Après chaque annonce officielle : mettre à jour `assets/calendrier.json`
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink ; après un grand tournoi, `meta` de `matchups.json`
-- [ ] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes, une fois publiées
+- [x] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes (20/12 : liste hybride ajoutée, `leviathan-tampa`)
 - [ ] Essayer le mode hors ligne et l'installation sur mon téléphone
 - [x] Magie de l'encre, histoire de Lorcana, méta du chapitre 14, carte mystère, page 404, `verifier.py` (2026-12-19)
 - [ ] Relire les textes de `chroniques.json` et `meta.json`
 - [x] Trésors du royaume, cartes d'un personnage, lien direct vers une carte, quiz des mots-clés (2026-12-19)
 - [x] Refonte « Grand Illuminarium » fusionnée et publiée le 20/12
-- [ ] Après Tampa : palmarès et archétypes de `meta.json` ; au chapitre 15, refaire `meta.json`
+- [ ] Après le top 8 de Tampa : vainqueur dans `palmares` de `meta.json` ; au chapitre 15, refaire `meta.json`
 - [ ] Nom français de Cosmic Quest dès qu'il est annoncé (`chroniques.json` → `a_venir`)
 - [x] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur (2026-12-18)
 - [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
