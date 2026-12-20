@@ -24,7 +24,7 @@
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
 - [x] Troisième critique (29/40) et sa passe complète
 - [ ] Relancer `/impeccable critique` après publication
-- [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` une fois relevé
+- [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` (top 8 ajouté le 20/12, quarts de finale en cours)
 - [ ] Relire l'encyclopédie (`assets/encyclopedie.json`) et tester la feuille de score du compteur en vraie partie
 - [x] Critique du 20/12 (26/40) : accueil en trois chemins, bandeau compact sur téléphone, même sous-menu pour chaque deck, colonne « Paire d'encres », touche « / »
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
