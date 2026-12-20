@@ -36,6 +36,9 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Encyclopédie : `assets/encyclopedie.json` (termes par famille, même syntaxe `{Nom anglais|libellé}`), seule source des définitions : les lexiques de Matchups et Méta (`jargon(...)`) y puisent ; les mots-clés viennent de `mots-cles.json`.
 - Quiz : `assets/quiz.js`, données tirées de `mots-cles.json` (rien à faire pour un nouveau mot-clé). Lien direct vers une carte : `cartes.html?carte=<clé>`.
 - Effets : `assets/magie.js`, seulement si `<html data-magie="on">`. Toute nouvelle animation passe par `[data-magie="on"]` ou `Magie.active()`.
+- Comparer : `assets/comparer.js` refait la page pour toute paire de `DECKS` (`comparer.html?a=…&b=…`) ; le texte d'avis ne s'affiche que pour standard/SKY. Main d'essai des pages de liste : `assets/essai.js`.
+- `jouees.json` (généré par `site.py`) : carte → listes du site ; sert la fiche (« Jouée dans »), la recherche et « Les cartes du moment ».
+- Grille « qui bat qui » de Méta : lue dans les tableaux `#matchups` des guides (lien vers le guide adverse) ; un verdict libre inconnu arrête `site.py` : l'ajouter à `NUANCES`.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

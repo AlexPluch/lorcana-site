@@ -24,7 +24,7 @@
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
 - [x] Troisième critique (29/40) et sa passe complète
 - [ ] Relancer `/impeccable critique` après publication
-- [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` (top 8 ajouté le 20/12, finalistes (Justin Nguyen contre Jsho) le soir même, finale en cours)
+- [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` (top 8 ajouté le 20/12, finalistes (Justin Nguyen contre Jsho) le soir même, finale en cours ; le 21/12 lorcanahunter restait figé sur « en cours » et aucune autre source ne donnait le vainqueur)
 - [ ] Relire l'encyclopédie (`assets/encyclopedie.json`) et tester la feuille de score du compteur en vraie partie
 - [x] Critique du 20/12 (26/40) : accueil en trois chemins, bandeau compact sur téléphone, même sous-menu pour chaque deck, colonne « Paire d'encres », touche « / »
 - [ ] Relire les guides Améthyste/Acier, Ambre/Améthyste et Rétro vert-violet (`assets/guide-amethyste-acier-corps.html`, `guide-ambre-amethyste-corps.html`, `guide-retro-corps.html`) : verdicts des matchups, surtout Ambre/Améthyste contre Detectives (« Incertain », aucune source)
