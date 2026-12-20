@@ -27,7 +27,7 @@ ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
@@ -53,6 +53,21 @@ DOSSIERS = {"Leviathan Retro": [
     ("guide-evasif.html#matchups", "Matchups", ""),
     ("evasif-anatidae.html", "Liste d'Anatidae", ""),
     ("evasif-ajarete.html", "Liste d'AJarete", ""),
+], "Améthyste/Acier": [
+    ("guide-amethyste-acier.html", "Jouer le deck", "Les défis, Shere Khan, Démona et les matchups."),
+    ("guide-amethyste-acier.html#matchups", "Matchups", ""),
+    ("amethyste-acier-moxjeremy.html", "Liste de Moxjeremy", ""),
+    ("amethyste-acier-lovetrain.html", "Liste de Lovetrain", ""),
+], "Ambre/Améthyste contrôle": [
+    ("guide-ambre-amethyste.html", "Jouer le deck", "La rampe jusqu'à Démona, les réponses et les matchups."),
+    ("guide-ambre-amethyste.html#matchups", "Matchups", ""),
+    ("ambre-amethyste-doutor.html", "Liste de doutor", ""),
+    ("ambre-amethyste-zubrin.html", "Liste de Zubrin", ""),
+], "Rétro vert-violet": [
+    ("guide-retro.html", "Jouer le deck", "La chaîne du Rétro-fusil, le balayage, la main de départ et les matchups."),
+    ("guide-retro.html#matchups", "Matchups", ""),
+    ("retro-jordenjorden.html", "Liste de jordenjorden", ""),
+    ("retro-blazinazn.html", "Liste de BlazinAzn", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -89,6 +104,15 @@ RUBRIQUES = {
     "guide-evasif.html": ("acier", ["Elinor - Renowned Diplomat", "Mushu - Stealthy Dragon", "Vixey - Forest Friend"]),
     "evasif-anatidae.html": ("acier", ["Angela - Night Warrior", "Pegasus - Gift for Hercules", "White Rabbit - Late Again"]),
     "evasif-ajarete.html": ("acier", ["Woolter & Jesse - Bellwether's Henchmen", "The Queen - Devious Disguise", "Angel - Experiment 624"]),
+    "guide-amethyste-acier.html": ("amethyste", ["Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO", "Tinker Bell - Giant Fairy"]),
+    "amethyste-acier-moxjeremy.html": ("amethyste", ["Marie - Caught in the Act", "Luisa Madrigal - Confident Climber", "Ursula - Whisper of Vanessa"]),
+    "amethyste-acier-lovetrain.html": ("amethyste", ["Tinker Bell - Curious Fairy", "Violet Parr - Force Field Practice", "Hades - Looking for a Deal"]),
+    "guide-ambre-amethyste.html": ("ambre", ["Lionheart - Incumbent Mayor", "Isis Vanderchill - Ice Queen of St. Canard", "Grandmother Willow - Ancient Advisor"]),
+    "ambre-amethyste-doutor.html": ("ambre", ["Gaston - Superior Archer", "Mowgli - Man Cub", "Hamm - Piggy Bank"]),
+    "ambre-amethyste-zubrin.html": ("ambre", ["Mickey Mouse - Best in Town", "Stitch - Carefree Surfer", "Tigger - Bouncing All the Way"]),
+    "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
+    "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
+    "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -497,7 +521,10 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
     sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in liste)
     def famille(x):
         a = archetypes.get(x.get("archetype"))
-        return f' <a class="famille" href="meta.html#{a["id"]}">Ce deck dans le méta</a>' if a else ""
+        if not a:
+            return ""
+        guide = f' <a class="famille" href="{e(a["lien"])}">Son guide</a>' if a.get("lien", "").startswith("guide-") else ""
+        return f' <a class="famille" href="meta.html#{a["id"]}">Ce deck dans le méta</a>{guide}'
 
     fiches = ""
     for x in liste:
@@ -1299,6 +1326,12 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Circle of Life (Ambre/Émeraude) : les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups.")
     ajouter("guide-evasif.html", "Jouer Émeraude/Acier évasif", page_guide(base, "guide-evasif-corps.html"),
             "Émeraude/Acier évasif : la courbe 1-2-3-4, Elinor, le retrait avec Plus ardent que le feu des volcans et les matchups.")
+    ajouter("guide-amethyste-acier.html", "Jouer Améthyste/Acier", page_guide(base, "guide-amethyste-acier-corps.html"),
+            "Améthyste/Acier : les défis avec Offensif, Shere Khan, Démona, la main de départ et les matchups.")
+    ajouter("guide-ambre-amethyste.html", "Jouer Ambre/Améthyste contrôle", page_guide(base, "guide-ambre-amethyste-corps.html"),
+            "Ambre/Améthyste contrôle : la rampe jusqu'à Démona, les réponses, la main de départ et les matchups.")
+    ajouter("guide-retro.html", "Jouer Rétro vert-violet", page_guide(base, "guide-retro-corps.html"),
+            "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
     par_slug = {d["slug"]: d for d in decks}

@@ -633,3 +633,6 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 
 /* Nombre impair de decks : le dernier prend toute la ligne au lieu de rester seul dans sa colonne */
 @media (min-width: 900px) { .decks > .deck:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
+
+/* Tableaux de chiffres (Tampa des guides) : un bilan « 12-2-1 » ne se coupe jamais ; les en-têtes et les noms passent à la ligne */
+.comparatif:not(.gauche) td { white-space: nowrap; }

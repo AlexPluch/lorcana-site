@@ -27,6 +27,8 @@
 - [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` (top 8 ajouté le 20/12, quarts de finale en cours)
 - [ ] Relire l'encyclopédie (`assets/encyclopedie.json`) et tester la feuille de score du compteur en vraie partie
 - [x] Critique du 20/12 (26/40) : accueil en trois chemins, bandeau compact sur téléphone, même sous-menu pour chaque deck, colonne « Paire d'encres », touche « / »
+- [ ] Relire les guides Améthyste/Acier, Ambre/Améthyste et Rétro vert-violet (`assets/guide-amethyste-acier-corps.html`, `guide-ambre-amethyste-corps.html`, `guide-retro-corps.html`) : verdicts des matchups, surtout Ambre/Améthyste contre Detectives (« Incertain », aucune source)
+- [ ] Ambre/Acier aggro et Ligne à haute tension : pas de guide tant qu'ils restent marginaux (6 et 4 decks dans le top 250 de Tampa) ; à refaire s'ils remontent
 - [ ] Relire le guide Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts des matchups (avis de lorcanatheo et HarlanSweete)
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
 - [ ] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)

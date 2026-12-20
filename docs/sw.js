@@ -1,11 +1,15 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-51c5b07744';
+const CACHE = 'lorcana-61a6d638af';
 const FICHIERS = [
  "./",
  "404.html",
  "actus.html",
+ "ambre-amethyste-doutor.html",
+ "ambre-amethyste-zubrin.html",
+ "amethyste-acier-lovetrain.html",
+ "amethyste-acier-moxjeremy.html",
  "apprendre.html",
  "cartes.html",
  "chroniques.html",
@@ -20,9 +24,12 @@ const FICHIERS = [
  "encyclopedie.html",
  "evasif-ajarete.html",
  "evasif-anatidae.html",
+ "guide-ambre-amethyste.html",
+ "guide-amethyste-acier.html",
  "guide-circle.html",
  "guide-detectives.html",
  "guide-evasif.html",
+ "guide-retro.html",
  "guide.html",
  "index.html",
  "jeu.html",
@@ -35,10 +42,12 @@ const FICHIERS = [
  "quiz.html",
  "regles.html",
  "ressources.html",
+ "retro-blazinazn.html",
+ "retro-jordenjorden.html",
  "testeur.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=35550133",
+ "style.css?v=0689417c",
  "site.js?v=468e59a0",
  "magie.js?v=49a5a486",
  "chroniques.js?v=d36c1933",
