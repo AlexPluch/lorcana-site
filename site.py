@@ -430,10 +430,26 @@ def liens_cartes(base: dict, fichier: str) -> tuple:
     return lien, citees
 
 
+def liens_termes(fichier: str):
+    """[[terme]] ou [[terme|libellé]] devient un lien vers sa définition dans l'encyclopédie, avec la définition au survol."""
+    doc = json.loads((ASSETS / "encyclopedie.json").read_text(encoding="utf-8"))
+    index = {cle(t["terme"]): (cle(t["terme"]), t["def"]) for f in doc["familles"] for t in f["termes"]}
+    index |= {cle(m["nom"]): (cle(m["nom"]), m["definition"]) for m in json.loads((ASSETS / "mots-cles.json").read_text(encoding="utf-8"))}
+
+    def lien(trouve):
+        terme, _, libelle = trouve[1].partition("|")
+        if cle(terme) not in index:
+            raise SystemExit(f"{fichier} : terme absent de l'encyclopédie : {terme}")
+        ancre, definition = index[cle(terme)]
+        return f'<a class="mot" href="encyclopedie.html#t-{ancre}" title="{e(definition)}">{e(libelle or terme)}</a>'
+    return lien
+
+
 def page_guide(base: dict, source: str = "guide-corps.html") -> str:
-    """assets/<source> est déjà du HTML : seuls les liens vers les cartes sont remplacés."""
+    """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés."""
     lien, citees = liens_cartes(base, source)
-    corps = re.sub(r"\{([^}]+)\}", lien, (ASSETS / source).read_text(encoding="utf-8"))
+    corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), (ASSETS / source).read_text(encoding="utf-8"))
+    corps = re.sub(r"\{([^}]+)\}", lien, corps)
     return f"{corps}\n{donnees_page(citees, base)}"
 
 
@@ -463,17 +479,13 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
             raise SystemExit(f"matchups.json : archétype inconnu dans meta.json : {x['archetype']}")
     # Le plus joué d'abord : c'est l'adversaire qu'on a le plus de chances de croiser.
     liste = sorted(m["matchups"], key=lambda x: -meta["paires"][paire(x["encres"])])
-    # Part de la paire d'encres, une seule fois pour les archétypes de la même paire (cellule fusionnée) : ce n'est pas la part de chaque deck
+    # Part de la paire d'encres, répétée sur chaque ligne : « même paire » rappelle qu'elle n'est pas la part de chaque deck
     combien = collections.Counter(paire(x["encres"]) for x in liste)
-    vues = set()
 
     def part(x):
         p = paire(x["encres"])
-        if p in vues:
-            return ""
-        vues.add(p)
-        fusion = f' rowspan="{combien[p]}"' if combien[p] > 1 else ""
-        return f'<td class="nombre"{fusion}>{nombre(meta["paires"][p])} %</td>'
+        meme = '<span class="meme">même paire</span>' if combien[p] > 1 else ""
+        return f'<td class="nombre">{nombre(meta["paires"][p])} %{meme}</td>'
     sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in liste)
     def famille(x):
         a = archetypes.get(x.get("archetype"))
@@ -492,8 +504,8 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
     return f"""<h1>Matchups de Leviathan Retro</h1>
 <p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques. Les plus joués en premier.</p>
 {jargon("Matchup", "Méta", "Core", "DLC", "Mulligan", "Meuler")}
-<div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Paire d'encres</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
-<p class="note">Paire d'encres : sa part parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les matchups d'une même paire partagent un seul chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
+<div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part du méta <span class="meme">par paire</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
+<p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
 {fiches}{donnees_page(citees, base)}"""
 
@@ -538,7 +550,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     journal = [("journal.html", "Mon journal de parties")] if prive else []
     chemins = f"""<div class="chemins">
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
-<div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis")}
+<div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "La Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
 {liens(("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), ("pioche.html", "Chances de pioche"), *journal)}</section>
 <section class="chemin"><h2>Je débute</h2>
@@ -549,7 +561,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 {liens(("collection.html", "Ma collection"), ("tresors.html", "Trésors"), ("jeu.html", "La carte mystère"), ("testeur.html", "Testeur de deck"))}</section>
 </div>"""
     return f"""<h1>Bienvenue chez les Illumineurs</h1>
-<p class="chapo">Les cartes, les règles et les decks de Disney Lorcana, en français.</p>
+<p class="chapo">Les Illumineurs, ce sont les joueurs de Disney Lorcana. Ici : les cartes, les règles et les decks, en français.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 {chemins}
@@ -567,15 +579,18 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 
 
 def page_decks(decks: list, base: dict) -> str:
-    dossiers = ""
+    dossiers, sauts = "", []
     for nom, pages in DOSSIERS.items():
         listes = [d for d in decks if f"{d['slug']}.html" in {f for f, _, _ in pages}]
         outils = "".join(f'<li><a href="{f}">{e(libelle)}</a> : {e(phrase)}</li>' for f, libelle, phrase in pages if phrase)
-        dossiers += f"<h2>{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
+        ancre = f"d-{cle(nom)}"
+        sauts.append(f'<a href="#{ancre}">{e(nom)}</a>')
+        dossiers += f"<h2 id=\"{ancre}\">{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
     return f"""<h1>Decks</h1>
 <p class="chapo">Les decks travaillés ici, avec leurs listes et de quoi les jouer.</p>
+<p class="actions">{"".join(sauts)}<a href="#d-outils">Pour n'importe quel deck</a></p>
 {dossiers}
-<h2>Pour n'importe quel deck</h2>
+<h2 id="d-outils">Pour n'importe quel deck</h2>
 <ul class="texte outils"><li><a href="testeur.html">Testeur de deck</a> : colle une liste pour voir sa légalité, sa courbe et son prix.</li>
 <li><a href="pioche.html">Chances de pioche</a> : la probabilité de trouver tes cartes à chaque tour.</li>
 <li><a href="meta.html">Le méta du chapitre</a> : les decks qui gagnent en ce moment.</li></ul>"""
@@ -598,9 +613,10 @@ def page_actus(actus: dict) -> str:
         return "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["titre"])}</a><span class="info">{e(x["auteur"])}, en {e(x["langue"])}</span></li>' for x in entrees)
 
     def edition(x):
-        nouvelles = "".join(f'<li><strong>{e(n["titre"])}</strong><span>{e(n["texte"])} <a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["source"])}</a></span></li>' for n in x["retenir"])
-        return (f'<ul class="liens texte">{nouvelles}</ul><div class="duo"><div><h3>Vidéos</h3><ul class="liens">{liens(x["videos"])}</ul></div>'
-                f'<div><h3>Guides gratuits</h3><ul class="liens">{liens(x["guides"])}</ul></div></div>')
+        dehors = lambda u: ' target="_blank" rel="noopener"' if u.startswith("http") else ""   # lien vers une page du site : même onglet
+        nouvelles = "".join(f'<li><strong>{e(n["titre"])}</strong><span>{e(n["texte"])} <a href="{e(n["url"])}"{dehors(n["url"])}>{e(n["source"])}</a></span></li>' for n in x["retenir"])
+        blocs = "".join(f'<div><h3>{t}</h3><ul class="liens">{liens(x[k])}</ul></div>' for t, k in (("Vidéos", "videos"), ("Guides gratuits", "guides")) if x[k])
+        return f'<ul class="liens texte">{nouvelles}</ul>' + (f'<div class="duo">{blocs}</div>' if blocs else "")
 
     derniere, *avant = actus["editions"]
     archives = "".join(f'<details><summary>Semaine du {date_fr(x["date"])}</summary>{edition(x)}</details>' for x in avant)
@@ -705,18 +721,18 @@ def page_encyclopedie(base: dict, mots: list) -> str:
     def texte(t):
         return "".join(re.sub(r"^\{(.+)\}$", lien, x) if x.startswith("{") else e(x) for x in re.split(r"(\{[^}]+\})", t))
 
-    def terme(t, en, definition, exemple="", voir=""):
+    def terme(t, en, definition, exemple="", voir="", ancre=""):
         anglais = f' <span class="compte" lang="en">{e(en)}</span>' if en and en != t else ""
         plus = (f'<span class="exemple">Exemple : {texte(exemple)}</span>' if exemple else "") + (f' <a href="{e(voir)}" aria-label="{e(t)} : voir sur le site">Voir</a>' if voir else "")
-        return f'<div class="terme" id="t-{cle(t)}"><dt>{e(t)}{anglais}</dt><dd>{texte(definition)}{" " + plus if plus else ""}</dd></div>'
+        return f'<div class="terme" id="t-{cle(ancre or t)}"><dt>{e(t)}{anglais}</dt><dd>{texte(definition)}{" " + plus if plus else ""}</dd></div>'
 
     familles = doc["familles"] + [{"id": "mots", "nom": "Les mots-clés des cartes", "phrase": "Imprimés en gras sur les cartes. Le détail et les cartes concernées sont dans les règles.",
-                                   "termes": [{"terme": m["nom"] + (" " + m["valeur"] if "valeur" in m else ""), "en": m["en"], "def": m["definition"], "lien": f"regles.html#{cle(m['nom'])}"} for m in mots]}]
-    vus = collections.Counter(cle(t["terme"]) for f in familles for t in f["termes"])
+                                   "termes": [{"terme": m["nom"] + (" " + m["valeur"] if "valeur" in m else ""), "ancre": m["nom"], "en": m["en"], "def": m["definition"], "lien": f"regles.html#{cle(m['nom'])}"} for m in mots]}]
+    vus = collections.Counter(cle(t.get("ancre") or t["terme"]) for f in familles for t in f["termes"])
     if [k for k, n in vus.items() if n > 1]:
         sys.exit(f"encyclopedie.json : terme en double : {[k for k, n in vus.items() if n > 1]}")
     corps = "".join(f'<section class="famille-encyclo" id="{f["id"]}"><h2>{e(f["nom"])}</h2><p class="info">{e(f["phrase"])}</p>'
-                    f'<dl class="encyclo">{"".join(terme(t["terme"], t.get("en", ""), t["def"], t.get("ex", ""), t.get("lien", "")) for t in f["termes"])}</dl></section>' for f in familles)
+                    f'<dl class="encyclo">{"".join(terme(t["terme"], t.get("en", ""), t["def"], t.get("ex", ""), t.get("lien", ""), t.get("ancre", "")) for t in f["termes"])}</dl></section>' for f in familles)
     ancres = "".join(f'<a href="#{f["id"]}">{e(f["nom"])}</a>' for f in familles)
     total = sum(len(f["termes"]) for f in familles)
     return f"""<h1>Encyclopédie</h1>
@@ -1080,7 +1096,7 @@ def page_compteur() -> str:
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}
-<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler">Annuler</button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
+<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Annuler</span></button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
 {joueur(0, "Toi")}
 {joueur(2, "Joueur 3")}
 {joueur(3, "Joueur 4")}
@@ -1092,13 +1108,16 @@ def page_compteur() -> str:
 <div class="tableau" hidden><table class="comparatif feuille"><thead><tr id="feuille-tete"></tr></thead><tbody id="feuille-corps"></tbody></table></div></section>
 <div id="reglages">
 <p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
-<p id="message" class="info" role="status"></p>
 <div class="champ"><label for="joueurs">Nombre de joueurs</label><select id="joueurs"><option>2</option><option>3</option><option>4</option></select></div>
 {"".join(encres(i, n) for i, n in enumerate(("Toi", "Adversaire", "Joueur 3", "Joueur 4")))}
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
 <div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
 <div class="champ cases"><label><input type="checkbox" id="retour"> Retourner les joueurs d'en face</label></div>
 </div>
+<dialog id="confirmer" class="confirmer" aria-labelledby="titre-confirmer"><form method="dialog">
+<h2 id="titre-confirmer">Commencer une nouvelle ronde ?</h2>
+<p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. Les noms, les encres et les réglages restent.</p>
+<p class="actions"><button value="oui">Nouvelle ronde</button><button value="non" class="second" autofocus>Garder la ronde en cours</button></p></form></dialog>
 <p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
 
 

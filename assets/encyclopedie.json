@@ -2,7 +2,7 @@
  "intro": "Les mots qu'on entend à table, en tournoi et dans les vidéos, en français et en anglais. Les mots-clés imprimés sur les cartes sont repris des règles.",
  "familles": [
   {"id": "jeu", "nom": "Le jeu", "phrase": "Le vocabulaire des règles de Disney Lorcana.", "termes": [
-   {"terme": "Lore", "en": "Lore", "def": "Les points de victoire. Le premier joueur qui atteint 20 éclats de Lore gagne la partie.", "lien": "compteur.html"},
+   {"terme": "Lore", "en": "Lore", "def": "Les points de victoire. Le premier joueur qui atteint 20 éclats de Lore gagne la partie.", "lien": "regles.html#essentiel"},
    {"terme": "Partir à l'aventure", "en": "Quest", "def": "Épuiser un de tes personnages pour gagner autant d'éclats de Lore que sa valeur de Lore. C'est la façon principale de marquer."},
    {"terme": "Défier", "en": "Challenge", "def": "Épuiser un de tes personnages pour en attaquer un adverse déjà épuisé. Les deux s'infligent leur force en même temps.", "lien": "regles.html#essentiel"},
    {"terme": "Épuiser", "en": "Exert", "def": "Tourner une carte sur le côté (symbole ⟳) pour l'utiliser : partir à l'aventure, défier, chanter ou payer avec l'encre. Une carte épuisée ne peut plus agir avant d'être redressée."},

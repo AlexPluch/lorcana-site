@@ -202,8 +202,10 @@ const Lorcana = (() => {
       const b = bouton(nom, '', () => { choix = n; dessiner(); }, 'lien');
       b.setAttribute('aria-pressed', n === choix);
       const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ') || 'prix inconnu';
-      const ligne = creer('li', {}, quantite(i, `${c.nom}, ${nom}`), souhait(i, `${c.nom}, ${nom}`), b, creer('span', {}, prix));
-      if (i.cm) ligne.append(creer('a', { href: i.cm, target: '_blank', rel: 'noopener', textContent: 'Cardmarket' }));
+      const ligne = creer('li', {}, creer('span', { className: 'version' }, b, creer('span', { className: 'info' }, prix)),
+        creer('span', { className: 'mes' }, creer('span', { className: 'nom-compteur', textContent: 'J’en ai' }), quantite(i, `${c.nom}, ${nom}`)),
+        creer('label', { className: 'cherche' }, souhait(i, `${c.nom}, ${nom}`), 'Je la cherche'));
+      if (i.cm) ligne.firstChild.append(' ', creer('a', { href: i.cm, target: '_blank', rel: 'noopener', textContent: 'Cardmarket' }));
       return ligne;
     }));
     const legalite = [c.ban?.Core ? `Bannie en Core depuis le ${jour(c.ban.Core)}` : c.core ? 'Légale en Core' : 'Pas légale en Core',
@@ -233,10 +235,10 @@ const Lorcana = (() => {
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
-      creer('p', { className: 'au-deck' }, auDeck(c), ' dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' })),
+      creer('p', { className: 'au-deck' }, creer('span', { className: 'nom-compteur' }, 'Dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' }), ' :'), auDeck(c)),
       ...errata, ...faq,
       creer('p', { className: 'info', textContent: legalite }),
-      creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et exemplaires que tu as' : 'Version, prix et exemplaires que tu as' }), versions,
+      creer('h3', { textContent: c.imp.length > 1 ? 'Versions, prix et ma collection' : 'Version, prix et ma collection' }), versions,
       ...autres, creer('p', {}, partager));
   }
   function aller(pas) {
@@ -278,7 +280,8 @@ if (donnees && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.body.append(apercu);
   const L = 240, H = L * 512 / 367;
   const placer = (x, y) => {
-    const gauche = x + 24 + L < innerWidth ? x + 24 : x - 24 - L;
+    // du côté où il y a le plus de place : sur la moitié droite de l'écran, l'aperçu passe à gauche du curseur
+    const gauche = x < innerWidth / 2 && x + 24 + L < innerWidth ? x + 24 : x - 24 - L;
     apercu.style.left = `${Math.max(8, gauche)}px`;
     apercu.style.top = `${Math.min(Math.max(8, y - H / 2), innerHeight - H - 8)}px`;
   };
@@ -308,8 +311,17 @@ if (donnees && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
 // Sous-menu sur téléphone : il défile sur une ligne, la page en cours y reste visible
 const ici = document.querySelector('.sous [aria-current]');
-if (ici && ici.parentElement.scrollWidth > ici.parentElement.clientWidth)
-  ici.parentElement.scrollLeft = ici.offsetLeft - ici.parentElement.clientWidth / 2 + ici.offsetWidth / 2;
+if (ici && ici.parentElement.scrollWidth > ici.parentElement.clientWidth) {
+  // ne défile que si la page en cours dépasse à droite, et juste assez : le premier lien n'est pas coupé pour rien
+  // calé sur le début d'un lien (jamais un lien coupé à gauche), le premier qui laisse la page en cours entière
+  const barre = ici.parentElement, fin = ici.offsetLeft + ici.offsetWidth + 24, debut = barre.firstElementChild.offsetLeft;
+  const depart = [...barre.children].find(a => fin - a.offsetLeft <= barre.clientWidth) ?? ici;
+  if (fin > barre.clientWidth) {
+    const cible = depart.offsetLeft - debut, manque = cible - (barre.scrollWidth - barre.clientWidth);
+    if (manque > 0) barre.style.paddingRight = `${parseFloat(getComputedStyle(barre).paddingRight) + manque}px`;   // derniers liens : un peu de place au bout
+    barre.scrollLeft = cible;
+  }
+}
 
 // Touche « / » : chercher une carte depuis n'importe quelle page (le champ de la page s'il existe, sinon la recherche)
 addEventListener('keydown', ev => {

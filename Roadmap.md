@@ -22,7 +22,9 @@
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
-- [ ] Relancer `/impeccable critique` après publication pour mesurer la suite
+- [x] Troisième critique (29/40) et sa passe complète
+- [ ] Relancer `/impeccable critique` après publication
+- [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` une fois relevé
 - [ ] Relire l'encyclopédie (`assets/encyclopedie.json`) et tester la feuille de score du compteur en vraie partie
 - [x] Critique du 20/12 (26/40) : accueil en trois chemins, bandeau compact sur téléphone, même sous-menu pour chaque deck, colonne « Paire d'encres », touche « / »
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts

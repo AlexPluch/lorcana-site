@@ -130,7 +130,9 @@ const Magie = (() => {
   const rubrique = el => [OR, OR, hexa(getComputedStyle(el).getPropertyValue('--ad').trim()), '#ffffff'];
 
   let bandeau = null, voile = null;
-  const tete = document.querySelector('.tete');
+  // Page outil (compteur) : pas de poussière ni de gerbe au clic pendant la partie, seulement la gerbe de victoire
+  const sobre = !!document.getElementById('table');
+  const tete = sobre ? null : document.querySelector('.tete');
   if (tete) {
     const c = Object.assign(document.createElement('canvas'), { className: 'poussiere' });
     c.setAttribute('aria-hidden', 'true');
@@ -161,7 +163,7 @@ const Magie = (() => {
     }
     voile.etincelles(x, y, n, { force, gravite: 220, cols: couleurs ?? rubrique(document.body), grand });
   }
-  document.addEventListener('pointerdown', ev => {
+  if (!sobre) document.addEventListener('pointerdown', ev => {
     const cible = ev.target.closest('button, .tuile, .actions a, nav a');
     if (cible && !cible.disabled) gerbe(ev.clientX, ev.clientY, { n: 10, force: 110 });
   });
@@ -182,7 +184,7 @@ const Magie = (() => {
     bouton.hidden = false;
     bouton.addEventListener('click', ev => {
       appliquer(!active(), true);
-      if (active()) { const r = bouton.getBoundingClientRect(); gerbe(r.left + r.width / 2, r.top + r.height / 2, { n: 28, force: 200, couleurs: [OR, '#fff'] }); }
+      if (active() && !sobre) { const r = bouton.getBoundingClientRect(); gerbe(r.left + r.width / 2, r.top + r.height / 2, { n: 28, force: 200, couleurs: [OR, '#fff'] }); }
     });
   }
   appliquer(active(), false);

@@ -20,15 +20,11 @@
     else if (document.fullscreenElement) document.exitFullscreen();
   }
 
-  // Message après une action qui efface (remise à 0) : dit comment revenir en arrière
-  let minuterie = null;
-  function message(t) {
-    $('message').textContent = t;
-    clearTimeout(minuterie);
-    if (t) minuterie = setTimeout(() => { $('message').textContent = ''; }, 8000);
-  }
+  // Annonce courte dans la barre du milieu, juste à côté de « Annuler » (après une remise à 0)
+  let annonce = null;
+  const annoncer = t => { annonce = t ? { t, fin: Date.now() + 8000 } : null; temps(); };
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch { /* navigation privée */ } };
-  const noter = () => { e.avant.push([[...e.lore], [...e.parties], e.feuille.map(x => ({ ...x }))]); e.avant = e.avant.slice(-50); };
+  const noter = quoi => { e.avant.push([[...e.lore], [...e.parties], e.feuille.map(x => ({ ...x })), quoi]); e.avant = e.avant.slice(-50); };
   /* Feuille de score, comme sur papier : chaque ajout ou retrait, puis le total. Les touches d'un même joueur
      à moins de ENSEMBLE ms d'écart font une seule ligne (trois « + » pour une aventure à 3 Lore = « +3 »). */
   const ENSEMBLE = 4000;
@@ -76,7 +72,8 @@
     $('tour').hidden = e.tour === null || e.tour > TOURS;
     $('tour').textContent = e.tour === TOURS ? 'Finir la ronde' : 'Tour suivant';
     const haut = Math.max(...e.parties), premiers = e.parties.flatMap((n, i) => n === haut && i < e.joueurs ? [i] : []);
-    const consigne = e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : `Premier joueur : ${nom(e.premier)}`) : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
+    if (annonce && Date.now() > annonce.fin) annonce = null;
+    const consigne = annonce ? annonce.t : e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : `Premier joueur : ${nom(e.premier)}`) : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
       : e.tour <= TOURS ? `Tour ${e.tour} sur ${TOURS}`
       : `Ronde terminée : ${premiers.length > 1 ? 'match nul' : `victoire de ${nom(premiers[0])}`}.`;
     if ($('consigne').textContent !== consigne) $('consigne').textContent = consigne;   // évite de répéter l'annonce vocale
@@ -122,7 +119,9 @@
     $('joueurs').value = e.joueurs;
     $('retour').checked = e.retour;
     $('but').value = e.but; $('minutes').value = e.minutes;
+    const quoi = e.avant.at(-1)?.[3];                         // ce que « Annuler » va défaire, écrit sur le bouton
     $('annuler').disabled = !e.avant.length;
+    $('annuler').querySelector('span').textContent = quoi ? `Annuler ${quoi}` : 'Annuler';
     temps(); garder();
   }
 
@@ -131,7 +130,7 @@
     if (!b) return;
     if (bloc) {
       const i = Number(bloc.id.at(-1));
-      noter();
+      noter(b.dataset.pas ? `${signe(Number(b.dataset.pas))} ${nom(i)}` : 'la victoire');
       if (b.dataset.pas) {
         const avant = e.lore[i];
         e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
@@ -142,28 +141,35 @@
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
     } else if (b.id === 'tour') e.tour++;
-    else if (b.id === 'annuler') { const [l, p, f = []] = e.avant.pop(); e.lore = quatre(l, zeros()); e.parties = quatre(p, zeros()); e.feuille = f; message(''); }
+    else if (b.id === 'annuler') { const [l, p, f = []] = e.avant.pop(); e.lore = quatre(l, zeros()); e.parties = quatre(p, zeros()); e.feuille = f; annoncer(''); }
     else if (b.id === 'plein') { jeu(!$('table').classList.contains('jeu')); return; }
     dessiner();
   });
   $('reglages').addEventListener('click', ev => {
     if (ev.target.id === 'partie') {
       if (!e.lore.some(Boolean)) return;
-      noter(); e.lore = zeros(); e.feuille = [];
-      message('Lore remise à 0. « Annuler », en haut du compteur, rétablit les scores.');
+      noter('la remise à 0'); e.lore = zeros(); e.feuille = [];
+      annoncer('Lore remise à 0. « Annuler » la rétablit.');
+      $('table').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     else if (ev.target.id === 'sort') {
       tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encre: e.encres[i][0] })), i => { e.premier = i; dessiner(); });
       return;
     }
     else if (ev.target.id === 'ronde') {
-      if ((e.fin !== null || e.lore.some(Boolean) || e.parties.some(Boolean)) && !confirm('Remettre les scores et le minuteur à zéro ?')) return;
-      e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres, joueurs: e.joueurs, noms: e.noms };
-      veiller();
+      if (e.fin !== null || e.lore.some(Boolean) || e.parties.some(Boolean)) $('confirmer').showModal();
+      else ronde();
+      return;
     }
     else return;
     dessiner();
   });
+  // Nouvelle ronde : scores, étoiles et minuteur à zéro ; les noms, encres et réglages restent
+  function ronde() {
+    e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres, joueurs: e.joueurs, noms: e.noms };
+    annoncer(''); veiller(); dessiner();
+  }
+  $('confirmer').addEventListener('close', () => { if ($('confirmer').returnValue === 'oui') ronde(); });
   $('reglages').addEventListener('change', ev => {
     if (ev.target.name?.startsWith('encre')) {              // deux encres au plus : la troisième remplace la plus ancienne
       const i = ev.target.name.at(-1), autres = e.encres[i].filter(x => x !== ev.target.value);

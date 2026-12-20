@@ -1,5 +1,13 @@
 {
  "editions": [
+  {"date": "2026-12-20",
+   "retenir": [
+    {"titre": "Le Challenge de Tampa est joué", "texte": "1 515 joueurs au Main Event 1. Ambre/Émeraude (Circle of Life) est la paire la plus jouée (24,6 %), devant Ambre/Saphir (16,6 %) et Améthyste/Acier (10,7 %). Le meilleur Rubis/Émeraude finit 11e. Les listes du top sont sur Lorcanahunter.", "source": "Lorcanahunter", "url": "https://lorcanahunter.com/event-group/1/dlc-tampa?event=19987"},
+    {"titre": "Trois guides de deck sur le site", "texte": "Leviathan Retro, Detectives et Circle of Life ont chacun leur guide, leurs listes de Tampa et leurs matchups.", "source": "Decks du site", "url": "decks.html"},
+    {"titre": "Jacob Frank est champion du monde 2026", "texte": "L'Autrichien a gagné le titre à Hawaï, début décembre. Le récapitulatif officiel (en anglais) détaille son deck et celui du finaliste.", "source": "Disney Lorcana", "url": "https://disneylorcana.com/fr/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/"}
+   ],
+   "videos": [],
+   "guides": []},
   {"date": "2026-12-16",
    "retenir": [
     {"titre": "Jacob Frank est champion du monde 2026", "texte": "L'Autrichien a gagné le titre à Hawaï, début décembre. Le récapitulatif officiel (en anglais) détaille son deck et celui du finaliste.", "source": "Disney Lorcana", "url": "https://disneylorcana.com/fr/news/2026/12/recap-2026-disney-lorcana-tcg-world-championship/"},

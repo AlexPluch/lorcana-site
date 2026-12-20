@@ -19,14 +19,14 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#43204f">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=245ed245">
-<script src="site.js?v=67ef238d" defer></script><script src="magie.js?v=4145b564" defer></script><script src="guide.js?v=d5721be2" defer></script>
+<link rel="stylesheet" href="style.css?v=3cf9c6f6">
+<script src="site.js?v=468e59a0" defer></script><script src="magie.js?v=49a5a486" defer></script><script src="guide.js?v=d5721be2" defer></script>
 </head><body class="rubis"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html" aria-current=true>Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
 <div class="bandeau"><div class="intro">
 <h1>Jouer Leviathan Retro</h1>
-<p class="chapo">Remplis ta défausse d'actions, pose Olaf presque gratuitement, transforme-le en Léviathan et vide le plateau adverse. Un balayage ne suffit presque jamais : prépare le deuxième avant de lancer le premier.</p>
+<p class="chapo">Remplis ta <a class="mot" href="encyclopedie.html#t-defausse" title="La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.">défausse</a> d'actions, pose Olaf presque gratuitement, transforme-le en Léviathan et vide le plateau adverse. Un balayage ne suffit presque jamais : prépare le deuxième avant de lancer le premier.</p>
 <nav class="sous" aria-label="Leviathan Retro"><a href="guide.html" aria-current=page>Jouer le deck</a><a href="matchups.html">Matchups</a><a href="leviathan-standard.html">Liste standard</a><a href="leviathan-sky.html">Liste de SKY</a><a href="leviathan-tampa.html">Liste de Tampa</a><a href="comparer.html">Comparer</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/233_da9eeb81c1821cb999cd1ee885b8d3e66e32d916.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/234_43f224e6f09c524e094155a20e595abe70bc3a6f.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/232_38f583257d62f618b5f53186072a78ff35685d67.jpg" alt="" width="367" height="512"></div></div>
 </div>
 <main id="contenu" tabindex="-1">
@@ -35,9 +35,9 @@
 <h2 id="combo">Le combo, étape par étape</h2>
 <div class="duo">
 <ol class="texte">
-<li>Mets une première carte en défausse : joue <button type="button" class="lien" data-i="0">Improviser</button>, chante une chanson, ou envoie un petit personnage défier et mourir.</li>
+<li>Mets une première carte en <a class="mot" href="encyclopedie.html#t-defausse" title="La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.">défausse</a> : joue <button type="button" class="lien" data-i="0">Improviser</button>, <a class="mot" href="encyclopedie.html#t-chanter" title="Jouer une chanson en épuisant un personnage au lieu de payer son coût. Mélomane fait compter un personnage comme plus cher, À l&#x27;unisson permet d&#x27;épuiser plusieurs personnages.">chante</a> une chanson, ou envoie un petit personnage <a class="mot" href="encyclopedie.html#t-defier" title="Épuiser un de tes personnages pour en attaquer un adverse déjà épuisé. Les deux s&#x27;infligent leur force en même temps.">défier</a> et mourir.</li>
 <li>Joue <button type="button" class="lien" data-i="1">Olaf</button>. Il coûte 9, moins 1 par action dans ta défausse (une chanson est une action), et l'adversaire perd 2 éclats de Lore.</li>
-<li>Active <button type="button" class="lien" data-i="2">Retro</button> pour 1 encre et bannis Olaf. C'est la deuxième carte en défausse du tour.</li>
+<li>Active <button type="button" class="lien" data-i="2">Retro</button> pour 1 encre et <a class="mot" href="encyclopedie.html#t-bannir" title="Retirer une carte du jeu et la mettre dans la défausse de son propriétaire. Un personnage est banni quand ses dommages atteignent sa volonté.">bannis</a> Olaf. C'est la deuxième carte en défausse du tour.</li>
 <li>Joue gratuitement <button type="button" class="lien" data-i="3">Le Léviathan</button> : il bannit des personnages adverses pour 10 de force au total, au maximum.</li>
 </ol>
 <form id="calcul">
@@ -51,7 +51,7 @@
 </div>
 <h3>Les pièges de règles</h3>
 <ul class="texte">
-<li>Le Léviathan choisit ses cibles : un personnage avec Hors d'atteinte, comme <button type="button" class="lien" data-i="4">Milo</button>, lui échappe. <button type="button" class="lien" data-i="5">Prince Philippe</button> ne choisit pas : il bannit tous les personnages adverses qui ont un dommage.</li>
+<li>Le Léviathan choisit ses cibles : un personnage avec <a class="mot" href="encyclopedie.html#t-horsdatteinte" title="Tes adversaires ne peuvent pas choisir cette carte avec un effet.">Hors d&#x27;atteinte</a>, comme <button type="button" class="lien" data-i="4">Milo</button>, lui échappe. <button type="button" class="lien" data-i="5">Prince Philippe</button> ne choisit pas : il bannit tous les personnages adverses qui ont un dommage.</li>
 <li>Improviser oblige à choisir un personnage. Si tu n'en as pas, le +1 va sur un adversaire et compte dans les 10 de force du Léviathan.</li>
 <li>Retro permet d'aller jusqu'à 2 encres de plus que le personnage banni. Olaf (9) mène au Léviathan (10) ou à Prince Philippe (9). <button type="button" class="lien" data-i="6">Vincenzo</button> (4) ne mène à aucun des deux.</li>
 <li>Un personnage ne peut pas chanter le tour où il est joué. Pour <button type="button" class="lien" data-i="7">Malin, méchant, vilain</button>, il faut un chanteur qui coûte au moins 3 ; pour <button type="button" class="lien" data-i="8">Je dessèche une fleur</button>, au moins 4.</li>
@@ -63,12 +63,12 @@
 <li>Olaf, presque toujours.</li>
 <li>Retro surtout en jouant second. En premier, seulement si le reste de la main suit.</li>
 <li><button type="button" class="lien" data-i="9">Crois-moi j&#x27;ai vu pire</button> et <button type="button" class="lien" data-i="10">Rox</button> : l'un au tour 2, l'autre au tour 3, c'est le meilleur départ.</li>
-<li><button type="button" class="lien" data-i="11">Le lapin blanc</button> en jouant second : posé au tour 1 pour 1 encre, il chante dès le tour 2.</li>
+<li><button type="button" class="lien" data-i="11">Le lapin blanc</button> en jouant second : posé au tour 1 pour 1 encre, il <a class="mot" href="encyclopedie.html#t-chanter" title="Jouer une chanson en épuisant un personnage au lieu de payer son coût. Mélomane fait compter un personnage comme plus cher, À l&#x27;unisson permet d&#x27;épuiser plusieurs personnages.">chante</a> dès le tour 2.</li>
 </ul></div>
 <div><h3>À renvoyer</h3><ul>
 <li>Le trio Olaf, Retro et Léviathan gardé ensemble : c'est trop gourmand, il ne reste plus assez de cartes pour piocher.</li>
 <li>Le Léviathan, sauf contre un deck très agressif.</li>
-<li><button type="button" class="lien" data-i="12">Photo de la famille Rivera</button> : elle prend un tour, et chaque Olaf meulé est un balayage de moins.</li>
+<li><button type="button" class="lien" data-i="12">Photo de la famille Rivera</button> : elle prend un tour, et chaque Olaf <a class="mot" href="encyclopedie.html#t-meuler" title="Mettre des cartes du dessus d&#x27;une pioche directement dans la défausse.">meulé</a> est un balayage de moins.</li>
 <li>Retro contre Detectives : Elisa Maza te le fait défausser. Avec deux Retro, garder les deux se défend.</li>
 </ul></div>
 </div>
@@ -78,7 +78,7 @@
 <ul class="texte">
 <li><strong>Vise le tour 5 ou 6.</strong> Le tour 5 demande presque toujours de poser Retro et de s'en servir dès le tour 4, donc contre un deck qui ne casse pas les objets.</li>
 <li><strong>Le Lore adverse est une ressource.</strong> Tant qu'il ne peut pas atteindre 20 au prochain tour, continue à piocher et à te mettre en place.</li>
-<li><strong>Garde la goutte d'encre</strong> de <button type="button" class="lien" data-i="13">Voilà Super Baloo</button> pour le tour du combo. Avec l'action en défausse, elle vaut 2 encres de moins sur Olaf.</li>
+<li><strong>Garde la goutte d'encre</strong> de <button type="button" class="lien" data-i="13">Voilà Super Baloo</button> pour le tour du combo. Avec l'action en <a class="mot" href="encyclopedie.html#t-defausse" title="La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.">défausse</a>, elle vaut 2 encres de moins sur Olaf.</li>
 <li><strong>Chaque défausse est un choix</strong> entre une action, qui réduit Olaf, et une carte qui te fera piocher plus tard.</li>
 </ul>
 <div class="duo">
@@ -90,31 +90,31 @@
 <div><h3>Quand poser Olaf</h3><ul>
 <li>Le tour du combo, en général.</li>
 <li>Plus tôt pour retirer 2 éclats de Lore, si l'adversaire menace de gagner au prochain tour.</li>
-<li>Pas seul face à un personnage avec Soutien et à un Gaston : il sera banni.</li>
+<li>Pas seul face à un personnage avec <a class="mot" href="encyclopedie.html#t-soutien" title="Quand ce personnage part à l&#x27;aventure, tu peux ajouter sa force à celle d&#x27;un autre personnage jusqu&#x27;à la fin du tour.">Soutien</a> et à un Gaston : il sera <a class="mot" href="encyclopedie.html#t-bannir" title="Retirer une carte du jeu et la mettre dans la défausse de son propriétaire. Un personnage est banni quand ses dommages atteignent sa volonté.">banni</a>.</li>
 </ul></div>
 </div>
 
 <h2 id="lignes">Les lignes de jeu à connaître</h2>
 <h3>Léviathan, Retro, Léviathan</h3>
-<p class="texte-libre">Un Léviathan déjà en jeu peut être banni par Retro pour en jouer un autre. Il compte comme une carte en défausse : il n'en faut plus qu'une. Pas besoin d'un nouvel Olaf. Vu aux Worlds en <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a> et en <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>.</p>
+<p class="texte-libre">Un Léviathan déjà en jeu peut être <a class="mot" href="encyclopedie.html#t-bannir" title="Retirer une carte du jeu et la mettre dans la défausse de son propriétaire. Un personnage est banni quand ses dommages atteignent sa volonté.">banni</a> par Retro pour en jouer un autre. Il compte comme une carte en <a class="mot" href="encyclopedie.html#t-defausse" title="La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.">défausse</a> : il n'en faut plus qu'une. Pas besoin d'un nouvel Olaf. Vu aux Worlds en <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a> et en <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>.</p>
 <h3>Malin, méchant, vilain, puis Prince Philippe</h3>
-<p class="texte-libre">La chanson met un dommage à tout le monde, et Prince Philippe bannit tous les blessés, sans limite de force. C'est la réponse à Hors d'atteinte. Un Olaf posé au tour précédent peut chanter lui-même, puis être banni par Retro : vu au <a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok</a>.</p>
+<p class="texte-libre">La chanson met un dommage à tout le monde, et Prince Philippe bannit tous les blessés, sans limite de force. C'est la réponse à <a class="mot" href="encyclopedie.html#t-horsdatteinte" title="Tes adversaires ne peuvent pas choisir cette carte avec un effet.">Hors d&#x27;atteinte</a>. Un Olaf posé au tour précédent peut <a class="mot" href="encyclopedie.html#t-chanter" title="Jouer une chanson en épuisant un personnage au lieu de payer son coût. Mélomane fait compter un personnage comme plus cher, À l&#x27;unisson permet d&#x27;épuiser plusieurs personnages.">chanter</a> lui-même, puis être banni par Retro : vu au <a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok</a>.</p>
 <h3>Payer Prince Philippe sans Retro</h3>
 <p class="texte-libre">À 9 encres, tu peux jouer Prince Philippe normalement après Malin, méchant, vilain. À 10, c'est le tour du Léviathan. Cela arrive plus souvent qu'on ne le croit : continue à encrer.</p>
 <h3>Le petit personnage qui défie</h3>
-<p class="texte-libre">Rox ou Le lapin blanc défie et meurt : voilà ta première carte en défausse, sans jouer d'action. C'est la réponse à Toulouse, et la ligne préférée de SKY en <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a>.</p>
+<p class="texte-libre">Rox ou Le lapin blanc <a class="mot" href="encyclopedie.html#t-defier" title="Épuiser un de tes personnages pour en attaquer un adverse déjà épuisé. Les deux s&#x27;infligent leur force en même temps.">défie</a> et meurt : voilà ta première carte en défausse, sans jouer d'action. C'est la réponse à Toulouse, et la ligne préférée de SKY en <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a>.</p>
 <h3>Retro sur un petit personnage</h3>
 <p class="texte-libre">Transforme Rox en <button type="button" class="lien" data-i="14">Max Dingo</button>, au même coût, pour piocher de nouveau. Alessandro Cavalli le fait en <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>.</p>
 <h3>Finir avec Max Dingo</h3>
-<p class="texte-libre">Avec cinq chansons en défausse, Max Dingo rapporte 4 éclats de Lore par aventure. Garde-le redressé jusqu'au balayage, puis envoie-le.</p>
+<p class="texte-libre">Avec cinq chansons en défausse, Max Dingo rapporte 4 éclats de Lore par aventure. Garde-le <a class="mot" href="encyclopedie.html#t-redresser" title="Remettre une carte droite. Toutes tes cartes se redressent au début de ton tour.">redressé</a> jusqu'au balayage, puis envoie-le.</p>
 
 <h2 id="bob">La boucle Roller Bob</h2>
 <p class="texte-libre">Elle ne concerne que la <a href="leviathan-standard.html">liste standard</a>. Elle sert dans les parties très longues, pour ne jamais manquer d'Olaf ni de Léviathan.</p>
 <ul class="texte">
-<li><button type="button" class="lien" data-i="15">Roller Bob</button> remet deux personnages de ta défausse sous ta pioche : par exemple l'autre Roller Bob et un Olaf.</li>
+<li><button type="button" class="lien" data-i="15">Roller Bob</button> remet deux personnages de ta <a class="mot" href="encyclopedie.html#t-defausse" title="La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.">défausse</a> sous ta pioche : par exemple l'autre Roller Bob et un Olaf.</li>
 <li>Avec deux Retro en jeu, le premier transforme un Roller Bob en un autre, le second transforme un Olaf ou un Léviathan déjà en jeu en un nouveau Léviathan. Les deux bannissements remplissent sa condition, même sans carte en main.</li>
 <li>La boucle est bien plus souple avec les trois Roller Bob : évite de les encrer contre les decks contrôle.</li>
-<li>En urgence, Retro peut aussi amener un Roller Bob avec Charge, qui défie tout de suite.</li>
+<li>En urgence, Retro peut aussi amener un Roller Bob avec Charge, qui <a class="mot" href="encyclopedie.html#t-defier" title="Épuiser un de tes personnages pour en attaquer un adverse déjà épuisé. Les deux s&#x27;infligent leur force en même temps.">défie</a> tout de suite.</li>
 </ul>
 
 <h2 id="tour">À vérifier à chaque tour</h2>
