@@ -118,7 +118,18 @@ details { margin-top: 10px; font-size: 14px; } summary { cursor: pointer; color:
 .tuile strong { display: block; font-size: 23px; line-height: 1.15; margin-bottom: 4px; } .tuile span span { display: block; line-height: 1.4; }
 .tuile.large { grid-column: span 2; padding-right: 180px; } .tuile img { position: absolute; right: 22px; top: 20px; width: 138px; height: auto; border-radius: 7px; transform: rotate(7deg); box-shadow: 0 6px 18px #0006; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
 .tuile:hover { translate: 0 -3px; } .tuile:hover img { transform: rotate(3deg) translateY(-6px); } .tuile.acier { grid-column: 1 / -1; }
-.tuiles + .duo { margin-top: 40px; }
+.tuiles + .duo, .chemins + .duo { margin-top: 44px; }
+/* Accueil : trois chemins, le jour de tournoi plus large */
+.chemins { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 20px 32px; align-items: start; }
+.chemin h2 { margin: 0 0 14px; font-size: 25px; }
+.chemin .paire { display: grid; gap: 14px; }
+.chemin .tuile.large { grid-column: auto; }
+.raccourcis { list-style: none; padding: 0; margin: 12px 0 0; }
+.raccourcis a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--trait); color: var(--texte); font-weight: 550; text-decoration: none; }
+.raccourcis a::after { content: "→"; color: var(--accent); transition: translate .2s cubic-bezier(.16, 1, .3, 1); }
+.raccourcis a:hover { color: var(--accent); } .raccourcis a:hover::after { translate: 4px 0; }
+@media (max-width: 980px) { .chemins { grid-template-columns: 1fr 1fr; } .chemin.tournoi { grid-column: 1 / -1; } .chemin.tournoi .paire { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .chemins { grid-template-columns: minmax(0, 1fr); } .chemin.tournoi .paire { grid-template-columns: minmax(0, 1fr); } }
 .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
 .deck { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); color: inherit; text-decoration: none; }
 .deck:hover strong { text-decoration: underline; } .deck strong { font-size: 21px; line-height: 1.2; } .deck > span:last-child { display: grid; gap: 8px; }
@@ -266,6 +277,16 @@ h2[id] { scroll-margin-top: 12px; }
   .tuile { min-height: 132px; padding: 15px; } .tuile strong { font-size: 21px; } .tuile.large { padding-right: 130px; } .tuile img { width: 104px; right: 16px; }
 }
 @media (max-width: 380px) { header nav a { padding-inline: 6px; } }
+/* Téléphone : bandeau compact (sans carte, sauf l'accueil) et sous-menu sur une ligne qui défile, pour voir le contenu sans descendre */
+@media (max-width: 600px) {
+  body:not(.accueil) .bandeau { grid-template-columns: minmax(0, 1fr); } body:not(.accueil) .cartes { display: none; }
+  .intro { padding: 10px 0 16px; } .chapo { font-size: 16px; } h1 { margin-bottom: 8px; }
+  .sous { display: flex; flex-wrap: nowrap; gap: 6px; margin: 12px -20px 0 -4px; padding: 0 20px 2px 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .sous::-webkit-scrollbar { display: none; } .sous a { flex: none; white-space: nowrap; }
+  main > p.actions:first-child { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 16px; margin: 0 -20px; padding: 10px 20px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+  main > p.actions:first-child a { flex: none; white-space: nowrap; }
+}
 
 /* Carte en grand : elle penche, et son reflet suit la souris, le doigt ou le téléphone */
 .vue { display: grid; justify-items: center; gap: 12px; } .holo { --x: .5; --y: .5; position: relative; display: block; width: 100%; isolation: isolate; border-radius: 4.5% / 3.2%; overflow: hidden; touch-action: pan-y; }
@@ -543,3 +564,33 @@ main :is(p, li) { max-width: 65ch; }                 /* lignes lisibles, même d
 .evitement:focus { top: 12px; }
 #contenu:focus { outline: none; }
 .texte-libre + :is(ol, ul) { margin-top: 10px; }
+
+/* Aperçu d'une carte au survol de son nom (site.js) */
+.apercu { position: fixed; z-index: 60; width: 240px; height: auto; aspect-ratio: 367 / 512; border-radius: 12px; pointer-events: none; background: var(--surface);
+  box-shadow: 0 4px 10px #0004, 0 22px 48px -14px #000a; }
+[data-magie="on"] .apercu:not([hidden]) { animation: apercu .22s cubic-bezier(.16, 1, .3, 1); }
+@keyframes apercu { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+/* Raccourci « / » : signalé seulement là où il y a un clavier */
+kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding: 0 5px; border: 1px solid currentColor; border-radius: 5px; font: 600 13px/1.4 ui-monospace, monospace; text-align: center; opacity: .75; vertical-align: 1px; }
+@media (hover: none) { kbd.touche { display: none; } }
+
+/* Compteur : dernier ajout de chaque joueur et feuille de score */
+.joueur .ecart { position: absolute; top: 50px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; opacity: .85; pointer-events: none; font-variant-numeric: tabular-nums; }
+#table:is([data-joueurs="3"], [data-joueurs="4"]) .ecart { top: 46px; font-size: 13px; }
+#reglages #message { grid-column: 1 / -1; margin: 0; min-height: 1.5em; }
+#feuille { margin-top: 28px; } #feuille h2 { margin-bottom: 4px; } #feuille > p { margin: 0 0 12px; }
+.feuille { min-width: 0; width: auto; font-variant-numeric: tabular-nums; } .feuille :is(th, td) { min-width: 110px; padding-right: 24px; }
+.feuille td.gain strong { color: var(--accent); } .feuille td.perte strong { color: var(--doux); }
+.feuille tbody tr:last-child td:not(:empty) { font-weight: 650; }
+
+/* Encyclopédie */
+.filtre-encyclo { display: grid; gap: 6px; max-width: 520px; margin-bottom: 18px; } .filtre-encyclo label { font-weight: 600; }
+#aucun { margin: 0 0 8px; color: var(--doux); } #aucun:empty { display: none; }
+.famille-encyclo { margin-top: 32px; } .actions + .famille-encyclo, #aucun + .famille-encyclo { margin-top: 20px; } .famille-encyclo h2 { margin-bottom: 2px; } .famille-encyclo > .info { margin: 0 0 14px; }
+.encyclo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.encyclo .terme { padding: 12px 0 14px; border-top: 1px solid var(--trait); scroll-margin-top: 16px; }
+.encyclo dt { font: 700 19px/1.25 var(--titre); margin-bottom: 4px; } .encyclo dt .compte { margin-left: 6px; font: 500 14px var(--corps, inherit); font-style: italic; }
+.encyclo dd { margin: 0; max-width: 62ch; } .encyclo .exemple { display: block; margin-top: 4px; color: var(--doux); font-size: 15px; }
+.encyclo .terme:target { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 10px; padding-inline: 12px; margin-inline: -12px; }
+@media (max-width: 760px) { .encyclo { grid-template-columns: minmax(0, 1fr); } }
+.chemin:not(.tournoi) .tuile.large { padding-right: 124px; } .chemin:not(.tournoi) .tuile img { width: 100px; right: 16px; }

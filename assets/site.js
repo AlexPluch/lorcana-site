@@ -269,6 +269,56 @@ if (donnees) {
     b.addEventListener('click', () => Lorcana.ouvrir(d.cartes, Number(b.dataset.i), Number(b.dataset.v ?? 0)));
 }
 
+/* Aperçu de la carte au survol de son nom (souris), ou quand le nom reçoit le focus au clavier.
+   Le clic ouvre toujours la carte en grand. Rien sur écran tactile : le toucher ouvre directement la carte. */
+if (donnees && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const d = JSON.parse(donnees.textContent);
+  const apercu = Lorcana.creer('img', { className: 'apercu', alt: '', decoding: 'async' });
+  apercu.hidden = true;
+  document.body.append(apercu);
+  const L = 240, H = L * 512 / 367;
+  const placer = (x, y) => {
+    const gauche = x + 24 + L < innerWidth ? x + 24 : x - 24 - L;
+    apercu.style.left = `${Math.max(8, gauche)}px`;
+    apercu.style.top = `${Math.min(Math.max(8, y - H / 2), innerHeight - H - 8)}px`;
+  };
+  const montrer = (b, x, y) => {
+    const c = d.cartes[Number(b.dataset.i)], v = c?.imp[Number(b.dataset.v ?? 0)] ?? c?.imp[0];
+    if (!v) return;
+    if (!apercu.src.endsWith(v.img)) apercu.src = d.images + v.img;
+    placer(x, y);
+    apercu.hidden = false;
+  };
+  const cacher = () => { apercu.hidden = true; };
+  document.addEventListener('pointerover', ev => {
+    const b = ev.target.closest?.('[data-i]');
+    if (b && ev.pointerType === 'mouse') montrer(b, ev.clientX, ev.clientY);
+  });
+  document.addEventListener('pointermove', ev => { if (!apercu.hidden && ev.target.closest?.('[data-i]')) placer(ev.clientX, ev.clientY); });
+  document.addEventListener('pointerout', ev => { if (ev.target.closest?.('[data-i]') && !ev.relatedTarget?.closest?.('[data-i]')) cacher(); });
+  document.addEventListener('focusin', ev => {
+    const b = ev.target.closest?.('[data-i]');
+    if (!b || !b.matches(':focus-visible')) return cacher();
+    const r = b.getBoundingClientRect();
+    montrer(b, r.right, r.top + r.height / 2);
+  });
+  document.addEventListener('focusout', cacher);
+  for (const ev of ['click', 'scroll', 'keydown']) addEventListener(ev, cacher, { passive: true, capture: true });
+}
+
+// Sous-menu sur téléphone : il défile sur une ligne, la page en cours y reste visible
+const ici = document.querySelector('.sous [aria-current]');
+if (ici && ici.parentElement.scrollWidth > ici.parentElement.clientWidth)
+  ici.parentElement.scrollLeft = ici.offsetLeft - ici.parentElement.clientWidth / 2 + ici.offsetWidth / 2;
+
+// Touche « / » : chercher une carte depuis n'importe quelle page (le champ de la page s'il existe, sinon la recherche)
+addEventListener('keydown', ev => {
+  if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+  const champ = document.querySelector('main input[type=search], .tete input[type=search]');
+  ev.preventDefault();
+  if (champ) { champ.focus(); champ.select(); } else location.href = 'cartes.html#q';
+});
+
 for (const b of document.querySelectorAll('.copier')) {
   const libelle = b.textContent;
   b.hidden = false;

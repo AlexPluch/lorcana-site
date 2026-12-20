@@ -127,6 +127,7 @@
   form.addEventListener('submit', ev => { ev.preventDefault(); filtrer(); });
   plus.addEventListener('click', suite);
   effacer.addEventListener('click', () => { form.reset(); filtrer(); form.elements.q.focus(); });
+  if (location.hash === '#q') form.elements.q.focus();   // touche « / » depuis une autre page
   // Lien direct vers une carte : cartes.html?carte=<clé> (lu avant filtrer(), qui réécrit l'adresse)
   const demandee = new URLSearchParams(location.search).get('carte');
   filtrer();

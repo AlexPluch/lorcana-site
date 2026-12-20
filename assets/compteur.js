@@ -4,7 +4,7 @@
   const CLE = 'lorcana-compteur', TOURS = 5;
   const $ = id => document.getElementById(id);
   const NOMS = ['Toi', 'Adversaire', 'Joueur 3', 'Joueur 4'], zeros = () => [0, 0, 0, 0];
-  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], encres: [['rubis', 'emeraude'], ['amethyste', 'saphir'], ['ambre', 'acier'], ['emeraude', 'saphir']], premier: null });
+  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], feuille: [], encres: [['rubis', 'emeraude'], ['amethyste', 'saphir'], ['ambre', 'acier'], ['emeraude', 'saphir']], premier: null });
   let e = neuf(), verrou = null;
   try { e = { ...e, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage bloqué ou illisible : on repart de zéro */ }
   const quatre = (t, defaut) => defaut.map((x, i) => t?.[i] ?? x);   // état enregistré quand le compteur n'avait que 2 joueurs
@@ -20,8 +20,44 @@
     else if (document.fullscreenElement) document.exitFullscreen();
   }
 
+  // Message après une action qui efface (remise à 0) : dit comment revenir en arrière
+  let minuterie = null;
+  function message(t) {
+    $('message').textContent = t;
+    clearTimeout(minuterie);
+    if (t) minuterie = setTimeout(() => { $('message').textContent = ''; }, 8000);
+  }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch { /* navigation privée */ } };
-  const noter = () => { e.avant.push([[...e.lore], [...e.parties]]); e.avant = e.avant.slice(-50); };
+  const noter = () => { e.avant.push([[...e.lore], [...e.parties], e.feuille.map(x => ({ ...x }))]); e.avant = e.avant.slice(-50); };
+  /* Feuille de score, comme sur papier : chaque ajout ou retrait, puis le total. Les touches d'un même joueur
+     à moins de ENSEMBLE ms d'écart font une seule ligne (trois « + » pour une aventure à 3 Lore = « +3 »). */
+  const ENSEMBLE = 4000;
+  function inscrire(i, pas) {
+    const d = e.feuille.at(-1), maintenant = Date.now();
+    if (d && d.j === i && maintenant - d.h < ENSEMBLE) {
+      d.d += pas; d.t = e.lore[i]; d.h = maintenant;
+      if (d.d === 0) e.feuille.pop();                        // « + » puis « − » : la ligne s'annule
+    } else e.feuille.push({ j: i, d: pas, t: e.lore[i], h: maintenant });
+  }
+  const signe = n => n > 0 ? `+${n}` : `−${-n}`;
+  function feuille() {
+    const joueurs = Array.from({ length: e.joueurs }, (_, i) => i), lignes = e.feuille.filter(x => x.j < e.joueurs);
+    $('feuille-tete').replaceChildren(...joueurs.map(i => Object.assign(document.createElement('th'), { scope: 'col', textContent: nom(i) })));
+    $('feuille-corps').replaceChildren(...lignes.map(x => {
+      const tr = document.createElement('tr');
+      for (const i of joueurs) {
+        const td = document.createElement('td');
+        if (i === x.j) {
+          td.className = x.d > 0 ? 'gain' : 'perte';
+          td.append(Object.assign(document.createElement('strong'), { textContent: signe(x.d) }), ` → ${x.t}`);
+        }
+        tr.append(td);
+      }
+      return tr;
+    }));
+    $('feuille-vide').hidden = lignes.length > 0;
+    $('feuille').querySelector('.tableau').hidden = !lignes.length;
+  }
 
   // Empêche l'écran de s'éteindre pendant que le minuteur tourne (si le navigateur le permet)
   async function veiller() {
@@ -79,7 +115,10 @@
       for (const x of document.querySelectorAll(`[name=encre${i}]`)) x.checked = e.encres[i].includes(x.value);
       bloc.querySelector('[data-pas="-1"]').disabled = n === 0;
       bloc.querySelector('.compter').hidden = !gagne;
+      const dernier = e.feuille.findLast(x => x.j === i);   // dernier ajout de ce joueur, visible même en plein écran
+      bloc.querySelector('.ecart').textContent = dernier ? `dernier : ${signe(dernier.d)}` : '';
     });
+    feuille();
     $('joueurs').value = e.joueurs;
     $('retour').checked = e.retour;
     $('but').value = e.but; $('minutes').value = e.minutes;
@@ -93,18 +132,26 @@
     if (bloc) {
       const i = Number(bloc.id.at(-1));
       noter();
-      if (b.dataset.pas) e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
-      else { e.parties[i]++; e.lore = zeros(); e.premier = null; }
+      if (b.dataset.pas) {
+        const avant = e.lore[i];
+        e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
+        if (e.lore[i] !== avant) inscrire(i, e.lore[i] - avant);
+      }
+      else { e.parties[i]++; e.lore = zeros(); e.feuille = []; e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
     } else if (b.id === 'tour') e.tour++;
-    else if (b.id === 'annuler') [e.lore, e.parties] = e.avant.pop().map(t => quatre(t, zeros()));
+    else if (b.id === 'annuler') { const [l, p, f = []] = e.avant.pop(); e.lore = quatre(l, zeros()); e.parties = quatre(p, zeros()); e.feuille = f; message(''); }
     else if (b.id === 'plein') { jeu(!$('table').classList.contains('jeu')); return; }
     dessiner();
   });
   $('reglages').addEventListener('click', ev => {
-    if (ev.target.id === 'partie') { noter(); e.lore = zeros(); }
+    if (ev.target.id === 'partie') {
+      if (!e.lore.some(Boolean)) return;
+      noter(); e.lore = zeros(); e.feuille = [];
+      message('Lore remise à 0. « Annuler », en haut du compteur, rétablit les scores.');
+    }
     else if (ev.target.id === 'sort') {
       tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encre: e.encres[i][0] })), i => { e.premier = i; dessiner(); });
       return;
