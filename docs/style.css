@@ -657,3 +657,19 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .grille-matchups sup { font-size: 12px; color: var(--texte); margin-left: 1px; }
 .grille-matchups td.nombre { font-size: 15px; }
 @media (prefers-color-scheme: dark) { .grille-matchups td.pour { --v: #8fd8a2; } .grille-matchups td.contre { --v: #ff9fae; } }
+
+/* Main d'essai (page d'un deck) : 7 cartes ou plus en éventail serré ; une carte à renvoyer se soulève et pâlit */
+.essai { margin-block: 28px; padding: 18px 20px 22px; background: var(--surface); border: 1px solid var(--filet); border-radius: 18px; box-shadow: var(--ombre); }
+.essai h2 { margin-top: 0; }
+.etat-essai { min-height: 1.55em; color: var(--doux); }
+.main-essai { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.carte-essai { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 6px; cursor: pointer; transition: translate .2s, opacity .2s; }
+.carte-essai img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); }
+.carte-essai.renvoyee { translate: 0 -10px; opacity: .55; }
+.carte-essai.renvoyee::after { content: "↩"; position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+.apres-mulligan .carte-essai { cursor: zoom-in; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-magie="on"] .carte-essai.neuve { animation: arrivee-essai .45s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--n, 0) * 70ms); }
+}
+@keyframes arrivee-essai { from { opacity: 0; translate: 0 18px; rotate: -4deg; } }
+@media (max-width: 600px) { .main-essai { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }

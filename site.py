@@ -86,12 +86,12 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
-SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]}             # en plus de site.js et du script qui porte le nom de la page
+SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
     "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
@@ -290,6 +290,16 @@ def page_deck(d: dict, base: dict) -> str:
 <button type="button" class="copier second" data-texte="{e(listes["nom"])}" hidden>Copier la liste (français)</button>
 <a href="{e(lien_lorcahub(d))}" target="_blank" rel="noopener">Importer dans LorcaHub</a>
 <a href="{e(d["source"])}" target="_blank" rel="noopener">Source de la liste</a></p>
+<section id="essai" class="essai" data-deck="{e(json.dumps([[k, q] for k, (q, _) in enumerate(ordre)]))}">
+<h2>Main d'essai</h2>
+<p class="texte-libre">Pioche 7 cartes au hasard, touche celles à renvoyer sous ta pioche (le mulligan), puis pioche tour après tour. Rien n'est enregistré : c'est pour s'entraîner à garder une main.</p>
+<p class="actions"><button type="button" data-essai="nouvelle">Piocher une main</button>
+<button type="button" class="second" data-essai="mulligan" disabled>Garder cette main</button>
+<button type="button" class="second" data-essai="piocher" disabled>Piocher une carte</button></p>
+<p class="etat-essai" role="status"></p>
+<ul class="main-essai"></ul>
+<noscript><p>La main d'essai a besoin de JavaScript.</p></noscript>
+</section>
 <h2>Decklist</h2>
 {groupes}<p class="note">Prix : version la moins chère de chaque carte, tendance Cardmarket du {date_fr(base["prix_du"])}{note}, hors frais de port.</p>
 {donnees_page([c for _, c in ordre], base)}"""
