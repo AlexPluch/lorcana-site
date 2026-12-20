@@ -811,6 +811,64 @@ def page_encyclopedie(base: dict, mots: list) -> str:
 {donnees_page(citees, base)}"""
 
 
+# Verdicts écrits librement dans les guides, ramenés à l'échelle de VERDICTS pour la grille du méta
+NUANCES = {"Le point faible": "Défavorable", "Légèrement défavorable": "Plutôt défavorable", "Légèrement favorable": "Plutôt favorable",
+           "Équilibré à légèrement favorable": "Équilibré", "Selon leur liste": "Selon ta liste"}
+POIDS = {"Favorable": 2, "Plutôt favorable": 1, "Équilibré": 0, "Plutôt défavorable": -1, "Défavorable": -2}
+
+
+def grille_matchups(m: dict, matchups: dict) -> str:
+    """Qui bat qui entre les decks qui ont un guide : chaque ligne donne l'avis du guide de ce deck sur chaque adversaire.
+    Lue dans les tableaux de matchups des guides (lien vers le guide adverse dans la ligne) et dans matchups.json pour Leviathan."""
+    decks = [(("guide.html" if a["id"] == "leviathan" else a["lien"]), a) for a in m["archetypes"] if a["id"] == "leviathan" or (a.get("lien") or "").startswith("guide-")]
+    par_archetype = {a["id"]: f for f, a in decks}
+    avis = {}                                                   # (guide de la ligne, guide de la colonne) -> [verdicts]
+    for f, a in decks:
+        if f == "guide.html":
+            for x in matchups["matchups"]:
+                if x.get("archetype") in par_archetype:
+                    avis.setdefault((f, par_archetype[x["archetype"]]), []).append(x["verdict"])
+            continue
+        corps = (ASSETS / f"{f[:-5]}-corps.html").read_text(encoding="utf-8")
+        table = corps[corps.index('id="matchups"'):]
+        table = table[:table.index("</table>")]
+        for th, td in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td>', table):
+            v = NUANCES.get(td, td)
+            if v not in VERDICTS:
+                sys.exit(f"{f} : verdict de matchup inconnu : {td} (l'ajouter à NUANCES ou VERDICTS)")
+            for cible in re.findall(r'href="(guide[^"#]*\.html)"', th):
+                avis.setdefault((f, cible), []).append(v)
+    court = {"Circle of Life et chansons": "Circle", "Émeraude/Acier évasif": "Ém./Acier", "Améthyste/Acier": "Am./Acier",
+             "Ambre/Améthyste contrôle": "Ambre/Am.", "Rétro vert-violet": "Rétro", "Leviathan Retro": "Leviathan"}
+    nom = {f: a["nom"] for f, a in decks}
+    tete = "".join(f'<th scope="col"><abbr title="{e(a["nom"])}">{e(court.get(a["nom"], a["nom"]))}</abbr></th>' for _, a in decks)
+    lignes = ""
+    for f, a in decks:
+        cases, total = "", 0
+        for g, b in decks:
+            if f == g:
+                cases += '<td class="miroir">Miroir</td>'
+                continue
+            vs = list(dict.fromkeys(avis.get((f, g), [])))
+            if not vs:
+                cases += '<td class="vide"><span class="sr">pas d\'avis</span>–</td>'
+                continue
+            v = vs[0] if len(vs) == 1 else "Selon ta liste"
+            total += POIDS.get(v, 0)
+            inverse = list(dict.fromkeys(avis.get((g, f), [])))
+            oppose = len(inverse) == 1 and len(vs) == 1 and POIDS.get(v, 0) * POIDS.get(inverse[0], 0) > 0
+            signe, classe = VERDICTS[v]
+            detail = " ou ".join(vs) + (" (selon la version adverse)" if len(vs) > 1 else "")
+            bulle = f"{nom[f]} contre {nom[g]} : {detail}" + (f". Le guide de {nom[g]} se dit aussi {inverse[0].lower()}" if oppose else "")
+            cases += (f'<td class="{classe}" title="{e(bulle)}"><b aria-hidden="true">{signe}</b><span class="sr">{e(detail)}</span>'
+                      f'{"<sup>*</sup>" if oppose else ""}</td>')
+        lignes += f'<tr><th scope="row"><a href="{e(f)}">{e(a["nom"])}</a> <span class="encres">{pastilles(a["encres"])}</span></th>{cases}<td class="nombre">{f"{total:+d}" if total else "0"}</td></tr>'.replace(">-", ">−")
+    return f"""<h3 id="grille">La grille des guides</h3>
+<p class="texte-libre">Chaque ligne donne l'avis du guide de ce deck sur chaque adversaire, de « ++ » (favorable) à « −− » (défavorable). La dernière colonne additionne ces avis. Une étoile marque un désaccord : les deux guides se disent favorisés, ou défavorisés, l'un contre l'autre.</p>
+<div class="tableau"><table class="comparatif grille-matchups"><thead><tr><th scope="col">Avis du guide de…</th>{tete}<th scope="col">Somme</th></tr></thead><tbody>{lignes}</tbody></table></div>
+"""
+
+
 def page_meta(base: dict, m: dict, matchups: dict) -> str:
     """Méta du chapitre en cours (assets/meta.json) : palmarès, archétypes, qui bat qui, leçons. Sources : vidéos publiques."""
     lien, citees = liens_cartes(base, "meta.json")
@@ -855,6 +913,8 @@ def page_meta(base: dict, m: dict, matchups: dict) -> str:
 <nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
 {fiches}
 <h2>Qui bat qui</h2>
+{grille_matchups(m, matchups)}
+<h3>Ce que disent les vidéos</h3>
 <ul class="texte duels">{duels}</ul>
 <p class="note">Tendances relevées dans les vidéos, pas des statistiques : pour les chiffres, voir la <a href="https://duels.ink/stats/core-bo3" target="_blank" rel="noopener">matrice de Duels.ink</a>. Pour Leviathan Retro, les fiches détaillées sont dans les <a href="matchups.html">matchups</a>.</p>
 <h2>Ce que les joueurs répètent</h2>

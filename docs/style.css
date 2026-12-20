@@ -641,3 +641,19 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 #comparer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 14px 16px; max-width: 860px; margin: 8px 0 28px; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); border: 1px solid var(--filet); }
 #comparer select { width: 100%; }
 @media (max-width: 700px) { #comparer { grid-template-columns: minmax(0, 1fr); } }
+
+/* Grille « qui bat qui » de la page Méta : une case par avis, le signe visible et le mot pour les lecteurs d'écran */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.grille-matchups { min-width: 640px; }
+.grille-matchups th[scope="row"] { text-align: left; white-space: normal; min-width: 150px; }
+.grille-matchups th[scope="row"] .encres { display: block; font-size: 12px; }
+.grille-matchups thead th { font-size: 13px; vertical-align: bottom; }
+.grille-matchups abbr { text-decoration: none; }
+.grille-matchups td { position: relative; text-align: center; font-weight: 700; font-size: 17px; padding-inline: 6px; }
+.grille-matchups td.pour { --v: #1d6b3a; } .grille-matchups td.contre { --v: #a81a35; } .grille-matchups td.egal { --v: var(--doux); }
+.grille-matchups td:is(.pour, .contre, .egal) { color: var(--v); background: color-mix(in srgb, var(--v) 12%, var(--surface)); cursor: help; }
+.grille-matchups td.miroir { font-size: 12px; font-weight: 400; color: var(--doux); font-style: italic; }
+.grille-matchups td.vide { color: var(--doux); font-weight: 400; }
+.grille-matchups sup { font-size: 12px; color: var(--texte); margin-left: 1px; }
+.grille-matchups td.nombre { font-size: 15px; }
+@media (prefers-color-scheme: dark) { .grille-matchups td.pour { --v: #8fd8a2; } .grille-matchups td.contre { --v: #ff9fae; } }
