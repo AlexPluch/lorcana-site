@@ -879,7 +879,7 @@ def grille_matchups(m: dict, matchups: dict) -> str:
 """
 
 
-def page_meta(base: dict, m: dict, matchups: dict) -> str:
+def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
     """Méta du chapitre en cours (assets/meta.json) : palmarès, archétypes, qui bat qui, leçons. Sources : vidéos publiques."""
     lien, citees = liens_cartes(base, "meta.json")
 
@@ -911,6 +911,23 @@ def page_meta(base: dict, m: dict, matchups: dict) -> str:
 <div><h4>Ce qu'en disent les joueurs</h4><p>{texte(x["avis"])}</p>{ici}</div></div>
 <p class="note">Sources : {" ; ".join(video(i) for i in x["sources"])}.</p></section>
 """
+    # Les cartes du moment : celles que le plus de listes récentes du site jouent (les listes de tournoi, pas les deux listes de référence de Leviathan)
+    recentes = [d for d in decks if d["slug"] not in ("leviathan-standard", "leviathan-sky")]
+    compte = collections.Counter(c["cle"] for d in recentes for _, c in d["liste"])
+    copies = collections.Counter()
+    for d in recentes:
+        for q, c in d["liste"]:
+            copies[c["cle"]] += q
+    par_cle = {c["cle"]: c for c in base["cartes"]}
+    staples = sorted(compte, key=lambda k: (-compte[k], -copies[k], par_cle[k]["nom"]))[:12]
+    tuiles = ""
+    for k in staples:
+        c = par_cle[k]
+        if c not in citees:
+            citees.append(c)
+        tuiles += (f'<li><button type="button" class="carte" data-i="{citees.index(c)}"><span class="visuel"><img src="{e(base["images"] + c["imp"][0]["mini"])}" '
+                   f'alt="" loading="lazy" decoding="async" width="367" height="512"><span class="qte">{compte[k]}</span></span>'
+                   f'<span class="nom">{e(c["nom"])}</span><span class="info">Dans {compte[k]} listes sur {len(recentes)}, {f"{copies[k] / compte[k]:.1f}".replace(".0", "").replace(".", ",")} exemplaires en moyenne</span></button></li>')
     duels = "".join(f'<li><strong>{e(a)}</strong> <span class="fleche" aria-label="contre">→</span> <strong>{e(b)}</strong> : {e(c)}</li>' for a, b, c in m["duels"])
     lecons = "".join(f"<li>{texte(x)}</li>" for x in m["lecons"])
     return f"""<h1>Le méta du chapitre {e(m["chapitre"])}</h1>
@@ -919,6 +936,9 @@ def page_meta(base: dict, m: dict, matchups: dict) -> str:
 {jargon("Méta", "Core", "DLC", "Main Event", "Top cut", "Bilan")}
 <h2>Les grands tournois</h2>
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
+<h2 id="cartes-du-moment">Les cartes du moment</h2>
+<p class="texte-libre">Les douze cartes jouées par le plus de listes du site, sur les {len(recentes)} relevées aux tournois récents. Le chiffre sur la carte compte les listes ; touche une carte pour voir où elle est jouée.</p>
+<ul class="grille">{tuiles}</ul>
 <h2>Les archétypes</h2>
 <nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
 {fiches}
@@ -1411,7 +1431,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
-    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
+    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
