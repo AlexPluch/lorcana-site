@@ -24,7 +24,7 @@
   },
   "matchups": [
     {
-      "id": "detectives", "nom": "Détectives", "encres": ["Ambre", "Saphir"], "verdict": "Défavorable",
+      "id": "detectives", "nom": "Detectives", "archetype": "detectives", "encres": ["Ambre", "Saphir"], "verdict": "Défavorable",
       "observe": "1 partie gagnée sur 6 aux Worlds (0-3 pour SKY, 1-2 pour Cavalli).",
       "resume": "Un seul balayage ne suffit pas : il en faut deux en trois tours, sinon leur moteur repart.",
       "menaces": [
@@ -45,7 +45,7 @@
       "sources": ["w1", "w1b", "w5", "s3", "s4"]
     },
     {
-      "id": "reanimator", "nom": "Reanimator et chansons avec Milo", "encres": ["Ambre", "Émeraude"], "verdict": "Incertain",
+      "id": "reanimator", "nom": "Circle of Life, version Reanimator avec Milo", "archetype": "circle", "encres": ["Ambre", "Émeraude"], "verdict": "Incertain",
       "observe": "Match de Bangkok incomplet. Tuaphyx l'estimait à 60/40 pour nous fin octobre ; d'autres joueurs le jugent très mauvais quand la liste a aussi Aladdin. Le champion du monde Core joue Reanimator.",
       "resume": "Milo a Hors d'atteinte : le Léviathan ne peut pas le choisir. La réponse est Malin, méchant, vilain puis Prince Philippe.",
       "menaces": [
@@ -65,7 +65,7 @@
       "sources": ["w7", "w1b", "s3", "s4"]
     },
     {
-      "id": "chansons-aggro", "nom": "Chansons aggro", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt favorable",
+      "id": "chansons-aggro", "nom": "Circle of Life, version chansons aggro", "archetype": "circle", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt favorable",
       "observe": "2 parties gagnées sur 3 aux Worlds : les deux en jouant premier, la défaite en jouant second.",
       "resume": "Pas de casse-objet dans la liste vue : Retro en jeu tôt permet d'enchaîner les balayages.",
       "menaces": [
@@ -82,7 +82,7 @@
       "sources": ["w3"]
     },
     {
-      "id": "emeraude-acier", "nom": "Émeraude/Acier", "encres": ["Émeraude", "Acier"], "verdict": "Plutôt favorable",
+      "id": "emeraude-acier", "nom": "Émeraude/Acier évasif", "archetype": "green-steel", "encres": ["Émeraude", "Acier"], "verdict": "Plutôt favorable",
       "observe": "2-0 dans un test filmé, en jouant second. Fin octobre, Tuaphyx l'estimait à 70/30 en jouant premier, et au mieux égal en jouant second.",
       "resume": "Deux balayages rapprochés. Après un seul, ils ont le temps de se stabiliser.",
       "menaces": [
@@ -113,7 +113,7 @@
       "sources": ["s3"]
     },
     {
-      "id": "ambre-amethyste", "nom": "Contrôle Ambre/Améthyste", "encres": ["Ambre", "Améthyste"], "verdict": "Selon ta liste",
+      "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Selon ta liste",
       "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans.",
       "resume": "Ils répondent mal aux objets. Photo de la famille Rivera donne du Lore chaque tour et finit par gagner.",
       "menaces": [
@@ -146,8 +146,8 @@
       "sources": ["s3"]
     },
     {
-      "id": "amethyste-emeraude", "nom": "Améthyste/Émeraude", "encres": ["Améthyste", "Émeraude"], "verdict": "Défavorable",
-      "observe": "Aucune partie Core analysée. Tuaphyx le compare à Détectives pour la version à quatre Aladdin.",
+      "id": "amethyste-emeraude", "nom": "Rétro vert-violet", "archetype": "retro", "encres": ["Améthyste", "Émeraude"], "verdict": "Défavorable",
+      "observe": "Aucune partie Core analysée. Tuaphyx le compare à Detectives pour la version à quatre Aladdin.",
       "resume": "Trop de casse-objets pour que Retro survive longtemps en jeu.",
       "menaces": ["{Aladdin - Doing His Part|Aladdin}, en quatre exemplaires dans les versions lourdes, et d'autres effets du même type."],
       "plan": ["Garde Retro en main et pose-le le tour même du combo, quand tu peux l'activer aussitôt."],
@@ -155,7 +155,7 @@
       "sources": ["s3"]
     },
     {
-      "id": "amethyste-acier", "nom": "Améthyste/Acier avec lieux", "encres": ["Améthyste", "Acier"], "verdict": "Favorable",
+      "id": "amethyste-acier", "nom": "Améthyste/Acier, version lieux", "archetype": "purple-steel", "encres": ["Améthyste", "Acier"], "verdict": "Favorable",
       "observe": "Aucune partie analysée. Jugé très favorable par Tuaphyx fin octobre.",
       "resume": "Balaye d'abord les personnages, occupe-toi des lieux ensuite.",
       "menaces": ["{Merlin's Shop and Smithy - Magical Market|Chez Merlin} en plusieurs exemplaires."],

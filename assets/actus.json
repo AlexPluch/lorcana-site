@@ -28,7 +28,7 @@
   "releve": "2026-12-17", "source": "Duels.ink", "url": "https://duels.ink/stats/core-bo3", "matchs": 331649, "premier": 53.3,
   "archetypes": [
    {"nom": "Midrange", "encres": ["Émeraude", "Acier"], "victoires": 54.8, "matchs": 79695},
-   {"nom": "Détectives", "encres": ["Ambre", "Saphir"], "victoires": 54.3, "matchs": 67081},
+   {"nom": "Detectives", "encres": ["Ambre", "Saphir"], "victoires": 54.3, "matchs": 67081},
    {"nom": "Circle of Life", "encres": ["Ambre", "Émeraude"], "victoires": 52.6, "matchs": 66237},
    {"nom": "Midrange", "encres": ["Améthyste", "Acier"], "victoires": 52.6, "matchs": 43833},
    {"nom": "Action Retro", "encres": ["Émeraude", "Rubis"], "victoires": 48.2, "matchs": 25576, "ici": "decks.html"}

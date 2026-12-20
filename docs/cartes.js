@@ -5,6 +5,9 @@
   const form = document.getElementById('filtres'), grille = document.getElementById('resultats');
   const compte = document.getElementById('compte'), plus = document.getElementById('plus'), effacer = document.getElementById('effacer');
   const { plat, collection, deck } = Lorcana;
+  // Filtres rangés sous « Plus de filtres » : repliés sur téléphone, ouverts sur grand écran ou s'ils servent déjà.
+  const SECONDS = new Set(['type', 'mot', 'min', 'max', 'set', 'rarete', 'tri', 'core', 'encrable', 'possede', 'deck']);
+  const plusFiltres = document.getElementById('plus-filtres'), nbFiltres = document.getElementById('nb-filtres');
 
   let base;
   try {
@@ -85,6 +88,8 @@
     const params = new URLSearchParams([...f].filter(([, v]) => v !== ''));
     history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
     effacer.hidden = !params.size;
+    const actifs = [...params.keys()].filter(k => SECONDS.has(k)).length;
+    nbFiltres.textContent = actifs ? ` (${actifs} actif${actifs > 1 ? 's' : ''})` : '';
     compte.textContent = trouvees.length ? `${trouvees.length.toLocaleString('fr-FR')} carte${trouvees.length > 1 ? 's' : ''}` : 'Aucune carte ne correspond à ces filtres.';
     grille.replaceChildren();
     affichees = 0;
@@ -113,6 +118,7 @@
       else champ.value = valeur;
     }
   }
+  plusFiltres.open = matchMedia('(min-width: 900px)').matches || [...new URLSearchParams(location.search).keys()].some(k => SECONDS.has(k));
   let attente;
   form.addEventListener('input', ev => {
     clearTimeout(attente);

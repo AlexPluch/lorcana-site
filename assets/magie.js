@@ -26,15 +26,23 @@ const Magie = (() => {
   }
 
   // Un « feu » : un canvas et ses particules. fond = poussière permanente (bandeau) ; sans fond, il s'éteint quand tout est retombé.
-  function feu(canvas, { fond = false, couleurs = () => [OR] } = {}) {
+  function feu(canvas, { fond = false, couleurs = () => [OR], textes = '' } = {}) {
     const g = canvas.getContext('2d');
-    let largeur = 0, hauteur = 0, parts = [], boucle = 0, avant = 0, visible = true, trace = [], couleurTrace = OR;
+    let largeur = 0, hauteur = 0, parts = [], boucle = 0, avant = 0, visible = true, trace = [], couleurTrace = OR, calmes = [];
+    // Zones de texte du bandeau (titre, phrase, sous-menu) : les particules y passent presque effacées, pour ne pas gêner la lecture.
+    const mesurer = () => {
+      const o = canvas.getBoundingClientRect(), m = 10;
+      calmes = textes ? [...canvas.parentElement.querySelectorAll(textes)].map(el => el.getBoundingClientRect())
+        .filter(r => r.width && r.height).map(r => [r.left - o.left - m, r.top - o.top - m, r.right - o.left + m, r.bottom - o.top + m]) : [];
+    };
+    const auCalme = (x, y) => calmes.some(([a, b, c, d]) => x > a && x < c && y > b && y < d);
     const taille = () => {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
       largeur = r.width; hauteur = r.height;
       canvas.width = Math.round(largeur * dpr); canvas.height = Math.round(hauteur * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (fond) semer();
+      mesurer();
     };
     const hasard = (a, b) => a + Math.random() * (b - a);
     const choisir = l => hexa(l[Math.floor(Math.random() * l.length)]);
@@ -71,6 +79,7 @@ const Magie = (() => {
           p.vy += (p.gravite ?? 0) * dt; p.vx *= 0.98; p.x += p.vx * dt; p.y += p.vy * dt;
           g.globalAlpha = Math.max(0, 1 - p.age / p.vie);
         }
+        if (auCalme(p.x, p.y)) g.globalAlpha *= 0.12;
         const s = p.r * (p.etoile ? 2.2 : 1);
         g.drawImage(sprite(p.couleur, p.etoile), p.x - s / 2, p.y - s / 2, s, s);
       }
@@ -109,6 +118,7 @@ const Magie = (() => {
     }
     function lancer() { if (!boucle && active()) { avant = 0; boucle = requestAnimationFrame(image); } }
     new ResizeObserver(taille).observe(canvas);
+    addEventListener('resize', mesurer);
     new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) lancer(); }).observe(canvas);
     document.addEventListener('visibilitychange', lancer);
     taille();
@@ -125,7 +135,8 @@ const Magie = (() => {
     const c = Object.assign(document.createElement('canvas'), { className: 'poussiere' });
     c.setAttribute('aria-hidden', 'true');
     tete.prepend(c);
-    bandeau = feu(c, { fond: true, couleurs: () => rubrique(document.body) });
+    bandeau = feu(c, { fond: true, couleurs: () => rubrique(document.body), textes: 'h1, p, nav, form' });
+    document.fonts?.ready.then(() => dispatchEvent(new Event('resize')));
     bandeau.teinte(document.body.classList.contains('ambre') ? '#7a2e0e' : OR);   // bandeau ambre clair : encre brune, sinon or
     let dernier = 0;
     tete.addEventListener('pointermove', ev => {   // ruban d'encre qui suit la souris ou le doigt, et quelques paillettes qui s'en détachent

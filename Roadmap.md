@@ -22,6 +22,8 @@
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
+- [ ] Suite de la critique impeccable du 20/12 : accueil en trois zones avec un chemin « Je débute », sous-menu défilant sur une ligne et barre d'ancres collante sur téléphone, raccourci `/` pour chercher ; puis relancer `/impeccable critique`
+- [ ] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup
 - [x] Étape 5 : publication (dépôt public, GitHub Pages)
 - [x] Choisir le nom définitif du site

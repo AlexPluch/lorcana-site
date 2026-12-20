@@ -118,6 +118,37 @@ def classe(encre: str) -> str:
     return unicodedata.normalize("NFD", encre.lower()).encode("ascii", "ignore").decode()
 
 
+VERDICTS = {  # verdict -> (signe, classe) ; le texte reste toujours affiché à côté du signe
+    "Favorable": ("++", "pour"), "Plutôt favorable": ("+", "pour"), "Équilibré": ("=", "egal"),
+    "Selon ta liste": ("±", "egal"), "Incertain": ("?", "egal"),
+    "Plutôt défavorable": ("−", "contre"), "Défavorable": ("−−", "contre"),
+}
+
+LEXIQUE = {
+    "Core": "Le format de tournoi principal : seuls les chapitres récents y sont autorisés, les plus anciens en sortent à chaque rotation.",
+    "Méta": "Les decks les plus joués du moment, et ceux qui gagnent.",
+    "Matchup": "L'affrontement entre deux decks précis, et lequel des deux est favori.",
+    "DLC": "Disney Lorcana Challenge : un grand tournoi officiel, ouvert à tous, sur un week-end.",
+    "Main Event": "Le tournoi principal d'un week-end de DLC.",
+    "Top cut": "Les meilleurs joueurs après les rondes suisses, qui finissent en élimination directe.",
+    "11-4-0": "Le bilan d'un joueur : victoires, défaites, nuls, en matchs de deux manches gagnantes.",
+    "Mulligan": "Au début de la partie, remettre les cartes de ton choix sous ton deck, en piocher autant, puis mélanger.",
+    "Meuler": "Mettre des cartes du dessus d'un deck directement dans la défausse.",
+}
+
+
+def verdict(v: str) -> str:
+    """Pastille de verdict : un signe et le mot, jamais la couleur seule."""
+    signe, classe = VERDICTS.get(v) or sys.exit(f"matchups.json : verdict inconnu : {v}")
+    return f'<span class="verdict {classe}"><b aria-hidden="true">{signe}</b> {e(v)}</span>'
+
+
+def jargon(*mots: str) -> str:
+    """Petit lexique repliable des mots de tournoi employés sur la page."""
+    dl = "".join(f"<dt>{e(m)}</dt><dd>{e(LEXIQUE[m])}</dd>" for m in mots)
+    return f'<details class="jargon"><summary>Les mots des tournois</summary><dl>{dl}</dl></details>'
+
+
 def pastilles(encres: list) -> str:
     return " ".join(f'<span class="encre {classe(x)}">{e(x)}</span>' for x in encres)
 
@@ -403,7 +434,7 @@ def page_guide(base: dict, source: str = "guide-corps.html") -> str:
     return f"{corps}\n{donnees_page(citees, base)}"
 
 
-def page_matchups(m: dict, base: dict, journal: list) -> str:
+def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
     """Textes de assets/matchups.json."""
     lien, citees = liens_cartes(base, "matchups.json")
 
@@ -421,24 +452,34 @@ def page_matchups(m: dict, base: dict, journal: list) -> str:
         return f"<h3>{titre}</h3><ul>{''.join(f'<li>{texte(x)}</li>' for x in points)}</ul>" if points else ""
 
     meta = m["meta"]
+    archetypes = {a["id"]: a for a in meta_doc["archetypes"]}
     for x in m["matchups"]:
         if paire(x["encres"]) not in meta["paires"]:
             raise SystemExit(f"matchups.json : paire {paire(x['encres'])} absente de meta.paires")
+        if x.get("archetype") and x["archetype"] not in archetypes:
+            raise SystemExit(f"matchups.json : archétype inconnu dans meta.json : {x['archetype']}")
+    # Le plus joué d'abord : c'est l'adversaire qu'on a le plus de chances de croiser.
+    liste = sorted(m["matchups"], key=lambda x: -meta["paires"][paire(x["encres"])])
     part = lambda x: f'<td class="nombre">{nombre(meta["paires"][paire(x["encres"])])} %</td>'
-    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"])}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{e(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in m["matchups"])
+    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in liste)
+    def famille(x):
+        a = archetypes.get(x.get("archetype"))
+        return f' <a class="famille" href="meta.html#{a["id"]}">Ce deck dans le méta</a>' if a else ""
+
     fiches = ""
-    for x in m["matchups"]:
+    for x in liste:
         sources = ", ".join(f'<a href="{e(m["sources"][s][1])}" target="_blank" rel="noopener">{e(m["sources"][s][0])}</a>' for s in x["sources"])
         vecu = f'<p>Mon bilan : {bilan(perso[x["id"]])} en parties (<a href="journal.html">journal</a>).</p>' if perso[x["id"]] else ""
         fiches += f"""<section class="matchup" id="{x["id"]}"><h2>{e(x["nom"])}</h2>
-<p>{pastilles(x["encres"])} <span class="etiquette">{e(x["verdict"])}</span></p>
+<p class="situation">{pastilles(x["encres"])} {verdict(x["verdict"])}{famille(x)}</p>
 <p class="chapo">{texte(x["resume"])}</p>
 <div class="duo"><div>{bloc("Plan de jeu", x["plan"])}</div><div>{bloc("Ce qui te menace", x["menaces"])}{bloc("À éviter", x["pieges"])}</div></div>
-{vecu}<p class="note">{e(x["observe"])} Sources : {sources}.</p></section>
+{vecu}<p class="note">{e(x["observe"])} Sources : {sources}.</p><p class="retour"><a href="#tableau-matchups">Retour au tableau des matchups</a></p></section>
 """
     return f"""<h1>Matchups de Leviathan Retro</h1>
-<p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques.</p>
-<div class="tableau"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Méta</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
+<p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques. Les plus joués en premier.</p>
+{jargon("Matchup", "Méta", "Core", "DLC", "Mulligan", "Meuler")}
+<div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Méta</th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
 <p class="note">Méta : part de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus (les trois matchups Ambre/Émeraude ont donc la même part). Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
 {fiches}{donnees_page(citees, base)}"""
@@ -635,7 +676,7 @@ def page_regles(mots: list, base: dict) -> str:
 {donnees_page(cites, base)}"""
 
 
-def page_meta(base: dict, m: dict) -> str:
+def page_meta(base: dict, m: dict, matchups: dict) -> str:
     """Méta du chapitre en cours (assets/meta.json) : palmarès, archétypes, qui bat qui, leçons. Sources : vidéos publiques."""
     lien, citees = liens_cartes(base, "meta.json")
 
@@ -655,7 +696,13 @@ def page_meta(base: dict, m: dict) -> str:
     sommaire = "".join(f'<a href="#{x["id"]}">{pastilles(x["encres"])} {e(x["nom"])}</a>' for x in m["archetypes"])
     fiches = ""
     for x in m["archetypes"]:
-        ici = f'<p><a href="{e(x["lien"])}">Le deck détaillé sur ce site</a></p>' if x.get("lien") else ""
+        fiches_m = [f for f in matchups["matchups"] if f.get("archetype") == x["id"]]
+        if x.get("lien"):
+            ici = f'<p class="vers-matchup"><a href="{e(x["lien"])}">Le deck détaillé sur ce site</a></p>'
+        elif fiches_m:
+            ici = '<h4>Contre lui avec Leviathan Retro</h4><ul class="vers-matchup">' + "".join(f'<li>{verdict(f["verdict"])} <a href="matchups.html#{f["id"]}">{e(f["nom"])}</a></li>' for f in fiches_m) + "</ul>"
+        else:
+            ici = '<h4>Contre lui avec Leviathan Retro</h4><p class="note">Pas encore de fiche de matchup.</p>'
         fiches += f"""<section class="archetype" id="{x["id"]}"><h3>{e(x["nom"])} <span class="encres">{pastilles(x["encres"])}</span></h3>
 <p>{texte(x["idee"])}</p><div class="duo"><div><h4>Résultats</h4><ul>{"".join(f"<li>{texte(r)}</li>" for r in x["resultats"])}</ul></div>
 <div><h4>Ce qu'en disent les joueurs</h4><p>{texte(x["avis"])}</p>{ici}</div></div>
@@ -666,6 +713,7 @@ def page_meta(base: dict, m: dict) -> str:
     return f"""<h1>Le méta du chapitre {e(m["chapitre"])}</h1>
 <p class="chapo">Ce qui gagne en Core depuis Hyperia City : les tournois, les decks et les avis des joueurs.</p>
 <p class="texte-libre">{e(m["intro"])} Relevé du {date_age(m["releve"], 21)}.</p>
+{jargon("Méta", "Core", "DLC", "Main Event", "Top cut", "11-4-0")}
 <h2>Les grands tournois</h2>
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <h2>Les archétypes</h2>
@@ -1058,6 +1106,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <form id="filtres" role="search" data-source="cartes.json?v={version}">
 <div class="champ large"><label for="q">Nom, texte, univers, sous-type ou numéro de promo</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, 12/P3…"></div>
 <fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend>{encres}</fieldset>
+<details class="large plus-filtres" id="plus-filtres"><summary>Plus de filtres<span id="nb-filtres"></span></summary><div class="sous-filtres">
 <div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option>{types}</select></div>
 <div class="champ"><label for="mot">Mot-clé</label><select id="mot" name="mot"><option value="">Tous</option>{cles}</select></div>
 <div class="champ"><label for="min">Coût min.</label><select id="min" name="min"><option value="">–</option>{couts}</select></div>
@@ -1066,6 +1115,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <div class="champ"><label for="rarete">Rareté</label><select id="rarete" name="rarete"><option value="">Toutes</option>{raretes}</select></div>
 <div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option><option value="rare">Plus rares d'abord</option><option value="commune">Plus communes d'abord</option></select></div>
 <div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
+</div></details>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>
 <ul class="grille" id="resultats"></ul>
@@ -1111,14 +1161,14 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={versions["style.css"]}">
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
-</head><body class="{encre}">
+</head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg>{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
 <div class="bandeau"><div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
 </div>
-<main>
+<main id="contenu" tabindex="-1">
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
@@ -1141,7 +1191,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
-    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
+    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
@@ -1166,7 +1216,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Leviathan Retro : liste standard ou liste de SKY, carte par carte.")
     depart = [cle("Olaf - Snowman of Action"), cle("Retro Evolution Device")]
     ajouter("pioche.html", "Probabilités de pioche", page_pioche(decks, depart), "Les chances de trouver tes cartes à chaque tour, mulligan compris.")
-    ajouter("matchups.html", "Matchups", page_matchups(matchups, base, journal or []), "Leviathan Retro contre les decks du format Core : plans et pièges.")
+    ajouter("matchups.html", "Matchups", page_matchups(matchups, base, journal or [], meta), "Leviathan Retro contre les decks du format Core : plans et pièges.")
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
