@@ -100,6 +100,9 @@ if (typeof document !== 'undefined' && document.getElementById('pioche')) (() =>
     calculer();
   });
   form.addEventListener('submit', ev => ev.preventDefault());
+  // pioche.html?deck=<liste> : arrive avec cette liste choisie (lien depuis un guide)
+  const demande = new URLSearchParams(location.search).get('deck');
+  if (decks[demande]) form.elements.deck.value = demande;
   remplir(JSON.parse(form.dataset.depart));
   calculer();
 })();
