@@ -64,6 +64,8 @@ def liens() -> list:
 
 def tester(url: str) -> str:
     """'' si le lien répond, sinon la raison"""
+    if not url.startswith(("http://", "https://")):   # page du site : elle doit exister dans docs/
+        return "" if (RACINE / "docs" / url.split("#")[0]).is_file() else "page absente de docs/"
     for methode in ("HEAD", "GET"):   # certains serveurs refusent HEAD
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA, method=methode), timeout=15) as r:

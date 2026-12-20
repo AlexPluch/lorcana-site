@@ -37,37 +37,43 @@ DOSSIERS = {"Leviathan Retro": [
     ("leviathan-standard.html", "Liste standard", ""),
     ("leviathan-sky.html", "Liste de SKY", ""),
     ("leviathan-tampa.html", "Liste de Tampa", ""),
-    ("comparer.html", "Comparer", "Ce qui change entre la liste standard et celle de SKY, et laquelle choisir."),
+    ("comparer.html", "Comparer", "Deux listes côte à côte : la standard ou celle de SKY, ou toute autre paire du site."),
 ], "Detectives": [
     ("guide-detectives.html", "Jouer le deck", "Le plan, la main de départ, les cibles à bannir et les matchups."),
     ("guide-detectives.html#matchups", "Matchups", ""),
     ("detectives-doug.html", "Liste de Doug Rice", ""),
     ("detectives-scott.html", "Liste de Scott", ""),
+    ("comparer.html?a=detectives-doug&b=detectives-scott", "Comparer", ""),
 ], "Circle of Life": [
     ("guide-circle.html", "Jouer le deck", "Les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups."),
     ("guide-circle.html#matchups", "Matchups", ""),
     ("circle-casemind.html", "Liste de Casemind", ""),
     ("circle-haymak3r.html", "Liste de Haymak3r", ""),
+    ("comparer.html?a=circle-casemind&b=circle-haymak3r", "Comparer", ""),
 ], "Émeraude/Acier évasif": [
     ("guide-evasif.html", "Jouer le deck", "La courbe 1-2-3-4, Elinor, le retrait et les matchups."),
     ("guide-evasif.html#matchups", "Matchups", ""),
     ("evasif-anatidae.html", "Liste d'Anatidae", ""),
     ("evasif-ajarete.html", "Liste d'AJarete", ""),
+    ("comparer.html?a=evasif-anatidae&b=evasif-ajarete", "Comparer", ""),
 ], "Améthyste/Acier": [
     ("guide-amethyste-acier.html", "Jouer le deck", "Les défis, Shere Khan, Démona et les matchups."),
     ("guide-amethyste-acier.html#matchups", "Matchups", ""),
     ("amethyste-acier-moxjeremy.html", "Liste de Moxjeremy", ""),
     ("amethyste-acier-lovetrain.html", "Liste de Lovetrain", ""),
+    ("comparer.html?a=amethyste-acier-moxjeremy&b=amethyste-acier-lovetrain", "Comparer", ""),
 ], "Ambre/Améthyste contrôle": [
     ("guide-ambre-amethyste.html", "Jouer le deck", "La rampe jusqu'à Démona, les réponses et les matchups."),
     ("guide-ambre-amethyste.html#matchups", "Matchups", ""),
     ("ambre-amethyste-doutor.html", "Liste de doutor", ""),
     ("ambre-amethyste-zubrin.html", "Liste de Zubrin", ""),
+    ("comparer.html?a=ambre-amethyste-doutor&b=ambre-amethyste-zubrin", "Comparer", ""),
 ], "Rétro vert-violet": [
     ("guide-retro.html", "Jouer le deck", "La chaîne du Rétro-fusil, le balayage, la main de départ et les matchups."),
     ("guide-retro.html#matchups", "Matchups", ""),
     ("retro-jordenjorden.html", "Liste de jordenjorden", ""),
     ("retro-blazinazn.html", "Liste de BlazinAzn", ""),
+    ("comparer.html?a=retro-jordenjorden&b=retro-blazinazn", "Comparer", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -80,7 +86,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
@@ -291,16 +297,28 @@ def page_deck(d: dict, base: dict) -> str:
 
 # ---------- préparation de tournoi ----------
 
-def page_comparer(a: dict, b: dict, base: dict) -> str:
-    """Deux listes côte à côte : chiffres, cartes différentes, courbes à la même échelle."""
+def court(d: dict) -> str:
+    """Nom court d'une liste pour un en-tête de colonne : « SKY », « Standard », « Doug Rice »."""
+    t = d["titre"].split(", liste ", 1)[-1]
+    t = t[3:] if t.startswith("de ") else t[2:] if t.startswith("d'") else t
+    return t[:1].upper() + t[1:]
+
+
+def page_comparer(decks: list, base: dict) -> str:
+    """Deux listes côte à côte : chiffres, cartes différentes, courbes à la même échelle.
+    La page est écrite pour la paire par défaut (standard et SKY) ; assets/comparer.js refait
+    les mêmes sections pour toute autre paire choisie dans le formulaire."""
+    par_slug = {d["slug"]: d for d in decks}
+    a, b = par_slug["leviathan-standard"], par_slug["leviathan-sky"]
+    tous = sorted({c["cle"]: c for d in decks for _, c in d["liste"]}.values(), key=lambda c: c["cle"])
+    indice = {c["cle"]: i for i, c in enumerate(tous)}
     qa, qb = ({c["cle"]: q for q, c in d["liste"]} for d in (a, b))
     cartes = {c["cle"]: c for d in (a, b) for _, c in d["liste"]}
     ecarts = sorted((k for k in cartes if qa.get(k, 0) != qb.get(k, 0)), key=lambda k: (qb.get(k, 0) - qa.get(k, 0), cartes[k]["nom"]))
     commun = sorted((k for k in cartes if qa.get(k, 0) == qb.get(k, 0)), key=lambda k: (cartes[k]["cout"], cartes[k]["nom"]))
-    visibles = ecarts + commun
 
     def bouton(k):
-        return f'<button type="button" class="lien" data-i="{visibles.index(k)}">{e(cartes[k]["nom"])}</button>'
+        return f'<button type="button" class="lien" data-i="{indice[k]}">{e(cartes[k]["nom"])}</button>'
 
     lignes = ""
     for k in ecarts:
@@ -310,16 +328,27 @@ def page_comparer(a: dict, b: dict, base: dict) -> str:
     def compte(d, test):
         return sum(q for q, c in d["liste"] if test(c))
     mesures = [("Personnages", lambda c: c["type"] == "Personnage"), ("Actions, chansons comprises", lambda c: c["type"] == "Action"),
-               ("Chansons", lambda c: famille(c) == "Chanson"), ("Objets", lambda c: c["type"] == "Objet"), ("Cartes encrables", lambda c: c["encrable"]),
-               ("Cartes coûtant 1 ou 2", lambda c: c["cout"] <= 2)]
+               ("Chansons", lambda c: famille(c) == "Chanson"), ("Objets", lambda c: c["type"] == "Objet"), ("Lieux", lambda c: c["type"] == "Lieu"),
+               ("Cartes encrables", lambda c: c["encrable"]), ("Cartes coûtant 1 ou 2", lambda c: c["cout"] <= 2)]
     chiffres = "".join(f'<tr><th scope="row">{n}</th><td>{compte(a, t)}</td><td>{compte(b, t)}</td></tr>' for n, t in mesures)
     chiffres += f'<tr><th scope="row">Prix du deck</th><td>{euros(a["prix"])}</td><td>{euros(b["prix"])}</td></tr>'
     haut = max(sum(q for q, c in d["liste"] if c["cout"] == k) for d in (a, b) for k in range(0, 12))
     partage = sum(min(qa.get(k, 0), qb.get(k, 0)) for k in cartes)
+    dossier = {f[:-5]: nom for nom, pages in DOSSIERS.items() for f, _, _ in pages if f.endswith(".html")}
+    listes = {d["slug"]: {"titre": d["titre"], "court": court(d), "prix": d["prix"], "dossier": dossier.get(d["slug"], ""),
+                          "cartes": [[indice[c["cle"]], q] for q, c in d["liste"]]} for d in decks}
+    menus = {nom: [[f, n] for f, n, _ in pages] for nom, pages in DOSSIERS.items()}
+
+    def choix(nom, libelle, valeur):
+        options = "".join(f'<option value="{d["slug"]}"{" selected" if d["slug"] == valeur else ""}>{e(d["titre"])}</option>' for d in decks)
+        return f'<div class="champ"><label for="{nom}">{libelle}</label><select id="{nom}" name="{nom}">{options}</select></div>'
     return f"""<h1>Liste standard ou liste de SKY ?</h1>
 <p class="chapo">Les deux listes partagent {partage} cartes sur 60. La standard a plus d'outils pour les parties longues, celle de SKY vise la régularité contre l'aggro.</p>
-<div class="duo"><section><h2>Choisis la standard</h2><p>Si tu attends des parties longues. Photo de la famille Rivera donne du Lore chaque tour, Roller Bob remet tes pièces dans la pioche, et les quatre exemplaires du Coin déchiré fournissent les cartes.</p></section>
+<form id="comparer" data-defaut="leviathan-standard leviathan-sky">{choix("a", "Première liste", a["slug"])}{choix("b", "Seconde liste", b["slug"])}
+<button type="button" id="inverser" class="bouton">Inverser</button></form>
+<div class="duo" id="avis-leviathan"><section><h2>Choisis la standard</h2><p>Si tu attends des parties longues. Photo de la famille Rivera donne du Lore chaque tour, Roller Bob remet tes pièces dans la pioche, et les quatre exemplaires du Coin déchiré fournissent les cartes.</p></section>
 <section><h2>Choisis celle de SKY</h2><p>Si tu attends surtout des decks agressifs. Le lapin blanc aide en jouant second, et rien ne meule tes pièces. Un joueur du deck la juge plus régulière contre l'aggro, mais plus faible contre Détectives.</p></section></div>
+<div id="comparaison">
 <h2>Les cartes qui changent</h2>
 <div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th>Coût</th><th>Standard</th><th>SKY</th><th>Écart</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <h2>En chiffres</h2>
@@ -327,8 +356,10 @@ def page_comparer(a: dict, b: dict, base: dict) -> str:
 <div class="duo courbes">{courbe(a, haut, "Standard : cartes par coût")}{courbe(b, haut, "SKY : cartes par coût")}</div>
 <h2>Le socle commun</h2>
 <ul class="socle">{"".join(f"<li>{qa[k]} {bouton(k)}</li>" for k in commun)}</ul>
-<p class="note">Avis sur la liste de SKY : <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">analyse vidéo d'Inquir Avenue</a>. Aux Worlds, aucune des deux n'a un bilan positif contre Détectives : voir les <a href="matchups.html">matchups</a>.</p>
-{donnees_page([cartes[k] for k in visibles], base)}"""
+</div>
+<p class="note" id="note-leviathan">Avis sur la liste de SKY : <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">analyse vidéo d'Inquir Avenue</a>. Aux Worlds, aucune des deux n'a un bilan positif contre Détectives : voir les <a href="matchups.html">matchups</a>.</p>
+<script type="application/json" id="listes">{json_page({"listes": listes, "menus": menus})}</script>
+{donnees_page(tous, base)}"""
 
 
 def donnees_page(cartes: list, base: dict) -> str:
@@ -1334,9 +1365,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
-    par_slug = {d["slug"]: d for d in decks}
-    ajouter("comparer.html", "Comparer les listes", page_comparer(par_slug["leviathan-standard"], par_slug["leviathan-sky"], base),
-            "Leviathan Retro : liste standard ou liste de SKY, carte par carte.")
+    ajouter("comparer.html", "Comparer les listes", page_comparer(decks, base),
+            "Deux listes côte à côte, carte par carte : Leviathan Retro standard ou de SKY, et toutes les listes de Tampa.")
     depart = [cle("Olaf - Snowman of Action"), cle("Retro Evolution Device")]
     ajouter("pioche.html", "Probabilités de pioche", page_pioche(decks, depart), "Les chances de trouver tes cartes à chaque tour, mulligan compris.")
     ajouter("matchups.html", "Matchups", page_matchups(matchups, base, journal or [], meta), "Leviathan Retro contre les decks du format Core : plans et pièges.")

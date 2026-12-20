@@ -636,3 +636,8 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 
 /* Tableaux de chiffres (Tampa des guides) : un bilan « 12-2-1 » ne se coupe jamais ; les en-têtes et les noms passent à la ligne */
 .comparatif:not(.gauche) td { white-space: nowrap; }
+
+/* Comparer deux listes : deux menus et « Inverser » sur une ligne, empilés sur téléphone */
+#comparer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 14px 16px; max-width: 860px; margin: 8px 0 28px; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); border: 1px solid var(--filet); }
+#comparer select { width: 100%; }
+@media (max-width: 700px) { #comparer { grid-template-columns: minmax(0, 1fr); } }

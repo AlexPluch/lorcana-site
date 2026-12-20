@@ -98,10 +98,12 @@
   $('deviner').addEventListener('submit', ev => {
     ev.preventDefault();
     if (finie) return;
-    const r = plat($('reponse').value.trim());
+    // Comparaison sans accents, espaces ni ponctuation : « Stitch-Surfeur » ou « stitch – surfeur » comptent aussi
+    const serrer = t => plat(t).replace(/[^\p{L}\p{N}]/gu, '');
+    const brut = $('reponse').value.trim(), r = serrer(brut);
     if (!r) return;
-    if (r === plat(carte.nom) || r === plat(carte.en)) return finir(true);
-    if (r === plat(personnage(carte)) || plat(personnage(carte)) === plat(r.split(' - ')[0])) {
+    if (r === serrer(carte.nom) || r === serrer(carte.en)) return finir(true);
+    if (r === serrer(personnage(carte)) || serrer(personnage(carte)) === serrer(brut.split(/\s[-–—]\s/)[0])) {
       message('Bon personnage ! Mais pas la bonne version.');
     } else message('Ce n’est pas elle. L’encre s’éclaircit un peu…');
     $('reponse').value = '';
