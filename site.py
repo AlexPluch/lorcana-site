@@ -937,7 +937,7 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
 <h2>Les grands tournois</h2>
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <h2 id="cartes-du-moment">Les cartes du moment</h2>
-<p class="texte-libre">Les douze cartes jouées par le plus de listes du site, sur les {len(recentes)} relevées aux tournois récents. Le chiffre sur la carte compte les listes ; touche une carte pour voir où elle est jouée.</p>
+<p class="texte-libre">Les douze cartes jouées par le plus de listes du site, sur les {len(recentes)} relevées aux tournois récents. Le chiffre sur la carte compte les listes ; touche une carte pour voir où elle est jouée. Les autres : <a href="cartes.html?jouee=1&amp;tri=jouees">toutes les cartes jouées dans les decks du site</a>.</p>
 <ul class="grille">{tuiles}</ul>
 <h2>Les archétypes</h2>
 <nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
@@ -1346,8 +1346,8 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option>{sets}</select></div>
 <div class="champ"><label for="rarete">Rareté</label><select id="rarete" name="rarete"><option value="">Toutes</option>{raretes}</select></div>
-<div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option><option value="rare">Plus rares d'abord</option><option value="commune">Plus communes d'abord</option></select></div>
-<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
+<div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option><option value="rare">Plus rares d'abord</option><option value="commune">Plus communes d'abord</option><option value="jouees">Plus jouées dans les decks du site</option></select></div>
+<div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="jouee" value="1"> Jouées dans les decks du site</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
 </div></details>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span> <button type="button" id="effacer" class="second" hidden>Effacer les filtres</button></p>

@@ -6,7 +6,7 @@
   const compte = document.getElementById('compte'), plus = document.getElementById('plus'), effacer = document.getElementById('effacer');
   const { plat, collection, deck } = Lorcana;
   // Filtres rangés sous « Plus de filtres » : repliés sur téléphone, ouverts sur grand écran ou s'ils servent déjà.
-  const SECONDS = new Set(['type', 'mot', 'min', 'max', 'set', 'rarete', 'tri', 'core', 'encrable', 'possede', 'deck']);
+  const SECONDS = new Set(['type', 'mot', 'min', 'max', 'set', 'rarete', 'tri', 'core', 'encrable', 'possede', 'deck', 'jouee']);
   const plusFiltres = document.getElementById('plus-filtres'), nbFiltres = document.getElementById('nb-filtres');
 
   let base;
@@ -16,6 +16,10 @@
     compte.textContent = 'Les cartes n’ont pas pu être chargées. Recharge la page pour réessayer.';
     return;
   }
+  // Listes du site qui jouent chaque carte (même fichier que la fiche d'une carte) : filtre « Jouées » et tri « Plus jouées »
+  let jouees = {};
+  try { jouees = await fetch(document.querySelector('meta[name="jouees"]').content).then(r => r.json()); } catch { /* hors ligne sans copie : filtre sans effet */ }
+  const nbListes = c => jouees[c.cle]?.length ?? 0;
   for (const c of base.cartes) {
     c.noms = plat(`${c.nom} ${c.en}`);
     c.index = plat([c.nom, c.en, c.texte, c.univers, c.type, ...c.sous, ...c.encres, ...c.imp.filter(i => i.promo).map(i => `${i.num}/${i.promo}`)].join(' '));
@@ -74,13 +78,14 @@
       c.cout >= min && c.cout <= max &&
       (!mot || c.mots.includes(mot)) &&
       convient(c) &&
-      (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable) &&
+      (!f.get('core') || c.core) && (!f.get('encrable') || c.encrable) && (!f.get('jouee') || nbListes(c) > 0) &&
       (!f.get('possede') || collection.total(c, tout) > 0));
     const dansNom = c => mots.length > 0 && mots.every(m => c.noms.includes(m));
     if (tri === 'nom') trouvees.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (tri === 'cher') trouvees.sort((a, b) => (prix(b) ?? -1) - (prix(a) ?? -1));
     else if (tri === 'prix') trouvees.sort((a, b) => (prix(a) ?? Infinity) - (prix(b) ?? Infinity));
     else if (tri === 'rare') trouvees.sort((a, b) => rang(b.imp[version(b)]) - rang(a.imp[version(a)]));
+    else if (tri === 'jouees') trouvees.sort((a, b) => nbListes(b) - nbListes(a));
     else if (tri === 'commune') trouvees.sort((a, b) => (rang(a.imp[version(a)]) || 99) - (rang(b.imp[version(b)]) || 99));   // promos à la fin
     else trouvees.sort((a, b) => dansNom(b) - dansNom(a));   // tri stable : le coût reste l'ordre secondaire
 
@@ -103,7 +108,8 @@
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[version(c)].mini })),
         creer('span', { className: 'nom', textContent: c.nom }),
-        creer('span', { className: 'info', textContent: `${parRarete ? c.imp[version(c)].rarete.replace('Spécial', 'Promo') : `Coût ${c.cout}`}, ${Lorcana.euros(prix(c))}` }),
+        creer('span', { className: 'info', textContent: `${parRarete ? c.imp[version(c)].rarete.replace('Spécial', 'Promo') : `Coût ${c.cout}`}, ${Lorcana.euros(prix(c))}`
+          + (form.elements.tri.value === 'jouees' && nbListes(c) ? `, dans ${nbListes(c)} liste${nbListes(c) > 1 ? 's' : ''}` : '') }),
         jai ? creer('span', { className: 'manque', textContent: `Tu en as ${jai}` }) : null);
       b.addEventListener('click', () => Lorcana.ouvrir(trouvees, i, version(trouvees[i])));
       return creer('li', {}, b, construire ? Lorcana.auDeck(c) : null);
