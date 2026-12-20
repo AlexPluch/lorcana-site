@@ -27,6 +27,7 @@
 - [ ] Ajouter le vainqueur de Tampa dans `meta.json` et `actus.json` (top 8 ajouté le 20/12, quarts de finale en cours)
 - [ ] Relire l'encyclopédie (`assets/encyclopedie.json`) et tester la feuille de score du compteur en vraie partie
 - [x] Critique du 20/12 (26/40) : accueil en trois chemins, bandeau compact sur téléphone, même sous-menu pour chaque deck, colonne « Paire d'encres », touche « / »
+- [ ] Relire le guide Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts des matchups (avis de lorcanatheo et HarlanSweete)
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
 - [ ] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup

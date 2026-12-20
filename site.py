@@ -27,7 +27,7 @@ ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
@@ -48,6 +48,11 @@ DOSSIERS = {"Leviathan Retro": [
     ("guide-circle.html#matchups", "Matchups", ""),
     ("circle-casemind.html", "Liste de Casemind", ""),
     ("circle-haymak3r.html", "Liste de Haymak3r", ""),
+], "Émeraude/Acier évasif": [
+    ("guide-evasif.html", "Jouer le deck", "La courbe 1-2-3-4, Elinor, le retrait et les matchups."),
+    ("guide-evasif.html#matchups", "Matchups", ""),
+    ("evasif-anatidae.html", "Liste d'Anatidae", ""),
+    ("evasif-ajarete.html", "Liste d'AJarete", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -81,6 +86,9 @@ RUBRIQUES = {
     "guide-circle.html": ("emeraude", ["Prince Phillip - Vanquisher of Foes", "Ursula - Vanessa", "Milo Thatch - Getting His Hands Dirty"]),
     "circle-casemind.html": ("emeraude", ["Angel - Siren Singer", "Max Goof - Chart Topper", "Chernabog - Unnatural Force"]),
     "circle-haymak3r.html": ("emeraude", ["Aurora - Delightful Musician", "Max Goof - Rebellious Teen", "Don Karnage - Debonair Pirate"]),
+    "guide-evasif.html": ("acier", ["Elinor - Renowned Diplomat", "Mushu - Stealthy Dragon", "Vixey - Forest Friend"]),
+    "evasif-anatidae.html": ("acier", ["Angela - Night Warrior", "Pegasus - Gift for Hercules", "White Rabbit - Late Again"]),
+    "evasif-ajarete.html": ("acier", ["Woolter & Jesse - Bellwether's Henchmen", "The Queen - Devious Disguise", "Angel - Experiment 624"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -1289,6 +1297,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Detectives (Ambre/Saphir) : le moteur de pioche, la main de départ, les cibles à bannir et les matchups.")
     ajouter("guide-circle.html", "Jouer Circle of Life", page_guide(base, "guide-circle-corps.html"),
             "Circle of Life (Ambre/Émeraude) : les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups.")
+    ajouter("guide-evasif.html", "Jouer Émeraude/Acier évasif", page_guide(base, "guide-evasif-corps.html"),
+            "Émeraude/Acier évasif : la courbe 1-2-3-4, Elinor, le retrait avec Plus ardent que le feu des volcans et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
     par_slug = {d["slug"]: d for d in decks}
