@@ -1,0 +1,89 @@
+{
+ "titre": "Detectives, liste de Scott",
+ "resume": "5e du DLC de Tampa après les rondes suisses (12-2-1). La version la plus jouée : Grand-Mère Feuillage pour accélérer, Mowgli et Elisa Maza pour vider la main adverse.",
+ "format": "Core",
+ "source": "https://lorcanahunter.com/tournament/19987/pastimes-events-disney-lorcana-challenge-friday-main-event-1/player/219259/deck",
+ "vedettes": [
+  "Grandmother Willow - Ancient Advisor",
+  "Elisa Maza - Hardworking Detective",
+  "Gaston - Superior Archer"
+ ],
+ "cartes": [
+  {
+   "qte": 2,
+   "en": "Eilonwy - Princess of Llyr"
+  },
+  {
+   "qte": 4,
+   "en": "Higgins - Undercover Officer"
+  },
+  {
+   "qte": 2,
+   "en": "Judy Hopps - Helpful Officer"
+  },
+  {
+   "qte": 2,
+   "en": "Daisy Duck - Ghost Finder"
+  },
+  {
+   "qte": 2,
+   "en": "Darkwing Duck - Drake Mallard"
+  },
+  {
+   "qte": 4,
+   "en": "Grandmother Willow - Ancient Advisor"
+  },
+  {
+   "qte": 4,
+   "en": "Judy Hopps - Day Camp Instructor"
+  },
+  {
+   "qte": 3,
+   "en": "Mowgli - Man Cub"
+  },
+  {
+   "qte": 4,
+   "en": "Nick Wilde - Providing Backup"
+  },
+  {
+   "qte": 1,
+   "en": "Judy Hopps - On the Case"
+  },
+  {
+   "qte": 4,
+   "en": "Elisa Maza - Hardworking Detective"
+  },
+  {
+   "qte": 4,
+   "en": "Judy Hopps - Always Vigilant"
+  },
+  {
+   "qte": 4,
+   "en": "Judy Hopps - Uncovering Clues"
+  },
+  {
+   "qte": 2,
+   "en": "Mickey Mouse - Expedition Leader"
+  },
+  {
+   "qte": 4,
+   "en": "Nick Wilde - Toy Drive Officer"
+  },
+  {
+   "qte": 2,
+   "en": "Fangmeyer - Icy Officer"
+  },
+  {
+   "qte": 4,
+   "en": "Gaston - Superior Archer"
+  },
+  {
+   "qte": 4,
+   "en": "Judy Hopps - Lead Detective"
+  },
+  {
+   "qte": 4,
+   "en": "Besties, Assemble!"
+  }
+ ]
+}

@@ -27,7 +27,7 @@ ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
 NOM_SITE = "Lorcana"
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
@@ -39,6 +39,10 @@ DOSSIERS = {"Leviathan Retro": [
     ("comparer.html", "Comparer", "Ce qui change entre la liste standard et celle de SKY, et laquelle choisir."),
     ("pioche.html", "Pioche", "Les chances de trouver tes cartes à chaque tour."),
     ("matchups.html", "Matchups", "Onze adversaires, avec le plan et les pièges."),
+], "Detectives": [
+    ("guide-detectives.html", "Jouer le deck", "Le plan, la main de départ, les cibles à bannir et les matchups."),
+    ("detectives-doug.html", "Liste de Doug Rice", ""),
+    ("detectives-scott.html", "Liste de Scott", ""),
 ]}
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
@@ -65,6 +69,9 @@ RUBRIQUES = {
     "decks.html": ("rubis", ["Pepita - Imelda's Right Hand", "Mulan - Martial Arts Master", "Jack-Jack Parr - Incredible Potential"]),
     "tournois.html": ("ambre", ["Aurora - Delightful Musician", "Miguel Rivera - Street Musician", "Jessie - Lively Cowgirl"]),
     "404.html": ("amethyste", ["Gaston - Created by the Vine", "Scar - Created by the Vine", "Ariel - Collector of Oddities"]),
+    "guide-detectives.html": ("saphir", ["Judy Hopps - Day Camp Instructor", "Nick Wilde - Toy Drive Officer", "Judy Hopps - Lead Detective"]),
+    "detectives-doug.html": ("saphir", ["Pluto - Friendly Pooch", "Judy Hopps - Uncovering Clues", "Belle - Snowfield Strategist"]),
+    "detectives-scott.html": ("saphir", ["Grandmother Willow - Ancient Advisor", "Elisa Maza - Hardworking Detective", "Gaston - Superior Archer"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -389,10 +396,10 @@ def liens_cartes(base: dict, fichier: str) -> tuple:
     return lien, citees
 
 
-def page_guide(base: dict) -> str:
-    """assets/guide-corps.html est déjà du HTML : seuls les liens vers les cartes sont remplacés."""
-    lien, citees = liens_cartes(base, "guide-corps.html")
-    corps = re.sub(r"\{([^}]+)\}", lien, (ASSETS / "guide-corps.html").read_text(encoding="utf-8"))
+def page_guide(base: dict, source: str = "guide-corps.html") -> str:
+    """assets/<source> est déjà du HTML : seuls les liens vers les cartes sont remplacés."""
+    lien, citees = liens_cartes(base, source)
+    corps = re.sub(r"\{([^}]+)\}", lien, (ASSETS / source).read_text(encoding="utf-8"))
     return f"{corps}\n{donnees_page(citees, base)}"
 
 
@@ -1077,7 +1084,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     scripts = ["site.js", "magie.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
-    encre, vedettes = RUBRIQUES[parent or fichier]
+    encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
     eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512">' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
     icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGO}</svg>')
@@ -1150,6 +1157,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
     ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
+    ajouter("guide-detectives.html", "Jouer Detectives", page_guide(base, "guide-detectives-corps.html"),
+            "Detectives (Ambre/Saphir) : le moteur de pioche, la main de départ, les cibles à bannir et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
     par_slug = {d["slug"]: d for d in decks}

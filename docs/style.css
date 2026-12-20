@@ -494,3 +494,12 @@ footer::after { content: ""; position: absolute; top: 0; left: 20px; right: 20px
 .choix button.juste { background: #1d6b3a; border-color: #1d6b3a; color: #fff; }
 .choix button.faux { background: #a81a35; border-color: #a81a35; color: #fff; }
 @media (max-width: 480px) { .choix { grid-template-columns: 1fr; } }
+
+/* Tableau en fiches empilées sur téléphone (guide Detectives, matchups) */
+@media (max-width: 600px) {
+  .fiches thead { display: none; }
+  .fiches, .fiches tbody, .fiches tr, .fiches :is(td, th) { display: block; width: auto; }
+  .fiches.gauche tr :is(td, th) { white-space: normal; padding: 2px 0; border: 0; }
+  .fiches tr { padding: 12px 0; border-bottom: 1px solid var(--trait); }
+  .fiches td:nth-child(2) { color: var(--doux); font-size: 14px; }
+}
