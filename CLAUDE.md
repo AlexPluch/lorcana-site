@@ -48,6 +48,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Recherche dans tout le site : `assets/recherche.js`, index `recherche.json` écrit par `site.py` (`index_recherche`) ; une section y entre si son `<h2>` a un `id`.
 - Référencement : titre pour Google d'une page clé dans `google` (`generer`, 65 caractères au plus), sinon « titre – Disney Lorcana » ; `sitemap.xml` et données structurées (`json_ld`) écrits par `site.py`. Rien à faire pour une nouvelle page.
 - Puzzles : `assets/puzzles.json` (situation, main et jeu en noms anglais, options dont une seule juste, explication chiffrée). Calculer chaque option sur le texte des cartes ; `site.py` s'arrête si un nom est inconnu ou s'il n'y a pas exactement une bonne réponse.
+- Défi du jour : puzzle du jour = `numeroDuJour() % nombre de puzzles` dans l'ordre de `puzzles.json` (`assets/puzzles.js`, accueil `assets/accueil.js`) ; carte du jour dans `assets/jeu.js`. Séries dans le navigateur (`lorcana-defi`, `lorcana-jeu`). Ajouter un puzzle décale la rotation : c'est accepté.
+- Nouveautés : `assets/nouveautes.json` (date, titre, texte, lien vers une page du site ; `site.py` s'arrête si la page n'existe pas) → « Quoi de neuf » de l'accueil et `nouveautes.xml`. Une entrée par changement visible du public.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

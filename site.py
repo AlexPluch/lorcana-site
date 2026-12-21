@@ -88,13 +88,13 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
-SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
+SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
     "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
@@ -756,8 +756,56 @@ def blocs_decks(decks: list, base: dict) -> str:
     return f'<div class="decks">{blocs}</div>'
 
 
+def lire_nouveautes() -> list:
+    """Les nouveautés visibles du public (assets/nouveautes.json), la plus récente en tête."""
+    entrees = json.loads((ASSETS / "nouveautes.json").read_text(encoding="utf-8"))["entrees"]
+    for x in entrees:
+        datetime.date.fromisoformat(x["date"])
+        if not x["titre"] or not x["lien"]:
+            raise SystemExit(f"nouveautes.json : entrée incomplète {x}")
+    return sorted(entrees, key=lambda x: x["date"], reverse=True)
+
+
+def flux_nouveautes() -> str:
+    """Flux RSS des nouveautés du site."""
+    def rfc(iso):
+        d = datetime.date.fromisoformat(iso)
+        return f"{('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')[d.weekday()]}, {d.day:02d} {('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[d.month - 1]} {d.year} 08:00:00 +0100"
+    items = "".join(f"""  <item>
+   <title>{e(x["titre"])}</title>
+   <guid isPermaLink="false">lorcana-nouveaute-{x["date"]}-{cle(x["titre"])}</guid>
+   <pubDate>{rfc(x["date"])}</pubDate>
+   <link>{ADRESSE}{e(x["lien"])}</link>
+   <description>{e(x["texte"])}</description>
+  </item>
+""" for x in lire_nouveautes())
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>{e(NOM_SITE)} : les nouveautés</title>
+  <link>{ADRESSE}</link>
+  <language>fr</language>
+  <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
+{items} </channel>
+</rss>
+"""
+
+
 def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     edition = actus["editions"][0]
+    puzzles = [[p["id"], p["titre"]] for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]]
+    defi = f"""<section class="defi" aria-labelledby="defi-titre"><h2 id="defi-titre">Le défi du jour</h2>
+<div class="defis" id="defis" data-puzzles="{e(json.dumps(puzzles, ensure_ascii=False))}">
+<a class="defi-carte" id="defi-puzzle" href="puzzles.html"><strong>Puzzle du jour</strong><span id="defi-puzzle-titre">Trouve la ligne qui gagne le tour.</span><span class="etat" id="defi-puzzle-etat"></span></a>
+<a class="defi-carte" href="jeu.html"><strong>Carte mystère</strong><span>Retrouve la carte cachée dans l'encre, avec le moins d'indices possible.</span><span class="etat" id="defi-carte-etat"></span></a>
+</div><p class="note">Les mêmes défis pour tout le monde, renouvelés chaque jour. Ta série reste dans ce navigateur.</p></section>"""
+    tous = lire_nouveautes()
+    ligne = lambda x: f'<li data-date="{x["date"]}"><a href="{e(x["lien"])}">{e(x["titre"])}</a><span>{e(x["texte"])} <span class="info">{date_fr(x["date"])}</span></span></li>'
+    neuf = f"""<section class="quoi-de-neuf" id="quoi-de-neuf"><h2>Quoi de neuf</h2>
+<p class="note" id="depuis" aria-live="polite"></p>
+<ul class="liens texte">{"".join(ligne(x) for x in tous[:5])}</ul>
+{f'<details><summary>Les nouveautés précédentes</summary><ul class="liens texte">{"".join(ligne(x) for x in tous[5:])}</ul></details>' if tous[5:] else ""}
+<p class="note">Pour suivre sans passer par le site : le flux <a href="nouveautes.xml">nouveautes.xml</a>.</p></section>"""
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
     dernier = [c for c in base["chapitres"] if c["sortie"] <= base["fait_le"]][-1]
     suivant = next((c for c in base["chapitres"] if c["sortie"] > base["fait_le"]), None)
@@ -789,7 +837,9 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <p class="chapo">Les Illumineurs, ce sont les joueurs de Disney Lorcana. Ici : les cartes, les règles et les decks, en français.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
+{defi}
 {chemins}
+{neuf}
 <div class="duo">
 <section><h2>Actualités du {date_fr(edition["date"])}</h2>
 <ul class="texte">{nouvelles}</ul>
@@ -1058,6 +1108,7 @@ def page_puzzles(base: dict) -> str:
 </article>""")
     return f"""<h1>Puzzles</h1>
 <p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
+<p class="defi-jour" id="puzzle-du-jour" aria-live="polite" hidden></p>
 <p class="info" id="score-puzzles" aria-live="polite"></p>
 <div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" hidden><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
 {"".join(articles)}
@@ -1644,7 +1695,7 @@ def page_jeu(version: str) -> str:
 <form id="deviner" autocomplete="off"><label for="reponse">Ta réponse</label>
 <div><input id="reponse" list="noms" placeholder="Nom de la carte, en français" required><button>Valider</button></div></form>
 <datalist id="noms"></datalist>
-<p class="actions"><button type="button" id="indice" class="second">Un indice</button><button type="button" id="abandon" class="second">Révéler</button><button type="button" id="encore" hidden>Nouvelle carte</button></p>
+<p class="actions"><button type="button" id="indice" class="second">Un indice</button><button type="button" id="abandon" class="second">Révéler</button><button type="button" id="encore" hidden>Nouvelle carte</button><button type="button" id="partager" class="second" hidden>Partager mon résultat</button></p>
 <p id="message" class="message" role="status" aria-live="polite">Chargement des cartes…</p>
 <ol id="indices" class="indices"></ol>
 <p id="bilan" class="note"></p>
@@ -1820,6 +1871,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{icone}">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
 <link rel="apple-touch-icon" href="{ICONES[0]}">
 <meta name="theme-color" content="{COULEUR_APPLI}">
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
@@ -1899,6 +1951,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
+    sorties["nouveautes.xml"] = flux_nouveautes()
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
@@ -1939,6 +1992,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         sorties["sitemap.xml"] = plan_du_site(sorties)
     sorties["manifest.webmanifest"] = json.dumps(manifeste(), ensure_ascii=False, indent=1)
     sorties["sw.js"] = service_worker(sorties, versions, v_cartes)
+    for x in lire_nouveautes():                                     # chaque nouveauté mène à une page qui existe
+        if x["lien"].split("#")[0].split("?")[0] not in sorties:
+            raise SystemExit(f"nouveautes.json : la page {x['lien']} n'existe pas")
     return sorties
 
 

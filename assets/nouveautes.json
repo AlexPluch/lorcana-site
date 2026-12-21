@@ -1,0 +1,77 @@
+{
+  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
+  "entrees": [
+    {
+      "date": "2026-12-21",
+      "titre": "Le défi du jour",
+      "texte": "Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.",
+      "lien": "puzzles.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "23 puzzles « gagne ce tour »",
+      "texte": "Trois puzzles par deck des guides, et deux sur les règles, avec une correction chiffrée.",
+      "lien": "puzzles.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "L'antisèche de tournoi",
+      "texte": "Une fiche par deck à imprimer : la main de départ et le plan contre chaque adversaire.",
+      "lien": "antiseche.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "L'entraîneur de mulligan",
+      "texte": "Garde ou renvoie des mains tirées au hasard, et compare avec les conseils des guides.",
+      "lien": "mulligan.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "Le podcast « L'Encre du lundi »",
+      "texte": "Les vidéos Lorcana de la semaine résumées en français, à écouter en voiture.",
+      "lien": "podcast.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "Le schéma « qui bat qui »",
+      "texte": "Les decks du méta et leurs matchups, d'un coup d'œil.",
+      "lien": "meta.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "Des replays de parties par deck",
+      "texte": "Des matchs de tournoi et des parties de test, en vidéo.",
+      "lien": "replays.html"
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Quatre nouveaux guides de deck",
+      "texte": "Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste et Rétro, avec leurs listes de Tampa.",
+      "lien": "decks.html"
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Le DLC de Tampa",
+      "texte": "Le top 8 et la finale dans le méta et les actualités.",
+      "lien": "meta.html"
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Comparer deux listes",
+      "texte": "Deux decks au choix, côte à côte, carte par carte.",
+      "lien": "comparer.html"
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "L'encyclopédie des termes",
+      "texte": "Le jargon des cartes à collectionner et de Lorcana, expliqué.",
+      "lien": "encyclopedie.html"
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Guides Detectives et Circle of Life",
+      "texte": "Le plan de jeu, la main de départ et les matchups de deux decks du méta.",
+      "lien": "decks.html"
+    }
+  ]
+}

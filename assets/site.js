@@ -278,7 +278,25 @@ const Lorcana = (() => {
     if (ev.key === 'ArrowRight') aller(1);
   });
 
-  return { creer, euros, plat, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, configurer: d => { base = d; } };
+  // Défis du jour : la date locale (AAAA-MM-JJ, décalée de quelques jours si besoin) et son numéro, le même pour tout le monde
+  const dateDuJour = (decalage = 0) => { const d = new Date(); d.setDate(d.getDate() + decalage); return d.toLocaleDateString('sv'); };
+  const numeroDuJour = () => Math.round(Date.parse(dateDuJour() + 'T00:00:00Z') / 864e5);
+  const jourCourt = () => new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+  // Partager un résultat : la feuille de partage sur téléphone, sinon une copie dans le presse-papiers
+  async function partager(texte, bouton) {
+    const libelle = bouton.textContent;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: texte }); return; }
+      await navigator.clipboard.writeText(texte);
+      bouton.textContent = 'Copié : colle-le où tu veux';
+    } catch (err) {
+      if (err?.name === 'AbortError') return;          // partage annulé par l'utilisateur
+      bouton.textContent = 'Copie refusée par le navigateur';
+    }
+    setTimeout(() => { bouton.textContent = libelle; }, 2500);
+  }
+
+  return { creer, euros, plat, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger

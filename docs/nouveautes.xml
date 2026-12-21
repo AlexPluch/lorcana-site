@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Lorcana : les nouveautés</title>
+  <link>https://alexpluch.github.io/lorcana-site/</link>
+  <language>fr</language>
+  <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
+  <item>
+   <title>Le défi du jour</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-ledefidujour</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/puzzles.html</link>
+   <description>Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.</description>
+  </item>
+  <item>
+   <title>23 puzzles « gagne ce tour »</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-23puzzlesgagnecetour</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/puzzles.html</link>
+   <description>Trois puzzles par deck des guides, et deux sur les règles, avec une correction chiffrée.</description>
+  </item>
+  <item>
+   <title>L&#x27;antisèche de tournoi</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lantisechedetournoi</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/antiseche.html</link>
+   <description>Une fiche par deck à imprimer : la main de départ et le plan contre chaque adversaire.</description>
+  </item>
+  <item>
+   <title>L&#x27;entraîneur de mulligan</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lentraineurdemulligan</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/mulligan.html</link>
+   <description>Garde ou renvoie des mains tirées au hasard, et compare avec les conseils des guides.</description>
+  </item>
+  <item>
+   <title>Le podcast « L&#x27;Encre du lundi »</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lepodcastlencredulundi</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/podcast.html</link>
+   <description>Les vidéos Lorcana de la semaine résumées en français, à écouter en voiture.</description>
+  </item>
+  <item>
+   <title>Le schéma « qui bat qui »</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-leschemaquibatqui</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/meta.html</link>
+   <description>Les decks du méta et leurs matchups, d&#x27;un coup d&#x27;œil.</description>
+  </item>
+  <item>
+   <title>Des replays de parties par deck</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-desreplaysdepartiespardeck</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/replays.html</link>
+   <description>Des matchs de tournoi et des parties de test, en vidéo.</description>
+  </item>
+  <item>
+   <title>Quatre nouveaux guides de deck</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-quatrenouveauxguidesdedeck</guid>
+   <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/decks.html</link>
+   <description>Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste et Rétro, avec leurs listes de Tampa.</description>
+  </item>
+  <item>
+   <title>Le DLC de Tampa</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-ledlcdetampa</guid>
+   <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/meta.html</link>
+   <description>Le top 8 et la finale dans le méta et les actualités.</description>
+  </item>
+  <item>
+   <title>Comparer deux listes</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-comparerdeuxlistes</guid>
+   <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/comparer.html</link>
+   <description>Deux decks au choix, côte à côte, carte par carte.</description>
+  </item>
+  <item>
+   <title>L&#x27;encyclopédie des termes</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-lencyclopediedestermes</guid>
+   <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/encyclopedie.html</link>
+   <description>Le jargon des cartes à collectionner et de Lorcana, expliqué.</description>
+  </item>
+  <item>
+   <title>Guides Detectives et Circle of Life</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-guidesdetectivesetcircleoflife</guid>
+   <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/decks.html</link>
+   <description>Le plan de jeu, la main de départ et les matchups de deux decks du méta.</description>
+  </item>
+ </channel>
+</rss>

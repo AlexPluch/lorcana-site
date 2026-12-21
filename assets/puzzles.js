@@ -18,10 +18,50 @@
     for (const b of article.querySelectorAll('.choix-puzzle')) b.disabled = true;
   }
 
+  // Puzzle du jour : le même pour tout le monde, la liste tourne d'un puzzle par jour. Série gardée dans ce navigateur.
+  const DEFI = 'lorcana-defi';
+  const lireDefi = () => { try { return JSON.parse(localStorage.getItem(DEFI))?.puzzle ?? {}; } catch { return {}; } };
+  const auj = Lorcana.dateDuJour();
+  const duJour = articles[Lorcana.numeroDuJour() % articles.length];
+  const bandeau = document.getElementById('puzzle-du-jour');
+  let essais = 0;
+  duJour.classList.add('du-jour');
+  duJour.querySelector('h2').append(' ', Lorcana.creer('span', { className: 'etiquette-jour', textContent: 'Puzzle du jour' }));
+
+  function texteDuPartage(d) {
+    const adresse = (document.querySelector('link[rel=canonical]')?.href ?? location.href.split(/[?#]/)[0]) + '#' + duJour.id;
+    const comment = d.essais === 1 ? 'trouvé du premier coup' : `trouvé en ${d.essais} essais`;
+    return `Puzzle Lorcana du ${Lorcana.jourCourt()} : ${comment} ${'🟥'.repeat(d.essais - 1)}🟩\n${adresse}`;
+  }
+  function afficherBandeau() {
+    const d = lireDefi(), fait = d.jour === auj;
+    const titre = duJour.querySelector('h2').firstChild.textContent.trim();
+    const lien = Lorcana.creer('a', { href: '#' + duJour.id, textContent: titre });
+    const etat = fait ? ` Fait : ${d.essais === 1 ? 'du premier coup' : `en ${d.essais} essais`}${d.serie > 1 ? `, série de ${d.serie} jours` : ''}.` : ' Un nouveau chaque jour, le même pour tout le monde.';
+    bandeau.replaceChildren(Lorcana.creer('strong', { textContent: 'Puzzle du jour : ' }), lien, etat);
+    if (fait) {
+      const b = Lorcana.creer('button', { type: 'button', className: 'second', textContent: 'Partager mon résultat' });
+      b.addEventListener('click', () => Lorcana.partager(texteDuPartage(d), b));
+      bandeau.append(' ', b);
+    }
+    bandeau.hidden = false;
+  }
+  function noterDuJour() {
+    const d = lireDefi();
+    if (d.jour === auj) return;                                  // déjà joué aujourd'hui : on ne compte qu'une fois
+    const serie = d.dernier === Lorcana.dateDuJour(-1) ? (d.serie ?? 0) + 1 : 1;
+    try {
+      const tout = JSON.parse(localStorage.getItem(DEFI)) ?? {};
+      localStorage.setItem(DEFI, JSON.stringify({ ...tout, puzzle: { jour: auj, id: duJour.id, essais: essais + 1, serie, dernier: auj } }));
+    } catch { /* navigation privée */ }
+    afficherBandeau();
+  }
+
   for (const article of articles) {
     for (const b of article.querySelectorAll('.choix-puzzle')) {
       b.addEventListener('click', ev => {
         const juste = b.dataset.juste === 'true';
+        if (article === duJour) { if (juste) noterDuJour(); else essais++; }
         b.classList.add(juste ? 'juste' : 'faux');
         const correction = b.nextElementSibling;
         correction.hidden = false;
@@ -42,6 +82,7 @@
     }
   }
   afficherScore();
+  afficherBandeau();
 
   // Filtre par thème (deck ou règles), gardé dans l'adresse : puzzles.html?theme=Detectives
   const filtre = document.querySelector('.filtre-puzzles');

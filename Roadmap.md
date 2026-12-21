@@ -10,7 +10,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
 7. Replays : rediffusions de la chaîne Twitch officielle (twitch.tv/disneylorcana/videos) et vidéos de parties récentes (notes YouTube d'Obsidian, chaînes des sources) → `assets/replays.json` (`releve`, archétypes de `meta.json`) ; retirer les liens morts.
 8. Podcast : les vidéos de la semaine de la playlist « Lorcana set 14 » (flux `https://www.youtube.com/feeds/videos.xml?playlist_id=PLFnwjxSFfVAs`, sous-titres avec `yt-dlp --skip-download --write-auto-subs` dans un dossier temporaire) → un épisode de 7 à 12 minutes en tête de `assets/podcast.json`, puis `python3 -I podcast.py`.
-9. `python3 -I site.py`, `python3 -I verifier.py --hors-ligne`, contrôle dans le navigateur, commit local, puis demander avant de pousser.
+9. Nouveautés : une entrée par changement visible du public (nouvelle page, guide, liste, résultat de grand tournoi, épisode du podcast) en tête de `assets/nouveautes.json` (date, titre, une phrase, lien vers une page du site). Elles s'affichent sur l'accueil (« Quoi de neuf », pastille « nouveau » depuis la dernière visite) et dans `nouveautes.xml`. Pas d'entrée pour une simple correction.
+10. `python3 -I site.py`, `python3 -I verifier.py --hors-ligne`, contrôle dans le navigateur, commit local, puis demander avant de pousser.
 
 - [x] Étape 1 : données allégées (`donnees.py`)
 - [x] Étape 2 : pages de deck et recherche de cartes
@@ -38,6 +39,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Page « Meilleurs decks du chapitre » (tier list expliquée et datée), mise à jour par la tâche du mercredi
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)
+- [x] Défi du jour (puzzle et carte mystère, série, partage) et « Quoi de neuf » sur l'accueil, flux `nouveautes.xml` (21/12)
+- [ ] Aperçus de liens partagés par page (carte phare d'un guide), puis page « Meilleurs decks du chapitre »
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage

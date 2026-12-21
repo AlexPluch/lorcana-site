@@ -55,6 +55,7 @@
     $('indice').hidden = $('abandon').hidden = finie;
     $('deviner').hidden = finie;
     $('encore').hidden = !finie || duJour;
+    $('partager').hidden = !(duJour && finie && lire().jour === aujourdhui() && lire().partage);
     $('du-jour').setAttribute('aria-pressed', duJour); $('libre').setAttribute('aria-pressed', !duJour);
     const s = lire();
     $('bilan').textContent = `Série de cartes du jour : ${s.serie ?? 0}. Meilleur score : ${s.record ?? 0} sur ${ETAPES}.`;
@@ -79,7 +80,10 @@
     const score = gagne ? ETAPES - etape : 0;
     message(gagne ? `Bravo ! C’était ${carte.nom}. Score : ${score} sur ${ETAPES}.` : `C’était ${carte.nom}.`);
     const s = lire(), maj = { record: Math.max(s.record ?? 0, score) };
-    if (duJour) Object.assign(maj, { jour: aujourdhui(), resultat: gagne ? `trouvée, ${score} sur ${ETAPES}` : 'pas trouvée',
+    const carres = gagne ? '🟨'.repeat(etape) + '🟩' : '🟥'.repeat(ETAPES);
+    const adresse = document.querySelector('link[rel=canonical]')?.href ?? location.href.split(/[?#]/)[0];
+    const partage = `Carte mystère Lorcana du ${Lorcana.jourCourt()} : ${gagne ? (etape ? `trouvée avec ${etape} indice${etape > 1 ? 's' : ''}` : 'trouvée sans indice') : 'pas trouvée'} ${carres}\n${adresse}`;
+    if (duJour) Object.assign(maj, { jour: aujourdhui(), partage, resultat: gagne ? `trouvée, ${score} sur ${ETAPES}` : 'pas trouvée',
                                      serie: gagne ? (s.dernier === hier() ? (s.serie ?? 0) + 1 : 1) : 0, dernier: gagne ? aujourdhui() : s.dernier });
     garder(maj);
     if (gagne && typeof Magie !== 'undefined') {
@@ -115,6 +119,7 @@
   $('du-jour').addEventListener('click', () => nouvelle(true));
   $('libre').addEventListener('click', () => nouvelle(false));
   $('toutes').addEventListener('change', () => { if (!duJour) nouvelle(false); });
+  $('partager').addEventListener('click', ev => Lorcana.partager(lire().partage, ev.currentTarget));
   $('cadre').addEventListener('click', () => { if (finie) Lorcana.ouvrir([carte], 0); });
   nouvelle(true);
 })();
