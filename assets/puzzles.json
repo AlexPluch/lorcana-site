@@ -1,0 +1,120 @@
+{
+  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets.",
+  "puzzles": [
+    {
+      "id": "ordre-du-combo",
+      "titre": "Le bon ordre du combo",
+      "theme": "Leviathan Retro",
+      "niveau": 2,
+      "toi": "11 éclats de Lore. 7 encres disponibles (ta carte d'encre du tour est déjà posée).",
+      "adversaire": "15 éclats de Lore. Quatre personnages en jeu, de force 3, 3, 2 et 2 (10 en tout).",
+      "jeu": ["Retro Evolution Device"],
+      "jeu_note": "Le Rétro-fusil est en jeu depuis ton tour précédent, redressé.",
+      "main": ["Olaf - Snowman of Action", "The Leviathan - Guardian of Atlantis", "Improvise"],
+      "defausse": "3 cartes Action.",
+      "objectif": "Jouer le Léviathan ce tour, avec son effet, pour vider leur plateau.",
+      "choix": [
+        {"texte": "Joue {Olaf - Snowman of Action|Olaf}, active le {Retro Evolution Device|Rétro-fusil} sur Olaf, puis joue le Léviathan.", "juste": false,
+         "explication": "L'encre suffit : Olaf coûte 9 − 3 = 6, plus 1 pour le Rétro-fusil. Mais Olaf est la seule carte placée dans ta défausse ce tour : le Léviathan arrive sans son effet, qui en demande 2."},
+        {"texte": "Joue {Improvise|Improviser}, puis Olaf, active le Rétro-fusil sur Olaf et joue le Léviathan.", "juste": true,
+         "explication": "Improviser (1 encre) part en défausse : c'est la première carte du tour, et ta défausse compte maintenant 4 actions. Olaf coûte 9 − 4 = 5, et leur fait perdre 2 éclats de Lore (15 → 13). Le Rétro-fusil (1 encre) bannit Olaf : deuxième carte en défausse. Total : 1 + 5 + 1 = 7 encres. Olaf coûtait 9, le Rétro-fusil appelle gratuitement un personnage jusqu'à 11 : le Léviathan arrive et bannit les quatre personnages (3 + 3 + 2 + 2 = 10)."},
+        {"texte": "Joue Olaf, puis Improviser, active le Rétro-fusil sur Olaf et joue le Léviathan.", "juste": false,
+         "explication": "Joué avant Improviser, Olaf coûte 9 − 3 = 6. Avec Improviser (1) et le Rétro-fusil (1), il faut 8 encres : tu n'en as que 7."}
+      ],
+      "lecon": "Avant Olaf, mets une action en défausse : elle baisse son prix et compte déjà pour le Léviathan."
+    },
+    {
+      "id": "playlist-de-max",
+      "titre": "La playlist de Max",
+      "theme": "Leviathan Retro",
+      "niveau": 1,
+      "toi": "17 éclats de Lore. 1 encre disponible.",
+      "adversaire": "18 éclats de Lore : il gagnera à son prochain tour.",
+      "jeu": ["Max Goof - Karaoke Star", "Tod - Clever Fox"],
+      "jeu_note": "Max Dingo et Rox sont en jeu depuis ton tour précédent, redressés.",
+      "main": ["Strike a Good Match", "Improvise"],
+      "defausse": "4 cartes Chanson.",
+      "objectif": "Gagner ce tour : atteindre 20 éclats de Lore.",
+      "choix": [
+        {"texte": "Envoie {Max Goof - Karaoke Star|Max Dingo} et {Tod - Clever Fox|Rox} à l'aventure.", "juste": false,
+         "explication": "Max ne gagne +3 Lore qu'avec 5 chansons en défausse, et tu n'en as que 4. 1 + 1 : tu finis à 19."},
+        {"texte": "Max chante {Strike a Good Match|Crois-moi j'ai vu pire}, puis Rox part à l'aventure.", "juste": false,
+         "explication": "La chanson rejoint bien la défausse (5 chansons), mais Max s'est épuisé pour chanter : il ne peut plus partir à l'aventure. Rox seul rapporte 1 : 18."},
+        {"texte": "Rox chante Crois-moi j'ai vu pire, puis Max part à l'aventure.", "juste": true,
+         "explication": "Rox coûte 3, assez pour chanter une chanson de coût 2, et tu n'as pas les 2 encres pour la payer. La chanson rejoint ta défausse : 5 chansons, Max gagne +3 Lore et rapporte 4. 17 + 4 = 21 : victoire."},
+        {"texte": "Joue {Improvise|Improviser} sur Max, puis envoie Max et Rox à l'aventure.", "juste": false,
+         "explication": "Improviser est une action, pas une chanson : toujours 4 chansons en défausse. Et la force ne rapporte pas de Lore : 19."}
+      ],
+      "lecon": "Fais chanter le personnage qui rapporte le moins, et regarde ce qui change la Lore des autres avant de partir à l'aventure."
+    },
+    {
+      "id": "alter-le-tour-meme",
+      "titre": "Alter : partir à l'aventure le tour même",
+      "theme": "Règles",
+      "niveau": 1,
+      "toi": "17 éclats de Lore. 6 encres disponibles.",
+      "adversaire": "18 éclats de Lore : il gagnera à son prochain tour.",
+      "jeu": ["Prince Phillip - Royal Explorer"],
+      "jeu_note": "L'Explorateur royal est en jeu depuis ton tour précédent, redressé.",
+      "main": ["Prince Phillip - Vanquisher of Foes"],
+      "defausse": "",
+      "objectif": "Gagner ce tour.",
+      "choix": [
+        {"texte": "Envoie l'{Prince Phillip - Royal Explorer|Explorateur royal} à l'aventure.", "juste": false,
+         "explication": "Il rapporte 2 : tu finis à 19."},
+        {"texte": "Joue le {Prince Phillip - Vanquisher of Foes|Pourfendeur d'ennemis} par Alter (6 encres) sur l'Explorateur royal, puis envoie-le à l'aventure.", "juste": true,
+         "explication": "Un personnage joué par Alter prend l'état de celui qu'il recouvre. L'Explorateur royal était en jeu depuis le début du tour et redressé : le Pourfendeur peut partir à l'aventure tout de suite. Il rapporte 3 : 20, victoire."},
+        {"texte": "Envoie l'Explorateur royal à l'aventure, puis joue le Pourfendeur par Alter sur lui et envoie-le aussi à l'aventure.", "juste": false,
+         "explication": "Le Pourfendeur recouvre un personnage épuisé : il arrive épuisé et ne peut plus partir à l'aventure. Tu restes à 19."},
+        {"texte": "Joue le Pourfendeur normalement, puis envoie les deux Philippe à l'aventure.", "juste": false,
+         "explication": "Joué normalement, il coûte 9 encres : tu n'en as que 6. Et même payé, un personnage qui vient d'arriver en jeu ne peut pas partir à l'aventure ce tour."}
+      ],
+      "lecon": "Alter ne sert pas qu'à payer moins cher : le nouveau personnage peut agir tout de suite s'il recouvre un personnage prêt depuis le début du tour."
+    },
+    {
+      "id": "qui-bannir",
+      "titre": "Qui bannir avec le Léviathan ?",
+      "theme": "Leviathan Retro",
+      "niveau": 2,
+      "toi": "Tu viens de jouer le Léviathan avec son effet : choisis des personnages adverses d'une force totale de 10 au plus. Tu ne pourras rien faire d'autre ce tour.",
+      "adversaire": "16 éclats de Lore. Cinq personnages en jeu, qui pourront tous partir à l'aventure à son prochain tour : A (force 5, 3 Lore), B (force 4, 2 Lore), C (force 3, 2 Lore), D (force 2, 1 Lore), E (force 1, 2 Lore).",
+      "jeu": ["The Leviathan - Guardian of Atlantis"],
+      "jeu_note": "",
+      "main": [],
+      "defausse": "",
+      "objectif": "L'empêcher d'atteindre 20 éclats de Lore à son prochain tour (en ne comptant que ses aventures).",
+      "choix": [
+        {"texte": "Bannis A et B, les deux plus gros (force 9).", "juste": false,
+         "explication": "Il reste C, D et E : 2 + 1 + 2 = 5 Lore. Il passe de 16 à 21."},
+        {"texte": "Bannis A, C et D (force 10).", "juste": false,
+         "explication": "Il reste B et E : 2 + 2 = 4 Lore. Il arrive à 20 et gagne."},
+        {"texte": "Bannis B, C, D et E (force 10).", "juste": true,
+         "explication": "Il ne reste que A : 3 Lore, il finit à 19. A, B et E (force 10 aussi) marchait également. Les deux plus gros personnages ne sont pas forcément les bons à bannir."}
+      ],
+      "lecon": "Le Léviathan compte la force, mais c'est la Lore qui fait gagner : choisis selon la Lore qui restera en face."
+    },
+    {
+      "id": "insaisissable",
+      "titre": "Insaisissable n'arrête que les défis",
+      "theme": "Règles",
+      "niveau": 1,
+      "toi": "2 encres disponibles.",
+      "adversaire": "17 éclats de Lore. Son Lapin blanc vient de partir à l'aventure : il est épuisé.",
+      "adverse": ["White Rabbit - Late Again"],
+      "jeu": ["Roller Bob - Sid's Toy"],
+      "jeu_note": "Roller Bob est en jeu depuis ton tour précédent, redressé.",
+      "main": ["Piercing Attack", "Malicious, Mean, and Scary"],
+      "defausse": "",
+      "objectif": "Bannir le Lapin blanc ce tour.",
+      "choix": [
+        {"texte": "{Roller Bob - Sid's Toy|Roller Bob} défie le {White Rabbit - Late Again|Lapin blanc}.", "juste": false,
+         "explication": "Seul un personnage avec Insaisissable peut défier un personnage Insaisissable. Roller Bob ne l'a pas."},
+        {"texte": "Joue {Piercing Attack|Attaque perforante} sur le Lapin blanc.", "juste": true,
+         "explication": "Insaisissable n'empêche que les défis : une action peut choisir le Lapin blanc. 2 dommages pour 2 de volonté : il est banni, pour 2 encres."},
+        {"texte": "Roller Bob chante {Malicious, Mean, and Scary|Malin, méchant, vilain}.", "juste": false,
+         "explication": "Roller Bob coûte 3 et peut chanter cette chanson. Mais elle ne place qu'1 dommage sur chaque personnage adverse : le Lapin blanc, 2 de volonté, survit."}
+      ],
+      "lecon": "Insaisissable protège des défis, pas des actions ni des chansons qui choisissent ou touchent le personnage."
+    }
+  ]
+}

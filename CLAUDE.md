@@ -47,6 +47,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Entraîneur de mulligan : règles dans `assets/mulligan.json` (par archétype, conditions `ordre`, `contre`, `sauf_contre`, `min_copies`, `max` ; `@agressifs`), tirées des sections « Main de départ » des guides. Un nom de carte inconnu arrête `site.py`. Si un guide change sa main de départ, mettre ce fichier à jour.
 - Recherche dans tout le site : `assets/recherche.js`, index `recherche.json` écrit par `site.py` (`index_recherche`) ; une section y entre si son `<h2>` a un `id`.
 - Référencement : titre pour Google d'une page clé dans `google` (`generer`, 65 caractères au plus), sinon « titre – Disney Lorcana » ; `sitemap.xml` et données structurées (`json_ld`) écrits par `site.py`. Rien à faire pour une nouvelle page.
+- Puzzles : `assets/puzzles.json` (situation, main et jeu en noms anglais, options dont une seule juste, explication chiffrée). Calculer chaque option sur le texte des cartes ; `site.py` s'arrête si un nom est inconnu ou s'il n'y a pas exactement une bonne réponse.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

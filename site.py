@@ -83,12 +83,12 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -1010,6 +1010,60 @@ def en_texte(source: str, base: dict) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 
 
+def page_puzzles(base: dict) -> str:
+    """Puzzles « gagne ce tour » (assets/puzzles.json, assets/puzzles.js) : une situation figée, des lignes de jeu
+    au choix, la correction de chacune. Sans JavaScript, la solution reste lisible dans un bloc dépliable."""
+    doc = json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))
+    lien, citees = liens_cartes(base, "puzzles.json")
+
+    def texte(t):
+        return "".join(re.sub(r"^\{(.+)\}$", lien, x) if x.startswith("{") else e(x) for x in re.split(r"(\{[^}]+\})", t))
+
+    def cartes(noms):
+        lis = []
+        for n in noms:
+            bouton = lien([None, n])                      # même bouton qu'un lien : il ouvre la fiche de la carte
+            c = citees[int(re.search(r'data-i="(\d+)"', bouton)[1])]
+            lis.append(f'<li><button type="button" class="lien carte-puzzle" data-i="{citees.index(c)}">'
+                       f'<img src="{e(visuel(base, n))}" alt="{e(c["nom"])}" width="140" height="196" loading="lazy" decoding="async"></button></li>')
+        return f'<ul class="cartes-puzzle">{"".join(lis)}</ul>'
+
+    def bloc(titre, contenu, large=False):
+        return f'<div class="bloc-puzzle{" large" if large else ""}"><h3>{titre}</h3>{contenu}</div>' if contenu else ""
+
+    articles, ids = [], set()
+    for k, p in enumerate(doc["puzzles"], 1):
+        if p["id"] in ids or sum(c["juste"] for c in p["choix"]) != 1:
+            raise SystemExit(f"puzzles.json : {p['id']} : identifiant en double ou pas exactement une bonne réponse")
+        ids.add(p["id"])
+        # Pas de lien de carte dans une option : un bouton ne peut pas en contenir un autre (texte() vérifie quand même les noms)
+        for c in p["choix"]:
+            texte(c["texte"])
+        choix = "".join(f'<li><button type="button" class="choix-puzzle" data-juste="{str(c["juste"]).lower()}">{e(en_texte(c["texte"], base))}</button>'
+                        f'<div class="correction-puzzle" tabindex="-1" hidden><p class="avis">{"✔ Juste" if c["juste"] else "✘ Non"}</p><p>{texte(c["explication"])}</p></div></li>'
+                        for c in p["choix"])
+        solution = "".join(f'<li>{"✔" if c["juste"] else "✘"} {texte(c["texte"])} {texte(c["explication"])}</li>' for c in p["choix"])
+        jeu = cartes(p["jeu"]) + (f'<p class="info">{e(p["jeu_note"])}</p>' if p.get("jeu_note") else "")
+        articles.append(f"""<article class="puzzle" id="{e(p["id"])}">
+<h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
+<p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
+<div class="situation-puzzle">
+{bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""))}
+{bloc("Ton jeu", jeu if p["jeu"] else "")}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{e(p["defausse"])}</p>' if p["defausse"] else "")}
+</div>
+<p class="objectif"><strong>Objectif :</strong> {texte(p["objectif"])}</p>
+<ol class="choix-puzzles">{choix}</ol>
+<p class="lecon" hidden><strong>À retenir :</strong> {texte(p["lecon"])}</p>
+<details class="solution-puzzle"><summary>Voir toutes les réponses</summary><ul>{solution}</ul><p><strong>À retenir :</strong> {texte(p["lecon"])}</p></details>
+</article>""")
+    return f"""<h1>Puzzles</h1>
+<p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
+<p class="info" id="score-puzzles" aria-live="polite"></p>
+{"".join(articles)}
+<p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
+{donnees_page(citees, base)}"""
+
+
 def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
     """Une fiche courte par deck qui a un guide : la main de départ (tirée de la section #depart du guide) et une ligne
     par adversaire (tableau #matchups du guide, ou matchups.json pour Leviathan), à lire entre deux rondes ou à imprimer."""
@@ -1815,6 +1869,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "guide.html": "Guide du deck Leviathan Retro (Rubis/Émeraude) – Disney Lorcana",
         "mulligan.html": "Entraîneur de mulligan Disney Lorcana : garder ou renvoyer ?",
         "antiseche.html": "Antisèche de tournoi Disney Lorcana : mulligan et matchups",
+        "puzzles.html": "Puzzles Disney Lorcana : trouve la ligne qui gagne le tour",
         "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
         "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
@@ -1839,6 +1894,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
+    ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
