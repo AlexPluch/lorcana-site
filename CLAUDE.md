@@ -39,6 +39,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Comparer : `assets/comparer.js` refait la page pour toute paire de `DECKS` (`comparer.html?a=…&b=…`) ; le texte d'avis ne s'affiche que pour standard/SKY. Main d'essai des pages de liste : `assets/essai.js`.
 - `jouees.json` (généré par `site.py`) : carte → listes du site ; sert la fiche (« Jouée dans »), la recherche et « Les cartes du moment ».
 - Grille « qui bat qui » de Méta : lue dans les tableaux `#matchups` des guides (lien vers le guide adverse) ; un verdict libre inconnu arrête `site.py` : l'ajouter à `NUANCES`.
+- Replays : `assets/replays.json` (YouTube ou Twitch, `decks` = archétypes de `meta.json`, `type` tournoi ou test) → `replays.html` (filtre `assets/replays.js`) et section « Le voir jouer » de chaque guide (`page_guide(base, source, archetype)`). Un archétype inconnu arrête `site.py`.
+- Mise à jour récurrente du site (actualité, méta, listes, replays) : procédure en tête de `Roadmap.md`.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

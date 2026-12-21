@@ -677,3 +677,22 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 /* Fiche d'une carte : les listes du site qui la jouent */
 .jouee h3 { margin-bottom: 4px; }
 .jouee ul { margin: 0; padding-left: 18px; }
+
+/* ---------- Replays de parties (replays.html et section « Le voir jouer » des guides) ---------- */
+.replays { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.replay { display: flex; flex-direction: column; gap: 4px; }
+.replay > a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; border-radius: 10px; }
+.replay > a:hover .titre, .replay > a:focus-visible .titre { text-decoration: underline; }
+.replay .vignette { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; box-shadow: none; translate: none; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--encre, #43204f) 22%, var(--fond)); }
+.replay .vignette img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform .25s ease; }
+[data-magie="on"] .replay > a:hover .vignette img { transform: scale(1.03); }
+.replay .plateforme { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, #5b2a86, #2b1a4a); }
+.replay .duree { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; font-size: .8rem; color: #fff; background: rgb(0 0 0 / .78); }
+.replay .titre { font-weight: 700; line-height: 1.3; }
+.replay .quoi { font-size: .95rem; line-height: 1.4; }
+.replay .quoi .info { display: block; margin-top: 2px; }
+.filtre-replays { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.filtre-replays button { min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.filtre-replays button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
+.filtre-replays .encres { white-space: nowrap; }
+.etat-replays:empty { display: none; }

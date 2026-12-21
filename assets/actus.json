@@ -1,5 +1,14 @@
 {
  "editions": [
+  {"date": "2026-12-21",
+   "retenir": [
+    {"titre": "Des replays de parties pour chaque deck", "texte": "Une nouvelle page rassemble 24 vidéos de parties : la journée du top 8 de Tampa, les finales de Bangkok et de Londres, le QWIC et des parties commentées. Chaque guide montre aussi les siennes.", "source": "Ce site", "url": "replays.html"},
+    {"titre": "Tampa, Main Event 2 : Gabe en tête", "texte": "428 joueurs, onze rondes sans top 8. Quatre joueurs finissent à 9-1-1 ; Gabe passe premier au départage. Ambre/Émeraude reste la paire la plus jouée (16,4 %).", "source": "Lorcanahunter", "url": "https://lorcanahunter.com/event-group/1/dlc-tampa?event=19988&tab=standings"},
+    {"titre": "Tampa : Jsho gagne avec Ambre/Améthyste", "texte": "Au Main Event 1 (1 516 joueurs), Jsho bat Justin Nguyen (Ambre/Émeraude sans chansons) 3-2 en finale. La rediffusion du top 8 est sur la chaîne Twitch officielle.", "source": "Lorcanahunter", "url": "https://lorcanahunter.com/event-group/1/dlc-tampa?event=19987&tab=bracket"},
+    {"titre": "Le Weekly Lorecast revient le 7 janvier", "texte": "L'émission hebdomadaire officielle sur Twitch fait une pause pour les fêtes.", "source": "Disney Lorcana", "url": "https://disneylorcana.com/fr/news/"}
+   ],
+   "videos": [],
+   "guides": []},
   {"date": "2026-12-20",
    "retenir": [
     {"titre": "Tampa : Jsho gagne avec Ambre/Améthyste", "texte": "1 516 joueurs au Main Event 1. Jsho (Ambre/Améthyste), 6e après les rondes suisses, bat RSG Anatidae, Haymak3r, puis Justin Nguyen (Ambre/Émeraude sans chansons) 3-2 en finale. Les deux Detectives et les deux Circle of Life sont éliminés. Ambre/Émeraude est la paire la plus jouée (24,6 %) ; le meilleur Rubis/Émeraude finit 11e.", "source": "Lorcanahunter", "url": "https://lorcanahunter.com/event-group/1/dlc-tampa?event=19987"},

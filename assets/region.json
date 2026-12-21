@@ -1,58 +1,7 @@
 {
  "nom": "Alpes et Suisse romande",
- "releve": "2026-12-17",
+ "releve": "2026-12-21",
  "evenements": [
-  {
-   "id": "1260522",
-   "debut": "2026-12-18",
-   "nom": "Ligue Lorcana 18/12/26",
-   "boutique": "Mondes Fantastiques",
-   "ville": "Annecy",
-   "format": "Core"
-  },
-  {
-   "id": "1241207",
-   "debut": "2026-12-18",
-   "nom": "World Championship Celebration",
-   "boutique": "Les Hauts Plateaux",
-   "ville": "Bulle",
-   "format": "Infinity",
-   "manuel": true
-  },
-  {
-   "id": "1268176",
-   "debut": "2026-12-18",
-   "nom": "Ligue & Jeu chez Oupi",
-   "boutique": "Oupi",
-   "ville": "Sallanches",
-   "format": "Core"
-  },
-  {
-   "id": "1207476",
-   "debut": "2026-12-19",
-   "nom": "Saturday Afternoon Weekly Play",
-   "boutique": "Le Maître de Jeux",
-   "ville": "Monthey",
-   "format": "Core",
-   "manuel": true
-  },
-  {
-   "id": "1268172",
-   "debut": "2026-12-19",
-   "nom": "Win des Booster - Tournoi chez Oupi Disney Lorcana",
-   "boutique": "Oupi",
-   "ville": "Sallanches",
-   "format": "Core"
-  },
-  {
-   "id": "1229602",
-   "debut": "2026-12-20",
-   "nom": "Tournoi de Noël",
-   "boutique": "Les Hauts Plateaux",
-   "ville": "Bulle",
-   "format": "Core",
-   "manuel": true
-  },
   {
    "id": "1327232",
    "debut": "2027-01-08",
@@ -67,14 +16,6 @@
    "nom": "Championnat de set",
    "boutique": "Mondes Fantastiques",
    "ville": "Annecy",
-   "championnat": true
-  },
-  {
-   "id": "1245818",
-   "debut": "2027-01-09",
-   "nom": "Championnat de set",
-   "boutique": "Le Domaine des Jeux",
-   "ville": "Bonneville",
    "championnat": true
   },
   {
@@ -99,6 +40,14 @@
    "nom": "Championnat de set",
    "boutique": "Oupi",
    "ville": "Sallanches",
+   "championnat": true
+  },
+  {
+   "id": "1245818",
+   "debut": "2027-01-10",
+   "nom": "Championnat de set",
+   "boutique": "Le Domaine des Jeux",
+   "ville": "Bonneville",
    "championnat": true
   },
   {

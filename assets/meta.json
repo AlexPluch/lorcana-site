@@ -1,12 +1,13 @@
 {
   "chapitre": "14",
-  "releve": "2026-12-20",
+  "releve": "2026-12-21",
   "intro": "Tiré de près de 200 vidéos publiques (bilans de tournois, présentations de decks, podcasts), résumées pour ce site : chaque fiche cite ses vidéos.",
   "palmares": [
     {"date": "2026-10-31", "nom": "DLC de Bangkok", "joueurs": 778, "vainqueur": "Avery (Quest For Two)", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Émeraude/Acier est le plus joué (environ 24 %), Circle of Life convertit le mieux (31 %).", "source": "waZPcdkY0cY"},
     {"date": "2026-11-13", "nom": "DLC de Londres, Main Event 1", "joueurs": 1633, "vainqueur": "Kurt Spice (Maelstrom)", "deck": "Detectives", "encres": ["Ambre", "Saphir"], "note": "Finale gagnée contre Circle of Life ; trois Rétro et un Ambre/Acier aggro (3e) dans le top 8.", "source": "TynvMCxs2Yo"},
     {"date": "2026-11-14", "nom": "DLC de Londres, Main Event 2", "joueurs": 345, "vainqueur": "TT_LeXtreme", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Onze rondes suisses sans top 8 ; Émeraude/Acier y a la meilleure conversion.", "source": "_qmyrc7kXb8"},
     {"date": "2026-12-04", "nom": "Championnat du monde, Hawaï", "joueurs": 38, "vainqueur": "Jacob Frank", "deck": "", "encres": [], "note": "38 invités de 14 pays, en scellé, Core et Infinity. Une seule liste Rubis/Émeraude au top 8 : celle de SKY.", "lien": "leviathan-sky.html"},
+    {"date": "2026-12-19", "nom": "DLC de Tampa, Main Event 2", "joueurs": 428, "vainqueur": "Gabe", "deck": "", "encres": [], "note": "Onze rondes suisses sans top 8 ; quatre joueurs à 9-1-1, Gabe premier au départage (couleurs déclarées : Améthyste/Émeraude ; listes pas encore publiées). Ambre/Émeraude 16,4 % des decks, Ambre/Saphir 15,1 %, Ambre/Améthyste 11,7 %, Améthyste/Acier 10,7 %. Classement Lorcanahunter du 21/12."},
     {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1516, "vainqueur": "Jsho", "deck": "Ambre/Améthyste contrôle", "encres": ["Ambre", "Améthyste"], "note": "Jsho gagne la finale 3-2 contre Justin Nguyen (Ambre/Émeraude sans chansons). En demi-finale, Justin Nguyen bat Scott (Detectives) 3-2 et Jsho bat Haymak3r (Circle of Life) 3-1. En quart, Scott bat doutor 3-2, Haymak3r bat Casemind 3-0, Jsho bat RSG Anatidae (Émeraude/Acier) 3-1 et Justin Nguyen bat Doug Rice (Detectives, 1er des rondes en 13-2-0) 3-2. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "guide-ambre-amethyste.html"}
   ],
   "archetypes": [

@@ -1,5 +1,16 @@
 # Roadmap
 
+## Tâche récurrente : garder le site à jour (chaque semaine, et après chaque grand tournoi)
+Le but : l'actualité, le méta, les listes et les replays les plus récents possible. Dernier passage complet : 2026-12-21.
+1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
+2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région) ; chacun d'abord en `--dry-run`.
+3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, et sections de tournoi des guides. Jamais un résultat non publié.
+4. Listes : si une liste du top change un deck du site, l'ajouter (`assets/deck-*.json`, `DECKS`, `DOSSIERS`) ; Lorcanahunter, jamais InkDecks (Cloudflare).
+5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
+6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
+7. Replays : rediffusions de la chaîne Twitch officielle (twitch.tv/disneylorcana/videos) et vidéos de parties récentes (notes YouTube d'Obsidian, chaînes des sources) → `assets/replays.json` (`releve`, archétypes de `meta.json`) ; retirer les liens morts.
+8. `python3 -I site.py`, `python3 -I verifier.py --hors-ligne`, contrôle dans le navigateur, commit local, puis demander avant de pousser.
+
 - [x] Étape 1 : données allégées (`donnees.py`)
 - [x] Étape 2 : pages de deck et recherche de cartes
 - [x] Étape 3 : comparaison standard / SKY, matchups, probabilités de pioche (2026-12-17)

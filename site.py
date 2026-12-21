@@ -80,13 +80,13 @@ DOSSIERS = {"Leviathan Retro": [
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
@@ -518,12 +518,73 @@ def liens_termes(fichier: str):
     return lien
 
 
-def page_guide(base: dict, source: str = "guide-corps.html") -> str:
-    """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés."""
+def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
+    """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
+    archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
     lien, citees = liens_cartes(base, source)
     corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), (ASSETS / source).read_text(encoding="utf-8"))
     corps = re.sub(r"\{([^}]+)\}", lien, corps)
+    if archetype:
+        siens = [x for x in lire_replays() if archetype in x["decks"]]
+        if siens:
+            bloc = (f'<h2 id="replays">Le voir jouer</h2>\n<p class="texte-libre">Des parties filmées où ce deck est joué : matchs de tournoi d\'abord, puis parties commentées. '
+                    f'Toutes les vidéos : <a href="replays.html?deck={e(archetype)}">les replays de parties</a>.</p>\n'
+                    f'<ul class="replays">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
+            corps = corps.replace("<h2>Sources</h2>", bloc + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + bloc
     return f"{corps}\n{donnees_page(citees, base)}"
+
+
+def lire_replays() -> list:
+    """assets/replays.json, contrôlé : archétypes connus de meta.json, adresses YouTube ou Twitch."""
+    ids = {a["id"] for a in json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))["archetypes"]}
+    liste = json.loads((ASSETS / "replays.json").read_text(encoding="utf-8"))["replays"]
+    for x in liste:
+        if set(x["decks"]) - ids:
+            raise SystemExit(f"replays.json : archétype inconnu {set(x['decks']) - ids} ({x['titre']})")
+        if not re.match(r"https://(www\.youtube\.com/watch\?v=[\w-]{11}|www\.twitch\.tv/videos/\d+)", x["url"]):
+            raise SystemExit(f"replays.json : adresse inattendue : {x['url']}")
+        if x["type"] not in ("tournoi", "test"):
+            raise SystemExit(f"replays.json : type inconnu : {x['type']}")
+    return liste
+
+
+def trier_replays(liste: list) -> list:
+    """Matchs de tournoi d'abord, puis les plus récents."""
+    return sorted(liste, key=lambda x: (x["type"] != "tournoi", [-int(n) for n in x["date"].split("-")]))
+
+
+def carte_replay(x: dict) -> str:
+    """Une vidéo : vignette (YouTube) ou pastille Twitch, titre, chaîne, date, langue, decks."""
+    yt = re.search(r"v=([\w-]{11})", x["url"])
+    vignette = (f'<img src="https://i.ytimg.com/vi/{yt[1]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">'
+                if yt else '<span class="plateforme">Twitch</span>')
+    langue = "en français" if x["langue"] == "fr" else "en anglais"
+    note = f' <span class="info">{e(x["note"])}</span>' if x.get("note") else ""
+    return (f'<li class="replay" data-decks="{e(" ".join(x["decks"]))}"><a href="{e(x["url"])}" target="_blank" rel="noopener">'
+            f'<span class="vignette">{vignette}<span class="duree">{e(x["duree"])}</span></span>'
+            f'<span class="titre">{e(x["titre"])}</span></a>'
+            f'<span class="info">{e(x["chaine"])}, {date_fr(x["date"])}, {langue}</span>'
+            f'<span class="quoi">{e(x["quoi"])}{note}</span></li>')
+
+
+def page_replays(meta: dict) -> str:
+    """Toutes les vidéos de parties, en deux groupes, avec un filtre par deck (assets/replays.js)."""
+    liste = trier_replays(lire_replays())
+    noms = {a["id"]: a for a in meta["archetypes"]}
+    compte = collections.Counter(d for x in liste for d in x["decks"])
+    filtres = "".join(f'<button type="button" data-deck="{e(i)}" aria-pressed="false">{e(noms[i]["nom"])} ({n})</button>'
+                      for i, n in sorted(compte.items(), key=lambda t: -t[1]))
+    groupes = ""
+    for t, titre in (("tournoi", "Matchs de tournoi"), ("test", "Parties commentées et tests")):
+        x = [r for r in liste if r["type"] == t]
+        groupes += f'<h2 id="{t}">{titre}</h2>\n<ul class="replays">{"".join(carte_replay(r) for r in x)}</ul>\n'
+    releve = json.loads((ASSETS / "replays.json").read_text(encoding="utf-8"))["releve"]
+    return f"""<h1>Replays de parties</h1>
+<p class="chapo">Voir jouer les decks du méta : finales de tournoi, matchs commentés et parties de test, sur YouTube et Twitch.</p>
+<p class="texte-libre">{len(liste)} vidéos publiques, relevées le {date_fr(releve)}. Choisis un deck pour ne garder que ses parties ; chaque guide montre aussi les siennes. Les vidéos s'ouvrent sur YouTube ou Twitch.</p>
+<div class="filtre-replays" role="group" aria-label="Filtrer par deck"><button type="button" data-deck="" aria-pressed="true">Tous ({len(liste)})</button>{filtres}</div>
+<p class="etat-replays" role="status"></p>
+{groupes}<p class="note">Les rediffusions Twitch disparaissent au bout de quelques semaines ; les vidéos YouTube restent en ligne tant que leur chaîne les garde.</p>"""
 
 
 def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
@@ -1435,6 +1496,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
+    ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
@@ -1447,18 +1509,18 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
     ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
-    ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
-    ajouter("guide-detectives.html", "Jouer Detectives", page_guide(base, "guide-detectives-corps.html"),
+    ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base, archetype="leviathan"), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
+    ajouter("guide-detectives.html", "Jouer Detectives", page_guide(base, "guide-detectives-corps.html", "detectives"),
             "Detectives (Ambre/Saphir) : le moteur de pioche, la main de départ, les cibles à bannir et les matchups.")
-    ajouter("guide-circle.html", "Jouer Circle of Life", page_guide(base, "guide-circle-corps.html"),
+    ajouter("guide-circle.html", "Jouer Circle of Life", page_guide(base, "guide-circle-corps.html", "circle"),
             "Circle of Life (Ambre/Émeraude) : les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups.")
-    ajouter("guide-evasif.html", "Jouer Émeraude/Acier évasif", page_guide(base, "guide-evasif-corps.html"),
+    ajouter("guide-evasif.html", "Jouer Émeraude/Acier évasif", page_guide(base, "guide-evasif-corps.html", "green-steel"),
             "Émeraude/Acier évasif : la courbe 1-2-3-4, Elinor, le retrait avec Plus ardent que le feu des volcans et les matchups.")
-    ajouter("guide-amethyste-acier.html", "Jouer Améthyste/Acier", page_guide(base, "guide-amethyste-acier-corps.html"),
+    ajouter("guide-amethyste-acier.html", "Jouer Améthyste/Acier", page_guide(base, "guide-amethyste-acier-corps.html", "purple-steel"),
             "Améthyste/Acier : les défis avec Offensif, Shere Khan, Démona, la main de départ et les matchups.")
-    ajouter("guide-ambre-amethyste.html", "Jouer Ambre/Améthyste contrôle", page_guide(base, "guide-ambre-amethyste-corps.html"),
+    ajouter("guide-ambre-amethyste.html", "Jouer Ambre/Améthyste contrôle", page_guide(base, "guide-ambre-amethyste-corps.html", "yurple"),
             "Ambre/Améthyste contrôle : la rampe jusqu'à Démona, les réponses, la main de départ et les matchups.")
-    ajouter("guide-retro.html", "Jouer Rétro vert-violet", page_guide(base, "guide-retro-corps.html"),
+    ajouter("guide-retro.html", "Jouer Rétro vert-violet", page_guide(base, "guide-retro-corps.html", "retro"),
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
