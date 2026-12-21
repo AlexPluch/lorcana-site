@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Que mettre dans ta réserve d&#x27;encre ? – Lorcana</title>
+<meta name="description" content="École de stratégie Disney Lorcana, leçon 1 : La décision propre à Lorcana : quelle carte sacrifier, à quel tour, et quand arrêter.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/ecole-encrer.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Que mettre dans ta réserve d&#x27;encre ?">
+<meta property="og:description" content="École de stratégie Disney Lorcana, leçon 1 : La décision propre à Lorcana : quelle carte sacrifier, à quel tour, et quand arrêter.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/ecole-encrer.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a9c1f37c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Règles", "item": "https://alexpluch.github.io/lorcana-site/regles.html"}, {"@type": "ListItem", "position": 3, "name": "Que mettre dans ta réserve d'encre ?", "item": "https://alexpluch.github.io/lorcana-site/ecole-encrer.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=49a5a486" defer></script><script src="recherche.js?v=9d42a166" defer></script>
+</head><body class="saphir"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html" aria-current=true>Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<div class="bandeau"><div class="intro">
+<h1>Que mettre dans ta réserve d'encre ?</h1>
+<p class="chapo">Dans Lorcana, tes ressources sont tes propres cartes : chaque carte encrée te donne de l'encre pour toute la partie, mais tu ne la joueras jamais. Bien choisir laquelle sacrifier, et à quel moment, est la décision qui sépare le plus vite un bon joueur d'un débutant.</p>
+<nav class="sous" aria-label="École de stratégie"><a href="ecole.html">Sommaire</a><a href="ecole-encrer.html" aria-current=page>Encrer</a><a href="ecole-course.html">La course</a><a href="ecole-echanges.html">Les défis</a><a href="ecole-tempo.html">Tempo et valeur</a><a href="ecole-menaces.html">Les menaces</a><a href="ecole-mulligan.html">Le mulligan</a><a href="ecole-construire.html">Construire</a><a href="ecole-tournoi.html">Méta et tournoi</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/236_843d7475929e40ad65b50ac52e75cb81b63aaa9b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/206_bb8610d02b3959f346d888bf2c0098b3628b364b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set10/235_cb56fac0fda81227bf84855c2f97b613ce8c0a82.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<p class="actions"><a href="#principe">Le principe</a><a href="#quand">Quand encrer</a><a href="#quoi">Quelle carte</a><a href="#astuces">Trois réflexes</a><a href="#erreurs">Les erreurs</a></p>
+
+<h2 id="principe">Une carte encrée : une perte et un gain</h2>
+<p class="texte-libre">Une fois par tour, tu peux <a class="mot" href="encyclopedie.html#t-encrer" title="Placer une carte de ta main, face cachée, dans ta réserve d&#x27;encre. Une seule fois par tour.">encrer</a> une carte <a class="mot" href="encyclopedie.html#t-encrable" title="Une carte avec un cadre doré autour de son coût peut aller dans la réserve d&#x27;encre. Les autres ne servent qu&#x27;à être jouées : un deck en garde rarement plus de 12 à 15.">encrable</a> (celle dont le coût a un cadre doré) : elle part face cachée dans ta <a class="mot" href="encyclopedie.html#t-reservedencre" title="Les cartes placées face cachée qui te servent d&#x27;encre. Elles restent jusqu&#x27;à la fin de la partie.">réserve d&#x27;encre</a> et y reste jusqu'à la fin de la partie. Tu gagnes une encre pour chaque tour qui reste. Tu perds la carte, et tout ce qu'elle aurait pu faire.</p>
+<p class="texte-libre">La question n'est donc jamais « cette carte est-elle bonne ? », mais « de quelle carte de ma main ai-je le moins besoin <em>dans cette partie-ci</em> ? ». La réponse change selon l'adversaire, le tour et ton plan.</p>
+
+<h2 id="quand">Encrer chaque tour, ou s'arrêter ?</h2>
+<div class="duo">
+<div><h3>Au début : presque toujours</h3><ul>
+<li>Rater une encre au tour 2 ou 3, c'est perdre un tour entier : la carte à 3 que tu ne peux pas jouer, l'adversaire, lui, l'a jouée.</li>
+<li>Encre chaque tour jusqu'au haut de ta <a class="mot" href="encyclopedie.html#t-courbe" title="La répartition des cartes par coût. Une bonne courbe permet d&#x27;utiliser toute ton encre à chaque tour.">courbe</a> : vers 4 ou 5 encres pour un deck rapide, 7 ou plus pour un deck de contrôle ou de combo.</li>
+<li>Exemple : <button type="button" class="lien" data-i="0">Olaf</button> coûte 9, moins 1 par action dans ta défausse. Leviathan Retro encre donc longtemps pour boucler son tour de combo.</li>
+</ul></div>
+<div><h3>Plus tard : seulement si ça sert</h3><ul>
+<li>Quand tu peux déjà jouer tout ce que tu as en main, une encre de plus ne rapporte rien et te coûte une carte.</li>
+<li>Main presque vide et deck qui pioche peu : garde tes cartes. Chacune est une menace ou une réponse.</li>
+<li>Main pleine de cartes chères : continue d'encrer, une carte inutilisable n'est pas une carte.</li>
+</ul></div>
+</div>
+
+<h2 id="quoi">Quelle carte encrer ?</h2>
+<p class="texte-libre">Dans l'ordre, encre d'abord :</p>
+<ol class="texte-libre">
+<li><strong>Le doublon de trop.</strong> La troisième copie d'une carte dont un seul exemplaire suffit.</li>
+<li><strong>La réponse inutile ici.</strong> Une <a class="mot" href="encyclopedie.html#t-cartedereponse" title="Une carte ajoutée pour un adversaire précis, faible ailleurs.">carte de réponse</a> prévue pour un autre adversaire : contre un deck sans objets, ta carte qui détruit les objets n'a pas d'avenir.</li>
+<li><strong>La carte trop lente pour cette partie.</strong> Contre un deck rapide, ton personnage à 7 risque de ne jamais arriver à temps.</li>
+<li><strong>Le petit personnage du début,</strong> une fois la partie installée : ton personnage à 1 au tour 6 pèse moins qu'une encre de plus.</li>
+</ol>
+<p class="texte-libre">Et n'encre jamais ton <a class="mot" href="encyclopedie.html#t-moteur" title="La ou les cartes qui font tourner un deck, en général en piochant à chaque tour.">moteur</a> (la carte qui pioche à chaque tour), une pièce de ton combo, ni la seule réponse que tu as à la menace principale de l'adversaire. Les guides des decks le disent pour chacun : <button type="button" class="lien" data-i="1">Elinor</button> et Mushu ne vont jamais en encre dans <a href="guide-evasif.html">Émeraude/Acier évasif</a>.</p>
+
+<h2 id="astuces">Trois réflexes</h2>
+<ul class="texte-libre">
+<li><strong>Pioche d'abord, encre ensuite.</strong> Tu peux encrer à n'importe quel moment de ton tour. Si une carte que tu peux déjà payer te fait piocher, joue-la avant de choisir quoi encrer : tu choisiras parmi plus de cartes.</li>
+<li><strong>Garde tes cartes non encrables pour les jouer.</strong> Encre en priorité les cartes encrables dont tu as moins besoin, pour ne pas te retrouver avec une main de cartes que tu ne peux ni jouer ni encrer.</li>
+<li><strong>Prévois deux tours.</strong> Avant d'encrer, regarde ce que tu joueras ce tour-ci <em>et</em> le suivant : il te faudra peut-être exactement 5 encres au prochain tour.</li>
+</ul>
+
+<h2 id="erreurs">Les erreurs les plus fréquentes</h2>
+<ul class="texte-libre">
+<li>Garder toutes ses cartes « parce qu'elles sont bonnes » et rater ses encres des premiers tours.</li>
+<li>Encrer la seule carte qui répond à la menace adverse, puis la voir arriver deux tours plus tard.</li>
+<li>Encrer machinalement en début de tour, avant d'avoir regardé ce que la pioche apporte.</li>
+</ul>
+<p class="lecon"><strong>À retenir :</strong> encre chaque tour au début, puis demande-toi à chaque fois de quelle carte tu as le moins besoin contre <em>cet</em> adversaire. Ton moteur, ton combo et ta seule réponse ne vont jamais en encre.</p>
+
+<h2 id="exercice">Mets-toi à l'épreuve</h2>
+<p class="texte-libre">Applique la leçon sur une situation de partie :</p>
+<ul class="exercices"><li><a href="puzzles.html#defausser-ou-jouer">Défausser Pégase ou le jouer ?</a></li></ul>
+
+<nav class="suite-lecons" aria-label="Autres leçons"><a href="ecole.html"><span>Retour</span>Sommaire de l'école</a><a href="ecole-course.html" rel="next"><span>Leçon suivante</span>Partir à l&#x27;aventure ou défier : la course au Lore</a></nav>
+
+<script type="application/json" id="donnees">{"images":"https://api.lorcana.ravensburger.com/images/","sets":{"1":"Premier Chapitre","2":"L'Ascension des Floodborn","3":"Les Terres d'Encres","4":"Le Retour d'Ursula","5":"Ciel Scintillant","6":"La Mer Azurite","7":"L'île d'Archazia","8":"Le Règne de Jafar","9":"Fabuleux","10":"Lueurs dans les Profondeurs","11":"Givresort","12":"Contrées Inconnues","13":"Invasion Épineuse !","14":"Hyperia City","Q1":"Quête des Illumineurs - Menace des profondeurs","Q2":"Quête des Illumineurs: Vol au Palais","Q3":"Quête des Illumineurs: Équipe Miel à la rescousse"},"cartes":[{"cle":"olafsnowmanofaction","nom":"Olaf - Bonhomme d'action","en":"Olaf - Snowman of Action","cout":9,"encres":["Rubis"],"encrable":true,"type":"Personnage","sous":["Storyborn","Allié"],"univers":"La Reine des neiges","force":4,"volonte":4,"lore":2,"depl":null,"texte":"IL ÉTAIT TEMPS ! Jouer ce personnage vous coûte\n1 encre de moins pour chaque carte Action dans\nvotre défausse.\nCOLLISION CHAOTIQUE Lorsque vous jouez\nce personnage, chaque adversaire perd 2\néclats de Lore.","mots":[],"max":4,"core":true,"prix":1.49,"imp":[{"id":2585,"set":"11","num":122,"rarete":"Rare","img":"fr/set11/122_74a2f094a6c8d3433be7b4b3216a330c932c92f0.jpg","mini":"fr/set11/122_65362a88dad671d1eb9ecaa46b6e6844a2268e84.jpg","prix":1.49,"foil":8.56,"cm":"https://www.cardmarket.com/fr/Lorcana/Products/Singles/Winterspell/Olaf-Snowman-of-Action?language=2","masque":"fr/set11/122_004ff5722df9939c6e33f93bb03c776b113c0172.jpg"}]},{"cle":"elinorrenowneddiplomat","nom":"Elinor - Diplomate renommée","en":"Elinor - Renowned Diplomat","cout":4,"encres":["Émeraude"],"encrable":false,"type":"Personnage","sous":["Storyborn","Mentor","Reine"],"univers":"Rebelle","force":3,"volonte":4,"lore":1,"depl":null,"texte":"EFFORTS COORDONNÉS À la fin de votre tour, si\nvous avez 3 personnages épuisés ou plus en jeu,\nchoisissez un personnage adverse et infligez-lui\n1 dommage, gagnez 1 éclat de Lore et piochez\nune carte.","mots":[],"max":4,"core":true,"prix":7.56,"imp":[{"id":2801,"set":"12","num":86,"rarete":"Très Rare","img":"fr/set12/86_186deb58ae08664a0c584df6d6fecc9f8b2c7b42.jpg","mini":"fr/set12/86_dd7eabd4b19890e6243bb201bfc6c32974ac87ad.jpg","prix":7.56,"foil":11.69,"cm":"https://www.cardmarket.com/fr/Lorcana/Products/Singles/Wilds-Unknown/Elinor-Renowned-Diplomat?language=2","masque":"fr/set12/86_6a99314e8786cab59d519de63238e127e0462327.jpg"}]}]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

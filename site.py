@@ -32,6 +32,7 @@ NOM_SITE = "Lorcana"
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
+ECOLE = json.loads((ASSETS / "ecole.json").read_text(encoding="utf-8"))["lecons"]   # École de stratégie : textes dans assets/ecole/<id>.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
     ("guide.html", "Jouer le deck", "Le combo, la main de départ et les lignes de jeu."),
@@ -80,9 +81,10 @@ DOSSIERS = {"Leviathan Retro": [
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
-    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
+    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("ecole.html", "École de stratégie", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
+    ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -122,8 +124,11 @@ RUBRIQUES = {
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
+    "ecole.html": ("saphir", ["Belle - Snowfield Strategist", "Grandmother Willow - Ancient Advisor", "Judy Hopps - Lead Detective"]),
+    "tier-list.html": ("rubis", ["Prince Phillip - Vanquisher of Foes", "Judy Hopps - Lead Detective", "Demona - Scourge of the Wyvern Clan"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
 }
+RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -521,12 +526,17 @@ def liens_termes(fichier: str):
     return lien
 
 
+def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
+    """(HTML, cartes citées) : {Nom anglais|libellé} devient un lien vers la carte, [[terme]] un lien vers l'encyclopédie."""
+    lien, citees = liens_cartes(base, source)
+    corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), texte if texte is not None else (ASSETS / source).read_text(encoding="utf-8"))
+    return re.sub(r"\{([^}]+)\}", lien, corps), citees
+
+
 def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
     """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
     archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
-    lien, citees = liens_cartes(base, source)
-    corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), (ASSETS / source).read_text(encoding="utf-8"))
-    corps = re.sub(r"\{([^}]+)\}", lien, corps)
+    corps, citees = rendre(base, source)
     if archetype:
         siens = [x for x in lire_replays() if archetype in x["decks"]]
         if siens:
@@ -825,10 +835,10 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "La Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), ("pioche.html", "Chances de pioche"), *journal)}</section>
+{liens(("tier-list.html", "La tier list"), ("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), ("pioche.html", "Chances de pioche"), *journal)}</section>
 <section class="chemin"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir")}
-{liens(("regles.html", "Toutes les règles"), ("encyclopedie.html", "Encyclopédie des termes"), ("quiz.html", "Quiz des mots-clés"), ("chroniques.html", "L'histoire de Lorcana"))}</section>
+{liens(("ecole.html", "École de stratégie"), ("regles.html", "Toutes les règles"), ("encyclopedie.html", "Encyclopédie des termes"), ("quiz.html", "Quiz des mots-clés"), ("chroniques.html", "L'histoire de Lorcana"))}</section>
 <section class="chemin"><h2>Les cartes</h2>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
 {liens(("collection.html", "Ma collection"), ("tresors.html", "Trésors"), ("jeu.html", "La carte mystère"), ("testeur.html", "Testeur de deck"))}</section>
@@ -1114,6 +1124,89 @@ def page_puzzles(base: dict) -> str:
 {"".join(articles)}
 <p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
 {donnees_page(citees, base)}"""
+
+
+def titres_puzzles() -> dict:
+    return {x["id"]: x["titre"] for x in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]}
+
+
+def page_ecole() -> str:
+    """Sommaire de l'École de stratégie : une carte par leçon, dans l'ordre de ecole.json."""
+    cartes = "".join(f'<li><a class="carte-lecon" href="ecole-{l["id"]}.html"><span class="numero">Leçon {i}</span><strong>{e(l["titre"])}</strong>'
+                     f'<span>{e(l["resume"])}</span></a></li>' for i, l in enumerate(ECOLE, 1))
+    return f"""<h1>École de stratégie</h1>
+<p class="chapo">Huit leçons pour mieux jouer, quel que soit ton deck : l'encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi. Chaque leçon se termine par un puzzle pour t'exercer.</p>
+<p class="texte-libre">Tu débutes ? Commence par <a href="apprendre.html">Apprendre à jouer</a> : ces leçons supposent que tu connais déjà les règles. Les mots soulignés en pointillé mènent à leur définition dans l'<a href="encyclopedie.html">encyclopédie</a>.</p>
+<ol class="lecons">{cartes}</ol>
+<h2 id="ensuite">Et ensuite ?</h2>
+<p class="texte-libre">Chaque deck du méta a son guide : moteur, main de départ, plan contre chaque adversaire. Commence par la <a href="tier-list.html">tier list</a> pour voir lesquels jouer en ce moment, puis entraîne-toi avec l'<a href="mulligan.html">entraîneur de mulligan</a> et les <a href="puzzles.html">puzzles</a>.</p>"""
+
+
+def page_lecon(base: dict, i: int) -> str:
+    """Une leçon : son texte (assets/ecole/<id>.html), ses puzzles d'exercice, puis la leçon précédente et la suivante."""
+    l = ECOLE[i]
+    corps, citees = rendre(base, f"ecole/{l['id']}.html")
+    titres = titres_puzzles()
+    for pid in l["puzzles"]:
+        if pid not in titres:
+            raise SystemExit(f"ecole.json : puzzle inconnu dans la leçon {l['id']} : {pid}")
+    if l["puzzles"]:
+        liens = "".join(f'<li><a href="puzzles.html#{pid}">{e(titres[pid])}</a></li>' for pid in l["puzzles"])
+        corps += f'\n<h2 id="exercice">Mets-toi à l\'épreuve</h2>\n<p class="texte-libre">Applique la leçon sur une situation de partie :</p>\n<ul class="exercices">{liens}</ul>\n'
+    avant = f'<a href="ecole-{ECOLE[i - 1]["id"]}.html" rel="prev"><span>Leçon précédente</span>{e(ECOLE[i - 1]["titre"])}</a>' if i else '<a href="ecole.html"><span>Retour</span>Sommaire de l\'école</a>'
+    apres = f'<a href="ecole-{ECOLE[i + 1]["id"]}.html" rel="next"><span>Leçon suivante</span>{e(ECOLE[i + 1]["titre"])}</a>' if i + 1 < len(ECOLE) else '<a href="tier-list.html"><span>Pour finir</span>La tier list du chapitre</a>'
+    corps += f'\n<nav class="suite-lecons" aria-label="Autres leçons">{avant}{apres}</nav>\n'
+    return f"{corps}\n{donnees_page(citees, base)}"
+
+
+TIERS = {"S": "Les decks à battre", "A": "Solides, à prévoir dans ta préparation", "B": "Jouables, avec un plan précis", "C": "À surveiller"}
+
+
+def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
+    """Tier list datée (assets/tierlist.json) : un avis du site, appuyé sur la part de méta (matchups.json → meta) et les verdicts des guides."""
+    doc = json.loads((ASSETS / "tierlist.json").read_text(encoding="utf-8"))
+    par_id = {a["id"]: a for a in m["archetypes"]}
+    decks, avis = avis_guides(m, matchups)
+    guide_de = {a["id"]: f for f, a in decks}
+    parts, vus, blocs = matchups["meta"]["paires"], set(), []
+    for t in doc["tiers"]:
+        if t["rang"] not in TIERS:
+            raise SystemExit(f"tierlist.json : rang inconnu : {t['rang']}")
+        fiches = []
+        for d in t["decks"]:
+            a = par_id.get(d["archetype"]) or sys.exit(f"tierlist.json : archétype inconnu : {d['archetype']}")
+            vus.add(a["id"])
+            part = parts.get(paire(a["encres"]))
+            f = guide_de.get(a["id"])
+            bilan = ""
+            if f:
+                rangee = [v for (g, _), vs in avis.items() if g == f for v in vs]
+                pour, contre = sum(VERDICTS[v][1] == "pour" for v in rangee), sum(VERDICTS[v][1] == "contre" for v in rangee)
+                s_ = lambda n: "s" * (n > 1)
+                bilan = (f'<li>D\'après son guide, contre les autres decks à guide : <b>{pour}</b> matchup{s_(pour)} favorable{s_(pour)}, '
+                         f'<b>{len(rangee) - pour - contre}</b> équilibré{s_(len(rangee) - pour - contre)} ou incertain{s_(len(rangee) - pour - contre)}, <b>{contre}</b> défavorable{s_(contre)}.</li>')
+            liens = [f'<a href="{e(f)}">Son guide</a>'] if f else []
+            liens.append(f'<a href="meta.html#{e(a["id"])}">Sa fiche du méta</a>')
+            fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}"><h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
+                          f'<p>{d["pourquoi"]}</p><ul class="chiffres-tier">'
+                          + (f'<li>Paire {e(paire(a["encres"]))} : <b>{nombre(part)} %</b> des decks à Tampa.</li>' if part else "")
+                          + f'{bilan}</ul><p class="liens-fiche">{" · ".join(liens)}</p></article>')
+        blocs.append(f'<section class="tier tier-{t["rang"].lower()}"><h2 id="tier-{t["rang"].lower()}"><span class="rang">{t["rang"]}</span> {e(TIERS[t["rang"]])}</h2>{"".join(fiches)}</section>')
+    manquants = [a["id"] for a in m["archetypes"] if a["id"] not in vus]
+    if manquants:
+        raise SystemExit(f"tierlist.json : archétypes du méta absents : {', '.join(manquants)}")
+    corps, citees = rendre(base, "tierlist.json", "\n".join(blocs))
+    rangs = "".join(f'<a href="#tier-{t["rang"].lower()}">{t["rang"]}</a>' for t in doc["tiers"])
+    return f"""<h1>Tier list du chapitre {m['chapitre']}</h1>
+<p class="chapo">Les decks du format Core classés par force, au {date_fr(doc['date'])}. Un avis du site, appuyé sur les grands tournois, la part de chaque deck et les matchups de nos guides : à recouper avec tes propres parties.</p>
+<p class="actions">{rangs}<a href="#methode">La méthode</a></p>
+{corps}
+<h2 id="methode">Comment ce classement est fait</h2>
+<div class="texte-libre">{doc['methode']}</div>
+<p class="texte-libre">Mis à jour chaque semaine avec le <a href="meta.html">méta du chapitre</a>.</p>
+{jargon("Tier list", "Méta", "Conversion", "Archétype")}
+{donnees_page(citees, base)}"""
+
 
 
 def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
@@ -1915,7 +2008,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "regles.html": "Règles et mots-clés de Disney Lorcana expliqués en français",
         "apprendre.html": "Apprendre à jouer à Disney Lorcana : la règle en six étapes",
         "encyclopedie.html": "Lexique Disney Lorcana et TCG : le vocabulaire expliqué",
-        "meta.html": f"Méta Disney Lorcana, chapitre {n} : les meilleurs decks",
+        "meta.html": f"Méta Disney Lorcana, chapitre {n} : tournois et archétypes",
+        "tier-list.html": f"Tier list Disney Lorcana, chapitre {n} : les meilleurs decks",
+        "ecole.html": "École de stratégie Disney Lorcana : apprendre à mieux jouer",
         "decks.html": f"Decks Disney Lorcana du chapitre {n} : listes et guides",
         "cartes.html": "Cartes Disney Lorcana en français : texte, légalité et prix",
         "matchups.html": "Leviathan Retro (Rubis/Émeraude) : tous les matchups – Lorcana",
@@ -1933,6 +2028,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
 
     def ajouter(fichier, titre, corps, description):
         titre_google = google.get(fichier)
+        if not titre_google and fichier.startswith("ecole-"):
+            titre_google = f"{titre} – Lorcana"
         if not titre_google and fichier.startswith("guide-"):
             titre_google = f"Guide du deck {titre.removeprefix('Jouer ')} – Disney Lorcana"
         source = ASSETS / ("guide-corps.html" if fichier == "guide.html" else fichier.replace(".html", "-corps.html"))
@@ -1947,6 +2044,11 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
+    ajouter("ecole.html", "École de stratégie", page_ecole(), "Huit leçons de stratégie Disney Lorcana en français : l'encre, la course au Lore, les défis, le tempo, le mulligan, la construction et le tournoi.")
+    for i, l in enumerate(ECOLE):
+        ajouter(f"ecole-{l['id']}.html", l["titre"], page_lecon(base, i), f"École de stratégie Disney Lorcana, leçon {i + 1} : {l['resume']}")
+    ajouter("tier-list.html", f"Tier list du chapitre {meta['chapitre']}", page_tierlist(base, meta, matchups),
+            f"Les decks Disney Lorcana du chapitre {meta['chapitre']} classés par force, avec la raison de chaque rang, la part de méta et les matchups.")
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")

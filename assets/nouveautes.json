@@ -3,6 +3,18 @@
   "entrees": [
     {
       "date": "2026-12-21",
+      "titre": "L'École de stratégie",
+      "texte": "Huit leçons pour mieux jouer, quel que soit ton deck : l'encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi.",
+      "lien": "ecole.html"
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "La tier list du chapitre 14",
+      "texte": "Les decks du méta classés de S à C, avec la raison de chaque rang, leur part à Tampa et leurs matchups.",
+      "lien": "tier-list.html"
+    },
+    {
+      "date": "2026-12-21",
       "titre": "Le défi du jour",
       "texte": "Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.",
       "lien": "puzzles.html"

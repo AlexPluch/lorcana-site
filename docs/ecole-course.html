@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Partir à l&#x27;aventure ou défier : la course au Lore – Lorcana</title>
+<meta name="description" content="École de stratégie Disney Lorcana, leçon 2 : Compter les tours qu&#x27;il reste à chacun pour savoir s&#x27;il faut marquer ou freiner.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/ecole-course.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partir à l&#x27;aventure ou défier : la course au Lore">
+<meta property="og:description" content="École de stratégie Disney Lorcana, leçon 2 : Compter les tours qu&#x27;il reste à chacun pour savoir s&#x27;il faut marquer ou freiner.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/ecole-course.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a9c1f37c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Règles", "item": "https://alexpluch.github.io/lorcana-site/regles.html"}, {"@type": "ListItem", "position": 3, "name": "Partir à l'aventure ou défier : la course au Lore", "item": "https://alexpluch.github.io/lorcana-site/ecole-course.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=49a5a486" defer></script><script src="recherche.js?v=9d42a166" defer></script>
+</head><body class="saphir"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html" aria-current=true>Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<div class="bandeau"><div class="intro">
+<h1>Partir à l'aventure ou défier : la course au Lore</h1>
+<p class="chapo">Une partie de Lorcana est une course à 20 éclats de Lore. À chaque tour, tes personnages peuvent marquer ou freiner l'adversaire, rarement les deux. Pour choisir, il suffit de compter combien de tours il reste à chacun.</p>
+<nav class="sous" aria-label="École de stratégie"><a href="ecole.html">Sommaire</a><a href="ecole-encrer.html">Encrer</a><a href="ecole-course.html" aria-current=page>La course</a><a href="ecole-echanges.html">Les défis</a><a href="ecole-tempo.html">Tempo et valeur</a><a href="ecole-menaces.html">Les menaces</a><a href="ecole-mulligan.html">Le mulligan</a><a href="ecole-construire.html">Construire</a><a href="ecole-tournoi.html">Méta et tournoi</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/236_843d7475929e40ad65b50ac52e75cb81b63aaa9b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/206_bb8610d02b3959f346d888bf2c0098b3628b364b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set10/235_cb56fac0fda81227bf84855c2f97b613ce8c0a82.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<p class="actions"><a href="#compter">Compter les tours</a><a href="#role">Qui attaque ?</a><a href="#exposer">Le prix de l'aventure</a><a href="#dernier">Le dernier tour</a></p>
+
+<h2 id="compter">Compter les tours qu'il reste</h2>
+<p class="texte-libre">Pour chacun des deux joueurs, fais le calcul : <strong>Lore qui manque ÷ Lore marqué par tour</strong>, arrondi au-dessus. Le Lore par tour, c'est la somme de la valeur de Lore des personnages qui peuvent <a class="mot" href="encyclopedie.html#t-partiralaventure" title="Épuiser un de tes personnages pour gagner autant d&#x27;éclats de Lore que sa valeur de Lore. C&#x27;est la façon principale de marquer.">partir à l&#x27;aventure</a>, plus ce que rapportent les lieux et les effets.</p>
+<div class="duo">
+<div><h3>Exemple</h3><ul>
+<li>Tu as 11 éclats, tes personnages en rapportent 4 par tour : il te manque 9, soit 3 tours.</li>
+<li>L'adversaire a 14 éclats et en marque 3 par tour : il lui manque 6, soit 2 tours.</li>
+<li>Il gagne avant toi. Partir à l'aventure avec tout le monde ne suffit pas : il faut d'abord lui retirer un personnage, ou en protéger un des tiens pour marquer plus vite.</li>
+</ul></div>
+<div><h3>Ce que le calcul change</h3><ul>
+<li>Si tu as un tour d'avance, marque : chaque défi inutile te fait perdre ce tour.</li>
+<li>Si tu as un tour de retard, freine : bannir un personnage qui rapporte 2 par tour lui retire 2 éclats à chaque tour jusqu'à la fin de la partie.</li>
+<li>Refais le calcul à chaque tour : un seul personnage joué ou banni le fait basculer.</li>
+</ul></div>
+</div>
+
+<h2 id="role">Qui doit attaquer ?</h2>
+<p class="texte-libre">Dans chaque partie, un des deux decks gagne s'il va vite et l'autre gagne si la partie dure. Le deck rapide doit marquer et forcer l'adversaire à réagir ; le deck lent doit freiner, échanger et attendre que ses cartes plus fortes prennent le dessus. Ce rôle dépend du matchup, pas de ton deck : un <a class="mot" href="encyclopedie.html#t-milieudegamme" title="Un deck qui joue de bons personnages à chaque tour, s&#x27;adapte à l&#x27;adversaire et gagne sur la valeur de ses cartes.">milieu de gamme</a> attaque contre un deck de <a class="mot" href="encyclopedie.html#t-controle" title="Un deck qui retire tout ce que l&#x27;adversaire pose, puis gagne tard, une fois la partie sous contrôle.">contrôle</a>, mais se défend contre un deck <a class="mot" href="encyclopedie.html#t-aggro" title="Un deck rapide qui pose des personnages pas chers et gagne la course à la Lore avant que l&#x27;adversaire s&#x27;installe.">aggro</a>.</p>
+<p class="texte-libre">L'erreur classique : jouer le mauvais rôle. Le deck lent qui part à l'aventure pour « rester dans la course » laisse ses personnages se faire défier, et finit par perdre la course qu'il n'aurait pas dû courir.</p>
+
+<h2 id="exposer">Le prix d'une aventure</h2>
+<ul class="texte-libre">
+<li>Partir à l'aventure épuise ton personnage. Or un personnage épuisé peut être <a class="mot" href="encyclopedie.html#t-defier" title="Épuiser un de tes personnages pour en attaquer un adverse déjà épuisé. Les deux s&#x27;infligent leur force en même temps.">défié</a> : tu marques maintenant, mais tu l'exposes au tour de l'adversaire.</li>
+<li>Un personnage redressé, lui, ne peut pas être défié (sauf effet comme celui de <button type="button" class="lien" data-i="0">Shere Khan</button>). Il ne protège pas les autres, mais lui reste en vie.</li>
+<li>Envoie à l'aventure ceux qui survivront à un défi, ou ceux dont la perte ne te gêne pas. Garde redressé le personnage qui fait tourner ton deck si l'adversaire peut le défier.</li>
+<li><a class="mot" href="encyclopedie.html#t-rempart" title="Ce personnage peut entrer en jeu épuisé. Un personnage adverse qui défie doit choisir un personnage avec Rempart s&#x27;il le peut.">Rempart</a> et <a class="mot" href="encyclopedie.html#t-insaisissable" title="Seuls les personnages avec Insaisissable peuvent défier ce personnage.">Insaisissable</a> changent ce calcul : un rempart force les défis vers lui, un insaisissable ne peut être défié que par un autre insaisissable ou un personnage avec <a class="mot" href="encyclopedie.html#t-agilite" title="Ce personnage peut défier les personnages avec Insaisissable.">Agilité</a>.</li>
+</ul>
+
+<h2 id="dernier">Avant de finir ton tour</h2>
+<p class="texte-libre">Compte ce que l'adversaire peut marquer à son prochain tour : tous ses personnages en jeu se redresseront et pourront partir à l'aventure, ses lieux rapporteront leur Lore, et ses cartes en main peuvent en ajouter. S'il atteint 20, tout ce que tu fais ce tour-ci doit l'en empêcher : bannir, épuiser, ou lui faire perdre du Lore comme <button type="button" class="lien" data-i="1">Olaf</button> (2 éclats de moins).</p>
+<p class="lecon"><strong>À retenir :</strong> divise ce qu'il reste à chacun par ce qu'il marque par tour. En avance, marque ; en retard, freine. Et avant de finir ton tour, vérifie toujours que l'adversaire ne gagne pas au suivant.</p>
+
+<h2 id="exercice">Mets-toi à l'épreuve</h2>
+<p class="texte-libre">Applique la leçon sur une situation de partie :</p>
+<ul class="exercices"><li><a href="puzzles.html#rox-d-abord">Trois personnages pour 6 encres</a></li><li><a href="puzzles.html#insaisissable">Insaisissable n&#x27;arrête que les défis</a></li></ul>
+
+<nav class="suite-lecons" aria-label="Autres leçons"><a href="ecole-encrer.html" rel="prev"><span>Leçon précédente</span>Que mettre dans ta réserve d&#x27;encre ?</a><a href="ecole-echanges.html" rel="next"><span>Leçon suivante</span>Les bons défis : gagner chaque échange</a></nav>
+
+<script type="application/json" id="donnees">{"images":"https://api.lorcana.ravensburger.com/images/","sets":{"1":"Premier Chapitre","2":"L'Ascension des Floodborn","3":"Les Terres d'Encres","4":"Le Retour d'Ursula","5":"Ciel Scintillant","6":"La Mer Azurite","7":"L'île d'Archazia","8":"Le Règne de Jafar","9":"Fabuleux","10":"Lueurs dans les Profondeurs","11":"Givresort","12":"Contrées Inconnues","13":"Invasion Épineuse !","14":"Hyperia City","Q1":"Quête des Illumineurs - Menace des profondeurs","Q2":"Quête des Illumineurs: Vol au Palais","Q3":"Quête des Illumineurs: Équipe Miel à la rescousse"},"cartes":[{"cle":"sherekhankhanindustriesceo","nom":"Shere Khan - PDG des Industries Khan","en":"Shere Khan - Khan Industries CEO","cout":4,"encres":["Acier"],"encrable":false,"type":"Personnage","sous":["Storyborn","Méchant"],"univers":"Super Baloo","force":4,"volonte":2,"lore":1,"depl":null,"texte":"NOUVELLE PRIME Lorsque vous jouez ce personnage,\nchoisissez un personnage qui peut défier les personnages\nredressés pour le reste de ce tour.\nDOMINER LE MARCHÉ Une fois durant votre tour, lorsque\nl'un de vos autres personnages en bannit un autre via un\ndéfi, gagnez 1 goutte d'encre. (Vous pouvez retirer l'une de\nvos gouttes d'encre pour payer 1 encre.)","mots":[],"max":4,"core":true,"prix":4.99,"imp":[{"id":3460,"set":"14","num":195,"rarete":"Légendaire","img":"fr/set14/195_d76246a8fc713f09f26b8da7c984d181147d1172.jpg","mini":"fr/set14/195_7a9c30b4eb3b88974a1ee1e8fef36ffb9d677f3d.jpg","prix":4.99,"foil":8.45,"cm":"https://www.cardmarket.com/fr/Lorcana/Products/Singles/Hyperia-City/Shere-Khan-Khan-Industries-CEO?language=2","masque":"fr/set14/195_6f14a5cf6cc8cb8c6386716601c79f5174f52467.jpg"}]},{"cle":"olafsnowmanofaction","nom":"Olaf - Bonhomme d'action","en":"Olaf - Snowman of Action","cout":9,"encres":["Rubis"],"encrable":true,"type":"Personnage","sous":["Storyborn","Allié"],"univers":"La Reine des neiges","force":4,"volonte":4,"lore":2,"depl":null,"texte":"IL ÉTAIT TEMPS ! Jouer ce personnage vous coûte\n1 encre de moins pour chaque carte Action dans\nvotre défausse.\nCOLLISION CHAOTIQUE Lorsque vous jouez\nce personnage, chaque adversaire perd 2\néclats de Lore.","mots":[],"max":4,"core":true,"prix":1.49,"imp":[{"id":2585,"set":"11","num":122,"rarete":"Rare","img":"fr/set11/122_74a2f094a6c8d3433be7b4b3216a330c932c92f0.jpg","mini":"fr/set11/122_65362a88dad671d1eb9ecaa46b6e6844a2268e84.jpg","prix":1.49,"foil":8.56,"cm":"https://www.cardmarket.com/fr/Lorcana/Products/Singles/Winterspell/Olaf-Snowman-of-Action?language=2","masque":"fr/set11/122_004ff5722df9939c6e33f93bb03c776b113c0172.jpg"}]}]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

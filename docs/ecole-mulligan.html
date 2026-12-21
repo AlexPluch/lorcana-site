@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Garder ou renvoyer sa main de départ – Lorcana</title>
+<meta name="description" content="École de stratégie Disney Lorcana, leçon 6 : Ce qu&#x27;une main doit faire, et les vraies probabilités du mulligan.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/ecole-mulligan.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garder ou renvoyer sa main de départ">
+<meta property="og:description" content="École de stratégie Disney Lorcana, leçon 6 : Ce qu&#x27;une main doit faire, et les vraies probabilités du mulligan.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/ecole-mulligan.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a9c1f37c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Règles", "item": "https://alexpluch.github.io/lorcana-site/regles.html"}, {"@type": "ListItem", "position": 3, "name": "Garder ou renvoyer sa main de départ", "item": "https://alexpluch.github.io/lorcana-site/ecole-mulligan.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=49a5a486" defer></script><script src="recherche.js?v=9d42a166" defer></script>
+</head><body class="saphir"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html" aria-current=true>Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<div class="bandeau"><div class="intro">
+<h1>Garder ou renvoyer sa main de départ</h1>
+<p class="chapo">Le <a class="mot" href="encyclopedie.html#t-mulligan" title="Changer sa main au début de la partie, une seule fois : mettre les cartes de ton choix sous ta pioche, en piocher autant, puis mélanger.">mulligan</a> est la première décision de chaque partie, et l'une des plus lourdes : une main qui ne joue rien aux tours 2 et 3 perd souvent avant d'avoir commencé. Voici ce qu'une main doit faire, et les vraies chances de trouver ce que tu cherches.</p>
+<nav class="sous" aria-label="École de stratégie"><a href="ecole.html">Sommaire</a><a href="ecole-encrer.html">Encrer</a><a href="ecole-course.html">La course</a><a href="ecole-echanges.html">Les défis</a><a href="ecole-tempo.html">Tempo et valeur</a><a href="ecole-menaces.html">Les menaces</a><a href="ecole-mulligan.html" aria-current=page>Le mulligan</a><a href="ecole-construire.html">Construire</a><a href="ecole-tournoi.html">Méta et tournoi</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/236_843d7475929e40ad65b50ac52e75cb81b63aaa9b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/206_bb8610d02b3959f346d888bf2c0098b3628b364b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set10/235_cb56fac0fda81227bf84855c2f97b613ce8c0a82.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<p class="actions"><a href="#regle">La règle</a><a href="#bonne">Une bonne main</a><a href="#chiffres">Les chiffres</a><a href="#ordre">Premier ou second</a><a href="#erreurs">Les erreurs</a></p>
+
+<h2 id="regle">La règle</h2>
+<p class="texte-libre">Une seule fois, au début de la partie, tu choisis les cartes de ta main que tu veux changer : tu les places sous ta pioche, tu en pioches autant, puis tu mélanges ta pioche. Tu peux en changer zéro, une ou les sept. Les cartes renvoyées ne peuvent pas revenir dans ta nouvelle main.</p>
+
+<h2 id="bonne">Ce qu'une main doit faire</h2>
+<ol class="texte-libre">
+<li><strong>Jouer aux premiers tours.</strong> Au moins une carte à 1 ou 2 et une à 3 : sinon l'adversaire prend un tour d'avance.</li>
+<li><strong>Encrer.</strong> Au moins trois ou quatre cartes <a class="mot" href="encyclopedie.html#t-encrable" title="Une carte avec un cadre doré autour de son coût peut aller dans la réserve d&#x27;encre. Les autres ne servent qu&#x27;à être jouées : un deck en garde rarement plus de 12 à 15.">encrables</a>, pour ne pas rater d'encre.</li>
+<li><strong>Avancer ton plan.</strong> Ton <a class="mot" href="encyclopedie.html#t-moteur" title="La ou les cartes qui font tourner un deck, en général en piochant à chaque tour.">moteur</a>, une pièce de ton combo, ou la réponse dont tu as besoin contre cet adversaire.</li>
+</ol>
+<p class="texte-libre">Une main qui coche les trois se garde toujours. Une main qui n'en coche qu'un se renvoie presque toujours. Entre les deux, tout dépend de l'adversaire : l'<a href="mulligan.html">entraîneur de mulligan</a> te fait pratiquer avec les conseils de chaque guide.</p>
+
+<h2 id="chiffres">Les vraies chances</h2>
+<p class="texte-libre">Calculées exactement pour un deck de 60 cartes (probabilité d'avoir au moins un exemplaire) :</p>
+<table class="tableau">
+<thead><tr><th scope="col">Tu cherches…</th><th scope="col">Dans tes 7 cartes</th><th scope="col">Au tour 4, en premier (10 cartes vues)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 carte à 4 exemplaires</th><td>40 %</td><td>53 %</td></tr>
+<tr><th scope="row">8 cartes du même rôle (deux cartes à 4 ex.)</th><td>65 %</td><td>79 %</td></tr>
+<tr><th scope="row">12 cartes du même rôle</th><td>81 %</td><td>91 %</td></tr>
+</tbody>
+</table>
+<ul class="texte-libre">
+<li>Une carte précise à 4 exemplaires n'est dans ta main de départ que 4 fois sur 10. Si tu renvoies les sept cartes pour la chercher, tu montes à 67 % : un mulligan complet pour une seule carte rate encore une fois sur trois.</li>
+<li>Ce qui rend une main régulière, c'est le <em>rôle</em>, pas la carte : avec douze cartes à 2 ou moins, tu en as une huit fois sur dix.</li>
+<li>Pour faire tes propres calculs, avec ton deck : <a href="pioche.html">les chances de pioche</a>, mulligan compris.</li>
+</ul>
+
+<h2 id="ordre">Premier ou second joueur</h2>
+<p class="texte-libre">Le <a class="mot" href="encyclopedie.html#t-premierjoueur" title="Celui qui commence. Il ne pioche pas à son premier tour, mais garde un tour d&#x27;avance sur l&#x27;encre.">premier joueur</a> ne pioche pas à son premier tour : il voit une carte de moins, mais il a toujours une encre d'avance. En premier, garde plus volontiers une main qui joue tôt, même un peu faible ; en second, tu auras une carte de plus pour trouver ce qui manque.</p>
+
+<h2 id="erreurs">Les erreurs les plus fréquentes</h2>
+<ul class="texte-libre">
+<li>Garder une main puissante qui ne joue rien avant le tour 4, contre un deck rapide.</li>
+<li>Renvoyer une bonne main ordinaire pour chercher la carte parfaite.</li>
+<li>Renvoyer toujours les mêmes cartes, quel que soit l'adversaire : une carte morte contre un deck peut être la clé contre un autre.</li>
+</ul>
+<p class="lecon"><strong>À retenir :</strong> une main se garde si elle joue tôt, encre et avance ton plan. Cherche un rôle plutôt qu'une carte : une carte précise n'est là que 4 fois sur 10.</p>
+
+<nav class="suite-lecons" aria-label="Autres leçons"><a href="ecole-menaces.html" rel="prev"><span>Leçon précédente</span>Lire le plateau adverse : menaces et tour gagnant</a><a href="ecole-construire.html" rel="next"><span>Leçon suivante</span>Construire un deck : 60 cartes qui jouent ensemble</a></nav>
+
+<script type="application/json" id="donnees">{"images":"https://api.lorcana.ravensburger.com/images/","sets":{"1":"Premier Chapitre","2":"L'Ascension des Floodborn","3":"Les Terres d'Encres","4":"Le Retour d'Ursula","5":"Ciel Scintillant","6":"La Mer Azurite","7":"L'île d'Archazia","8":"Le Règne de Jafar","9":"Fabuleux","10":"Lueurs dans les Profondeurs","11":"Givresort","12":"Contrées Inconnues","13":"Invasion Épineuse !","14":"Hyperia City","Q1":"Quête des Illumineurs - Menace des profondeurs","Q2":"Quête des Illumineurs: Vol au Palais","Q3":"Quête des Illumineurs: Équipe Miel à la rescousse"},"cartes":[]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

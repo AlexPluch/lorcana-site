@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Lire le méta et préparer un tournoi – Lorcana</title>
+<meta name="description" content="École de stratégie Disney Lorcana, leçon 8 : Choisir son deck selon le terrain, jouer un match en trois manches et gérer le temps.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/ecole-tournoi.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="Lorcana">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lire le méta et préparer un tournoi">
+<meta property="og:description" content="École de stratégie Disney Lorcana, leçon 8 : Choisir son deck selon le terrain, jouer un match en trois manches et gérer le temps.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/ecole-tournoi.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a9c1f37c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Règles", "item": "https://alexpluch.github.io/lorcana-site/regles.html"}, {"@type": "ListItem", "position": 3, "name": "Lire le méta et préparer un tournoi", "item": "https://alexpluch.github.io/lorcana-site/ecole-tournoi.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=49a5a486" defer></script><script src="recherche.js?v=9d42a166" defer></script>
+</head><body class="saphir"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html" aria-current=true>Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<div class="bandeau"><div class="intro">
+<h1>Lire le méta et préparer un tournoi</h1>
+<p class="chapo">Un tournoi se gagne en partie avant la première ronde : le choix du deck, les matchups travaillés, et quelques habitudes qui évitent de perdre bêtement une manche. Voici comment s'y préparer.</p>
+<nav class="sous" aria-label="École de stratégie"><a href="ecole.html">Sommaire</a><a href="ecole-encrer.html">Encrer</a><a href="ecole-course.html">La course</a><a href="ecole-echanges.html">Les défis</a><a href="ecole-tempo.html">Tempo et valeur</a><a href="ecole-menaces.html">Les menaces</a><a href="ecole-mulligan.html">Le mulligan</a><a href="ecole-construire.html">Construire</a><a href="ecole-tournoi.html" aria-current=page>Méta et tournoi</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/236_843d7475929e40ad65b50ac52e75cb81b63aaa9b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set11/206_bb8610d02b3959f346d888bf2c0098b3628b364b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set10/235_cb56fac0fda81227bf84855c2f97b613ce8c0a82.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<p class="actions"><a href="#choisir">Choisir son deck</a><a href="#preparer">Se préparer</a><a href="#match">Jouer un match</a><a href="#temps">Le temps</a><a href="#apres">Après le tournoi</a></p>
+
+<h2 id="choisir">Choisir son deck</h2>
+<ul class="texte-libre">
+<li><strong>Regarde le <a class="mot" href="encyclopedie.html#t-meta" title="Les decks les plus joués du moment, et ceux qui gagnent.">méta</a></strong> : quels decks sont les plus joués, et lesquels gagnent. La <a href="tier-list.html">tier list</a> et la page du <a href="meta.html">méta</a> les résument chaque semaine.</li>
+<li><strong>Un deck que tu maîtrises vaut mieux qu'un meilleur deck que tu découvres.</strong> Les lignes de jeu d'un deck se prennent en dizaines de parties.</li>
+<li><strong>Le contre-choix</strong> : si un deck domine, jouer celui qui le bat peut payer. Améthyste/Acier est devenu le contre-choix des decks rapides et de Detectives ; mais un contre-choix souffre souvent contre le reste.</li>
+<li><strong>Regarde la <a class="mot" href="encyclopedie.html#t-conversion" title="La part des joueurs d&#x27;un deck qui atteignent le top cut. Elle dit mieux qu&#x27;une part de méta si un deck gagne.">conversion</a></strong>, pas seulement la part : un deck joué par 25 % du terrain mais qui place peu de listes au top cut est moins fort qu'il en a l'air.</li>
+</ul>
+
+<h2 id="preparer">Se préparer</h2>
+<ol class="texte-libre">
+<li><strong>Les trois decks les plus joués d'abord.</strong> Tu les rencontreras plusieurs fois : connais ta main de départ et ton plan contre chacun.</li>
+<li><strong>Le <a class="mot" href="encyclopedie.html#t-miroir" title="Une partie entre deux decks du même archétype.">miroir</a>.</strong> Si ton deck est très joué, tu le croiseras : sache qui doit attaquer.</li>
+<li><strong>Une fiche par matchup.</strong> Ce que tu gardes au mulligan, la carte adverse à retirer, le tour où il gagne. L'<a href="antiseche.html">antisèche</a> le fait pour les decks du site et s'imprime.</li>
+<li><strong>Le score à viser.</strong> La page des <a href="tournois.html">tournois</a> calcule le bilan qu'il faut pour passer en top cut selon le nombre de joueurs.</li>
+</ol>
+
+<h2 id="match">Jouer un match</h2>
+<ul class="texte-libre">
+<li>Un match se joue en <a class="mot" href="encyclopedie.html#t-mancheetmatch" title="Une manche est une partie. Un match se joue au meilleur de trois manches : le premier à deux victoires l&#x27;emporte.">trois manches</a> : le premier à deux victoires l'emporte. Une victoire de match vaut 3 points, un nul 1 (voir <a class="mot" href="encyclopedie.html#t-bilan" title="Victoires, défaites et nuls d&#x27;un joueur, écrits « 11-4-0 ». Une victoire vaut 3 points, un nul 1.">bilan</a>).</li>
+<li>La première manche t'apprend le deck adverse : note ses cartes clés, elles comptent pour ton mulligan des manches suivantes.</li>
+<li>Choisis de commencer ou non selon le matchup : un deck rapide veut presque toujours être <a class="mot" href="encyclopedie.html#t-premierjoueur" title="Celui qui commence. Il ne pioche pas à son premier tour, mais garde un tour d&#x27;avance sur l&#x27;encre.">premier joueur</a>.</li>
+<li>Annonce tes actions clairement et compte le Lore à voix haute : le <a href="compteur.html">compteur</a> garde la feuille de score de chaque tour.</li>
+</ul>
+
+<h2 id="temps">Le temps de ronde</h2>
+<p class="texte-libre">Une ronde a un temps limité (le compteur du site propose 50 minutes par défaut, à régler selon ton tournoi). Quand il est écoulé, on finit le tour en cours puis on joue encore cinq tours (voir <a class="mot" href="encyclopedie.html#t-findutemps" title="Quand le temps de la ronde est écoulé, on finit le tour en cours, puis on joue encore cinq tours.">fin du temps</a>). Avec un deck lent, joue à un rythme régulier dès la première manche : un match à une victoire partout quand le temps s'écoule finit souvent en nul, et un nul coûte cher au classement.</p>
+
+<h2 id="apres">Après le tournoi</h2>
+<ul class="texte-libre">
+<li>Note chaque match : l'adversaire, le résultat de chaque manche, la carte ou la décision qui a fait la différence.</li>
+<li>Repère ce qui revient : un matchup toujours perdu demande soit une carte de réponse, soit un autre deck.</li>
+<li>Compare avec les grands tournois de la semaine : les <a href="replays.html">replays</a> montrent comment les meilleurs jouent les mêmes matchups.</li>
+</ul>
+<p class="lecon"><strong>À retenir :</strong> choisis un deck que tu maîtrises dans le méta du moment, prépare d'abord les trois decks les plus joués, et joue à un rythme qui te laisse finir tes manches.</p>
+
+<nav class="suite-lecons" aria-label="Autres leçons"><a href="ecole-construire.html" rel="prev"><span>Leçon précédente</span>Construire un deck : 60 cartes qui jouent ensemble</a><a href="tier-list.html"><span>Pour finir</span>La tier list du chapitre</a></nav>
+
+<script type="application/json" id="donnees">{"images":"https://api.lorcana.ravensburger.com/images/","sets":{"1":"Premier Chapitre","2":"L'Ascension des Floodborn","3":"Les Terres d'Encres","4":"Le Retour d'Ursula","5":"Ciel Scintillant","6":"La Mer Azurite","7":"L'île d'Archazia","8":"Le Règne de Jafar","9":"Fabuleux","10":"Lueurs dans les Profondeurs","11":"Givresort","12":"Contrées Inconnues","13":"Invasion Épineuse !","14":"Hyperia City","Q1":"Quête des Illumineurs - Menace des profondeurs","Q2":"Quête des Illumineurs: Vol au Palais","Q3":"Quête des Illumineurs: Équipe Miel à la rescousse"},"cartes":[]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+</body></html>

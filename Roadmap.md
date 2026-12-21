@@ -4,7 +4,7 @@
 Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
 2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région) ; chacun d'abord en `--dry-run`.
-3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, et sections de tournoi des guides. Jamais un résultat non publié.
+3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
 4. Listes : si une liste du top change un deck du site, l'ajouter (`assets/deck-*.json`, `DECKS`, `DOSSIERS`) ; Lorcanahunter, jamais InkDecks (Cloudflare).
 5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
 6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
@@ -36,11 +36,13 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
 - [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
 - [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an)
-- [ ] Page « Meilleurs decks du chapitre » (tier list expliquée et datée), mise à jour par la tâche du mercredi
+- [x] Page « Meilleurs decks du chapitre » (tier list expliquée et datée) : `tier-list.html` (21/12)
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)
 - [x] Défi du jour (puzzle et carte mystère, série, partage) et « Quoi de neuf » sur l'accueil, flux `nouveautes.xml` (21/12)
-- [ ] Aperçus de liens partagés par page (carte phare d'un guide), puis page « Meilleurs decks du chapitre »
+- [ ] Aperçus de liens partagés par page (carte phare d'un guide)
+- [ ] Relire les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) et le classement de `assets/tierlist.json`
+- [ ] Guides : ajouter « Quoi encrer en premier » et « Les erreurs fréquentes » à chaque guide
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage

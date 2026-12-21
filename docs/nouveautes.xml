@@ -6,6 +6,20 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>L&#x27;École de stratégie</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lecoledestrategie</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/ecole.html</link>
+   <description>Huit leçons pour mieux jouer, quel que soit ton deck : l&#x27;encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi.</description>
+  </item>
+  <item>
+   <title>La tier list du chapitre 14</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-latierlistduchapitre14</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/tier-list.html</link>
+   <description>Les decks du méta classés de S à C, avec la raison de chaque rang, leur part à Tampa et leurs matchups.</description>
+  </item>
+  <item>
    <title>Le défi du jour</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-ledefidujour</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>

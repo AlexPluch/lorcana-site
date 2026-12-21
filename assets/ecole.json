@@ -1,0 +1,13 @@
+{
+  "_note": "École de stratégie : une leçon = une entrée ici + son texte dans assets/ecole/<id>.html (HTML, syntaxe {Nom anglais|libellé} et [[terme]]). puzzles = identifiants de puzzles.json (site.py s'arrête si l'un manque). court = libellé du sous-menu.",
+  "lecons": [
+    {"id": "encrer", "court": "Encrer", "titre": "Que mettre dans ta réserve d'encre ?", "resume": "La décision propre à Lorcana : quelle carte sacrifier, à quel tour, et quand arrêter.", "puzzles": ["defausser-ou-jouer"]},
+    {"id": "course", "court": "La course", "titre": "Partir à l'aventure ou défier : la course au Lore", "resume": "Compter les tours qu'il reste à chacun pour savoir s'il faut marquer ou freiner.", "puzzles": ["rox-d-abord", "insaisissable"]},
+    {"id": "echanges", "court": "Les défis", "titre": "Les bons défis : gagner chaque échange", "resume": "Quand un défi rapporte, quand il coûte, et comment lire les chiffres d'un échange.", "puzzles": ["luisa-encaisse", "agilite-de-judy"]},
+    {"id": "tempo", "court": "Tempo et valeur", "titre": "Tempo et valeur : jouer vite ou jouer plus", "resume": "Deux façons de prendre l'avantage, et comment savoir laquelle ta partie demande.", "puzzles": ["boost-avant-aventure", "lionheart-avant-l-aventure"]},
+    {"id": "menaces", "court": "Les menaces", "titre": "Lire le plateau adverse : menaces et tour gagnant", "resume": "Repérer le tour où l'adversaire gagne et la carte à retirer avant tout le reste.", "puzzles": ["qui-bannir", "demona-epuise-tout"]},
+    {"id": "mulligan", "court": "Le mulligan", "titre": "Garder ou renvoyer sa main de départ", "resume": "Ce qu'une main doit faire, et les vraies probabilités du mulligan.", "puzzles": []},
+    {"id": "construire", "court": "Construire", "titre": "Construire un deck : 60 cartes qui jouent ensemble", "resume": "Exemplaires, cartes encrables, courbe : les chiffres qui font un deck régulier.", "puzzles": []},
+    {"id": "tournoi", "court": "Méta et tournoi", "titre": "Lire le méta et préparer un tournoi", "resume": "Choisir son deck selon le terrain, jouer un match en trois manches et gérer le temps.", "puzzles": []}
+  ]
+}
