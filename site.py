@@ -18,6 +18,7 @@ import json
 import math
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 from html import escape as e
@@ -1725,7 +1726,8 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <noscript><p>La recherche a besoin de JavaScript.</p></noscript>"""
 
 
-def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool) -> str:
+def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
+         titre_google: str | None = None, modifie: str | None = None) -> str:
     parent, dossier, freres = next((s for s in SOUS_MENUS if fichier in {f for f, _, _ in s[2]}), (None, "", []))
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
@@ -1739,20 +1741,25 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512">' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
     icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGO}</svg>')
+    titre_onglet = titre_google or f"{titre} – Disney Lorcana"
+    adresse = ADRESSE + ("" if fichier == "index.html" else fichier)
+    indexer = not prive and fichier != "404.html"
+    donnees_structurees = json_ld(titre, fichier, description, adresse, parent, modifie) if indexer else ""
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <script>try {{ document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); }} catch {{ document.documentElement.dataset.magie = "off"; }}</script>
-<title>{e(titre)} – {e(NOM_SITE)}</title>
+<title>{e(titre_onglet)}</title>
 <meta name="description" content="{e(description)}">
+{f'<link rel="canonical" href="{adresse}">' if indexer else '<meta name="robots" content="noindex">'}
 <meta name="jouees" content="jouees.json?v={versions["jouees.json"]}">
 <meta property="og:site_name" content="{e(NOM_SITE)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:url" content="{ADRESSE}{"" if fichier == "index.html" else fichier}">
+<meta property="og:url" content="{adresse}">
 <meta property="og:image" content="{ADRESSE}{ICONES[-1]}">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
@@ -1761,7 +1768,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <link rel="apple-touch-icon" href="{ICONES[0]}">
 <meta name="theme-color" content="{COULEUR_APPLI}">
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v={versions["style.css"]}">
+<link rel="stylesheet" href="style.css?v={versions["style.css"]}">{donnees_structurees}
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
 </head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
@@ -1794,8 +1801,35 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     # Suffixe ?v=… : le navigateur recharge un fichier dès que son contenu change.
     versions = {f: hashlib.sha256(t.encode()).hexdigest()[:8] for f, t in sorties.items()}
 
+    n = meta["chapitre"]
+    # Titres pour Google (onglet et résultats de recherche) : le sujet et « Disney Lorcana », 65 caractères au plus
+    google = {
+        "index.html": "Disney Lorcana en français : decks, méta, guides et règles",
+        "regles.html": "Règles et mots-clés de Disney Lorcana expliqués en français",
+        "apprendre.html": "Apprendre à jouer à Disney Lorcana : la règle en six étapes",
+        "encyclopedie.html": "Lexique Disney Lorcana et TCG : le vocabulaire expliqué",
+        "meta.html": f"Méta Disney Lorcana, chapitre {n} : les meilleurs decks",
+        "decks.html": f"Decks Disney Lorcana du chapitre {n} : listes et guides",
+        "cartes.html": "Cartes Disney Lorcana en français : texte, légalité et prix",
+        "matchups.html": "Leviathan Retro (Rubis/Émeraude) : tous les matchups – Lorcana",
+        "guide.html": "Guide du deck Leviathan Retro (Rubis/Émeraude) – Disney Lorcana",
+        "mulligan.html": "Entraîneur de mulligan Disney Lorcana : garder ou renvoyer ?",
+        "antiseche.html": "Antisèche de tournoi Disney Lorcana : mulligan et matchups",
+        "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
+        "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
+        "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
+        "quiz.html": "Quiz des mots-clés de Disney Lorcana",
+        "podcast.html": "L'Encre du lundi : le podcast Disney Lorcana en français",
+        "chroniques.html": "L'histoire de Disney Lorcana : Illuminarium et chapitres",
+    }
+
     def ajouter(fichier, titre, corps, description):
-        sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive)
+        titre_google = google.get(fichier)
+        if not titre_google and fichier.startswith("guide-"):
+            titre_google = f"Guide du deck {titre.removeprefix('Jouer ')} – Disney Lorcana"
+        source = ASSETS / ("guide-corps.html" if fichier == "guide.html" else fichier.replace(".html", "-corps.html"))
+        modifie = time.strftime("%Y-%m-%d", time.localtime(source.stat().st_mtime)) if fichier.startswith("guide") and source.exists() else None
+        sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
@@ -1844,9 +1878,44 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
     sorties["recherche.json"] = index_recherche(sorties, mots)
+    if not prive:
+        sorties["sitemap.xml"] = plan_du_site(sorties)
     sorties["manifest.webmanifest"] = json.dumps(manifeste(), ensure_ascii=False, indent=1)
     sorties["sw.js"] = service_worker(sorties, versions, v_cartes)
     return sorties
+
+
+def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: str | None, modifie: str | None) -> str:
+    """Données structurées (schema.org) lues par Google : le site sur l'accueil, un article pour les guides,
+    et le fil d'Ariane (Accueil › rubrique › page) partout ailleurs."""
+    blocs = []
+    if fichier == "index.html":
+        blocs.append({"@context": "https://schema.org", "@type": "WebSite", "name": NOM_SITE, "alternateName": "Disney Lorcana en français",
+                      "url": ADRESSE, "inLanguage": "fr", "description": description})
+    else:
+        chemin = [("Accueil", ADRESSE)]
+        rubrique = dict(MENU).get(parent) if parent and parent != fichier else None
+        if rubrique:
+            chemin.append((rubrique, ADRESSE + parent))
+        chemin.append((titre, adresse))
+        blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
+    if fichier.startswith("guide"):
+        article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
+                   "inLanguage": "fr", "url": adresse, "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE},
+                   "about": {"@type": "Game", "name": "Disney Lorcana"}}
+        if modifie:
+            article["dateModified"] = modifie
+        blocs.append(article)
+    return "".join(f'\n<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocs)
+
+
+def plan_du_site(sorties: dict) -> str:
+    """sitemap.xml : toutes les pages publiques, pour la Search Console de Google (pas la 404 ni le journal)."""
+    pages = sorted(f for f in sorties if f.endswith(".html") and f not in ("404.html", "journal.html"))
+    pages.remove("index.html")
+    lignes = "".join(f"  <url><loc>{ADRESSE}{f}</loc></url>\n" for f in ["", *pages])
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}</urlset>\n'
 
 
 def index_recherche(sorties: dict, mots: list) -> str:

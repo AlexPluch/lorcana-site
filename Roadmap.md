@@ -32,7 +32,12 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur (2026-12-18)
 - [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
-- [ ] Si ouverture au public (à décider) : une page par carte, `sitemap.xml`, adresse canonique, image de partage, mentions légales, mise à jour automatique des prix, nom de domaine sans « Lorcana »
+- [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
+- [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre)
+- [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an)
+- [ ] Page « Meilleurs decks du chapitre » (tier list expliquée et datée), mise à jour par la tâche du mercredi
+- [ ] Puzzles « gagne ce tour » (situations figées écrites à la main, correction expliquée)
+- [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)

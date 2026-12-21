@@ -46,6 +46,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Antisèche (`antiseche.html`) : générée par `site.py` depuis les sections `#depart` et `#matchups` des guides et `matchups.json` ; rien à faire pour un nouveau guide.
 - Entraîneur de mulligan : règles dans `assets/mulligan.json` (par archétype, conditions `ordre`, `contre`, `sauf_contre`, `min_copies`, `max` ; `@agressifs`), tirées des sections « Main de départ » des guides. Un nom de carte inconnu arrête `site.py`. Si un guide change sa main de départ, mettre ce fichier à jour.
 - Recherche dans tout le site : `assets/recherche.js`, index `recherche.json` écrit par `site.py` (`index_recherche`) ; une section y entre si son `<h2>` a un `id`.
+- Référencement : titre pour Google d'une page clé dans `google` (`generer`, 65 caractères au plus), sinon « titre – Disney Lorcana » ; `sitemap.xml` et données structurées (`json_ld`) écrits par `site.py`. Rien à faire pour une nouvelle page.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits
