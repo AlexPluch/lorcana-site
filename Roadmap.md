@@ -39,7 +39,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
-- [ ] Puzzles pour Ambre/Améthyste et Rétro
+- [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)

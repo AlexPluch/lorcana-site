@@ -1048,7 +1048,7 @@ def page_puzzles(base: dict) -> str:
 <h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
 <p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
 <div class="situation-puzzle">
-{bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""))}
+{bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""), len(p.get("adverse", [])) >= 3)}
 {bloc("Ton jeu", jeu if p["jeu"] else "", len(p["jeu"]) >= 3)}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{texte(p["defausse"])}</p>' if p["defausse"] else "")}
 </div>
 <p class="objectif"><strong>Objectif :</strong> {texte(p["objectif"])}</p>

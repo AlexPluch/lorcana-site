@@ -649,6 +649,237 @@
         }
       ],
       "lecon": "Les bonus de Lore se posent avant l'aventure : le Lore est compté au moment où le personnage part."
+    },
+    {
+      "id": "lionheart-avant-l-aventure",
+      "titre": "Lionheart, puis l'aventure",
+      "theme": "Ambre/Améthyste",
+      "niveau": 2,
+      "toi": "15 éclats de Lore et 6 encres disponibles. Tes trois personnages sont en jeu depuis ton tour précédent, redressés.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Hamm - Piggy Bank",
+        "Cheshire Cat - Inexplicable",
+        "Isis Vanderchill - Ice Queen of St. Canard"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Lionheart - Incumbent Mayor"
+      ],
+      "defausse": "",
+      "objectif": "Atteindre 20 éclats de Lore ce tour.",
+      "choix": [
+        {
+          "texte": "Envoie tes trois personnages à l'aventure, puis joue {Lionheart - Incumbent Mayor|Lionheart} en choisissant deux d'entre eux.",
+          "juste": false,
+          "explication": "Le Lore se compte au départ à l'aventure : 15 + 3 = 18. Le +1 de Lionheart arrive après."
+        },
+        {
+          "texte": "Épuise {Hamm - Piggy Bank|Bayonne} pour payer Lionheart 5 encres, choisis le Chat du Cheshire et Fraîcheneige, puis envoie-les à l'aventure.",
+          "juste": false,
+          "explication": "Bayonne s'épuise pour sa réduction et ne peut plus partir à l'aventure : 15 + 2 + 2 = 19. L'encre économisée ne sert à rien ici."
+        },
+        {
+          "texte": "Joue Lionheart (6 encres) en choisissant {Cheshire Cat - Inexplicable|le Chat du Cheshire} et {Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige}, puis envoie tes trois personnages à l'aventure.",
+          "juste": true,
+          "explication": "Le Chat et Fraîcheneige rapportent 2 chacun, Bayonne 1 : 15 + 5 = 20."
+        }
+      ],
+      "lecon": "Une réduction de coût qui épuise un personnage coûte aussi son aventure : compte le Lore avant d'économiser l'encre."
+    },
+    {
+      "id": "deplacer-les-dommages",
+      "titre": "Déplacer les dommages dans le bon ordre",
+      "theme": "Ambre/Améthyste",
+      "niveau": 2,
+      "toi": "2 encres disponibles. Goliath et Fraîcheneige ont chacun 2 dommages. Tu as une carte en main.",
+      "adversaire": "Judy Hopps, détective en charge (4 de volonté) est redressée, sans dommage.",
+      "adverse": [
+        "Judy Hopps - Lead Detective"
+      ],
+      "jeu": [
+        "Goliath - Transformed Warrior",
+        "Isis Vanderchill - Ice Queen of St. Canard",
+        "Cheshire Cat - Inexplicable"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Besties, Assemble!"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Judy Hopps ce tour.",
+      "choix": [
+        {
+          "texte": "{Goliath - Transformed Warrior|Goliath} défausse ta carte et déplace ses 2 dommages sur Judy Hopps.",
+          "juste": false,
+          "explication": "2 dommages pour 4 de volonté : elle survit, et l'encre reste inutilisée."
+        },
+        {
+          "texte": "Paie le Boost du {Cheshire Cat - Inexplicable|Chat du Cheshire} (2 encres) pour déplacer les 2 dommages de Goliath sur Judy, puis Goliath défausse ta carte.",
+          "juste": false,
+          "explication": "Goliath n'a plus de dommage quand son effet se déclenche : il ne déplace rien. Judy n'a que 2 dommages."
+        },
+        {
+          "texte": "Paie le Boost du Chat du Cheshire (2 encres) pour déplacer les 2 dommages de {Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} sur Judy, puis Goliath défausse ta carte et déplace les siens.",
+          "juste": true,
+          "explication": "Le Boost place une carte sous le Chat : son effet déplace 2 dommages de Fraîcheneige. Goliath en déplace 2 autres. Judy en a 4 pour 4 de volonté : elle est bannie, et tes deux personnages sont soignés."
+        }
+      ],
+      "lecon": "Deux effets qui déplacent des dommages se vident chacun sur une source différente : ne prends pas deux fois dans le même réservoir."
+    },
+    {
+      "id": "qui-proposer-a-hades",
+      "titre": "Quel marché proposer à Hadès ?",
+      "theme": "Ambre/Améthyste",
+      "niveau": 1,
+      "toi": "Tu viens de jouer Hadès.",
+      "adversaire": "Pégase (coût 1), Milo Thatch (coût 7, Hors d'atteinte) et Chernabog (coût 5) sont en jeu.",
+      "adverse": [
+        "Pegasus - Gift for Hercules",
+        "Milo Thatch - Getting His Hands Dirty",
+        "Chernabog - Unnatural Force"
+      ],
+      "jeu": [
+        "Hades - Looking for a Deal"
+      ],
+      "jeu_note": "",
+      "main": [],
+      "defausse": "",
+      "objectif": "Tirer le plus de l'effet d'Hadès.",
+      "choix": [
+        {
+          "texte": "Choisis {Milo Thatch - Getting His Hands Dirty|Milo Thatch}, leur carte la plus chère.",
+          "juste": false,
+          "explication": "Milo a Hors d'atteinte : l'effet d'{Hades - Looking for a Deal|Hadès} ne peut pas le choisir."
+        },
+        {
+          "texte": "Choisis {Pegasus - Gift for Hercules|Pégase}.",
+          "juste": false,
+          "explication": "L'adversaire place volontiers une carte à 1 encre sous sa pioche pour t'empêcher de piocher 2 cartes : tu ne gagnes presque rien."
+        },
+        {
+          "texte": "Choisis {Chernabog - Unnatural Force|Chernabog}.",
+          "juste": true,
+          "explication": "L'adversaire choisit, mais les deux issues te vont : soit il perd un personnage à 5 encres, soit tu pioches 2 cartes."
+        }
+      ],
+      "lecon": "Avec un effet où l'adversaire choisit, propose-lui un marché où les deux réponses le font perdre."
+    },
+    {
+      "id": "retro-vers-philippe",
+      "titre": "Qui bannir pour Prince Philippe ?",
+      "theme": "Rétro",
+      "niveau": 2,
+      "toi": "1 encre disponible. Le Rétro-fusil est en jeu, redressé. Tous les personnages adverses ont déjà 1 dommage.",
+      "adversaire": "Trois personnages, chacun avec 1 dommage.",
+      "jeu": [
+        "Retro Evolution Device",
+        "Milo Thatch - Getting His Hands Dirty",
+        "Hades - Looking for a Deal",
+        "Don Karnage - Khan's Courier"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Prince Phillip - Vanquisher of Foes"
+      ],
+      "defausse": "",
+      "objectif": "Bannir tous les personnages adverses ce tour.",
+      "choix": [
+        {
+          "texte": "Le {Retro Evolution Device|Rétro-fusil} bannit {Hades - Looking for a Deal|Hadès} pour jouer Prince Philippe gratuitement.",
+          "juste": false,
+          "explication": "Hadès coûte 5 : le Rétro-fusil ne peut jouer qu'un personnage coûtant 7 au plus. Prince Philippe coûte 9."
+        },
+        {
+          "texte": "Joue {Prince Phillip - Vanquisher of Foes|Prince Philippe} par Alter sur {Don Karnage - Khan's Courier|Don Carnage}, qui est un Prince.",
+          "juste": false,
+          "explication": "L'Alter de Philippe demande un personnage nommé Prince Philippe, pas un personnage de classe Prince. Et il coûterait 6 encres."
+        },
+        {
+          "texte": "Le Rétro-fusil (1 encre) bannit {Milo Thatch - Getting His Hands Dirty|Milo Thatch} pour jouer Prince Philippe gratuitement.",
+          "juste": true,
+          "explication": "Milo coûte 7 : le Rétro-fusil joue un personnage coûtant jusqu'à 9. Prince Philippe arrive et bannit tous les personnages adverses qui ont un dommage, donc les trois."
+        }
+      ],
+      "lecon": "Le Rétro-fusil monte de 2 : pour atteindre Philippe à 9, il faut sacrifier un personnage à 7."
+    },
+    {
+      "id": "morph-et-don-carnage",
+      "titre": "Morph accepte tous les Alter",
+      "theme": "Rétro",
+      "niveau": 3,
+      "toi": "10 encres disponibles. Morph et Don Carnage, coursier sont en jeu depuis ton tour précédent.",
+      "adversaire": "Francine (Résistance +1, 3 de volonté), Goliath (5 de volonté) et Mushu (Insaisissable), sans dommage.",
+      "adverse": [
+        "Francine - Eyeing the Evidence",
+        "Goliath - Clan Leader",
+        "Mushu - Stealthy Dragon"
+      ],
+      "jeu": [
+        "Morph - Little Imitator",
+        "Don Karnage - Khan's Courier"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Don Karnage - Debonair Pirate",
+        "Prince Phillip - Vanquisher of Foes"
+      ],
+      "defausse": "",
+      "objectif": "Bannir tous les personnages adverses ce tour.",
+      "choix": [
+        {
+          "texte": "Joue Prince Philippe par Alter sur {Morph - Little Imitator|Morph} (6 encres), puis Don Carnage, pirate sophistiqué par Alter sur le coursier (4 encres).",
+          "juste": false,
+          "explication": "Philippe arrive quand personne n'a de dommage : il ne bannit rien. Don Carnage blesse ensuite tout le monde, trop tard."
+        },
+        {
+          "texte": "Joue Don Carnage, pirate sophistiqué par Alter sur le coursier (4 encres), puis Prince Philippe en payant son coût (9 encres).",
+          "juste": false,
+          "explication": "Le bon ordre, mais 4 + 9 = 13 encres : tu n'en as que 10."
+        },
+        {
+          "texte": "Joue {Don Karnage - Debonair Pirate|Don Carnage, pirate sophistiqué} par Alter sur {Don Karnage - Khan's Courier|le coursier} (4 encres), puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} par Alter sur Morph (6 encres).",
+          "juste": true,
+          "explication": "Don Carnage inflige 1 dommage à chaque personnage adverse, sans réduction par Résistance : Francine est touchée aussi. Morph permet de jouer n'importe quel personnage par Alter sur lui : Philippe arrive pour 6 et bannit tous les blessés, Mushu compris. Total : 10 encres."
+        }
+      ],
+      "lecon": "Morph sert de base à n'importe quel Alter : il ouvre Philippe sans Philippe en jeu."
+    },
+    {
+      "id": "retro-le-tour-meme",
+      "titre": "Le Rétro-fusil, le tour où il arrive",
+      "theme": "Rétro",
+      "niveau": 1,
+      "toi": "4 encres disponibles. Rox est en jeu depuis ton tour précédent.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Tod - Clever Fox"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Retro Evolution Device",
+        "Hades - Looking for a Deal"
+      ],
+      "defausse": "",
+      "objectif": "Jouer Hadès ce tour.",
+      "choix": [
+        {
+          "texte": "Joue {Hades - Looking for a Deal|Hadès} en payant son coût.",
+          "juste": false,
+          "explication": "Hadès coûte 5 encres : tu n'en as que 4."
+        },
+        {
+          "texte": "Joue le Rétro-fusil (3 encres) et attends le tour suivant pour l'activer : un objet doit sécher.",
+          "juste": false,
+          "explication": "Seuls les personnages doivent sécher. Attendre te fait perdre un tour."
+        },
+        {
+          "texte": "Joue le {Retro Evolution Device|Rétro-fusil} (3 encres), puis active-le tout de suite (1 encre) en bannissant {Tod - Clever Fox|Rox} pour jouer Hadès gratuitement.",
+          "juste": true,
+          "explication": "Un objet n'a pas à sécher : son ⟳ peut servir le tour où il est joué. Rox coûte 3, Hadès 5 : c'est dans la limite de 2 de plus. 4 encres en tout."
+        }
+      ],
+      "lecon": "Seuls les personnages doivent sécher : un objet peut s'épuiser dès le tour où il arrive."
     }
   ]
 }
