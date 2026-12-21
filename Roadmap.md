@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Tâche récurrente : garder le site à jour (chaque semaine, et après chaque grand tournoi)
-Le but : l'actualité, le méta, les listes et les replays les plus récents possible. Dernier passage complet : 2026-12-21.
+Le but : l'actualité, le méta, les listes et les replays les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
 2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région) ; chacun d'abord en `--dry-run`.
 3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, et sections de tournoi des guides. Jamais un résultat non publié.

@@ -86,7 +86,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
@@ -888,9 +888,9 @@ NUANCES = {"Le point faible": "Défavorable", "Légèrement défavorable": "Plut
 POIDS = {"Favorable": 2, "Plutôt favorable": 1, "Équilibré": 0, "Plutôt défavorable": -1, "Défavorable": -2}
 
 
-def grille_matchups(m: dict, matchups: dict) -> str:
-    """Qui bat qui entre les decks qui ont un guide : chaque ligne donne l'avis du guide de ce deck sur chaque adversaire.
-    Lue dans les tableaux de matchups des guides (lien vers le guide adverse dans la ligne) et dans matchups.json pour Leviathan."""
+def avis_guides(m: dict, matchups: dict) -> tuple:
+    """(decks, avis) : decks = [(guide, archétype)] de ceux qui ont un guide ; avis[(guide, guide adverse)] = [verdicts].
+    Lus dans les tableaux de matchups des guides (lien vers le guide adverse dans la ligne) et dans matchups.json pour Leviathan."""
     decks = [(("guide.html" if a["id"] == "leviathan" else a["lien"]), a) for a in m["archetypes"] if a["id"] == "leviathan" or (a.get("lien") or "").startswith("guide-")]
     par_archetype = {a["id"]: f for f, a in decks}
     avis = {}                                                   # (guide de la ligne, guide de la colonne) -> [verdicts]
@@ -909,6 +909,86 @@ def grille_matchups(m: dict, matchups: dict) -> str:
                 sys.exit(f"{f} : verdict de matchup inconnu : {td} (l'ajouter à NUANCES ou VERDICTS)")
             for cible in re.findall(r'href="(guide[^"#]*\.html)"', th):
                 avis.setdefault((f, cible), []).append(v)
+    return decks, avis
+
+
+def schema_matchups(m: dict, matchups: dict) -> str:
+    """Schéma « qui bat qui » : une flèche va du deck favori vers le deck défavorisé.
+    Pour chaque paire, l'avis des deux guides est combiné : poids du premier moins poids du second (POIDS)."""
+    decks, avis = avis_guides(m, matchups)
+    court = {"Circle of Life et chansons": "Circle of Life", "Émeraude/Acier évasif": "Émeraude/Acier", "Ambre/Améthyste contrôle": "Ambre/Améthyste",
+             "Rétro vert-violet": "Rétro"}
+
+    def poids(f, g):
+        vs = list(dict.fromkeys(avis.get((f, g), [])))
+        return None if not vs else (POIDS.get(vs[0], 0) if len(vs) == 1 else 0)
+
+    liens, bilan = [], {f: [0, 0, 0] for f, _ in decks}       # (gagnant, perdant, écart) ; bilan = victoires, défaites, égalités
+    for i, (f, _) in enumerate(decks):
+        for g, _ in decks[i + 1:]:
+            x, y = poids(f, g), poids(g, f)
+            if x is None and y is None:
+                continue
+            ecart = (x or 0) - (y or 0)
+            if ecart == 0:
+                bilan[f][2] += 1
+                bilan[g][2] += 1
+                continue
+            gagnant, perdant = (f, g) if ecart > 0 else (g, f)
+            liens.append((gagnant, perdant, abs(ecart)))
+            bilan[gagnant][0] += 1
+            bilan[perdant][1] += 1
+    n, cx, cy, r_cercle, r_noeud = len(decks), 450, 300, 200, 30
+    pos = {}
+    for i, (f, _) in enumerate(decks):
+        angle = math.radians(-90 + 360 * i / n)
+        pos[f] = (math.cos(angle), math.sin(angle))
+    point = lambda f, rayon=r_cercle: (cx + rayon * pos[f][0], cy + rayon * pos[f][1])
+    nom = {f: a["nom"] for f, a in decks}
+    niveau = lambda d: "fort" if d >= 3 else "net" if d == 2 else "leger"
+    fleches = ""
+    for gagnant, perdant, d in sorted(liens, key=lambda t: t[2]):
+        (x1, y1), (x2, y2) = point(gagnant), point(perdant)
+        lg = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / lg, (y2 - y1) / lg
+        a1, a2 = r_noeud + 4, r_noeud + 9
+        fleches += (f'<line class="fleche {niveau(d)}" data-de="{e(gagnant)}" data-vers="{e(perdant)}" x1="{x1 + ux * a1:.1f}" y1="{y1 + uy * a1:.1f}" '
+                    f'x2="{x2 - ux * a2:.1f}" y2="{y2 - uy * a2:.1f}" marker-end="url(#pointe)"><title>{e(nom[gagnant])} bat {e(nom[perdant])}</title></line>')
+    noeuds = ""
+    for f, a in decks:
+        x, y = point(f)
+        c1, c2 = (classe(t) for t in (a["encres"] + a["encres"])[:2])
+        lx, ly = point(f, r_cercle + r_noeud + 14)
+        ancre = "start" if pos[f][0] > 0.3 else "end" if pos[f][0] < -0.3 else "middle"
+        if ancre == "middle":
+            ly += 14 if pos[f][1] > 0 else -22
+        v, dft, eg = bilan[f]
+        noeuds += (f'<a class="noeud" href="{e(f)}" data-id="{e(f)}"><title>{e(nom[f])} : {v} favorable{"s" if v > 1 else ""}, {dft} défavorable{"s" if dft > 1 else ""}</title>'
+                   f'<path class="{c1}" d="M{x:.1f},{y - r_noeud:.1f} A{r_noeud},{r_noeud} 0 0 0 {x:.1f},{y + r_noeud:.1f} Z"/>'
+                   f'<path class="{c2}" d="M{x:.1f},{y - r_noeud:.1f} A{r_noeud},{r_noeud} 0 0 1 {x:.1f},{y + r_noeud:.1f} Z"/>'
+                   f'<circle class="bord" cx="{x:.1f}" cy="{y:.1f}" r="{r_noeud}"/>'
+                   f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{ancre}"><tspan class="nom-noeud">{e(court.get(nom[f], nom[f]))}</tspan>'
+                   f'<tspan x="{lx:.1f}" dy="18" class="bilan-noeud">{v} ▲ · {dft} ▼</tspan></text></a>')
+    # La même chose en texte, deck par deck (lecteurs d'écran, petits écrans)
+    texte = ""
+    for f, a in sorted(decks, key=lambda t: (-(bilan[t[0]][0] - bilan[t[0]][1]), nom[t[0]])):
+        bat = [f'{e(nom[p])}{" (nettement)" if d >= 3 else ""}' for g, p, d in sorted(liens, key=lambda t: -t[2]) if g == f]
+        perd = [f'{e(nom[g])}{" (nettement)" if d >= 3 else ""}' for g, p, d in sorted(liens, key=lambda t: -t[2]) if p == f]
+        texte += (f'<li><a href="{e(f)}"><strong>{e(nom[f])}</strong></a> : '
+                  f'bat {", ".join(bat) or "personne"} ; perd contre {", ".join(perd) or "personne"}.</li>')
+    return f"""<h3 id="schema">Le schéma des matchups</h3>
+<p class="texte-libre">Chaque flèche va du deck favori vers le deck qu'il bat. Pour chaque paire, on met en balance l'avis des deux guides : plus la flèche est épaisse, plus ils sont d'accord ; en pointillés, un léger avantage. Une paire sans flèche est équilibrée. Sous chaque deck : ses matchups favorables (▲) et défavorables (▼). Touche ou survole un deck pour ne voir que ses flèches.</p>
+<figure class="schema-meta"><svg viewBox="0 0 900 600" role="img" aria-labelledby="schema-titre"><title id="schema-titre">Qui bat qui entre les {n} decks qui ont un guide</title>
+<defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<g class="fleches">{fleches}</g><g class="noeuds">{noeuds}</g></svg>
+<figcaption class="info">D'après les tableaux de matchups des guides du site, qui reprennent les avis de joueurs cités en sources : des tendances, pas des statistiques.</figcaption></figure>
+<ul class="texte schema-texte">{texte}</ul>
+"""
+
+
+def grille_matchups(m: dict, matchups: dict) -> str:
+    """Qui bat qui entre les decks qui ont un guide : chaque ligne donne l'avis du guide de ce deck sur chaque adversaire."""
+    decks, avis = avis_guides(m, matchups)
     court = {"Circle of Life et chansons": "Circle", "Émeraude/Acier évasif": "Ém./Acier", "Améthyste/Acier": "Am./Acier",
              "Ambre/Améthyste contrôle": "Ambre/Am.", "Rétro vert-violet": "Rétro", "Leviathan Retro": "Leviathan"}
     nom = {f: a["nom"] for f, a in decks}
@@ -1003,7 +1083,8 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
 <h2>Les archétypes</h2>
 <nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
 {fiches}
-<h2>Qui bat qui</h2>
+<h2 id="qui-bat-qui">Qui bat qui</h2>
+{schema_matchups(m, matchups)}
 {grille_matchups(m, matchups)}
 <h3>Ce que disent les vidéos</h3>
 <ul class="texte duels">{duels}</ul>

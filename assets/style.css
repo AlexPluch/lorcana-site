@@ -696,3 +696,24 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .filtre-replays button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
 .filtre-replays .encres { white-space: nowrap; }
 .etat-replays:empty { display: none; }
+
+/* ---------- Schéma « qui bat qui » (meta.html) ---------- */
+.schema-meta { margin: 8px 0 12px; }
+.schema-meta svg { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; overflow: visible; }
+.schema-meta .fleche { stroke: currentColor; opacity: .55; }
+.schema-meta .fleche.leger { stroke-width: 1.6; stroke-dasharray: 5 5; }
+.schema-meta .fleche.net { stroke-width: 2.6; }
+.schema-meta .fleche.fort { stroke-width: 4; opacity: .75; }
+.schema-meta svg.focus .fleche { opacity: .08; }
+.schema-meta svg.focus .fleche.gagne { opacity: 1; stroke: #2d9140; }
+.schema-meta svg.focus .fleche.perd { opacity: 1; stroke: #c92543; }
+[data-magie="on"] .schema-meta .fleche { transition: opacity .2s, stroke .2s; }
+.schema-meta .noeud path { fill: var(--c); }
+.schema-meta .noeud .bord { fill: none; stroke: var(--fond); stroke-width: 3; }
+.schema-meta .noeud.choisi .bord, .schema-meta .noeud:focus-visible .bord { stroke: currentColor; }
+.schema-meta .noeud:focus { outline: none; }
+.schema-meta text { fill: currentColor; font-size: 17px; }
+.schema-meta .nom-noeud { font-weight: 700; }
+.schema-meta .bilan-noeud { font-size: 15px; opacity: .85; }
+.schema-texte li { margin-bottom: 4px; }
+@media (max-width: 600px) { .schema-meta text { font-size: 25px; } .schema-meta .bilan-noeud { font-size: 21px; } .schema-meta .fleche { stroke-width: 2.4; } .schema-meta .fleche.fort { stroke-width: 5; } }
