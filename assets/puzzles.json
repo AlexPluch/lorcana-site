@@ -8,18 +8,33 @@
       "niveau": 2,
       "toi": "11 éclats de Lore. 7 encres disponibles (ta carte d'encre du tour est déjà posée).",
       "adversaire": "15 éclats de Lore. Quatre personnages en jeu, de force 3, 3, 2 et 2 (10 en tout).",
-      "jeu": ["Retro Evolution Device"],
+      "jeu": [
+        "Retro Evolution Device"
+      ],
       "jeu_note": "Le Rétro-fusil est en jeu depuis ton tour précédent, redressé.",
-      "main": ["Olaf - Snowman of Action", "The Leviathan - Guardian of Atlantis", "Improvise"],
+      "main": [
+        "Olaf - Snowman of Action",
+        "The Leviathan - Guardian of Atlantis",
+        "Improvise"
+      ],
       "defausse": "3 cartes Action.",
       "objectif": "Jouer le Léviathan ce tour, avec son effet, pour vider leur plateau.",
       "choix": [
-        {"texte": "Joue {Olaf - Snowman of Action|Olaf}, active le {Retro Evolution Device|Rétro-fusil} sur Olaf, puis joue le Léviathan.", "juste": false,
-         "explication": "L'encre suffit : Olaf coûte 9 − 3 = 6, plus 1 pour le Rétro-fusil. Mais Olaf est la seule carte placée dans ta défausse ce tour : le Léviathan arrive sans son effet, qui en demande 2."},
-        {"texte": "Joue {Improvise|Improviser}, puis Olaf, active le Rétro-fusil sur Olaf et joue le Léviathan.", "juste": true,
-         "explication": "Improviser (1 encre) part en défausse : c'est la première carte du tour, et ta défausse compte maintenant 4 actions. Olaf coûte 9 − 4 = 5, et leur fait perdre 2 éclats de Lore (15 → 13). Le Rétro-fusil (1 encre) bannit Olaf : deuxième carte en défausse. Total : 1 + 5 + 1 = 7 encres. Olaf coûtait 9, le Rétro-fusil appelle gratuitement un personnage jusqu'à 11 : le Léviathan arrive et bannit les quatre personnages (3 + 3 + 2 + 2 = 10)."},
-        {"texte": "Joue Olaf, puis Improviser, active le Rétro-fusil sur Olaf et joue le Léviathan.", "juste": false,
-         "explication": "Joué avant Improviser, Olaf coûte 9 − 3 = 6. Avec Improviser (1) et le Rétro-fusil (1), il faut 8 encres : tu n'en as que 7."}
+        {
+          "texte": "Joue {Olaf - Snowman of Action|Olaf}, active le {Retro Evolution Device|Rétro-fusil} sur Olaf, puis joue le Léviathan.",
+          "juste": false,
+          "explication": "L'encre suffit : Olaf coûte 9 − 3 = 6, plus 1 pour le Rétro-fusil. Mais Olaf est la seule carte placée dans ta défausse ce tour : le Léviathan arrive sans son effet, qui en demande 2."
+        },
+        {
+          "texte": "Joue {Improvise|Improviser}, puis Olaf, active le Rétro-fusil sur Olaf et joue le Léviathan.",
+          "juste": true,
+          "explication": "Improviser (1 encre) part en défausse : c'est la première carte du tour, et ta défausse compte maintenant 4 actions. Olaf coûte 9 − 4 = 5, et leur fait perdre 2 éclats de Lore (15 → 13). Le Rétro-fusil (1 encre) bannit Olaf : deuxième carte en défausse. Total : 1 + 5 + 1 = 7 encres. Olaf coûtait 9, le Rétro-fusil appelle gratuitement un personnage jusqu'à 11 : le Léviathan arrive et bannit les quatre personnages (3 + 3 + 2 + 2 = 10)."
+        },
+        {
+          "texte": "Joue Olaf, puis Improviser, active le Rétro-fusil sur Olaf et joue le Léviathan.",
+          "juste": false,
+          "explication": "Joué avant Improviser, Olaf coûte 9 − 3 = 6. Avec Improviser (1) et le Rétro-fusil (1), il faut 8 encres : tu n'en as que 7."
+        }
       ],
       "lecon": "Avant Olaf, mets une action en défausse : elle baisse son prix et compte déjà pour le Léviathan."
     },
@@ -30,20 +45,38 @@
       "niveau": 1,
       "toi": "17 éclats de Lore. 1 encre disponible.",
       "adversaire": "18 éclats de Lore : il gagnera à son prochain tour.",
-      "jeu": ["Max Goof - Karaoke Star", "Tod - Clever Fox"],
+      "jeu": [
+        "Max Goof - Karaoke Star",
+        "Tod - Clever Fox"
+      ],
       "jeu_note": "Max Dingo et Rox sont en jeu depuis ton tour précédent, redressés.",
-      "main": ["Strike a Good Match", "Improvise"],
+      "main": [
+        "Strike a Good Match",
+        "Improvise"
+      ],
       "defausse": "4 cartes Chanson.",
       "objectif": "Gagner ce tour : atteindre 20 éclats de Lore.",
       "choix": [
-        {"texte": "Envoie {Max Goof - Karaoke Star|Max Dingo} et {Tod - Clever Fox|Rox} à l'aventure.", "juste": false,
-         "explication": "Max ne gagne +3 Lore qu'avec 5 chansons en défausse, et tu n'en as que 4. 1 + 1 : tu finis à 19."},
-        {"texte": "Max chante {Strike a Good Match|Crois-moi j'ai vu pire}, puis Rox part à l'aventure.", "juste": false,
-         "explication": "La chanson rejoint bien la défausse (5 chansons), mais Max s'est épuisé pour chanter : il ne peut plus partir à l'aventure. Rox seul rapporte 1 : 18."},
-        {"texte": "Rox chante Crois-moi j'ai vu pire, puis Max part à l'aventure.", "juste": true,
-         "explication": "Rox coûte 3, assez pour chanter une chanson de coût 2, et tu n'as pas les 2 encres pour la payer. La chanson rejoint ta défausse : 5 chansons, Max gagne +3 Lore et rapporte 4. 17 + 4 = 21 : victoire."},
-        {"texte": "Joue {Improvise|Improviser} sur Max, puis envoie Max et Rox à l'aventure.", "juste": false,
-         "explication": "Improviser est une action, pas une chanson : toujours 4 chansons en défausse. Et la force ne rapporte pas de Lore : 19."}
+        {
+          "texte": "Envoie {Max Goof - Karaoke Star|Max Dingo} et {Tod - Clever Fox|Rox} à l'aventure.",
+          "juste": false,
+          "explication": "Max ne gagne +3 Lore qu'avec 5 chansons en défausse, et tu n'en as que 4. 1 + 1 : tu finis à 19."
+        },
+        {
+          "texte": "Max chante {Strike a Good Match|Crois-moi j'ai vu pire}, puis Rox part à l'aventure.",
+          "juste": false,
+          "explication": "La chanson rejoint bien la défausse (5 chansons), mais Max s'est épuisé pour chanter : il ne peut plus partir à l'aventure. Rox seul rapporte 1 : 18."
+        },
+        {
+          "texte": "Rox chante Crois-moi j'ai vu pire, puis Max part à l'aventure.",
+          "juste": true,
+          "explication": "Rox coûte 3, assez pour chanter une chanson de coût 2, et tu n'as pas les 2 encres pour la payer. La chanson rejoint ta défausse : 5 chansons, Max gagne +3 Lore et rapporte 4. 17 + 4 = 21 : victoire."
+        },
+        {
+          "texte": "Joue {Improvise|Improviser} sur Max, puis envoie Max et Rox à l'aventure.",
+          "juste": false,
+          "explication": "Improviser est une action, pas une chanson : toujours 4 chansons en défausse. Et la force ne rapporte pas de Lore : 19."
+        }
       ],
       "lecon": "Fais chanter le personnage qui rapporte le moins, et regarde ce qui change la Lore des autres avant de partir à l'aventure."
     },
@@ -54,20 +87,36 @@
       "niveau": 1,
       "toi": "17 éclats de Lore. 6 encres disponibles.",
       "adversaire": "18 éclats de Lore : il gagnera à son prochain tour.",
-      "jeu": ["Prince Phillip - Royal Explorer"],
+      "jeu": [
+        "Prince Phillip - Royal Explorer"
+      ],
       "jeu_note": "L'Explorateur royal est en jeu depuis ton tour précédent, redressé.",
-      "main": ["Prince Phillip - Vanquisher of Foes"],
+      "main": [
+        "Prince Phillip - Vanquisher of Foes"
+      ],
       "defausse": "",
       "objectif": "Gagner ce tour.",
       "choix": [
-        {"texte": "Envoie l'{Prince Phillip - Royal Explorer|Explorateur royal} à l'aventure.", "juste": false,
-         "explication": "Il rapporte 2 : tu finis à 19."},
-        {"texte": "Joue le {Prince Phillip - Vanquisher of Foes|Pourfendeur d'ennemis} par Alter (6 encres) sur l'Explorateur royal, puis envoie-le à l'aventure.", "juste": true,
-         "explication": "Un personnage joué par Alter prend l'état de celui qu'il recouvre. L'Explorateur royal était en jeu depuis le début du tour et redressé : le Pourfendeur peut partir à l'aventure tout de suite. Il rapporte 3 : 20, victoire."},
-        {"texte": "Envoie l'Explorateur royal à l'aventure, puis joue le Pourfendeur par Alter sur lui et envoie-le aussi à l'aventure.", "juste": false,
-         "explication": "Le Pourfendeur recouvre un personnage épuisé : il arrive épuisé et ne peut plus partir à l'aventure. Tu restes à 19."},
-        {"texte": "Joue le Pourfendeur normalement, puis envoie les deux Philippe à l'aventure.", "juste": false,
-         "explication": "Joué normalement, il coûte 9 encres : tu n'en as que 6. Et même payé, un personnage qui vient d'arriver en jeu ne peut pas partir à l'aventure ce tour."}
+        {
+          "texte": "Envoie l'{Prince Phillip - Royal Explorer|Explorateur royal} à l'aventure.",
+          "juste": false,
+          "explication": "Il rapporte 2 : tu finis à 19."
+        },
+        {
+          "texte": "Joue le {Prince Phillip - Vanquisher of Foes|Pourfendeur d'ennemis} par Alter (6 encres) sur l'Explorateur royal, puis envoie-le à l'aventure.",
+          "juste": true,
+          "explication": "Un personnage joué par Alter prend l'état de celui qu'il recouvre. L'Explorateur royal était en jeu depuis le début du tour et redressé : le Pourfendeur peut partir à l'aventure tout de suite. Il rapporte 3 : 20, victoire."
+        },
+        {
+          "texte": "Envoie l'Explorateur royal à l'aventure, puis joue le Pourfendeur par Alter sur lui et envoie-le aussi à l'aventure.",
+          "juste": false,
+          "explication": "Le Pourfendeur recouvre un personnage épuisé : il arrive épuisé et ne peut plus partir à l'aventure. Tu restes à 19."
+        },
+        {
+          "texte": "Joue le Pourfendeur normalement, puis envoie les deux Philippe à l'aventure.",
+          "juste": false,
+          "explication": "Joué normalement, il coûte 9 encres : tu n'en as que 6. Et même payé, un personnage qui vient d'arriver en jeu ne peut pas partir à l'aventure ce tour."
+        }
       ],
       "lecon": "Alter ne sert pas qu'à payer moins cher : le nouveau personnage peut agir tout de suite s'il recouvre un personnage prêt depuis le début du tour."
     },
@@ -78,18 +127,29 @@
       "niveau": 2,
       "toi": "Tu viens de jouer le Léviathan avec son effet : choisis des personnages adverses d'une force totale de 10 au plus. Tu ne pourras rien faire d'autre ce tour.",
       "adversaire": "16 éclats de Lore. Cinq personnages en jeu, qui pourront tous partir à l'aventure à son prochain tour : A (force 5, 3 Lore), B (force 4, 2 Lore), C (force 3, 2 Lore), D (force 2, 1 Lore), E (force 1, 2 Lore).",
-      "jeu": ["The Leviathan - Guardian of Atlantis"],
+      "jeu": [
+        "The Leviathan - Guardian of Atlantis"
+      ],
       "jeu_note": "",
       "main": [],
       "defausse": "",
       "objectif": "L'empêcher d'atteindre 20 éclats de Lore à son prochain tour (en ne comptant que ses aventures).",
       "choix": [
-        {"texte": "Bannis A et B, les deux plus gros (force 9).", "juste": false,
-         "explication": "Il reste C, D et E : 2 + 1 + 2 = 5 Lore. Il passe de 16 à 21."},
-        {"texte": "Bannis A, C et D (force 10).", "juste": false,
-         "explication": "Il reste B et E : 2 + 2 = 4 Lore. Il arrive à 20 et gagne."},
-        {"texte": "Bannis B, C, D et E (force 10).", "juste": true,
-         "explication": "Il ne reste que A : 3 Lore, il finit à 19. A, B et E (force 10 aussi) marchait également. Les deux plus gros personnages ne sont pas forcément les bons à bannir."}
+        {
+          "texte": "Bannis A et B, les deux plus gros (force 9).",
+          "juste": false,
+          "explication": "Il reste C, D et E : 2 + 1 + 2 = 5 Lore. Il passe de 16 à 21."
+        },
+        {
+          "texte": "Bannis A, C et D (force 10).",
+          "juste": false,
+          "explication": "Il reste B et E : 2 + 2 = 4 Lore. Il arrive à 20 et gagne."
+        },
+        {
+          "texte": "Bannis B, C, D et E (force 10).",
+          "juste": true,
+          "explication": "Il ne reste que A : 3 Lore, il finit à 19. A, B et E (force 10 aussi) marchait également. Les deux plus gros personnages ne sont pas forcément les bons à bannir."
+        }
       ],
       "lecon": "Le Léviathan compte la force, mais c'est la Lore qui fait gagner : choisis selon la Lore qui restera en face."
     },
@@ -100,21 +160,266 @@
       "niveau": 1,
       "toi": "2 encres disponibles.",
       "adversaire": "17 éclats de Lore. Son Lapin blanc vient de partir à l'aventure : il est épuisé.",
-      "adverse": ["White Rabbit - Late Again"],
-      "jeu": ["Roller Bob - Sid's Toy"],
+      "adverse": [
+        "White Rabbit - Late Again"
+      ],
+      "jeu": [
+        "Roller Bob - Sid's Toy"
+      ],
       "jeu_note": "Roller Bob est en jeu depuis ton tour précédent, redressé.",
-      "main": ["Piercing Attack", "Malicious, Mean, and Scary"],
+      "main": [
+        "Piercing Attack",
+        "Malicious, Mean, and Scary"
+      ],
       "defausse": "",
       "objectif": "Bannir le Lapin blanc ce tour.",
       "choix": [
-        {"texte": "{Roller Bob - Sid's Toy|Roller Bob} défie le {White Rabbit - Late Again|Lapin blanc}.", "juste": false,
-         "explication": "Seul un personnage avec Insaisissable peut défier un personnage Insaisissable. Roller Bob ne l'a pas."},
-        {"texte": "Joue {Piercing Attack|Attaque perforante} sur le Lapin blanc.", "juste": true,
-         "explication": "Insaisissable n'empêche que les défis : une action peut choisir le Lapin blanc. 2 dommages pour 2 de volonté : il est banni, pour 2 encres."},
-        {"texte": "Roller Bob chante {Malicious, Mean, and Scary|Malin, méchant, vilain}.", "juste": false,
-         "explication": "Roller Bob coûte 3 et peut chanter cette chanson. Mais elle ne place qu'1 dommage sur chaque personnage adverse : le Lapin blanc, 2 de volonté, survit."}
+        {
+          "texte": "{Roller Bob - Sid's Toy|Roller Bob} défie le {White Rabbit - Late Again|Lapin blanc}.",
+          "juste": false,
+          "explication": "Seul un personnage avec Insaisissable peut défier un personnage Insaisissable. Roller Bob ne l'a pas."
+        },
+        {
+          "texte": "Joue {Piercing Attack|Attaque perforante} sur le Lapin blanc.",
+          "juste": true,
+          "explication": "Insaisissable n'empêche que les défis : une action peut choisir le Lapin blanc. 2 dommages pour 2 de volonté : il est banni, pour 2 encres."
+        },
+        {
+          "texte": "Roller Bob chante {Malicious, Mean, and Scary|Malin, méchant, vilain}.",
+          "juste": false,
+          "explication": "Roller Bob coûte 3 et peut chanter cette chanson. Mais elle ne place qu'1 dommage sur chaque personnage adverse : le Lapin blanc, 2 de volonté, survit."
+        }
       ],
       "lecon": "Insaisissable protège des défis, pas des actions ni des chansons qui choisissent ou touchent le personnage."
+    },
+    {
+      "id": "agilite-de-judy",
+      "titre": "Atteindre un personnage Insaisissable",
+      "theme": "Detectives",
+      "niveau": 2,
+      "toi": "4 encres disponibles.",
+      "adversaire": "Son Pourfendeur d'ennemis vient de partir à l'aventure : il est épuisé.",
+      "adverse": [
+        "Prince Phillip - Vanquisher of Foes"
+      ],
+      "jeu": [
+        "Judy Hopps - On the Case",
+        "Nick Wilde - Providing Backup"
+      ],
+      "jeu_note": "Judy Hopps, sur l'affaire et Nick Wilde sont en jeu depuis ton tour précédent, redressés.",
+      "main": [
+        "Judy Hopps - Lead Detective",
+        "Judy Hopps - Always Vigilant"
+      ],
+      "defausse": "",
+      "objectif": "Bannir le Pourfendeur d'ennemis ce tour.",
+      "choix": [
+        {
+          "texte": "{Nick Wilde - Providing Backup|Nick Wilde} part à l'aventure et donne sa force (Soutien) à {Judy Hopps - On the Case|Judy Hopps, sur l'affaire}, qui défie le Pourfendeur avec 7 de force.",
+          "juste": false,
+          "explication": "La force suffirait, mais le Pourfendeur a Insaisissable : seul un personnage avec Insaisissable (ou Agilité) peut le défier."
+        },
+        {
+          "texte": "Joue {Judy Hopps - Always Vigilant|Judy Hopps, toujours vigilante} par Alter (2 encres) sur Judy Hopps, sur l'affaire, et bannis le Pourfendeur (6 de force).",
+          "juste": false,
+          "explication": "Son effet ne marche que si tu as joué un autre personnage ce tour, et Toujours vigilante est le premier. Et avec les 2 encres restantes, tu ne peux plus jouer la Détective en charge par Alter (4 encres)."
+        },
+        {
+          "texte": "Joue {Judy Hopps - Lead Detective|Judy Hopps, détective en charge} par Alter (4 encres) sur Judy Hopps, sur l'affaire, puis défie le Pourfendeur avec elle.",
+          "juste": true,
+          "explication": "Pendant ton tour, la Détective en charge donne Agilité à tes Détectives, elle comprise : elle peut défier comme si elle avait Insaisissable. Jouée par Alter sur une Judy prête depuis le début du tour, elle peut défier tout de suite. 6 de force contre 6 de volonté : le Pourfendeur est banni. Elle subit 6 − 2 (Résistance +2) = 4 dommages pour 4 de volonté : elle part aussi, mais leur plus grosse menace a disparu."
+        }
+      ],
+      "lecon": "Agilité permet de défier les personnages Insaisissable : c'est la réponse de Detectives aux decks évasifs."
+    },
+    {
+      "id": "judy-dans-l-ordre",
+      "titre": "Judy, toujours vigilante : dans quel ordre ?",
+      "theme": "Detectives",
+      "niveau": 2,
+      "toi": "3 encres disponibles.",
+      "adversaire": "Deux personnages de 5 de force en jeu : Milo Thatch et Chernabog.",
+      "adverse": [
+        "Milo Thatch - Getting His Hands Dirty",
+        "Chernabog - Unnatural Force"
+      ],
+      "jeu": [
+        "Judy Hopps - Helpful Officer"
+      ],
+      "jeu_note": "Judy Hopps, policière serviable est en jeu depuis ton tour précédent.",
+      "main": [
+        "Pluto - Friendly Pooch",
+        "Judy Hopps - Always Vigilant"
+      ],
+      "defausse": "",
+      "objectif": "Bannir un personnage adverse ce tour.",
+      "choix": [
+        {
+          "texte": "Joue Judy Hopps, toujours vigilante par Alter (2 encres) sur la policière serviable, puis {Pluto - Friendly Pooch|Pluto} (1 encre), et bannis Chernabog.",
+          "juste": false,
+          "explication": "L'effet de Toujours vigilante se déclenche quand elle est jouée. À ce moment-là, tu n'as encore joué aucun autre personnage ce tour : rien n'est banni. Jouer Pluto ensuite ne relance pas l'effet."
+        },
+        {
+          "texte": "Joue Pluto (1 encre), puis Judy Hopps, toujours vigilante par Alter (2 encres), et bannis Milo Thatch.",
+          "juste": false,
+          "explication": "L'ordre est bon, mais Milo a Hors d'atteinte : tes effets ne peuvent pas le choisir (seul un défi le peut)."
+        },
+        {
+          "texte": "Joue Pluto (1 encre), puis Judy Hopps, toujours vigilante par Alter (2 encres), et bannis {Chernabog - Unnatural Force|Chernabog}.",
+          "juste": true,
+          "explication": "Pluto est l'autre personnage joué ce tour. Toujours vigilante, jouée par Alter sur une Judy Hopps, peut alors choisir un personnage de 5 de force ou plus : Chernabog (5) est banni. Total : 3 encres."
+        }
+      ],
+      "lecon": "« Si vous avez joué un autre personnage ce tour-ci » : joue d'abord un petit personnage. Et Hors d'atteinte protège des effets qui choisissent."
+    },
+    {
+      "id": "armure-de-tac",
+      "titre": "Frapper avec la volonté",
+      "theme": "Detectives",
+      "niveau": 1,
+      "toi": "Tac est déjà parti à l'aventure ce tour : il est épuisé.",
+      "adversaire": "Son Chernabog (5 de force, 4 de volonté) est épuisé.",
+      "adverse": [
+        "Chernabog - Unnatural Force"
+      ],
+      "jeu": [
+        "Dale - Ready for His Shot",
+        "Priscilla - Efficient Clerk",
+        "Higgins - Undercover Officer"
+      ],
+      "jeu_note": "Priscilla et Higgins sont en jeu depuis ton tour précédent, redressés.",
+      "main": [],
+      "defausse": "",
+      "objectif": "Bannir Chernabog ce tour.",
+      "choix": [
+        {
+          "texte": "{Higgins - Undercover Officer|Higgins} défie Chernabog.",
+          "juste": false,
+          "explication": "Avec Tac en jeu, Higgins inflige des dommages égaux à sa volonté : 2. Chernabog (4 de volonté) survit."
+        },
+        {
+          "texte": "{Priscilla - Efficient Clerk|Priscilla} défie Chernabog.",
+          "juste": true,
+          "explication": "Priscilla a 0 de force, mais 4 de volonté. Tac (Armure à pointes) fait infliger les dommages de défi avec la volonté, même s'il est épuisé : 4 dommages, Chernabog est banni. Elle subit 5 dommages et part aussi : un échange qui te débarrasse d'un personnage à 5 de force."
+        },
+        {
+          "texte": "{Dale - Ready for His Shot|Tac} défie Chernabog.",
+          "juste": false,
+          "explication": "Tac est épuisé : il ne peut pas défier. Son effet, lui, reste actif."
+        }
+      ],
+      "lecon": "Avec Tac en jeu, ce qui compte en défi, c'est la volonté de tes personnages : Priscilla devient une attaquante."
+    },
+    {
+      "id": "histoire-de-la-vie",
+      "titre": "L'histoire de la vie, dans le bon ordre",
+      "theme": "Circle of Life",
+      "niveau": 2,
+      "toi": "2 encres disponibles. Tes quatre personnages sont en jeu depuis ton tour précédent, redressés.",
+      "adversaire": "Quatre personnages en jeu, sans dommage, de 2 de volonté ou plus.",
+      "jeu": [
+        "Max Goof - Rebellious Teen",
+        "Tod - Clever Fox",
+        "Meilin Lee - Losing Control",
+        "Angel - Siren Singer"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Malicious, Mean, and Scary",
+        "Circle of Life"
+      ],
+      "defausse": "{Prince Phillip - Vanquisher of Foes|Prince Philippe, pourfendeur d'ennemis}.",
+      "objectif": "Vider leur plateau ce tour.",
+      "choix": [
+        {
+          "texte": "Max, Rox et Meilin chantent L'histoire de la vie (3 + 3 + 3 = 9) pour rejouer Prince Philippe, puis Angel chante Malin, méchant, vilain.",
+          "juste": false,
+          "explication": "Prince Philippe bannit les personnages qui ont au moins un dommage au moment où il est joué : à ce moment-là, ils n'en ont aucun. Malin, méchant, vilain place ensuite 1 dommage partout, mais personne n'a 1 de volonté : rien n'est banni."
+        },
+        {
+          "texte": "{Angel - Siren Singer|Angel} chante {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis Max, Rox et Meilin chantent {Circle of Life|L'histoire de la vie} pour rejouer Prince Philippe.",
+          "juste": true,
+          "explication": "Angel a Mélomane 3 : elle peut chanter une chanson de coût 3. Chaque adversaire prend 1 dommage. Max, Rox et Meilin coûtent 3 + 3 + 3 = 9, assez pour chanter à l'unisson une chanson à 8. Prince Philippe revient gratuitement de ta défausse et bannit tous les personnages blessés : le plateau est vide, sans dépenser d'encre."
+        },
+        {
+          "texte": "Angel chante Malin, méchant, vilain, puis Max et Rox chantent L'histoire de la vie.",
+          "juste": false,
+          "explication": "Le bon ordre, mais Max et Rox ne coûtent que 3 + 3 = 6 : il faut 8 pour chanter L'histoire de la vie à l'unisson."
+        }
+      ],
+      "lecon": "Les dommages d'abord, Prince Philippe ensuite : son effet ne regarde le plateau qu'au moment où il arrive."
+    },
+    {
+      "id": "qui-chante-quoi",
+      "titre": "Qui chante quoi ?",
+      "theme": "Circle of Life",
+      "niveau": 1,
+      "toi": "Aucune encre disponible. Ursula et Angel sont en jeu depuis ton tour précédent, redressées.",
+      "adversaire": "Quatre personnages sans dommage, de 2, 3, 4 et 5 de volonté.",
+      "jeu": [
+        "Ursula - Vanessa",
+        "Angel - Siren Singer"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Malicious, Mean, and Scary",
+        "To Wither a Flower"
+      ],
+      "defausse": "",
+      "objectif": "Bannir le plus de personnages adverses possible.",
+      "choix": [
+        {
+          "texte": "Ursula chante Je dessèche une fleur, puis Angel chante Malin, méchant, vilain.",
+          "juste": false,
+          "explication": "Je dessèche une fleur ne touche que les personnages qui ont déjà un dommage : là, aucun. Malin, méchant, vilain place ensuite 1 dommage partout : personne n'a 1 de volonté, rien n'est banni."
+        },
+        {
+          "texte": "Ursula chante Malin, méchant, vilain, puis Angel chante Je dessèche une fleur.",
+          "juste": false,
+          "explication": "Le bon ordre, mais Angel a Mélomane 3 : elle ne peut pas chanter une chanson de coût 4. Seul Malin passe : rien n'est banni."
+        },
+        {
+          "texte": "{Angel - Siren Singer|Angel} chante {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Ursula - Vanessa|Ursula} chante {To Wither a Flower|Je dessèche une fleur}.",
+          "juste": true,
+          "explication": "Angel (Mélomane 3) chante la chanson de coût 3 : 1 dommage à chacun. Ursula (Mélomane 4) chante celle de coût 4 : 2 dommages de plus à chaque personnage blessé, donc 3 en tout. Ceux de 2 et 3 de volonté sont bannis."
+        }
+      ],
+      "lecon": "Garde ton meilleur Mélomane pour la chanson la plus chère, et place les dommages avant Je dessèche une fleur."
+    },
+    {
+      "id": "hit-parade",
+      "titre": "Quelle chanson rejouer ?",
+      "theme": "Circle of Life",
+      "niveau": 2,
+      "toi": "4 encres disponibles.",
+      "adversaire": "Trois personnages en jeu : A (1 de volonté), B (2 de volonté, déjà 1 dommage) et C (3 de volonté, sans dommage).",
+      "jeu": [
+        "Max Goof - Rebellious Teen"
+      ],
+      "jeu_note": "Max Dingo, ado rebelle est en jeu depuis ton tour précédent, redressé.",
+      "main": [
+        "Max Goof - Chart Topper"
+      ],
+      "defausse": "{Malicious, Mean, and Scary|Malin, méchant, vilain} et {To Wither a Flower|Je dessèche une fleur}.",
+      "objectif": "Bannir le plus de personnages adverses possible.",
+      "choix": [
+        {
+          "texte": "Joue Max Dingo, en tête du hit-parade par Alter (4 encres) sur l'ado rebelle, envoie-le à l'aventure et rejoue Je dessèche une fleur.",
+          "juste": false,
+          "explication": "Seul B a déjà un dommage : il prend 2 dommages de plus et part. A et C ne sont pas touchés. 1 personnage banni."
+        },
+        {
+          "texte": "Joue {Max Goof - Chart Topper|Max Dingo, en tête du hit-parade} par Alter (4 encres) sur l'ado rebelle, envoie-le à l'aventure et rejoue Malin, méchant, vilain.",
+          "juste": true,
+          "explication": "Joué par Alter sur un Max prêt depuis le début du tour, il peut partir à l'aventure tout de suite, et rejouer gratuitement une chanson de coût 4 ou moins de ta défausse. Malin place 1 dommage partout : A (1 de volonté) et B (1 + 1 = 2) sont bannis. 2 personnages bannis."
+        },
+        {
+          "texte": "Envoie {Max Goof - Rebellious Teen|l'ado rebelle} à l'aventure, puis joue le hit-parade par Alter sur lui et envoie-le à l'aventure.",
+          "juste": false,
+          "explication": "Le hit-parade arrive sur un Max épuisé : il est épuisé à son tour et ne peut pas partir à l'aventure. Pas de chanson rejouée, rien n'est banni."
+        }
+      ],
+      "lecon": "Avant de rejouer une chanson, compte les dommages déjà posés : Je dessèche une fleur ne frappe que les blessés."
     }
   ]
 }

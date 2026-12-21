@@ -42,4 +42,20 @@
     }
   }
   afficherScore();
+
+  // Filtre par thème (deck ou règles), gardé dans l'adresse : puzzles.html?theme=Detectives
+  const filtre = document.querySelector('.filtre-puzzles');
+  if (filtre) {
+    const choisir = theme => {
+      for (const b of filtre.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.theme === theme));
+      for (const a of articles) a.hidden = !!theme && a.dataset.theme !== theme;
+      const url = new URL(location.href);
+      if (theme) url.searchParams.set('theme', theme); else url.searchParams.delete('theme');
+      history.replaceState(null, '', url);
+    };
+    filtre.hidden = false;
+    filtre.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) choisir(b.dataset.theme); });
+    const demande = new URLSearchParams(location.search).get('theme') ?? '';
+    if (filtre.querySelector(`button[data-theme="${CSS.escape(demande)}"]`)) choisir(demande);
+  }
 })();

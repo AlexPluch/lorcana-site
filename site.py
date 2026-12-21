@@ -1044,12 +1044,12 @@ def page_puzzles(base: dict) -> str:
                         for c in p["choix"])
         solution = "".join(f'<li>{"✔" if c["juste"] else "✘"} {texte(c["texte"])} {texte(c["explication"])}</li>' for c in p["choix"])
         jeu = cartes(p["jeu"]) + (f'<p class="info">{e(p["jeu_note"])}</p>' if p.get("jeu_note") else "")
-        articles.append(f"""<article class="puzzle" id="{e(p["id"])}">
+        articles.append(f"""<article class="puzzle" id="{e(p["id"])}" data-theme="{e(p["theme"])}">
 <h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
 <p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
 <div class="situation-puzzle">
 {bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""))}
-{bloc("Ton jeu", jeu if p["jeu"] else "")}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{e(p["defausse"])}</p>' if p["defausse"] else "")}
+{bloc("Ton jeu", jeu if p["jeu"] else "", len(p["jeu"]) >= 3)}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{texte(p["defausse"])}</p>' if p["defausse"] else "")}
 </div>
 <p class="objectif"><strong>Objectif :</strong> {texte(p["objectif"])}</p>
 <ol class="choix-puzzles">{choix}</ol>
@@ -1059,6 +1059,7 @@ def page_puzzles(base: dict) -> str:
     return f"""<h1>Puzzles</h1>
 <p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
 <p class="info" id="score-puzzles" aria-live="polite"></p>
+<div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" hidden><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
 {"".join(articles)}
 <p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
 {donnees_page(citees, base)}"""

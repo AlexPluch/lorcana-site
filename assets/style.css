@@ -756,8 +756,8 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 
 /* ---------- Antisèche de tournoi ---------- */
 .choix-antiseche { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
-.choix-antiseche button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.choix-antiseche button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
+.choix-antiseche button, .filtre-puzzles button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.choix-antiseche button[aria-pressed="true"], .filtre-puzzles button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
 .antiseche h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .antiseche .titre-bloc { margin: 1.2rem 0 .4rem; }
 .main-depart ul { margin: .2rem 0; padding-left: 1.2rem; }
@@ -814,6 +814,7 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 @media (max-width: 600px) { .recherche-site { margin-top: 3vh; max-height: 88vh; padding: 14px 14px 8px; } }
 
 /* ---------- Puzzles (puzzles.js) ---------- */
+.filtre-puzzles { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
 .puzzle { margin: 34px 0 44px; padding-top: 6px; border-top: 1px solid var(--trait); }
 .puzzle > h2 { margin-bottom: 4px; }
 .situation-puzzle { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; margin: 16px 0; }

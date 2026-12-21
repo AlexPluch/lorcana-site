@@ -37,7 +37,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an)
 - [ ] Page « Meilleurs decks du chapitre » (tier list expliquée et datée), mise à jour par la tâche du mercredi
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
-- [ ] Ajouter des puzzles pour les autres decks des guides (Detectives, Circle of Life…), un ou deux par semaine
+- [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)
+- [ ] Puzzles pour les autres guides (Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste, Rétro)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
