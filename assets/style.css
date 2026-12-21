@@ -717,3 +717,20 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .schema-meta .bilan-noeud { font-size: 15px; opacity: .85; }
 .schema-texte li { margin-bottom: 4px; }
 @media (max-width: 600px) { .schema-meta text { font-size: 25px; } .schema-meta .bilan-noeud { font-size: 21px; } .schema-meta .fleche { stroke-width: 2.4; } .schema-meta .fleche.fort { stroke-width: 5; } }
+.choix-schema { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.choix-schema button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; box-shadow: none; }
+.choix-schema button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
+.legende-schema { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 4px 0; font-size: .9rem; }
+.legende-schema svg { color: inherit; overflow: visible; }
+.legende-schema line { stroke: currentColor; } .legende-schema path { fill: currentColor; }
+.legende-schema .fleche.leger { stroke-width: 1.6; stroke-dasharray: 5 5; } .legende-schema .fleche.net { stroke-width: 2.6; } .legende-schema .fleche.fort { stroke-width: 4; }
+.etat-schema { min-height: 1.5em; font-weight: 600; margin: 4px 0; }
+.schema-texte { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.schema-texte li { padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.schema-texte li.choisi { border-color: currentColor; }
+.schema-texte .solde { font-weight: 700; margin-left: 4px; }
+.schema-texte .mot-bat, .schema-texte .mot-perd { font-weight: 700; margin-right: 4px; }
+.schema-texte .mot-bat { color: #1d6b2e; } .schema-texte .mot-perd { color: #a3182f; }
+@media (prefers-color-scheme: dark) { .schema-texte .mot-bat { color: #8fd8a2; } .schema-texte .mot-perd { color: #ff9fae; } }
+.contre-qui { display: inline-block; padding: 0 7px; margin: 1px 2px; border-radius: 6px; background: color-mix(in srgb, currentColor 9%, transparent); }
+.contre-qui.fort { font-weight: 700; }

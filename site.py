@@ -970,19 +970,30 @@ def schema_matchups(m: dict, matchups: dict) -> str:
                    f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{ancre}"><tspan class="nom-noeud">{e(court.get(nom[f], nom[f]))}</tspan>'
                    f'<tspan x="{lx:.1f}" dy="18" class="bilan-noeud">{v} ▲ · {dft} ▼</tspan></text></a>')
     # La même chose en texte, deck par deck (lecteurs d'écran, petits écrans)
-    texte = ""
+    texte, choix = "", ""
     for f, a in sorted(decks, key=lambda t: (-(bilan[t[0]][0] - bilan[t[0]][1]), nom[t[0]])):
-        bat = [f'{e(nom[p])}{" (nettement)" if d >= 3 else ""}' for g, p, d in sorted(liens, key=lambda t: -t[2]) if g == f]
-        perd = [f'{e(nom[g])}{" (nettement)" if d >= 3 else ""}' for g, p, d in sorted(liens, key=lambda t: -t[2]) if p == f]
-        texte += (f'<li><a href="{e(f)}"><strong>{e(nom[f])}</strong></a> : '
-                  f'bat {", ".join(bat) or "personne"} ; perd contre {", ".join(perd) or "personne"}.</li>')
+        pastille = lambda x, d: f'<span class="contre-qui{" fort" if d >= 3 else ""}">{e(court.get(nom[x], nom[x]))}{" (net)" if d >= 3 else ""}</span>'
+        bat = [pastille(p, d) for g, p, d in sorted(liens, key=lambda t: -t[2]) if g == f]
+        perd = [pastille(g, d) for g, p, d in sorted(liens, key=lambda t: -t[2]) if p == f]
+        v, dft, _ = bilan[f]
+        texte += (f'<li data-id="{e(f)}"><span><a href="{e(f)}"><strong>{e(nom[f])}</strong></a> <span class="solde">{v - dft:+d}</span></span>'.replace(">-", ">−").replace(">+0<", ">0<")
+                  + f'<span class="ligne-bat"><span class="mot-bat">▲ Bat</span> {" ".join(bat) or "personne"}</span>'
+                  f'<span class="ligne-perd"><span class="mot-perd">▼ Perd contre</span> {" ".join(perd) or "personne"}</span></li>')
+        choix += f'<button type="button" data-id="{e(f)}" aria-pressed="false">{e(court.get(nom[f], nom[f]))}</button>'
     return f"""<h3 id="schema">Le schéma des matchups</h3>
-<p class="texte-libre">Chaque flèche va du deck favori vers le deck qu'il bat. Pour chaque paire, on met en balance l'avis des deux guides : plus la flèche est épaisse, plus ils sont d'accord ; en pointillés, un léger avantage. Une paire sans flèche est équilibrée. Sous chaque deck : ses matchups favorables (▲) et défavorables (▼). Touche ou survole un deck pour ne voir que ses flèches.</p>
+<p class="texte-libre">Chaque flèche va du deck favori vers le deck qu'il bat. Pour chaque paire, on met en balance l'avis des deux guides. Une paire sans flèche est équilibrée. Sous chaque deck : ses matchups favorables (▲) et défavorables (▼). Choisis un deck pour ne voir que ses flèches : en vert ceux qu'il bat, en rouge ceux qui le battent.</p>
+<div class="choix-schema" role="group" aria-label="Voir les matchups d'un deck"><button type="button" data-id="" aria-pressed="true">Tous</button>{choix}</div>
+<p class="legende-schema" aria-hidden="true"><svg viewBox="0 0 60 12" width="60" height="12"><line x1="2" y1="6" x2="50" y2="6" class="fleche fort"/><path d="M48,1 L58,6 L48,11 z"/></svg> net avantage
+<svg viewBox="0 0 60 12" width="60" height="12"><line x1="2" y1="6" x2="50" y2="6" class="fleche net"/><path d="M48,1 L58,6 L48,11 z"/></svg> avantage
+<svg viewBox="0 0 60 12" width="60" height="12"><line x1="2" y1="6" x2="50" y2="6" class="fleche leger"/><path d="M48,1 L58,6 L48,11 z"/></svg> léger avantage</p>
+<p class="etat-schema" role="status"></p>
 <figure class="schema-meta"><svg viewBox="0 0 900 600" role="img" aria-labelledby="schema-titre"><title id="schema-titre">Qui bat qui entre les {n} decks qui ont un guide</title>
 <defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <g class="fleches">{fleches}</g><g class="noeuds">{noeuds}</g></svg>
 <figcaption class="info">D'après les tableaux de matchups des guides du site, qui reprennent les avis de joueurs cités en sources : des tendances, pas des statistiques.</figcaption></figure>
-<ul class="texte schema-texte">{texte}</ul>
+<h4 class="sous-titre-schema">Le classement, deck par deck</h4>
+<p class="info">Le chiffre compte les matchups favorables moins les défavorables ; « net » marque un avantage sur lequel les deux guides sont d'accord.</p>
+<ul class="schema-texte">{texte}</ul>
 """
 
 
