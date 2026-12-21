@@ -1,0 +1,98 @@
+{
+ "note": "Entraîneur de mulligan (mulligan.html). Règles tirées de la section « Choisir ta main de départ » de chaque guide, rien d'autre. Par carte (« regles », la première qui s'applique gagne) : cartes (noms anglais), conseil garder | renvoyer | libre, conditions facultatives ordre (premier | second), contre / sauf_contre (archétypes de meta.json), min_copies (au moins n de ces cartes en main), max (au-delà de n cartes du groupe, renvoyer les suivantes). Sur la main (« mains ») : aucune (aucune de ces cartes), aucun_personnage (aucun personnage de coût ≤ cout), non_encrables (au moins n non encrables). Agressifs = decks pressants pour les conseils « contre l'aggro ».",
+ "agressifs": ["amber-steel", "green-steel", "powerline"],
+ "decks": {
+  "leviathan": {
+   "listes": ["leviathan-tampa", "leviathan-standard", "leviathan-sky"],
+   "regles": [
+    {"cartes": ["Retro Evolution Device"], "contre": ["detectives"], "min_copies": 2, "conseil": "garder", "raison": "Contre Detectives, garder deux Retro se défend."},
+    {"cartes": ["Retro Evolution Device"], "contre": ["detectives"], "conseil": "renvoyer", "raison": "Contre Detectives, Elisa Maza te fait défausser un Retro seul."},
+    {"cartes": ["The Leviathan - Guardian of Atlantis"], "contre": ["@agressifs"], "conseil": "libre", "raison": "Contre un deck très agressif, le guide permet de le garder."},
+    {"cartes": ["The Leviathan - Guardian of Atlantis"], "conseil": "renvoyer", "raison": "Le Léviathan se renvoie, sauf contre un deck très agressif."},
+    {"cartes": ["Rivera Family Photo"], "conseil": "renvoyer", "raison": "Elle prend un tour, et chaque Olaf meulé est un balayage de moins."},
+    {"cartes": ["Olaf - Snowman of Action"], "conseil": "garder", "raison": "Olaf se garde presque toujours."},
+    {"cartes": ["Retro Evolution Device"], "ordre": "second", "conseil": "garder", "raison": "Retro se garde surtout en jouant second."},
+    {"cartes": ["Retro Evolution Device"], "ordre": "premier", "conseil": "libre", "raison": "En jouant premier, Retro se garde seulement si le reste de la main suit."},
+    {"cartes": ["Strike a Good Match", "Tod - Clever Fox"], "conseil": "garder", "raison": "L'une au tour 2, l'autre au tour 3 : le meilleur départ."},
+    {"cartes": ["White Rabbit - Late Again"], "ordre": "second", "conseil": "garder", "raison": "En jouant second, posé au tour 1 pour 1 encre, il chante dès le tour 2."}
+   ],
+   "mains": []
+  },
+  "detectives": {
+   "listes": ["detectives-doug", "detectives-scott"],
+   "regles": [
+    {"cartes": ["Judy Hopps - Day Camp Instructor"], "conseil": "garder", "raison": "La carte la plus importante de la main de départ."},
+    {"cartes": ["Pluto - Friendly Pooch", "Grandmother Willow - Ancient Advisor"], "conseil": "garder", "raison": "Un accélérateur se garde."},
+    {"cartes": ["Elisa Maza - Hardworking Detective"], "contre": ["leviathan", "retro", "circle", "yurple"], "conseil": "garder", "raison": "Contre un deck qui compte sur une carte précise, Elisa Maza se garde."},
+    {"cartes": ["Fangmeyer - Icy Officer"], "conseil": "renvoyer", "raison": "Cromeyer ne sert qu'en fin de partie."}
+   ],
+   "mains": [
+    {"type": "aucun_personnage", "cout": 2, "texte": "Aucun personnage à 1 ou 2 encres : tu ne joueras jamais deux personnages par tour. Le guide renvoie cette main."}
+   ]
+  },
+  "circle": {
+   "listes": ["circle-haymak3r", "circle-casemind"],
+   "regles": [
+    {"cartes": ["Angel - Siren Singer", "Ursula - Vanessa"], "conseil": "garder", "raison": "Un chanteur à 2 se garde."},
+    {"cartes": ["Tod - Clever Fox", "Meilin Lee - Losing Control", "Max Goof - Rebellious Teen"], "conseil": "garder", "raison": "De la pioche à 3 se garde."},
+    {"cartes": ["Malicious, Mean, and Scary", "To Wither a Flower"], "contre": ["@agressifs"], "conseil": "garder", "raison": "Contre l'aggro ou Émeraude/Acier, le balayage se garde."},
+    {"cartes": ["Aladdin - Doing His Part"], "contre": ["retro"], "conseil": "garder", "raison": "Contre Rétro vert-violet, Aladdin se garde."},
+    {"cartes": ["Prince Phillip - Vanquisher of Foes", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate", "Chernabog - Unnatural Force", "Circle of Life"], "max": 1, "conseil": "renvoyer", "raison": "Plusieurs cartes chères se renvoient : une seule peut rester."}
+   ],
+   "mains": [
+    {"type": "aucune", "cartes": ["Angel - Siren Singer", "Ursula - Vanessa", "Aurora - Delightful Musician"], "texte": "Aucun chanteur : tes chansons resteront en main ou coûteront de l'encre. Le guide renvoie cette main."}
+   ]
+  },
+  "green-steel": {
+   "listes": ["evasif-anatidae", "evasif-ajarete"],
+   "regles": [
+    {"cartes": ["Strength of a Raging Fire"], "conseil": "garder", "raison": "Plus ardent que le feu des volcans est la carte la plus importante du deck."},
+    {"cartes": ["White Rabbit - Late Again", "Tod - All Alone", "Vixey - Forest Friend"], "conseil": "garder", "raison": "Le Lapin blanc au tour 1, ou Rox puis Vixy : le départ voulu, surtout en jouant second."},
+    {"cartes": ["Mushu - Stealthy Dragon"], "ordre": "premier", "conseil": "garder", "raison": "Mushu se garde en jouant premier."},
+    {"cartes": ["Angel - Experiment 624"], "ordre": "second", "conseil": "garder", "raison": "Angel vaut plus en jouant second."},
+    {"cartes": ["Elinor - Renowned Diplomat"], "conseil": "libre", "raison": "Elinor se garde avec de quoi jouer un personnage à chacun des trois premiers tours."}
+   ],
+   "mains": [
+    {"type": "non_encrables", "n": 3, "texte": "Trop de cartes non encrables : il te faut de l'encre sûre aux tours 2 à 4."},
+    {"type": "aucun_personnage", "cout": 2, "texte": "Aucun personnage à 1 ou 2 encres : Elinor arrivera sans personne à épuiser. Le guide renvoie cette main."}
+   ]
+  },
+  "purple-steel": {
+   "listes": ["amethyste-acier-moxjeremy", "amethyste-acier-lovetrain"],
+   "regles": [
+    {"cartes": ["Pepita - Watchful Alebrije", "Luisa Madrigal - Pushing Through", "Marie - Caught in the Act"], "conseil": "garder", "raison": "Un personnage à 1 et Pepita : la courbe qui gagne les premiers échanges."},
+    {"cartes": ["Strength of a Raging Fire"], "contre": ["detectives"], "conseil": "libre", "raison": "Contre Detectives, Mowgli et Elisa Maza peuvent te la faire défausser."},
+    {"cartes": ["Strength of a Raging Fire"], "conseil": "garder", "raison": "Plus ardent que le feu des volcans se garde, sauf contre Detectives."},
+    {"cartes": ["Demona - Scourge of the Wyvern Clan", "Goliath - Clan Leader", "Tinker Bell - Giant Fairy"], "max": 1, "conseil": "renvoyer", "raison": "Démona, Goliath ou la Fée Clochette géante sans rien pour les attendre : une seule peut rester."}
+   ],
+   "mains": [
+    {"type": "aucun_personnage", "cout": 1, "texte": "Aucun personnage à 1 : la partie se perd souvent dès le premier tour. Le guide renvoie cette main."},
+    {"type": "non_encrables", "n": 3, "texte": "Trop de cartes non encrables (Shere Khan, l'Ombre de Peter Pan, Flash)."}
+   ]
+  },
+  "yurple": {
+   "listes": ["ambre-amethyste-doutor", "ambre-amethyste-zubrin"],
+   "regles": [
+    {"cartes": ["Grandmother Willow - Ancient Advisor", "Hamm - Piggy Bank"], "conseil": "garder", "raison": "Grand-Mère Feuillage ou Bayonne accélèrent jusqu'à Démona."},
+    {"cartes": ["Isis Vanderchill - Ice Queen of St. Canard", "Cheshire Cat - Inexplicable"], "conseil": "garder", "raison": "Une carte qui contrôle le plateau au tour 3 ou 4 se garde."},
+    {"cartes": ["The Horseman Strikes!"], "contre": ["green-steel"], "conseil": "garder", "raison": "Contre un deck à insaisissables, Le Cavalier attaque ! se garde (sans l'encrer)."}
+   ],
+   "mains": [
+    {"type": "aucune", "cartes": ["Grandmother Willow - Ancient Advisor", "Hamm - Piggy Bank"], "texte": "Aucune accélération : Démona arrivera deux tours trop tard. Le guide renvoie cette main."},
+    {"type": "non_encrables", "n": 3, "texte": "Trop de cartes non encrables (Grand-Mère Feuillage, Fraîcheneige)."}
+   ]
+  },
+  "retro": {
+   "listes": ["retro-jordenjorden", "retro-blazinazn"],
+   "regles": [
+    {"cartes": ["Retro Evolution Device"], "contre": ["purple-steel", "circle", "green-steel", "retro"], "conseil": "libre", "raison": "Seul contre un deck à casse-objets (Turbo, Benja, Aladdin), le Rétro-fusil ne survivra pas."},
+    {"cartes": ["Tod - Clever Fox", "Retro Evolution Device"], "conseil": "garder", "raison": "Rox et le Rétro-fusil : la ligne la plus forte du deck."},
+    {"cartes": ["Milo Thatch - Getting His Hands Dirty"], "conseil": "garder", "raison": "Milo, la carte centrale du deck, se garde dès que la main peut l'attendre."},
+    {"cartes": ["Elsa - Exploring the Unknown", "Junior Woodchuck Guidebook"], "conseil": "garder", "raison": "Elsa et le Manuel ne coûtent pas de carte et trouvent le reste."}
+   ],
+   "mains": [
+    {"type": "non_encrables", "n": 3, "texte": "Trop de cartes non encrables (Taram, Don Carnage pirate, Tout le monde connaît Juanita, Sous l'océan)."}
+   ]
+  }
+ }
+}

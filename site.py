@@ -13,6 +13,7 @@ import base64
 import collections
 import datetime
 import hashlib
+import html
 import json
 import math
 import re
@@ -33,7 +34,7 @@ MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
     ("guide.html", "Jouer le deck", "Le combo, la main de départ et les lignes de jeu."),
-    ("matchups.html", "Matchups", "Onze adversaires, avec le plan et les pièges."),
+    ("matchups.html", "Matchups", "Treize adversaires, avec le plan et les pièges."),
     ("leviathan-standard.html", "Liste standard", ""),
     ("leviathan-sky.html", "Liste de SKY", ""),
     ("leviathan-tampa.html", "Liste de Tampa", ""),
@@ -81,12 +82,12 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -998,6 +999,134 @@ def avis_guides(m: dict, matchups: dict) -> tuple:
     return decks, avis
 
 
+def en_texte(source: str, base: dict) -> str:
+    """Texte lisible d'un passage de guide : {Nom anglais|libellé} et [[terme|forme]] deviennent leur libellé, les balises disparaissent."""
+    noms = {c["cle"]: c["nom"] for c in base["cartes"]}
+    t = re.sub(r"\{([^}|]+)\|([^}]+)\}", r"\2", source)
+    t = re.sub(r"\{([^}]+)\}", lambda x: noms.get(cle(x[1]), x[1]), t)
+    t = re.sub(r"\[\[([^]|]+)\|([^]]+)\]\]", r"\2", t)
+    t = re.sub(r"\[\[([^]]+)\]\]", r"\1", t)
+    return html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+
+
+def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
+    """Une fiche courte par deck qui a un guide : la main de départ (tirée de la section #depart du guide) et une ligne
+    par adversaire (tableau #matchups du guide, ou matchups.json pour Leviathan), à lire entre deux rondes ou à imprimer."""
+    decks, _ = avis_guides(m, matchups)
+    parts = matchups["meta"]["paires"]
+    par_guide = {f: a for f, a in decks}
+
+    def part(encres):
+        p = parts.get(paire(encres)) if encres else None
+        return f'<span class="part">{e(paire(encres))} : {str(p).replace(".", ",")} %</span>' if p else ""
+
+    choix, fiches = "", ""
+    for f, a in decks:
+        source = "guide-corps.html" if f == "guide.html" else f"{f[:-5]}-corps.html"
+        corps = (ASSETS / source).read_text(encoding="utf-8")
+        i = corps.index('id="depart"')
+        depart = corps[i:corps.index("<h2", i + 5)]
+        listes = {h: re.findall(r"<li>(.*?)</li>", ul, re.S) for h, ul in re.findall(r"<h3>(.*?)</h3><ul>(.*?)</ul>", depart, re.S)}
+        if set(listes) != {"À garder", "À renvoyer"}:
+            raise SystemExit(f"{source} : la section #depart doit avoir « À garder » et « À renvoyer »")
+        main = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{e(en_texte(x, base))}</li>" for x in listes[h])}</ul></div>' for h in ("À garder", "À renvoyer"))
+        lignes = []
+        if f == "guide.html":
+            for x in sorted(matchups["matchups"], key=lambda x: -parts.get(paire(x["encres"]), 0)):
+                conseils = [x["resume"]] + x["plan"][:2]
+                lignes.append((x["nom"], x["verdict"], part(x["encres"]), conseils))
+        else:
+            i = corps.index('id="matchups"')
+            table = corps[i:corps.index("</table>", i)]
+            rangs = []
+            for th, td, plan in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', table, re.S):
+                cible = re.search(r'href="(guide[^"#]*\.html)"', th)
+                enc = par_guide[cible[1]]["encres"] if cible and cible[1] in par_guide else (a["encres"] if en_texte(th, base) == "Miroir" else None)
+                rangs.append((-(parts.get(paire(enc), 0) if enc else 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(enc), [en_texte(plan, base)])))
+            lignes = [r[2] for r in sorted(rangs)]
+        adv = "".join(f'<li><p class="adversaire"><strong>{e(n)}</strong> {verdict(v)} {p}</p>{"".join(f"<p>{e(en_texte(c, base))}</p>" for c in cs)}</li>'
+                      for n, v, p, cs in lignes)
+        nom = a["nom"]
+        choix += f'<button type="button" data-deck="{e(a["id"])}" aria-pressed="false">{e(nom)}</button>'
+        fiches += (f'<section class="antiseche" id="as-{e(a["id"])}" data-deck="{e(a["id"])}"><h2>{e(nom)} {pastilles(a["encres"])}</h2>'
+                   f'<p class="note">Résumé du <a href="{e(f)}">guide</a>{" et des <a href=\"matchups.html\">matchups</a>" if f == "guide.html" else ""}. '
+                   f'Adversaires du plus joué au moins joué (part de leur paire d’encres à Tampa).</p>'
+                   f'<h3 class="titre-bloc">Main de départ</h3><div class="duo main-depart">{main}</div>'
+                   f'<h3 class="titre-bloc">Contre qui je joue</h3><ol class="adversaires">{adv}</ol></section>\n')
+    return f"""<h1>Antisèche de tournoi</h1>
+<p class="chapo">Le guide d'un deck en une page : la main à garder et le plan contre chaque adversaire, à relire entre deux rondes.</p>
+<div class="choix-antiseche" role="group" aria-label="Choisir le deck">{choix}</div>
+<p class="actions"><button type="button" class="second" id="imprimer" hidden>Imprimer cette fiche</button></p>
+{fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(matchups["meta"]["source"])}, relevée le {date_fr(matchups["meta"]["releve"])}.</p>"""
+
+
+def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
+    """Entraîneur de mulligan (assets/mulligan.js) : une main, un adversaire tiré selon le méta, un ordre de jeu ;
+    la correction suit les règles de assets/mulligan.json, tirées des sections « main de départ » des guides."""
+    doc = json.loads((ASSETS / "mulligan.json").read_text(encoding="utf-8"))
+    archetypes = {a["id"]: a for a in m["archetypes"]}
+    par_cle = {c["cle"]: c for c in base["cartes"]}
+    par_slug = {d["slug"]: d for d in decks}
+    tous, indice = [], {}
+    donnees = {}
+    for aid, x in doc["decks"].items():
+        if aid not in archetypes:
+            raise SystemExit(f"mulligan.json : archétype inconnu : {aid}")
+        listes = []
+        for slug in x["listes"]:
+            d = par_slug.get(slug) or sys.exit(f"mulligan.json : liste inconnue : {slug}")
+            for _, c in d["liste"]:
+                if c["cle"] not in indice:
+                    indice[c["cle"]] = len(tous)
+                    tous.append(c)
+            listes.append({"slug": slug, "titre": d["titre"], "cartes": [[indice[c["cle"]], q] for q, c in d["liste"]]})
+        dans_listes = {c["cle"] for slug in x["listes"] for _, c in par_slug[slug]["liste"]}
+
+        def cles(noms):
+            for n in noms:
+                if cle(n) not in par_cle:
+                    raise SystemExit(f"mulligan.json ({aid}) : carte inconnue : {n}")
+                if cle(n) not in dans_listes:
+                    print(f"mulligan.json ({aid}) : {n} n'est dans aucune de ses listes (règle sans effet)")
+            return [cle(n) for n in noms]
+
+        def adversaires(ids):
+            ids = [i for x in ids for i in (doc["agressifs"] if x == "@agressifs" else [x])]
+            for i in ids:
+                if i not in archetypes:
+                    raise SystemExit(f"mulligan.json ({aid}) : archétype inconnu : {i}")
+            return ids
+
+        regles = []
+        for r in x["regles"]:
+            if r["conseil"] not in ("garder", "renvoyer", "libre"):
+                raise SystemExit(f"mulligan.json ({aid}) : conseil inconnu : {r['conseil']}")
+            regles.append({k: v for k, v in r.items() if k != "cartes"} | {"cles": cles(r["cartes"])}
+                          | ({"contre": adversaires(r["contre"])} if "contre" in r else {}) | ({"sauf_contre": adversaires(r["sauf_contre"])} if "sauf_contre" in r else {}))
+        mains = [{k: v for k, v in h.items() if k != "cartes"} | ({"cles": cles(h["cartes"])} if "cartes" in h else {}) for h in x["mains"]]
+        a = archetypes[aid]
+        donnees[aid] = {"nom": a["nom"], "guide": "guide.html" if aid == "leviathan" else a.get("lien", ""), "listes": listes, "regles": regles, "mains": mains}
+    parts = matchups["meta"]["paires"]
+    meme = collections.Counter(paire(a["encres"]) for a in m["archetypes"])
+    adv = [{"id": a["id"], "nom": a["nom"], "poids": round(parts.get(paire(a["encres"]), 0) / meme[paire(a["encres"])], 2)} for a in m["archetypes"]]
+    choix = "".join(f'<button type="button" data-deck="{e(i)}" aria-pressed="false">{e(x["nom"])}</button>' for i, x in donnees.items())
+    return f"""<h1>Entraîneur de mulligan</h1>
+<p class="chapo">Une main de 7 cartes, un adversaire tiré selon le méta et un ordre de jeu : choisis les cartes à renvoyer, puis compare avec les conseils du guide.</p>
+<div class="choix-mulligan" role="group" aria-label="Choisir le deck">{choix}</div>
+<p class="liste-mulligan"><label>Liste <select id="liste-mulligan"></select></label></p>
+<section id="mulligan" class="mulligan" aria-live="polite">
+<p class="situation" id="situation"></p>
+<ul class="main-mulligan" id="main-mulligan"></ul>
+<p class="actions"><button type="button" id="valider-mulligan" disabled>Valider</button>
+<button type="button" class="second" id="nouvelle-mulligan">Nouvelle main</button></p>
+<div id="correction" class="correction" hidden></div>
+<p class="score-mulligan" id="score-mulligan"></p>
+</section>
+<p class="note">Touche une carte pour la renvoyer sous ta pioche. La correction ne note que les cartes sur lesquelles le guide tranche ; les autres sont « au choix ». Le score reste dans ce navigateur. Les règles viennent de la section « Choisir ta main de départ » de chaque guide : relis-la sur la page du guide, ou dans l'<a href="antiseche.html">antisèche</a>.</p>
+<script type="application/json" id="mulligan-donnees">{json_page({"decks": donnees, "adversaires": adv})}</script>
+{donnees_page(tous, base)}"""
+
+
 def schema_matchups(m: dict, matchups: dict) -> str:
     """Schéma « qui bat qui » : une flèche va du deck favori vers le deck défavorisé.
     Pour chaque paire, l'avis des deux guides est combiné : poids du premier moins poids du second (POIDS)."""
@@ -1603,7 +1732,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n, _ in freres)
     sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>' if dossier else ""
     nom_script = fichier.replace(".html", ".js")
-    scripts = ["site.js", "magie.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
+    scripts = ["site.js", "magie.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
@@ -1636,7 +1765,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
 </head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
-<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg>{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg>{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
 <div class="bandeau"><div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
@@ -1675,6 +1804,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
+    ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
+    ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
@@ -1712,9 +1843,52 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
+    sorties["recherche.json"] = index_recherche(sorties, mots)
     sorties["manifest.webmanifest"] = json.dumps(manifeste(), ensure_ascii=False, indent=1)
     sorties["sw.js"] = service_worker(sorties, versions, v_cartes)
     return sorties
+
+
+def index_recherche(sorties: dict, mots: list) -> str:
+    """recherche.json : [titre, adresse, contexte] pour chaque page, chaque section titrée (h2 avec id), chaque terme
+    de l'encyclopédie et chaque mot-clé. Les cartes ont leur propre recherche (cartes.html?q=…)."""
+    def texte(h):
+        h = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", h, flags=re.S)
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+    def mots_de(t):
+        """Les mots d'une section, sans accents ni doublons : la recherche y trouve ce que le titre ne dit pas."""
+        t = unicodedata.normalize("NFD", t.casefold().replace("œ", "oe").replace("æ", "ae"))
+        t = "".join(c for c in t if not unicodedata.combining(c))
+        return " ".join(dict.fromkeys(m for m in re.findall(r"[a-z0-9]+", t) if len(m) > 2 or m.isdigit()))
+    entrees = []
+    for f, t in sorted(sorties.items()):
+        if not f.endswith(".html") or f == "404.html":
+            continue
+        h1 = re.search(r"<h1>(.*?)</h1>", t, re.S)
+        titre = texte(h1[1]) if h1 else f
+        chapo = re.search(r'<p class="chapo">(.*?)</p>', t, re.S)
+        main = t[t.find("<main"):t.rfind("</main>")]
+        sections = list(re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', main, re.S))
+        debut = sections[0].start() if sections else len(main)
+        entrees.append([titre, f, texte(chapo[1])[:140] if chapo else "", mots_de(texte(main[:debut]))])
+        for k, m in enumerate(sections):
+            fin = sections[k + 1].start() if k + 1 < len(sections) else len(main)
+            entrees.append([texte(m[2]), f"{f}#{m[1]}", titre, mots_de(texte(main[m.end():fin]))])
+        if f == "encyclopedie.html":
+            for i, dt, dd in re.findall(r'<div class="terme" id="([^"]+)"><dt>(.*?)</dt><dd>(.*?)</dd>', t, re.S):
+                entrees.append([texte(dt), f"{f}#{i}", "Encyclopédie : " + texte(dd)[:120], mots_de(texte(dd))])
+        if f == "matchups.html":
+            for i, h in re.findall(r'<(?:article|section|details)[^>]* id="([^"]+)"[^>]*>.*?<h[23][^>]*>(.*?)</h[23]>', t, re.S):
+                entrees.append([texte(h), f"{f}#{i}", "Matchup de Leviathan Retro", ""])
+    for m in mots:
+        entrees.append([m["nom"], f"regles.html#{cle(m['nom'])}", "Mot-clé : " + m["definition"][:120], mots_de(m["definition"])])
+    vus, uniques = set(), []
+    for x in entrees:
+        if x[1] not in vus:
+            vus.add(x[1])
+            uniques.append(x)
+    return json.dumps(uniques, ensure_ascii=False, separators=(",", ":"))
 
 
 def manifeste() -> dict:

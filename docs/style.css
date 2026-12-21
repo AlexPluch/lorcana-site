@@ -270,7 +270,7 @@ h2[id] { scroll-margin-top: 12px; }
 @media (max-width: 1100px) { .accueil .cartes img { width: 140px; } .accueil .cartes img + img { margin-left: -92px; } .accueil .cartes { padding-inline: 70px 60px; } .accueil .bandeau { min-height: 290px; } .accueil .cartes { height: 290px; } .accueil h1 { font-size: 42px; } }
 @media (max-width: 900px) { .tuiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
-  header { gap: 6px; padding-inline: 14px; } nav { gap: 0; } header nav a { padding: 7px 8px; font-size: 15px; } .marque { flex: 1; padding-left: 6px; } button.magie { order: 1; } header nav { order: 2; flex-basis: 100%; }
+  header { gap: 6px; padding-inline: 14px; } nav { gap: 0; } header nav a { padding: 7px 8px; font-size: 15px; } .marque { flex: 1; padding-left: 6px; } button.magie, button.chercher { order: 1; } header nav { order: 2; flex-basis: 100%; }
   .bandeau { min-height: 0; gap: 12px; } .intro { padding: 14px 0 22px; } .sous a { padding: 6px 11px; }
   .cartes { height: auto; align-self: stretch; padding: 22px 0 0; width: 92px; position: relative; } .cartes img { display: none; } .cartes img:nth-child(2) { display: block; position: absolute; width: 118px; margin: 0; top: 22px; left: 0; transform: rotate(8deg); }
   .accueil .bandeau { grid-template-columns: minmax(0, 1fr); gap: 0; } .accueil .cartes { width: auto; height: 170px; justify-content: center; padding: 18px 0 0; } .accueil .cartes img { display: block; position: static; width: 128px; } .accueil .cartes img + img { margin-left: -76px; } .accueil .cartes img:nth-child(2) { transform: rotate(-9deg); } .accueil .intro { padding-bottom: 8px; }
@@ -342,6 +342,9 @@ span.age { white-space: nowrap; } span.age.vieux { color: var(--texte); font-wei
 .poussiere { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .voile-magie { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
 [data-magie="off"] :is(.poussiere, .voile-magie) { display: none; }
+button.chercher { margin-left: auto; display: inline-grid; place-items: center; width: 40px; min-height: 40px; padding: 0; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); box-shadow: none; }
+button.chercher:hover { background: #0002; filter: none; }
+button.chercher:not([hidden]) + button.magie { margin-left: 8px; }
 button.magie { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 13px; font-size: 15px; font-weight: 500;
   background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 button.magie:hover { background: #0002; filter: none; }
@@ -501,7 +504,7 @@ main h2::after { content: ""; display: block; width: 54px; height: 3px; margin-t
 [data-magie="on"] .tuile:hover::after { translate: 110% 0; }
 
 /* Boutons principaux : un léger relief */
-button:not(.second):not(.lien):not(.vignette):not(.mini):not(.magie) { box-shadow: inset 0 1px 0 #ffffff40, 0 2px 6px -2px #0005; }
+button:not(.second):not(.lien):not(.vignette):not(.mini):not(.magie):not(.chercher):not(.fermer-recherche) { box-shadow: inset 0 1px 0 #ffffff40, 0 2px 6px -2px #0005; }
 
 /* Pied de page : une étoile entre deux filets */
 footer { border-top: 0; position: relative; padding-top: 34px; }
@@ -750,3 +753,62 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .texte-ep h4 { margin: 1.2rem 0 .3rem; }
 .sources-podcast li { margin: .3rem 0; }
 .sources-podcast .chaine { display: block; font-size: .9em; opacity: .8; }
+
+/* ---------- Antisèche de tournoi ---------- */
+.choix-antiseche { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.choix-antiseche button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.choix-antiseche button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
+.antiseche h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.antiseche .titre-bloc { margin: 1.2rem 0 .4rem; }
+.main-depart ul { margin: .2rem 0; padding-left: 1.2rem; }
+.main-depart li { margin: .25rem 0; }
+.adversaires { list-style: none; padding: 0; display: grid; gap: 10px; }
+.adversaires li { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: .7rem .9rem; }
+.adversaires p { margin: .3rem 0; line-height: 1.45; }
+.adversaires .adversaire { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: 0; }
+.adversaires .part { font-size: .9rem; color: var(--doux); font-variant-numeric: tabular-nums; }
+@media print {
+  header, footer, .bandeau, nav.sous, .choix-antiseche, #imprimer, .antiseche[hidden], body > .note { display: none !important; }
+  body, .adversaires li { background: #fff !important; color: #000 !important; }
+  .adversaires li { break-inside: avoid; padding: .3rem .5rem; border-color: #999; }
+  .adversaires { gap: 4px; }
+  .antiseche { font-size: 10.5pt; }
+}
+
+/* ---------- Entraîneur de mulligan ---------- */
+.choix-mulligan { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.choix-mulligan button { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.choix-mulligan button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
+.liste-mulligan select { font: inherit; min-height: 44px; padding: 4px 8px; margin-left: .4rem; max-width: 100%; }
+.situation { font-size: 1.1rem; }
+.main-mulligan { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.main-mulligan li { display: flex; flex-direction: column; gap: 4px; }
+.main-mulligan .carte-essai:disabled { cursor: default; }
+.main-mulligan .avis, .main-mulligan .raison { margin: 0; font-size: .85rem; line-height: 1.35; }
+.main-mulligan .juste .avis { color: #1d6b2e; }
+.main-mulligan .faux .avis { color: #a3182f; }
+.main-mulligan .libre .avis { color: var(--doux); }
+.correction { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: .6rem .9rem; margin: .8rem 0; }
+.correction .bilan { font-weight: 700; }
+.correction .alerte { color: #8a4b00; }
+@media (prefers-color-scheme: dark) {
+  .main-mulligan .juste .avis { color: #8fd8a2; }
+  .main-mulligan .faux .avis { color: #ff9fae; }
+  .correction .alerte { color: #ffc27a; }
+}
+
+/* ---------- Recherche dans tout le site (recherche.js) ---------- */
+.recherche-site { width: min(94vw, 620px); max-height: min(80vh, 640px); margin: 9vh auto auto; padding: 18px 20px 12px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); color: var(--texte); box-shadow: var(--ombre); }
+.recherche-site::backdrop { background: #000a; }
+.recherche-site form { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+.recherche-site label { grid-column: 1 / -1; font-weight: 600; }
+.recherche-site input { width: 100%; min-height: 44px; font-size: 18px; padding: 8px 12px; border: 1px solid var(--trait); border-radius: 10px; background: var(--fond); color: var(--texte); }
+.fermer-recherche { width: 44px; height: 44px; padding: 0; font-size: 26px; line-height: 1; background: transparent; color: var(--doux); border: 0; }
+.fermer-recherche:hover { color: var(--texte); filter: none; }
+.etat-recherche { margin: 10px 2px 6px; color: var(--doux); font-size: 15px; }
+.resultats-site { list-style: none; margin: 0; padding: 0; }
+.resultats-site a { display: grid; gap: 2px; padding: 9px 12px; border-radius: 10px; color: var(--texte); text-decoration: none; }
+.resultats-site a span { color: var(--doux); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resultats-site a:is(:hover, :focus-visible, .actif) { background: color-mix(in srgb, var(--or) 18%, transparent); }
+.resultats-site .vers-cartes { border-top: 1px solid var(--trait); margin-top: 6px; padding-top: 6px; }
+@media (max-width: 600px) { .recherche-site { margin-top: 3vh; max-height: 88vh; padding: 14px 14px 8px; } }

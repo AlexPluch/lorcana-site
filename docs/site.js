@@ -342,12 +342,12 @@ if (ici && ici.parentElement.scrollWidth > ici.parentElement.clientWidth) {
   }
 }
 
-// Touche « / » : chercher une carte depuis n'importe quelle page (le champ de la page s'il existe, sinon la recherche)
+// Touche « / » : le champ de recherche de la page s'il existe (cartes, encyclopédie, accueil), sinon la recherche dans tout le site
 addEventListener('keydown', ev => {
   if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
   const champ = document.querySelector('main input[type=search], .tete input[type=search]');
   ev.preventDefault();
-  if (champ) { champ.focus(); champ.select(); } else location.href = 'cartes.html#q';
+  if (champ) { champ.focus(); champ.select(); } else if (window.ouvrirRecherche) ouvrirRecherche(); else location.href = 'cartes.html#q';
 });
 
 for (const b of document.querySelectorAll('.copier')) {

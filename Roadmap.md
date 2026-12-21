@@ -26,7 +26,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Relire les textes de `chroniques.json` et `meta.json`
 - [x] Trésors du royaume, cartes d'un personnage, lien direct vers une carte, quiz des mots-clés (2026-12-19)
 - [x] Refonte « Grand Illuminarium » fusionnée et publiée le 20/12
-- [ ] Après le top 8 de Tampa : vainqueur dans `palmares` de `meta.json` ; au chapitre 15, refaire `meta.json`
+- [x] Après le top 8 de Tampa : vainqueur dans `palmares` de `meta.json` (Jsho)
+- [ ] Au chapitre 15, refaire `meta.json`
 - [ ] Nom français de Cosmic Quest dès qu'il est annoncé (`chroniques.json` → `a_venir`)
 - [x] Lot 3 : testeur de deck, pioche pour tout deck, collection dans le navigateur (2026-12-18)
 - [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
@@ -44,7 +45,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Ambre/Acier aggro et Ligne à haute tension : pas de guide tant qu'ils restent marginaux (6 et 4 decks dans le top 250 de Tampa) ; à refaire s'ils remontent
 - [ ] Relire le guide Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts des matchups (avis de lorcanatheo et HarlanSweete)
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
-- [ ] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
+- [x] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup
 - [x] Étape 5 : publication (dépôt public, GitHub Pages)
 - [x] Choisir le nom définitif du site

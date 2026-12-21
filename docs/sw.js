@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-0e4becbc80';
+const CACHE = 'lorcana-397974497c';
 const FICHIERS = [
  "./",
  "404.html",
@@ -10,6 +10,7 @@ const FICHIERS = [
  "ambre-amethyste-zubrin.html",
  "amethyste-acier-lovetrain.html",
  "amethyste-acier-moxjeremy.html",
+ "antiseche.html",
  "apprendre.html",
  "cartes.html",
  "chroniques.html",
@@ -38,6 +39,7 @@ const FICHIERS = [
  "leviathan-tampa.html",
  "matchups.html",
  "meta.html",
+ "mulligan.html",
  "pioche.html",
  "podcast.html",
  "quiz.html",
@@ -49,8 +51,8 @@ const FICHIERS = [
  "testeur.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=06f742de",
- "site.js?v=bb09df8f",
+ "style.css?v=eab72ab9",
+ "site.js?v=65b98ad1",
  "magie.js?v=49a5a486",
  "chroniques.js?v=d36c1933",
  "jeu.js?v=7196b77d",
@@ -69,6 +71,9 @@ const FICHIERS = [
  "replays.js?v=b0c79677",
  "meta.js?v=e6b5f3a6",
  "podcast.js?v=bbe28861",
+ "antiseche.js?v=21478032",
+ "mulligan.js?v=d16fe899",
+ "recherche.js?v=9d42a166",
  "cartes.json?v=7391c5f0",
  "jouees.json?v=36e765ed",
  "manjari-bold.woff2",

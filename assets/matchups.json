@@ -8,7 +8,13 @@
     "w6": ["Test Lab Rats : liste de SKY contre Émeraude/Acier", "https://youtu.be/CCX3l_AVMNQ"],
     "w7": ["DLC Bangkok, top 32 : Daniel contre Avery", "https://youtu.be/tEuj6RT8YzU"],
     "s3": ["Masterclass de Boba Fett et Tuaphyx (28/10/2026)", "https://youtu.be/09isvfFcaEM"],
-    "s4": ["Parties commentées par Tchitcha et Tuaphyx", "https://youtu.be/59wnNtK8Sag"]
+    "s4": ["Parties commentées par Tchitcha et Tuaphyx", "https://youtu.be/59wnNtK8Sag"],
+    "x1": ["Tintin : quel deck jouer au DLC de Tampa (données Duels.ink, 17/12/2026)", "https://youtu.be/lFLknBe8oSc"],
+    "h1": ["HarlanSweete : que répondre aux decks aggro ? (14/12/2026)", "https://youtu.be/JeqOPeyTYMM"],
+    "h2": ["HarlanSweete : l'aggro Ambre/Acier revient (09/10/2026)", "https://youtu.be/IWoeeXmRKK0"],
+    "y1": ["Stygiian : l'Ambre/Acier aggro 3e du DLC (18/11/2026)", "https://youtu.be/eiSMuTBJkVI"],
+    "b1": ["Baguich : Ambre/Rubis « Ligne à haute tension », live du 30/11/2026", "https://youtu.be/WzLfmIg1e60"],
+    "y2": ["Stygiian : le deck Powerline du tournoi (30/11/2026)", "https://youtu.be/C-U8GJrMvkM"]
   },
   "meta": {
     "source": "InkDecks, DLC de Tampa",
@@ -186,6 +192,42 @@
       "plan": ["Privilégie une main qui pioche beaucoup. Les pièces du combo viendront ensuite."],
       "pieges": ["Garder un Léviathan en main de départ : il n'y a aucune urgence."],
       "sources": ["s3"]
+    },
+    {
+      "id": "ambre-acier", "nom": "Ambre/Acier aggro (Rockstar)", "archetype": "amber-steel", "encres": ["Ambre", "Acier"], "verdict": "Défavorable",
+      "observe": "Aucune partie relevée. Selon Tintin, qui a croisé les parties en deux manches gagnantes de Duels.ink avec cinq tournois papier, l'aggro Ambre/Acier « Rockstar » gagne environ 63 % de ses matchs contre Rubis/Émeraude Léviathan.",
+      "resume": "Une course : il faut balayer avant que son plateau large ait fait le Lore, et le Léviathan est ta meilleure réponse.",
+      "menaces": [
+        "{Toulouse - Rough and Tumble|Toulouse, chahuteur} : quand il est joué, tu ne peux plus jouer d'actions jusqu'à son tour suivant, donc ni {Malicious, Mean, and Scary|Malin, méchant, vilain} ni aucune chanson.",
+        "{Lilo - Bundled Up|Lilo, bien emmitouflée} ignore le premier dommage qu'elle subit pendant ton tour : Malin, méchant, vilain ne la blesse pas, et {Prince Phillip - Vanquisher of Foes|Prince Philippe} ne la bannit donc pas.",
+        "{Stitch - Rock Star|Stitch, Rock star} pioche à chaque petit personnage joué : leur main ne s'épuise pas."
+      ],
+      "plan": [
+        "Mulligan : contre un deck aussi rapide, le guide permet de garder le Léviathan. Cherche Olaf ou Retro pour l'atteindre tôt.",
+        "{The Leviathan - Guardian of Atlantis|Le Léviathan} bannit selon la force totale, pas la volonté : contre des personnages à 1 ou 2 de force, il nettoie presque tout le plateau, même avec {Mickey Mouse - Amber Champion|Mickey, champion Ambre} qui augmente leur volonté.",
+        "HarlanSweete le résume ainsi : un deck Leviathan qui trouve ses pièces à temps peut balayer l'aggro ; s'il lui manque Retro, Olaf, le Léviathan ou de quoi défausser, l'aggro va trop vite."
+      ],
+      "pieges": [
+        "Garder une main lente qui attend le combo au tour 6 : la partie peut être finie avant.",
+        "Garder ton balayage par action pour le tour suivant : un Toulouse joué entre-temps te l'interdit."
+      ],
+      "sources": ["x1", "h1", "h2", "y1"]
+    },
+    {
+      "id": "powerline", "nom": "Ambre/Rubis « Ligne à haute tension »", "archetype": "powerline", "encres": ["Ambre", "Rubis"], "verdict": "Incertain",
+      "observe": "Aucune partie relevée contre Rubis/Émeraude. Deck récent : vainqueur d'un tournoi de 39 joueurs aux Pays-Bas fin novembre, 6 victoires et 4 défaites dans le live de Baguich.",
+      "resume": "Un deck de chansons qui rejoue ses personnages : la partie sera longue, et un seul balayage ne suffira pas.",
+      "menaces": [
+        "{Ernesto de la Cruz - Ruthless Musician|Ernesto, musicien sans scrupules} bannit un personnage avec Mélomane quand il est joué, et {Ancestral Guitar|la Guitare ancestrale} peut donner Mélomane à l'un des tiens pour le tour : avec les deux, n'importe lequel de tes personnages peut y passer.",
+        "{Powerline - Megastar|Powerline, méga star} renvoie en main un personnage avec Mélomane depuis leur défausse à chaque chanson jouée : leurs personnages reviennent après ton balayage."
+      ],
+      "plan": [
+        "Mets Powerline dans le balayage du Léviathan (4 de force) : sans lui, leurs personnages ne reviennent plus en main.",
+        "Comme contre le contrôle Ambre/Rubis, n'encre pas tes pièces de combo : tu auras besoin de plusieurs balayages.",
+        "Une fois la Guitare en jeu, ne compte pas garder {Max Goof - Karaoke Star|Max Dingo} longtemps : Ernesto peut le bannir."
+      ],
+      "pieges": ["Tout miser sur un seul balayage : chaque chanson leur rend un personnage."],
+      "sources": ["b1", "y2"]
     }
   ]
 }
