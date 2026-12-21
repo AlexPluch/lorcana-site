@@ -10,6 +10,7 @@
 !/journal.py
 !/verifier.py
 !/podcast.py
+!/strips.py
 !/assets/
 !/docs/
 # Téléchargements bruts (30 Mo) et visuels Disney : jamais dans le dépôt

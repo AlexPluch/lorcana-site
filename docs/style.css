@@ -894,3 +894,13 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .fiche-tier h3 { margin: 0 0 6px; font-size: 22px; } .fiche-tier p { max-width: 80ch; }
 .chiffres-tier { margin: 8px 0; padding-left: 20px; color: var(--doux); } .chiffres-tier b { color: var(--texte); }
 .liens-fiche { margin: 6px 0 0; font-weight: 650; }
+
+/* ---------- Strips (L'Atelier d'encre) ---------- */
+.persos { list-style: none; margin: 18px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.persos li { display: flex; gap: 14px; align-items: center; padding: 12px 14px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); }
+.persos svg { flex: none; border-radius: 50%; } .persos div { display: grid; gap: 2px; } .persos span { color: var(--doux); font-size: 15px; }
+.strip { margin: 0 0 36px; scroll-margin-top: 16px; } .strip h2 { margin-bottom: 2px; } .strip > .info { margin: 0 0 12px; }
+.cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cases li { line-height: 0; } .cases svg { width: 100%; height: auto; border: 3px solid #2a1d3a; border-radius: 6px; background: #fff; }
+.morale { max-width: 80ch; } .morale a { white-space: nowrap; }
+@media (max-width: 760px) { .cases { grid-template-columns: 1fr; max-width: 440px; } }

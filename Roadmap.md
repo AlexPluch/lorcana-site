@@ -43,6 +43,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Aperçus de liens partagés par page (carte phare d'un guide)
 - [ ] Relire les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) et le classement de `assets/tierlist.json`
 - [ ] Guides : ajouter « Quoi encrer en premier » et « Les erreurs fréquentes » à chaque guide
+- [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage

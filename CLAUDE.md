@@ -52,6 +52,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Nouveautés : `assets/nouveautes.json` (date, titre, texte, lien vers une page du site ; `site.py` s'arrête si la page n'existe pas) → « Quoi de neuf » de l'accueil et `nouveautes.xml`. Une entrée par changement visible du public.
 - École de stratégie : leçons dans `assets/ecole/<id>.html` (syntaxe des guides), listées dans `assets/ecole.json` (ordre, libellé court, puzzles d'exercice). Rien d'autre à faire pour une nouvelle leçon. Chiffres de probabilité : les calculer, jamais les estimer.
 - Tier list : `assets/tierlist.json` (rang S à C et raison par archétype de `meta.json`, tous obligatoires). Part et matchups calculés par `site.py`.
+- Strips : épisode en tête de `assets/strips.json` (cases, acteurs `leo`, `margaux`, `goutte`, bulles dans l'ordre de lecture, `lecon` = page du site), dessiné par `strips.py`. Jamais de personnage ni de visuel Disney. Si `site.py` dit que les bulles descendent sur les visages : raccourcir le texte ou enlever la légende.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

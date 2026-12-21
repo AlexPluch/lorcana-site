@@ -14,6 +14,7 @@ import collections
 import datetime
 import hashlib
 import html
+import importlib.util
 import json
 import math
 import re
@@ -32,6 +33,9 @@ NOM_SITE = "Lorcana"
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
+_spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
+STRIPS = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(STRIPS)
 ECOLE = json.loads((ASSETS / "ecole.json").read_text(encoding="utf-8"))["lecons"]   # École de stratégie : textes dans assets/ecole/<id>.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
@@ -86,7 +90,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", "")]),
-    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", "")])]
+    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("strips.html", "Les strips", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
@@ -1126,6 +1130,37 @@ def page_puzzles(base: dict) -> str:
 {donnees_page(citees, base)}"""
 
 
+def lire_strips() -> list:
+    return json.loads((ASSETS / "strips.json").read_text(encoding="utf-8"))["episodes"]
+
+
+def page_strips() -> str:
+    """« L'Atelier d'encre » : les strips de assets/strips.json, dessinés en SVG par strips.py, le plus récent en tête."""
+    episodes = lire_strips()
+    ids = [x["id"] for x in episodes]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("strips.json : deux épisodes ont le même id")
+    blocs = []
+    for n, ep in enumerate(episodes):
+        cases = "".join(f'<li>{svg}</li>' for svg in STRIPS.episode(ep))
+        blocs.append(f'<article class="strip" id="{e(ep["id"])}"><h2>{e(ep["titre"])}</h2><p class="info">Épisode {len(episodes) - n} · {date_fr(ep["date"])}</p>'
+                     f'<ol class="cases">{cases}</ol>'
+                     f'<p class="morale"><strong>La morale :</strong> {e(ep["morale"])} <a href="{e(ep["lecon"])}">La leçon de l\'école</a></p></article>')
+    def portrait(qui, nom, phrase):
+        dessin = STRIPS.goutte(60, 70, "joie", 0, 1.1).replace("url(#encre)", "url(#encre-portrait)") if qui == "goutte" else STRIPS.joueur(qui, 60, "joie", "repos", 0).replace("<g>", '<g transform="translate(0 -88)">', 1)
+        degrade = '<defs><linearGradient id="encre-portrait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset="1" stop-color="#3b1c5e"/></linearGradient></defs>' if qui == "goutte" else ""
+        return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
+                f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
+    persos = (portrait("leo", "Léo", "Débute à Lorcana, adore les cartes brillantes, oublie souvent de compter.")
+              + portrait("margaux", "Margaux", "Joue des tournois depuis le premier chapitre. A déjà tout vu, et ça se voit.")
+              + portrait("goutte", "Goutte", "Une goutte d'encre échappée de la réserve. Elle commente, et elle a souvent raison."))
+    return f"""<h1>L'Atelier d'encre</h1>
+<p class="chapo">Les petites misères des joueurs de Lorcana, en trois cases. Chaque strip finit par une morale et renvoie à la leçon de l'École de stratégie qui va avec.</p>
+<ul class="persos">{persos}</ul>
+{"".join(blocs)}
+<p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
+
+
 def titres_puzzles() -> dict:
     return {x["id"]: x["titre"] for x in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]}
 
@@ -2022,6 +2057,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
+        "strips.html": "L'Atelier d'encre : les strips des joueurs de Disney Lorcana",
         "podcast.html": "L'Encre du lundi : le podcast Disney Lorcana en français",
         "chroniques.html": "L'histoire de Disney Lorcana : Illuminarium et chapitres",
     }
@@ -2051,6 +2087,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             f"Les decks Disney Lorcana du chapitre {meta['chapitre']} classés par force, avec la raison de chaque rang, la part de méta et les matchups.")
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
+    ajouter("strips.html", "Les strips", page_strips(), "L'Atelier d'encre : des strips sur les petites misères des joueurs de Disney Lorcana, avec la leçon de stratégie qui va avec.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
@@ -2094,6 +2131,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         sorties["sitemap.xml"] = plan_du_site(sorties)
     sorties["manifest.webmanifest"] = json.dumps(manifeste(), ensure_ascii=False, indent=1)
     sorties["sw.js"] = service_worker(sorties, versions, v_cartes)
+    for x in lire_strips():                                         # chaque strip renvoie à une page qui existe
+        if x["lecon"].split("#")[0] not in sorties:
+            raise SystemExit(f"strips.json : la page {x['lecon']} n'existe pas")
     for x in lire_nouveautes():                                     # chaque nouveauté mène à une page qui existe
         if x["lien"].split("#")[0].split("?")[0] not in sorties:
             raise SystemExit(f"nouveautes.json : la page {x['lien']} n'existe pas")

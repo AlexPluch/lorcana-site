@@ -1,0 +1,50 @@
+{
+  "_note": "Strips de « L'Atelier d'encre », dessinés par strips.py. Personnages originaux : leo, margaux, goutte (jamais de personnage Disney). Case : decor (table, boutique, nuit, tournoi), legende, acteurs [{qui, x, humeur, geste, regard -1/0/1 ; goutte : y, taille}], table [[x, angle]] (cartes posées), bulles [{qui, texte, criee}] dans l'ordre de lecture. lecon : page du site liée. Le plus récent en tête.",
+  "episodes": [
+    {
+      "id": "dix-neuf",
+      "date": "2026-12-21",
+      "titre": "Le dix-neuvième éclat",
+      "lecon": "ecole-course.html#dernier",
+      "morale": "Avant de finir ton tour, compte ce que l'adversaire marque au sien.",
+      "cases": [
+        {"decor": "boutique", "legende": "Léo 15 · Margaux 16", "acteurs": [{"qui": "leo", "x": 110, "humeur": "joie", "geste": "bras", "regard": 1}, {"qui": "margaux", "x": 300, "humeur": "neutre", "geste": "cartes", "regard": -1}], "table": [[60, -6], [90, 4], [250, 3], [280, -4], [310, 6], [340, -2]],
+         "bulles": [{"qui": "leo", "texte": "Tout le monde à l'aventure ! 19 ! Au prochain tour, c'est gagné."}]},
+        {"decor": "boutique", "acteurs": [{"qui": "leo", "x": 110, "humeur": "fier", "regard": 1}, {"qui": "margaux", "x": 300, "humeur": "decide", "geste": "montre", "regard": -1}], "table": [[60, -6], [90, 4], [250, 3], [280, -4], [310, 6], [340, -2]],
+         "bulles": [{"qui": "margaux", "texte": "Mon tour. J'ai 16, et quatre personnages qui rapportent 1 chacun."}]},
+        {"decor": "boutique", "acteurs": [{"qui": "leo", "x": 110, "humeur": "surpris", "geste": "tete", "regard": 1}, {"qui": "margaux", "x": 270, "humeur": "joie", "regard": -1}, {"qui": "goutte", "x": 358, "y": 215, "humeur": "blase", "regard": -1, "taille": 0.8}], "table": [[60, -6], [90, 4], [250, 3], [280, -4], [310, 6], [340, -2]],
+         "bulles": [{"qui": "margaux", "texte": "… 20."}, {"qui": "goutte", "texte": "Et son tour, tu l'as compté ?"}]}
+      ]
+    },
+    {
+      "id": "mulligan",
+      "date": "2026-12-21",
+      "titre": "Le mulligan de la dernière chance",
+      "lecon": "ecole-mulligan.html#chiffres",
+      "morale": "Une carte précise n'est dans ta main de départ que 4 fois sur 10 : cherche un rôle, pas une carte.",
+      "cases": [
+        {"decor": "table", "acteurs": [{"qui": "leo", "x": 130, "humeur": "triste", "geste": "cartes", "regard": 0}, {"qui": "goutte", "x": 310, "y": 200, "humeur": "neutre", "regard": -1}],
+         "bulles": [{"qui": "leo", "texte": "Pas d'Olaf. Je renvoie les sept cartes !"}]},
+        {"decor": "table", "acteurs": [{"qui": "leo", "x": 130, "humeur": "decide", "geste": "cartes", "regard": 0}, {"qui": "goutte", "x": 310, "y": 200, "humeur": "surpris", "regard": -1}],
+         "bulles": [{"qui": "leo", "texte": "Toujours pas d'Olaf… et plus rien à jouer au tour 2."}]},
+        {"decor": "table", "acteurs": [{"qui": "leo", "x": 130, "humeur": "triste", "geste": "tete", "regard": 1}, {"qui": "goutte", "x": 300, "y": 200, "humeur": "joie", "regard": -1}],
+         "bulles": [{"qui": "goutte", "texte": "4 fois sur 10 dans ta main de départ. Garde une main qui joue !"}]}
+      ]
+    },
+    {
+      "id": "enchantee",
+      "date": "2026-12-21",
+      "titre": "L'Enchantée",
+      "lecon": "ecole-encrer.html#quoi",
+      "morale": "L'encre ne regarde pas la rareté : encre la carte dont tu as le moins besoin.",
+      "cases": [
+        {"decor": "boutique", "legende": "Tour 1", "acteurs": [{"qui": "leo", "x": 120, "humeur": "joie", "geste": "brandit", "regard": 1}, {"qui": "margaux", "x": 300, "humeur": "neutre", "regard": -1}],
+         "bulles": [{"qui": "leo", "texte": "Ma première Enchantée ! Elle reste en main, elle est trop belle."}]},
+        {"decor": "boutique", "acteurs": [{"qui": "leo", "x": 120, "humeur": "fier", "geste": "brandit", "regard": 1}, {"qui": "margaux", "x": 300, "humeur": "blase", "geste": "cartes", "regard": -1}], "table": [[250, 3], [280, -4], [310, 6], [340, -2]],
+         "bulles": [{"qui": "leo", "texte": "On n'encre pas une œuvre d'art."}, {"qui": "margaux", "texte": "Tour 4. Tu as deux encres, moi quatre personnages."}]},
+        {"decor": "nuit", "acteurs": [{"qui": "leo", "x": 120, "humeur": "triste", "geste": "brandit", "regard": 1}, {"qui": "goutte", "x": 300, "y": 205, "humeur": "blase", "regard": -1}],
+         "bulles": [{"qui": "leo", "texte": "Perdu… mais elle brille toujours."}, {"qui": "goutte", "texte": "L'encre ne regarde pas la rareté."}]}
+      ]
+    }
+  ]
+}
