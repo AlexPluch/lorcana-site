@@ -42,6 +42,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Replays : `assets/replays.json` (YouTube ou Twitch, `decks` = archétypes de `meta.json`, `type` tournoi ou test) → `replays.html` (filtre `assets/replays.js`) et section « Le voir jouer » de chaque guide (`page_guide(base, source, archetype)`). Un archétype inconnu arrête `site.py`.
 - Mise à jour récurrente du site (actualité, méta, listes, replays) : procédure en tête de `Roadmap.md`, lancée chaque mercredi par la tâche planifiée `lorcana-site-maj-hebdo` (commit local, jamais de push).
 - Schéma « qui bat qui » de Méta : `schema_matchups` (même source que la grille : `avis_guides`), interaction dans `assets/meta.js`.
+- Podcast : épisode dans `assets/podcast.json` (texte pour l'oreille : nombres en lettres, pas de « / »), puis `python3 -I podcast.py --dry-run`, sans l'option (MP3 Piper dans `docs/podcast/`, 4 derniers gardés, les autres vers `~/projets/archives/lorcana-podcast/`), puis `site.py` (page `podcast.html`, flux `podcast.xml`). Texte corrigé : `--refaire <id>`. Prononciation : `RETOUCHES` dans `podcast.py`. Rien des guides Metafy.
 - Tout script qui modifie quelque chose propose `--dry-run`.
 
 ## Interdits

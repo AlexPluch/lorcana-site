@@ -41,6 +41,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Tournois de la région", lire("region.json")["releve"], 9, "python3 -I tournois.py"),
         ("Calendrier officiel", lire("calendrier.json")["verifie"], 30, "assets/calendrier.json, d'après la page officielle"),
         ("Replays de parties", lire("replays.json")["releve"], 14, "assets/replays.json : vidéos des derniers tournois (YouTube, rediffusions Twitch)"),
+        ("Podcast", max(x["date"] for x in lire("podcast.json")["episodes"]), 9, "assets/podcast.json : un épisode par semaine, puis python3 -I podcast.py"),
     ]
 
 
@@ -50,6 +51,7 @@ def liens() -> list:
     for g in lire("ressources.json"):
         trouves += [(f"ressources.json, {g['titre']}", x["url"]) for x in g["liens"]]
     trouves += [(f"replays.json, {x['titre']}", x["url"]) for x in lire("replays.json")["replays"]]
+    trouves += [(f"podcast.json, {v['titre']}", f"https://www.youtube.com/watch?v={v['id']}") for x in lire("podcast.json")["episodes"] for v in x["sources"]]
     chro = lire("chroniques.json")
     trouves += [("chroniques.json", x["url"]) for x in list(chro["chapitres"].values()) + chro["a_venir"]]
     site = (RACINE / "site.py").read_text(encoding="utf-8")

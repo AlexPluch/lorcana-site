@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-2c14df5a6b';
+const CACHE = 'lorcana-0e4becbc80';
 const FICHIERS = [
  "./",
  "404.html",
@@ -39,6 +39,7 @@ const FICHIERS = [
  "matchups.html",
  "meta.html",
  "pioche.html",
+ "podcast.html",
  "quiz.html",
  "regles.html",
  "replays.html",
@@ -48,7 +49,7 @@ const FICHIERS = [
  "testeur.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=64540615",
+ "style.css?v=06f742de",
  "site.js?v=bb09df8f",
  "magie.js?v=49a5a486",
  "chroniques.js?v=d36c1933",
@@ -67,6 +68,7 @@ const FICHIERS = [
  "essai.js?v=7fa64cf1",
  "replays.js?v=b0c79677",
  "meta.js?v=e6b5f3a6",
+ "podcast.js?v=bbe28861",
  "cartes.json?v=7391c5f0",
  "jouees.json?v=36e765ed",
  "manjari-bold.woff2",
@@ -99,6 +101,8 @@ const copie = req => caches.match(req, { ignoreSearch: true });
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Podcast : le lecteur audio demande le MP3 par morceaux (réponses 206, qu'un cache ne garde pas) ; le navigateur s'en charge seul
+  if (/\/podcast(\/|\.xml)/.test(new URL(req.url).pathname)) return;
   if (req.mode === 'navigate') {
     // Pages : le réseau d'abord, pour voir la dernière version ; la copie s'il est lent ou absent
     ev.respondWith(new Promise(servir => {

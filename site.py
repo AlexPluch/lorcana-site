@@ -82,13 +82,14 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", "")]),
-    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", "")])]
+    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
+PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
@@ -585,6 +586,91 @@ def page_replays(meta: dict) -> str:
 <div class="filtre-replays" role="group" aria-label="Filtrer par deck"><button type="button" data-deck="" aria-pressed="true">Tous ({len(liste)})</button>{filtres}</div>
 <p class="etat-replays" role="status"></p>
 {groupes}<p class="note">Les rediffusions Twitch disparaissent au bout de quelques semaines ; les vidéos YouTube restent en ligne tant que leur chaîne les garde.</p>"""
+
+
+def episodes_podcast() -> list:
+    """Épisodes de assets/podcast.json, du plus récent au plus ancien, avec leur MP3 s'il existe (fait par podcast.py)."""
+    eps = sorted(json.loads((ASSETS / "podcast.json").read_text(encoding="utf-8"))["episodes"], key=lambda x: x["date"], reverse=True)[:PODCAST_GARDES]
+    for x in eps:
+        for c in ("id", "date", "titre", "resume", "chapitres", "sources"):
+            if c not in x:
+                raise SystemExit(f"podcast.json : champ {c} manquant dans l'épisode {x.get('id')}")
+        info = DOCS / "podcast" / f"{x['id']}.json"
+        x["audio"] = json.loads(info.read_text(encoding="utf-8")) if info.exists() and info.with_suffix(".mp3").exists() else None
+        if x["audio"] and len(x["audio"]["debuts"]) != len(x["chapitres"]):
+            raise SystemExit(f"podcast : {x['id']} a changé de chapitres depuis son MP3 : python3 -I podcast.py --refaire {x['id']}")
+    return eps
+
+
+def minutes(s: float) -> str:
+    s = int(s)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def page_podcast() -> str:
+    """Le résumé audio des vidéos de la semaine : lecteur, chapitres, texte et sources (assets/podcast.js)."""
+    blocs = ""
+    for n, x in enumerate(episodes_podcast()):
+        a = x["audio"]
+        if a:
+            chap = "".join(f'<li><button type="button" class="saut" data-debut="{d}"><span class="minute">{minutes(d)}</span> {e(c["titre"])}</button></li>'
+                           for c, d in zip(x["chapitres"], a["debuts"]))
+            lecteur = (f'<audio controls preload="{"metadata" if n == 0 else "none"}" src="podcast/{e(x["id"])}.mp3" data-titre="{e(x["titre"])}" data-date="{date_fr(x["date"])}"></audio>'
+                       f'<div class="reglages-podcast"><span>{minutes(a["duree"])} · {f"{a['octets'] / 1e6:.1f}".replace(".", ",")} Mo</span>'
+                       f'<button type="button" class="vitesse" aria-label="Vitesse de lecture">Vitesse 1×</button>'
+                       f'<a href="podcast/{e(x["id"])}.mp3" download>Télécharger le MP3</a></div>'
+                       f'<h3>Chapitres</h3><ol class="chapitres-podcast">{chap}</ol>')
+        else:
+            lecteur = '<p class="note">Le son de cet épisode n\'est pas encore prêt : son texte est ci-dessous.</p>'
+        texte = "".join(f'<h4>{e(c["titre"])}</h4>' + "".join(f"<p>{e(t)}</p>" for t in c["texte"]) for c in x["chapitres"])
+        sources = "".join(f'<li><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(v["titre"])}</a> <span class="chaine">{e(v["chaine"])}</span></li>' for v in x["sources"])
+        blocs += (f'<article class="episode" id="ep-{e(x["id"])}"><h2><span class="date-ep">{date_fr(x["date"])}</span> {e(x["titre"])}</h2>'
+                  f'<p>{e(x["resume"])}</p>{lecteur}'
+                  f'<details><summary>Lire le texte de l\'épisode</summary><div class="texte-ep">{texte}</div></details>'
+                  f'<h3>Les vidéos résumées</h3><ul class="sources-podcast">{sources}</ul></article>\n')
+    return f"""<h1>Le podcast</h1>
+<p class="chapo">L'Encre du lundi : les dernières vidéos Lorcana résumées en un épisode de quelques minutes, à écouter en voiture.</p>
+<p class="texte-libre">Chaque semaine, les vidéos récentes (tournois, méta, conseils de jeu) sont résumées en français, avec le lien vers chacune. La voix est une voix de synthèse. Les commandes de la voiture et de l'écran verrouillé marchent : avancer ou reculer de 15 secondes, pause.</p>
+<p class="texte-libre">Pour recevoir chaque épisode tout seul, abonne-toi au flux <a href="podcast.xml">podcast.xml</a> dans ton appli de podcast (AntennaPod, Pocket Casts : « Ajouter un podcast par adresse »). Adresse : <code>{ADRESSE}podcast.xml</code></p>
+{blocs or '<p>Pas encore d\'épisode.</p>'}<p class="note">Les {PODCAST_GARDES} derniers épisodes restent en ligne. Les résumés reprennent ce que disent les vidéos, sans rien des guides payants ; regarde les vidéos pour le détail.</p>"""
+
+
+def flux_podcast() -> str:
+    """Flux RSS des épisodes qui ont leur MP3, pour les applis de podcast."""
+    def rfc(iso):
+        d = datetime.date.fromisoformat(iso)
+        return f"{('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')[d.weekday()]}, {d.day:02d} {('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[d.month - 1]} {d.year} 08:00:00 +0100"
+    items = ""
+    for x in episodes_podcast():
+        a = x["audio"]
+        if not a:
+            continue
+        notes = e(x["resume"]) + "&lt;br&gt;&lt;br&gt;" + "&lt;br&gt;".join(f"{minutes(d)} {e(c['titre'])}" for c, d in zip(x["chapitres"], a["debuts"])) \
+            + "&lt;br&gt;&lt;br&gt;Vidéos : " + " ; ".join(f"{e(v['chaine'])}, {e(v['titre'])}" for v in x["sources"])
+        items += f"""  <item>
+   <title>{e(x["titre"])}</title>
+   <guid isPermaLink="false">lorcana-podcast-{e(x["id"])}</guid>
+   <pubDate>{rfc(x["date"])}</pubDate>
+   <link>{ADRESSE}podcast.html#ep-{e(x["id"])}</link>
+   <description>{notes}</description>
+   <enclosure url="{ADRESSE}podcast/{e(x["id"])}.mp3" length="{a["octets"]}" type="audio/mpeg"/>
+   <itunes:duration>{a["duree"]}</itunes:duration>
+   <itunes:explicit>false</itunes:explicit>
+  </item>
+"""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+ <channel>
+  <title>L'Encre du lundi (Lorcana)</title>
+  <link>{ADRESSE}podcast.html</link>
+  <language>fr</language>
+  <description>Les dernières vidéos Disney Lorcana résumées en français, chaque semaine : tournois, méta, conseils de jeu.</description>
+  <itunes:image href="{ADRESSE}icone-512.png"/>
+  <itunes:category text="Leisure"><itunes:category text="Games"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+{items} </channel>
+</rss>
+"""
 
 
 def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
@@ -1589,6 +1675,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
+    ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
+    sorties["podcast.xml"] = flux_podcast()
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
@@ -1678,6 +1766,13 @@ def main() -> None:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():
             (dossier / f).write_text(t, encoding="utf-8")
+        if dossier != DOCS:   # les MP3 sont écrits dans docs/podcast/ par podcast.py : la version locale en garde une copie
+            (dossier / "podcast").mkdir(exist_ok=True)
+            for x in episodes_podcast():
+                for ext in (".mp3", ".json"):
+                    src = DOCS / "podcast" / f"{x['id']}{ext}"
+                    if src.exists() and (not (dossier / "podcast" / src.name).exists() or (dossier / "podcast" / src.name).stat().st_mtime < src.stat().st_mtime):
+                        (dossier / "podcast" / src.name).write_bytes(src.read_bytes())
     print("(simulation : rien n'a été écrit)" if a.dry_run else "ok : python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site")
 
 

@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Podcast du site : lit assets/podcast.json et fabrique le MP3 de chaque épisode avec Piper (voix locale, gratuite).
+
+    python3 -I podcast.py --dry-run     # ce qui serait fait
+    python3 -I podcast.py               # MP3 manquants, puis rangement
+    python3 -I podcast.py --refaire ID  # régénère un épisode (texte corrigé)
+    python3 -I site.py                  # ensuite : page podcast.html et flux podcast.xml
+
+Pour chaque épisode : un WAV par chapitre (Piper), un silence entre les chapitres, puis un MP3 mono
+avec ffmpeg, ses tags et ses chapitres. Écrit docs/podcast/<id>.mp3 et docs/podcast/<id>.json
+(durée, taille, début de chaque chapitre), que site.py lit.
+Seuls les GARDER derniers épisodes restent dans docs/ : les plus anciens MP3 vont dans
+~/projets/archives/lorcana-podcast/ (déplacés, jamais effacés).
+
+Piper : venv ~/.local/share/lorcana-podcast/venv (pip install piper-tts), voix fr_FR-siwis-medium
+dans ~/.local/share/lorcana-podcast/voix. Autres chemins : PODCAST_PIPER, PODCAST_VOIX.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent
+SOURCE = RACINE / "assets" / "podcast.json"
+SORTIE = RACINE / "docs" / "podcast"
+ARCHIVES = Path.home() / "projets" / "archives" / "lorcana-podcast"
+DONNEES = Path.home() / ".local" / "share" / "lorcana-podcast"
+PIPER = Path(os.environ.get("PODCAST_PIPER", DONNEES / "venv" / "bin" / "piper"))
+VOIX = Path(os.environ.get("PODCAST_VOIX", DONNEES / "voix" / "fr_FR-siwis-medium.onnx"))
+GARDER = 4
+VITESSE = "1.08"        # Piper : plus grand = plus lent
+SILENCE_PHRASE = "0.35"  # secondes après chaque phrase
+SILENCE_CHAPITRE = 1.2   # secondes entre deux chapitres
+DEBIT = "56k"            # MP3 mono : la voix reste nette, environ 0,4 Mo par minute
+
+
+def duree(fichier: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(fichier)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+ENCRES = "Ambre|Améthyste|Émeraude|Rubis|Saphir|Acier"
+RETOUCHES = [   # pour la voix seulement : le texte de la page reste tel quel
+    (re.compile(rf"\b({ENCRES}) ({ENCRES})\b"), r"\1 et \2"),   # « Rubis Émeraude » se fondait en un mot
+    (re.compile(r"\b[Ll]e méta\b"), "le métagame"),                 # « méta » s'entendait « métal »
+]
+
+
+def pour_la_voix(texte: str) -> str:
+    for motif, remplacement in RETOUCHES:
+        texte = motif.sub(remplacement, texte)
+    return texte
+
+
+def lire_chapitre(texte: str, wav: Path) -> None:
+    texte = pour_la_voix(texte)
+    subprocess.run([str(PIPER), "-m", str(VOIX), "-f", str(wav), "--length-scale", VITESSE, "--sentence-silence", SILENCE_PHRASE],
+                   input=texte, text=True, check=True, capture_output=True)
+
+
+def fabriquer(ep: dict) -> None:
+    with tempfile.TemporaryDirectory(prefix="podcast-") as tmp:
+        tmp = Path(tmp)
+        silence = tmp / "silence.wav"
+        morceaux, debuts, t = [], [], 0.0
+        for i, ch in enumerate(ep["chapitres"]):
+            wav = tmp / f"c{i:02d}.wav"
+            lire_chapitre(f"{ch['titre']}.\n" + "\n".join(ch["texte"]), wav)
+            if i == 0:   # même format que la voix pour la concaténation
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atrim=0:0,apad=pad_dur={SILENCE_CHAPITRE}", str(silence)], check=True)
+            else:
+                morceaux.append(silence)
+                t += SILENCE_CHAPITRE
+            debuts.append(round(t, 2))
+            morceaux.append(wav)
+            t += duree(wav)
+            print(f"  chapitre {i + 1}/{len(ep['chapitres'])} : {ch['titre']} ({duree(wav):.0f} s)")
+        liste = tmp / "liste.txt"
+        liste.write_text("".join(f"file '{m}'\n" for m in morceaux), encoding="utf-8")
+        meta = tmp / "meta.txt"   # chapitres ID3, lus par les applis de podcast
+        lignes = [";FFMETADATA1"]
+        fins = debuts[1:] + [round(t, 2)]
+        for ch, d, f in zip(ep["chapitres"], debuts, fins):
+            lignes += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(d * 1000)}", f"END={int(f * 1000)}", f"title={ch['titre']}"]
+        meta.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+        SORTIE.mkdir(parents=True, exist_ok=True)
+        mp3 = SORTIE / f"{ep['id']}.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(meta),
+                        "-map_metadata", "1", "-map_chapters", "1", "-ac", "1", "-c:a", "libmp3lame", "-b:a", DEBIT,
+                        "-id3v2_version", "3", "-metadata", f"title={ep['titre']}", "-metadata", "artist=Lorcana, le site",
+                        "-metadata", "album=L'Encre du lundi", "-metadata", f"date={ep['date'][:4]}", "-metadata", "genre=Podcast",
+                        str(mp3)], check=True)
+    info = {"duree": round(duree(mp3)), "octets": mp3.stat().st_size, "debuts": debuts}
+    (SORTIE / f"{ep['id']}.json").write_text(json.dumps(info) + "\n", encoding="utf-8")
+    print(f"  → {mp3.relative_to(RACINE)} : {info['duree'] // 60} min {info['duree'] % 60:02d} s, {info['octets'] / 1e6:.1f} Mo")
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--refaire", metavar="ID", help="régénérer cet épisode même si son MP3 existe")
+    a = p.parse_args()
+
+    episodes = sorted(json.loads(SOURCE.read_text(encoding="utf-8"))["episodes"], key=lambda e: e["date"], reverse=True)
+    if len({e["id"] for e in episodes}) != len(episodes):
+        raise SystemExit("assets/podcast.json : deux épisodes ont le même id")
+    if a.refaire and a.refaire not in {e["id"] for e in episodes}:
+        raise SystemExit(f"épisode inconnu : {a.refaire}")
+    gardes = episodes[:GARDER]
+    a_faire = [e for e in gardes if a.refaire == e["id"] or not (SORTIE / f"{e['id']}.mp3").exists()]
+    vieux = [f for f in sorted(SORTIE.glob("*.mp3")) if f.stem not in {e["id"] for e in gardes}] if SORTIE.exists() else []
+
+    for e in a_faire:
+        mots = sum(len(t.split()) for c in e["chapitres"] for t in c["texte"])
+        print(f"à fabriquer : {e['id']} « {e['titre']} » ({mots} mots, environ {mots / 140:.0f} min)")
+    for f in vieux:
+        print(f"à archiver : {f.relative_to(RACINE)} → {ARCHIVES}")
+    if not a_faire and not vieux:
+        print("rien à faire : les MP3 sont à jour")
+    if a.dry_run:
+        print("(simulation : rien n'a été écrit)")
+        return
+    if a_faire and not (PIPER.exists() and VOIX.exists()):
+        raise SystemExit(f"Piper ou la voix manque : {PIPER}, {VOIX} (voir l'aide : python3 -I podcast.py -h)")
+    for e in a_faire:
+        print(f"{e['id']} :")
+        fabriquer(e)
+    for f in vieux:
+        ARCHIVES.mkdir(parents=True, exist_ok=True)
+        for x in (f, f.with_suffix(".json")):
+            if x.exists():
+                shutil.move(str(x), str(ARCHIVES / x.name))
+        print(f"archivé : {f.name}")
+    print("ensuite : python3 -I site.py")
+
+
+if __name__ == "__main__":
+    main()

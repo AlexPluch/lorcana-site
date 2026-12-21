@@ -1,0 +1,89 @@
+{
+ "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne.",
+ "episodes": [
+  {
+   "id": "2026-12-21",
+   "date": "2026-12-21",
+   "titre": "Tampa, le méta à quinze decks",
+   "resume": "Le champion du monde raconte sa victoire, les pronostics d'avant Tampa, les tournois de la semaine, le résultat de Tampa et ce qu'il veut dire pour Rubis Émeraude.",
+   "chapitres": [
+    {
+     "titre": "Bienvenue",
+     "texte": [
+      "Bonjour, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana, à écouter en voiture. Cet épisode couvre les vidéos publiées du sept au vingt décembre.",
+      "Au programme : le champion du monde se raconte, les pronostics des créateurs avant le grand tournoi de Tampa, les tournois de la semaine précédente, le résultat de Tampa, un conseil de jeu, et enfin ce que tout cela veut dire si vous jouez Rubis Émeraude. Les liens vers toutes les vidéos sont sur la page du podcast."
+     ]
+    },
+    {
+     "titre": "Le champion du monde se raconte",
+     "texte": [
+      "On commence par l'épisode cent dix-sept du podcast Club Lorcana, qui reçoit Jakub Frank, le nouveau champion du monde. Rappel : le championnat du monde se jouait en trois formats, le scellé, le Core et l'Infinity.",
+      "Jakub explique qu'il avait verrouillé son deck Core très tôt. Il s'était fixé une règle avant Londres : si le tournoi se passait bien, il garderait Ambre Émeraude chansons, c'est-à-dire la famille de Circle of Life, et il consacrerait le reste de sa préparation à l'Infinity. Résultat, il est resté invaincu dans la partie Core du championnat.",
+      "Autre détail intéressant : sa préparation. Avec ses partenaires d'entraînement, il faisait au moins un pool de scellé chaque soir, même pendant le voyage. Et il savait, la veille de la deuxième journée, qu'il affronterait SKY, un adversaire contre lequel son deck partait favori. La leçon est simple : choisir tôt un deck qu'on maîtrise, et garder son énergie pour les formats où l'on doute encore."
+     ]
+    },
+    {
+     "titre": "Avant Tampa : les pronostics",
+     "texte": [
+      "Juste avant Tampa, plusieurs créateurs ont publié leurs pronostics. Tous disent la même chose : le méta est très ouvert. Hector, de la chaîne vingt-quatre K Lorcana, compte une quinzaine de decks capables de gagner un tournoi. Il résume ainsi : Rubis Émeraude est le deck le plus puissant, Circle of Life est le meilleur, et Detectives est le plus régulier.",
+      "Mister Burns, de The Lore College, a classé les decks selon la fréquence à laquelle on allait les croiser. Pour lui, Ambre Émeraude serait la combinaison la plus jouée, Circle of Life le deck à battre, et Detectives le deuxième deck le plus présent. Il voyait aussi Ambre Acier et Émeraude Acier revenir en force, justement pour punir les decks agressifs. Rubis Émeraude, très discuté sur les réseaux, restait selon lui un choix de niche, qu'on croiserait une ou deux fois dans la journée.",
+      "La vidéo la plus fouillée vient de Tintin, en français. Il a croisé plus de quatre-vingt-six mille parties en deux manches gagnantes sur Duels point ink avec les résultats papier de cinq tournois qualificatifs, puis simulé quatre mille fois le tournoi. Sa conclusion : pour finir dans les trente-deux premiers, il jouerait Princesses aggro ; pour viser la victoire, Améthyste Acier. Il décrit un vrai triangle : Améthyste Acier bat l'aggro Ambre Émeraude, l'aggro bat Rubis Émeraude, et Rubis Émeraude bat Améthyste Acier. Circle of Life, lui, est au centre, à peu près à égalité contre tout le monde.",
+      "Enfin, Harlan Sweete constatait que les decks agressifs avaient gagné la plupart des tournois du week-end précédent. Son explication : les réponses actuelles à l'aggro coûtent cher ou demandent une combinaison de cartes, alors que les cartes agressives, comme Mike Wazowski ou Elinor, donnent beaucoup de valeur tout de suite."
+     ]
+    },
+    {
+     "titre": "Les tournois de la semaine précédente",
+     "texte": [
+      "Baguich, sur sa chaîne française, a passé en revue sept tournois du week-end du treize et quatorze décembre. Le tournoi qualificatif du magasin The Collectors Store, avec cent trente-trois joueurs, est gagné par Aidan avec un Ambre Émeraude aggro, le deck d'Elinor. À Baltimore, un tournoi doté de dix mille dollars revient à Richee Chang avec Ambre Acier aggro. En Italie, la Fall League est gagnée par Améthyste Acier.",
+      "Sur les cinquante-six places de top huit de ces tournois, Ambre Émeraude en prend quatorze, Améthyste Émeraude neuf, et Ambre Saphir, c'est-à-dire Detectives, sept. La finale du tournoi des Collectors Store est d'ailleurs en ligne sur la chaîne Inkwell Avenue : un duel entre deux versions d'Ambre Émeraude, l'une avec les chansons, l'autre avec Elinor."
+     ]
+    },
+    {
+     "titre": "Tampa : le résultat",
+     "texte": [
+      "Place au grand tournoi. Le premier Main Event du Disney Lorcana Challenge de Tampa a réuni mille cinq cent seize joueurs. Ambre Émeraude y représentait près d'un quart des decks, devant Ambre Saphir et Améthyste Acier.",
+      "Le vainqueur s'appelle Jsho, avec un Ambre Améthyste contrôle. En quart de finale, il bat un Émeraude Acier, trois manches à une. En demi-finale, il bat Circle of Life, trois à une encore. Et en finale, il bat Justin Nguyen, qui jouait un Ambre Émeraude sans chansons, trois manches à deux. Detectives place deux decks dans le top huit, dont celui de Doug Rice, premier après les rondes suisses avec treize victoires et deux défaites.",
+      "Le deuxième Main Event, le samedi, comptait quatre cent vingt-huit joueurs, en onze rondes, sans top huit. Quatre joueurs finissent avec le même score, et Gabe prend la première place au départage, avec Améthyste Émeraude.",
+      "Retenez une chose : Ambre Améthyste, que peu de créateurs mettaient en tête, gagne le plus gros tournoi de la saison. C'est aussi le seul deck du site qui n'a aucun matchup défavorable dans les guides."
+     ]
+    },
+    {
+     "titre": "Le conseil de jeu",
+     "texte": [
+      "Dans une vidéo sur les cartes qu'on joue mal, Harlan Sweete s'arrête sur Mickey Mouse, Expedition Leader, une carte clé des decks agressifs. Son conseil : ne pas se précipiter. Beaucoup de joueurs posent Mickey au tour trois, retirent un peu de force à l'adversaire, puis quêtent avec tout. Mais une fois qu'on a commencé à quêter, il faut le refaire à chaque tour.",
+      "Mieux vaut souvent patienter : élargir son plateau avec plusieurs petits personnages, compter précisément combien de force on peut retirer, combien de points de lore il manque, et seulement ensuite passer à l'attaque. Et pensez aux cartes de l'adversaire qui changent le calcul, comme un personnage avec Charge qui peut défier juste après avoir été joué."
+     ]
+    },
+    {
+     "titre": "Et pour Rubis Émeraude ?",
+     "texte": [
+      "Si vous jouez Rubis Émeraude, Tampa n'était pas un tournoi facile. Selon les chiffres de Tintin, le deck ne gagne qu'environ une partie sur trois contre Detectives, et Detectives était l'un des decks les plus joués de la salle. Le joueur professionnel Zan Syed avait pourtant parié dessus, en pensant que la salle se remplirait de decks Améthyste au fil des rondes, ce qui aurait favorisé Rubis Émeraude.",
+      "Dans les faits, le meilleur Rubis Émeraude du premier Main Event finit onzième, avec douze victoires et trois défaites. Le deck reste donc jouable et capable de beaux résultats, mais il demande de bien connaître ses matchups difficiles. Ce sont surtout Detectives et l'aggro Ambre Émeraude. Le guide du site et la page Matchups détaillent les plans de jeu contre eux.",
+      "Pour voir le deck en action, la chaîne Bao Plays Lorcana a publié ses parties de Tampa, dont un Rubis Émeraude contre Circle of Life, à la deuxième ronde."
+     ]
+    },
+    {
+     "titre": "À regarder et au revoir",
+     "texte": [
+      "Pour finir, si vous avez du temps devant vous, Tintin et Boba ont commenté en français les deux journées de Tampa, en rediffusion sur YouTube. Et si vous voulez comprendre comment on prévoit le méta d'un grand tournoi avec des statistiques, la vidéo de Quest For Two sur son modèle de prédiction est passionnante.",
+      "C'était l'Encre du lundi. Tous les liens sont sur la page Podcast du site. Bonne route, et à la semaine prochaine."
+     ]
+    }
+   ],
+   "sources": [
+    {"id": "RWIRT-zYuLQ", "titre": "Lorcana World Champion!! Episode 117", "chaine": "Club Lorcana Podcast (Zan Syed)"},
+    {"id": "DRO5yG7DWbs", "titre": "What 2 Play?!?! Honest Lorcana Meta Discussion", "chaine": "24k Lorcana"},
+    {"id": "vN_usAOvAKg", "titre": "DLC Tampa Metagame Prediction Tierlist", "chaine": "The Lore College"},
+    {"id": "lFLknBe8oSc", "titre": "Quel deck jouer au DLC Tampa pour le top 32 ou le titre ?", "chaine": "X Tintin"},
+    {"id": "JeqOPeyTYMM", "titre": "Meta Roundup: What Can Answer Aggro Decks?", "chaine": "HarlanSweete"},
+    {"id": "GMLDzH_t3M8", "titre": "Les decks du week-end + Améthyste Émeraude", "chaine": "Baguich"},
+    {"id": "FfHrfe9NEls", "titre": "Collectors Store CCQ Finals", "chaine": "Inkwell Avenue"},
+    {"id": "TPbCmR3jHNs", "titre": "How To Play These Cards Correctly in Lorcana!", "chaine": "HarlanSweete"},
+    {"id": "bK3IfQT5inE", "titre": "DLC Tampa R2 : Emerald Ruby Leviathan vs Emerald Amber CoL", "chaine": "Bao Plays Lorcana"},
+    {"id": "7IwiaYjA91o", "titre": "DLC Tampa 2026 (Day 1), recast FR", "chaine": "X Tintin et Boba"},
+    {"id": "ItOaQwKx6gc", "titre": "DLC Tampa 2026 (Day 2), recast FR", "chaine": "X Tintin et Boba"},
+    {"id": "aqbfU7IRNA8", "titre": "I vibecoded a regression model to predict a Lorcana metagame", "chaine": "Quest For Two"}
+   ]
+  }
+ ]
+}

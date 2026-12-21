@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Tâche récurrente : garder le site à jour (chaque semaine, et après chaque grand tournoi)
-Le but : l'actualité, le méta, les listes et les replays les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
+Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
 2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région) ; chacun d'abord en `--dry-run`.
 3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, et sections de tournoi des guides. Jamais un résultat non publié.
@@ -9,7 +9,8 @@ Le but : l'actualité, le méta, les listes et les replays les plus récents pos
 5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
 6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
 7. Replays : rediffusions de la chaîne Twitch officielle (twitch.tv/disneylorcana/videos) et vidéos de parties récentes (notes YouTube d'Obsidian, chaînes des sources) → `assets/replays.json` (`releve`, archétypes de `meta.json`) ; retirer les liens morts.
-8. `python3 -I site.py`, `python3 -I verifier.py --hors-ligne`, contrôle dans le navigateur, commit local, puis demander avant de pousser.
+8. Podcast : les vidéos de la semaine de la playlist « Lorcana set 14 » (flux `https://www.youtube.com/feeds/videos.xml?playlist_id=PLFnwjxSFfVAs`, sous-titres avec `yt-dlp --skip-download --write-auto-subs` dans un dossier temporaire) → un épisode de 7 à 12 minutes en tête de `assets/podcast.json`, puis `python3 -I podcast.py`.
+9. `python3 -I site.py`, `python3 -I verifier.py --hors-ligne`, contrôle dans le navigateur, commit local, puis demander avant de pousser.
 
 - [x] Étape 1 : données allégées (`donnees.py`)
 - [x] Étape 2 : pages de deck et recherche de cartes
@@ -20,6 +21,7 @@ Le but : l'actualité, le méta, les listes et les replays les plus récents pos
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink ; après un grand tournoi, `meta` de `matchups.json`
 - [x] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes (20/12 : liste hybride ajoutée, `leviathan-tampa`)
 - [ ] Essayer le mode hors ligne et l'installation sur mon téléphone
+- [ ] Écouter l'épisode 1 du podcast en voiture et s'abonner au flux `podcast.xml` dans une appli de podcast
 - [x] Magie de l'encre, histoire de Lorcana, méta du chapitre 14, carte mystère, page 404, `verifier.py` (2026-12-19)
 - [ ] Relire les textes de `chroniques.json` et `meta.json`
 - [x] Trésors du royaume, cartes d'un personnage, lien direct vers une carte, quiz des mots-clés (2026-12-19)

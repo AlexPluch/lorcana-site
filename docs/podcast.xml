@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+ <channel>
+  <title>L'Encre du lundi (Lorcana)</title>
+  <link>https://alexpluch.github.io/lorcana-site/podcast.html</link>
+  <language>fr</language>
+  <description>Les dernières vidéos Disney Lorcana résumées en français, chaque semaine : tournois, méta, conseils de jeu.</description>
+  <itunes:image href="https://alexpluch.github.io/lorcana-site/icone-512.png"/>
+  <itunes:category text="Leisure"><itunes:category text="Games"/></itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <item>
+   <title>Tampa, le méta à quinze decks</title>
+   <guid isPermaLink="false">lorcana-podcast-2026-12-21</guid>
+   <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/podcast.html#ep-2026-12-21</link>
+   <description>Le champion du monde raconte sa victoire, les pronostics d&#x27;avant Tampa, les tournois de la semaine, le résultat de Tampa et ce qu&#x27;il veut dire pour Rubis Émeraude.&lt;br&gt;&lt;br&gt;0:00 Bienvenue&lt;br&gt;0:32 Le champion du monde se raconte&lt;br&gt;1:32 Avant Tampa : les pronostics&lt;br&gt;3:23 Les tournois de la semaine précédente&lt;br&gt;4:15 Tampa : le résultat&lt;br&gt;5:28 Le conseil de jeu&lt;br&gt;6:12 Et pour Rubis Émeraude ?&lt;br&gt;7:12 À regarder et au revoir&lt;br&gt;&lt;br&gt;Vidéos : Club Lorcana Podcast (Zan Syed), Lorcana World Champion!! Episode 117 ; 24k Lorcana, What 2 Play?!?! Honest Lorcana Meta Discussion ; The Lore College, DLC Tampa Metagame Prediction Tierlist ; X Tintin, Quel deck jouer au DLC Tampa pour le top 32 ou le titre ? ; HarlanSweete, Meta Roundup: What Can Answer Aggro Decks? ; Baguich, Les decks du week-end + Améthyste Émeraude ; Inkwell Avenue, Collectors Store CCQ Finals ; HarlanSweete, How To Play These Cards Correctly in Lorcana! ; Bao Plays Lorcana, DLC Tampa R2 : Emerald Ruby Leviathan vs Emerald Amber CoL ; X Tintin et Boba, DLC Tampa 2026 (Day 1), recast FR ; X Tintin et Boba, DLC Tampa 2026 (Day 2), recast FR ; Quest For Two, I vibecoded a regression model to predict a Lorcana metagame</description>
+   <enclosure url="https://alexpluch.github.io/lorcana-site/podcast/2026-12-21.mp3" length="3227043" type="audio/mpeg"/>
+   <itunes:duration>461</itunes:duration>
+   <itunes:explicit>false</itunes:explicit>
+  </item>
+ </channel>
+</rss>

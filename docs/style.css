@@ -734,3 +734,19 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 @media (prefers-color-scheme: dark) { .schema-texte .mot-bat { color: #8fd8a2; } .schema-texte .mot-perd { color: #ff9fae; } }
 .contre-qui { display: inline-block; padding: 0 7px; margin: 1px 2px; border-radius: 6px; background: color-mix(in srgb, currentColor 9%, transparent); }
 .contre-qui.fort { font-weight: 700; }
+
+/* ---------- Podcast ---------- */
+.episode { border: 1px solid var(--trait); border-radius: 14px; padding: 1rem 1.2rem 1.2rem; margin: 1.5rem 0; background: var(--surface); box-shadow: var(--ombre); }
+.episode h2 { margin-top: 0; }
+.date-ep { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
+.episode audio { width: 100%; margin: .6rem 0 .3rem; }
+.reglages-podcast { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; font-size: .95rem; }
+.reglages-podcast button, .chapitres-podcast button { font: inherit; cursor: pointer; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; padding: .5rem .9rem; min-height: 44px; }
+.chapitres-podcast { list-style: none; padding: 0; display: grid; gap: .4rem; }
+.chapitres-podcast button { width: 100%; text-align: left; border-radius: 10px; border-color: var(--trait); display: flex; gap: .8rem; }
+.chapitres-podcast button[aria-current] { border-color: var(--or); background: color-mix(in srgb, var(--or-clair) 30%, transparent); font-weight: 700; }
+.chapitres-podcast .minute { font-variant-numeric: tabular-nums; min-width: 3.2em; opacity: .8; }
+.texte-ep { max-width: 68ch; }
+.texte-ep h4 { margin: 1.2rem 0 .3rem; }
+.sources-podcast li { margin: .3rem 0; }
+.sources-podcast .chaine { display: block; font-size: .9em; opacity: .8; }
