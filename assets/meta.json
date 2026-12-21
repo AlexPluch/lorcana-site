@@ -7,7 +7,7 @@
     {"date": "2026-11-13", "nom": "DLC de Londres, Main Event 1", "joueurs": 1633, "vainqueur": "Kurt Spice (Maelstrom)", "deck": "Detectives", "encres": ["Ambre", "Saphir"], "note": "Finale gagnée contre Circle of Life ; trois Rétro et un Ambre/Acier aggro (3e) dans le top 8.", "source": "TynvMCxs2Yo"},
     {"date": "2026-11-14", "nom": "DLC de Londres, Main Event 2", "joueurs": 345, "vainqueur": "TT_LeXtreme", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Onze rondes suisses sans top 8 ; Émeraude/Acier y a la meilleure conversion.", "source": "_qmyrc7kXb8"},
     {"date": "2026-12-04", "nom": "Championnat du monde, Hawaï", "joueurs": 38, "vainqueur": "Jacob Frank", "deck": "", "encres": [], "note": "38 invités de 14 pays, en scellé, Core et Infinity. Une seule liste Rubis/Émeraude au top 8 : celle de SKY.", "lien": "leviathan-sky.html"},
-    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1516, "vainqueur": "", "deck": "", "encres": [], "note": "Finale en cours le 20/12 : Justin Nguyen (Ambre/Émeraude sans chansons) contre Jsho (Ambre/Améthyste). En demi-finale, Justin Nguyen bat Scott (Detectives) 3-2 et Jsho bat Haymak3r (Circle of Life) 3-1. En quart, Scott bat doutor 3-2, Haymak3r bat Casemind 3-0, Jsho bat RSG Anatidae (Émeraude/Acier) 3-1 et Justin Nguyen bat Doug Rice (Detectives, 1er des rondes en 13-2-0) 3-2. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "leviathan-tampa.html"}
+    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1516, "vainqueur": "Jsho", "deck": "Ambre/Améthyste contrôle", "encres": ["Ambre", "Améthyste"], "note": "Jsho gagne la finale 3-2 contre Justin Nguyen (Ambre/Émeraude sans chansons). En demi-finale, Justin Nguyen bat Scott (Detectives) 3-2 et Jsho bat Haymak3r (Circle of Life) 3-1. En quart, Scott bat doutor 3-2, Haymak3r bat Casemind 3-0, Jsho bat RSG Anatidae (Émeraude/Acier) 3-1 et Justin Nguyen bat Doug Rice (Detectives, 1er des rondes en 13-2-0) 3-2. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "guide-ambre-amethyste.html"}
   ],
   "archetypes": [
     {"id": "circle", "nom": "Circle of Life et chansons", "encres": ["Ambre", "Émeraude"], "lien": "guide-circle.html",
@@ -53,7 +53,7 @@
      "sources": ["WzLfmIg1e60"]},
     {"id": "yurple", "nom": "Ambre/Améthyste contrôle", "encres": ["Ambre", "Améthyste"], "lien": "guide-ambre-amethyste.html",
      "idee": "Un deck de contrôle ou de midrange, avec Sulley, Demona et {Raging Storm} plus tôt grâce aux Ink Drops.",
-     "resultats": ["DKP gagne un CCQ européen ; 2e d'un qualifier britannique.", "Environ 41 % de victoires en ligne, 47 % à Londres.", "Deux listes au top 8 de Tampa : (RL) doutor 4e et Jsho 6e après les rondes suisses."],
+     "resultats": ["DKP gagne un CCQ européen ; 2e d'un qualifier britannique.", "Environ 41 % de victoires en ligne, 47 % à Londres.", "Gagne Tampa (1 516 joueurs) avec Jsho, 6e après les rondes suisses, 3-2 en finale ; (RL) doutor aussi au top 8."],
      "avis": "Des résultats en tournoi meilleurs que ses chiffres en ligne. Absent des tops fin novembre.",
      "sources": ["HiVqJWexIfI", "KNtATRPvAqM"]}
   ],
