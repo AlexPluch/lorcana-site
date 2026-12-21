@@ -38,7 +38,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Page « Meilleurs decks du chapitre » (tier list expliquée et datée), mise à jour par la tâche du mercredi
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)
-- [ ] Puzzles pour les autres guides (Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste, Rétro)
+- [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
+- [ ] Puzzles pour Ambre/Améthyste et Rétro
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)

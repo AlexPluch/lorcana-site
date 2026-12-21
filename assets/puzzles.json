@@ -420,6 +420,235 @@
         }
       ],
       "lecon": "Avant de rejouer une chanson, compte les dommages déjà posés : Je dessèche une fleur ne frappe que les blessés."
+    },
+    {
+      "id": "defausser-ou-jouer",
+      "titre": "Défausser Pégase ou le jouer ?",
+      "theme": "Émeraude/Acier",
+      "niveau": 2,
+      "toi": "1 encre disponible. Tes trois personnages sont en jeu depuis ton tour précédent, redressés.",
+      "adversaire": "Goliath (6 de force, 5 de volonté) est en jeu, sans dommage.",
+      "adverse": [
+        "Goliath - Clan Leader"
+      ],
+      "jeu": [
+        "Angel - Experiment 624",
+        "Mushu - Stealthy Dragon",
+        "Vixey - Forest Friend"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Pegasus - Gift for Hercules",
+        "Strength of a Raging Fire"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Goliath ce tour.",
+      "choix": [
+        {
+          "texte": "Joue {Pegasus - Gift for Hercules|Pégase} (1 encre), puis fais-lui chanter Plus ardent que le feu des volcans.",
+          "juste": false,
+          "explication": "Pégase ne peut pas chanter : il vient d'être joué (il doit sécher), et il coûte 1, alors qu'il faut un personnage de coût 3 ou plus pour cette chanson."
+        },
+        {
+          "texte": "Joue Pégase (1 encre), puis {Mushu - Stealthy Dragon|Mushu} chante {Strength of a Raging Fire|Plus ardent que le feu des volcans} sur Goliath.",
+          "juste": false,
+          "explication": "Tu as alors 4 personnages : 4 dommages, Goliath (5 de volonté) survit. Et ta main est vide : Angel n'a plus rien à défausser."
+        },
+        {
+          "texte": "{Angel - Experiment 624|Angel} défausse Pégase pour infliger 2 dommages à Goliath, puis Mushu chante Plus ardent que le feu des volcans sur lui.",
+          "juste": true,
+          "explication": "Bien visé : 2 dommages. La chanson inflige autant de dommages que tu as de personnages : 3. 2 + 3 = 5, Goliath est banni. Jouer Pégase ajoutait 1 dommage, le défausser en donne 2."
+        }
+      ],
+      "lecon": "Une carte en main peut valoir plus comme munition d'Angel que posée sur le plateau : compte les deux lignes."
+    },
+    {
+      "id": "rox-d-abord",
+      "titre": "Trois personnages pour 6 encres",
+      "theme": "Émeraude/Acier",
+      "niveau": 1,
+      "toi": "6 encres disponibles.",
+      "adversaire": "Peu importe.",
+      "jeu": [],
+      "jeu_note": "",
+      "main": [
+        "Tod - All Alone",
+        "Vixey - Forest Friend",
+        "Mushu - Stealthy Dragon"
+      ],
+      "defausse": "",
+      "objectif": "Poser le plus de personnages ce tour.",
+      "choix": [
+        {
+          "texte": "Joue {Vixey - Forest Friend|Vixy} (3 encres), puis {Mushu - Stealthy Dragon|Mushu} (3 encres).",
+          "juste": false,
+          "explication": "6 encres pour 2 personnages : Rox reste en main."
+        },
+        {
+          "texte": "Joue Vixy, puis {Tod - All Alone|Rox} (1 encre), puis Mushu.",
+          "juste": false,
+          "explication": "Vixy coûte 3 tant que Rox n'est pas en jeu : 3 + 1 + 3 = 7 encres. Il t'en manque une."
+        },
+        {
+          "texte": "Joue Rox (1 encre), puis Vixy (2 encres), puis Mushu (3 encres).",
+          "juste": true,
+          "explication": "Avec un personnage nommé Rox en jeu, Vixy coûte 1 encre de moins : 1 + 2 + 3 = 6. Trois personnages posés, dont deux Insaisissable."
+        }
+      ],
+      "lecon": "Une réduction de coût dépend de ce qui est déjà en jeu : pose d'abord la carte qui la déclenche."
+    },
+    {
+      "id": "angela-protege",
+      "titre": "Bannir sans perdre Francine",
+      "theme": "Émeraude/Acier",
+      "niveau": 2,
+      "toi": "3 encres disponibles. Francine est en jeu depuis ton tour précédent, redressée.",
+      "adversaire": "Chernabog (5 de force, 4 de volonté) est épuisé.",
+      "adverse": [
+        "Chernabog - Unnatural Force"
+      ],
+      "jeu": [
+        "Francine - Eyeing the Evidence"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Angela - Night Warrior"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Chernabog et garder Francine en jeu.",
+      "choix": [
+        {
+          "texte": "{Francine - Eyeing the Evidence|Francine} défie Chernabog tout de suite.",
+          "juste": false,
+          "explication": "Elle inflige 4 dommages : Chernabog est banni. Mais elle subit 5 − 1 (Résistance +1) = 4 dommages pour 3 de volonté : elle part aussi."
+        },
+        {
+          "texte": "Joue {Angela - Night Warrior|Angela} en la choisissant elle-même, puis elle défie Chernabog.",
+          "juste": false,
+          "explication": "Angela vient d'être jouée : elle doit sécher et ne peut pas défier ce tour."
+        },
+        {
+          "texte": "Joue Angela en choisissant Francine, puis Francine défie Chernabog.",
+          "juste": true,
+          "explication": "Francine gagne Offensif +2 et Résistance +2. Elle défie avec 6 de force : Chernabog (4 de volonté) est banni. Elle subit 5 − 1 − 2 = 2 dommages pour 3 de volonté : elle reste en jeu."
+        }
+      ],
+      "lecon": "Les Résistances s'additionnent : avec Angela, Francine gagne le défi et survit."
+    },
+    {
+      "id": "luisa-encaisse",
+      "titre": "Luisa encaisse, puis renvoie",
+      "theme": "Améthyste/Acier",
+      "niveau": 2,
+      "toi": "1 encre disponible. Luisa est partie à l'aventure ce tour : elle est épuisée, avec 2 dommages. Pepita a 1 dommage.",
+      "adversaire": "Judy Hopps, détective en charge (4 de volonté) est redressée, avec 1 dommage.",
+      "adverse": [
+        "Judy Hopps - Lead Detective"
+      ],
+      "jeu": [
+        "Luisa Madrigal - Confident Climber",
+        "Pepita - Watchful Alebrije",
+        "Marie - Caught in the Act"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Strength of a Raging Fire"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Judy Hopps ce tour.",
+      "choix": [
+        {
+          "texte": "{Pepita - Watchful Alebrije|Pepita} défie Judy Hopps avec 4 de force (Offensif +2).",
+          "juste": false,
+          "explication": "Judy Hopps est redressée : on ne peut défier qu'un personnage épuisé."
+        },
+        {
+          "texte": "Pepita chante {Strength of a Raging Fire|Plus ardent que le feu des volcans} : 3 personnages, 3 dommages, 4 au total.",
+          "juste": false,
+          "explication": "Le calcul est bon, mais personne ne peut chanter : Pepita coûte 2 et {Marie - Caught in the Act|Marie} 1, il faut un coût de 3 ou plus, et Luisa est épuisée."
+        },
+        {
+          "texte": "Paie 1 encre pour {Luisa Madrigal - Confident Climber|Luisa, grimpeuse sûre d'elle} : elle prend le dommage de Pepita, puis renvoie ses dommages sur Judy Hopps.",
+          "juste": true,
+          "explication": "Je peux encaisser ne demande pas d'épuiser Luisa. Elle passe à 3 dommages, ce qui déclenche la suite : ses 3 dommages vont sur Judy Hopps, qui en a alors 4 pour 4 de volonté. Elle est bannie, et Luisa repart sans dommage."
+        }
+      ],
+      "lecon": "Une capacité payée en encre, sans ⟳, marche même avec un personnage épuisé : Luisa travaille encore après l'aventure."
+    },
+    {
+      "id": "demona-epuise-tout",
+      "titre": "Ouvrir le plateau adverse",
+      "theme": "Améthyste/Acier",
+      "niveau": 2,
+      "toi": "6 encres disponibles. Francine et Pepita sont en jeu depuis ton tour précédent, redressées.",
+      "adversaire": "Elinor (3 de force, 4 de volonté) et Rox (2 de force, 2 de volonté) sont redressés.",
+      "adverse": [
+        "Elinor - Renowned Diplomat",
+        "Tod - All Alone"
+      ],
+      "jeu": [
+        "Francine - Eyeing the Evidence",
+        "Pepita - Watchful Alebrije"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Demona - Scourge of the Wyvern Clan",
+        "Shere Khan - Khan Industries CEO",
+        "Peter Pan's Shadow - Elusive Prankster"
+      ],
+      "defausse": "",
+      "objectif": "Bannir les deux personnages adverses ce tour.",
+      "choix": [
+        {
+          "texte": "Joue {Peter Pan's Shadow - Elusive Prankster|l'Ombre de Peter Pan} (3 encres) pour épuiser Elinor, puis Francine la défie.",
+          "juste": false,
+          "explication": "Elinor est bannie, mais Rox reste redressé, et les 3 encres restantes ne paient pas Shere Khan (4). Un seul personnage banni."
+        },
+        {
+          "texte": "Joue {Shere Khan - Khan Industries CEO|Shere Khan} (4 encres) : Francine peut défier les personnages redressés, et bannit Elinor.",
+          "juste": false,
+          "explication": "Shere Khan ne choisit qu'un personnage : Pepita ne peut pas défier Rox, qui est redressé. Un seul personnage banni."
+        },
+        {
+          "texte": "Joue {Demona - Scourge of the Wyvern Clan|Démona, fléau du Clan de Wyvern} (6 encres), puis Francine défie Elinor et Pepita défie Rox.",
+          "juste": true,
+          "explication": "Démona épuise tous les personnages adverses. Francine inflige 4 dommages à Elinor (4 de volonté) et en subit 3 − 1 = 2. Pepita, avec 4 de force (Offensif +2), bannit Rox et en subit 2. Les deux sont bannis, et tes deux personnages survivent. Attention : Démona te fait piocher jusqu'à 3 cartes, et Statue le jour l'empêche de se redresser tant que tu en as 3 ou plus."
+        }
+      ],
+      "lecon": "Épuiser tout le plateau ouvre autant de défis que tu as d'attaquants prêts."
+    },
+    {
+      "id": "boost-avant-aventure",
+      "titre": "Boost avant l'aventure",
+      "theme": "Améthyste/Acier",
+      "niveau": 1,
+      "toi": "17 éclats de Lore et 1 encre disponible. Ursula est en jeu depuis ton tour précédent, redressée, sans carte sous elle.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Ursula - Whisper of Vanessa"
+      ],
+      "jeu_note": "",
+      "main": [],
+      "defausse": "",
+      "objectif": "Atteindre 20 éclats de Lore ce tour.",
+      "choix": [
+        {
+          "texte": "{Ursula - Whisper of Vanessa|Ursula} part à l'aventure, puis tu paies Boost (1 encre).",
+          "juste": false,
+          "explication": "Elle rapporte 2 au moment où elle part : 19. Le +1 de Sort évasif arrive trop tard."
+        },
+        {
+          "texte": "Garde l'encre et envoie Ursula à l'aventure.",
+          "juste": false,
+          "explication": "Sans carte sous elle, elle rapporte 2 : 19."
+        },
+        {
+          "texte": "Paie Boost (1 encre), puis envoie Ursula à l'aventure.",
+          "juste": true,
+          "explication": "Avec une carte sous elle, Ursula gagne +1 Lore et Insaisissable : elle rapporte 3, et tu atteins 20."
+        }
+      ],
+      "lecon": "Les bonus de Lore se posent avant l'aventure : le Lore est compté au moment où le personnage part."
     }
   ]
 }
