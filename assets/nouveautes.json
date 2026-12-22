@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Les esprits d'encre en mouvement",
+      "texte": "Six esprits, un par encre, dessinés à la plume et à l'aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
+      "lien": "strips.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Le championnat de set de chaque boutique",
       "texte": "La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d'inscription sur Play Hub.",
       "lien": "boutiques.html"

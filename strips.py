@@ -219,25 +219,212 @@ def episode(ep: dict) -> list:
     return [case(c, i, len(ep["cases"]), ep["id"]) for i, c in enumerate(ep["cases"], 1)]
 
 
-# ---------- Les Gouttes en mouvement : épisodes animés (SVG + CSS, lancés par un clic) ----------
-ENCRES = {"rubis": ("#e2574c", "#8e1f2a", "#5e1018"), "emeraude": ("#4cc28a", "#1d6e4a", "#0f3f2a"),
-          "ambre": ("#f2b545", "#b06a12", "#6b3e06"), "saphir": ("#4fa3e0", "#1c5c96", "#0e355a"),
-          "amethyste": ("#a46ad8", "#5b2a8e", "#36184f"), "acier": ("#a3adb8", "#55606c", "#2e353d")}   # clair, foncé, trait
+# ---------- Les esprits d'encre : un esprit par encre, dessinés à la plume et à l'aquarelle ----------
+# Inspiration (sans rien recopier) : les esprits élémentaires dessinés à la main des RPG des années 90 (trait d'encre,
+# aquarelle, spirales) et l'identité de couleur des jeux de cartes (chaque encre a son caractère).
+import math
+
+T = "#3b2416"                                                   # encre du trait
+ESPRITS = {   # id : nom, encre, clair, base, ombre, iris, caractère
+    "aurore": ("Aurore", "Ambre", "#ffe6a8", "#f2aa3d", "#b86e16", "#a8620f", "Douce et chanteuse, elle soigne ses amis et porte la lumière. Elle déteste qu'on la presse."),
+    "mirage": ("Mirage", "Améthyste", "#e3cdf7", "#9b66d6", "#5a2c91", "#6b3aa8", "Elle voit trois tours à l'avance et ne le dit jamais. Son troisième œil ne dort pas."),
+    "zephyrine": ("Zéphyrine", "Émeraude", "#c3f0b6", "#4caf6e", "#1f6e45", "#2f8a4a", "Rapide et farceuse, toujours là où on ne l'attend pas. Personne ne l'a jamais attrapée."),
+    "flammeche": ("Flammèche", "Rubis", "#ffc8a3", "#f07a4a", "#b8361f", "#c43d24", "Fonce d'abord, réfléchit ensuite. Défie tout ce qui bouge, et parfois ce qui vole."),
+    "ondin": ("Ondin", "Saphir", "#c4e5fb", "#4f9ee0", "#1f5a99", "#1c4f86", "Compte tout, prévoit tout, range ses objets par ordre de coût. Il a toujours une encre d'avance."),
+    "boulon": ("Boulon", "Acier", "#e2e7ec", "#9ba7b3", "#55616d", "#3e4a56", "Solide, têtu, increvable. Il ne recule jamais, il attend que l'autre s'use."),
+}
+FILTRES = ('<filter id="tremble"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>'
+           '<filter id="aqua" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9" result="n"/>'
+           '<feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>'
+           '<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="2"/>'
+           '<feColorMatrix values="0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .08 0 0 0 .55 -.1"/></filter>')
 
 
-def corps(x: float, y: float, encre: str, s: float = 1) -> str:
-    """Corps d'une Goutte de couleur (même forme que Goutte), dégradé #g-<encre> défini par anime()."""
-    return (f'<path d="M{x} {y - 40 * s}C{x - 14 * s} {y - 18 * s} {x - 28 * s} {y - 6 * s} {x - 28 * s} {y + 10 * s}'
-            f'a{28 * s} {26 * s} 0 0 0 {56 * s} 0C{x + 28 * s} {y - 6 * s} {x + 14 * s} {y - 18 * s} {x} {y - 40 * s}z" fill="url(#g-{encre})" stroke="{ENCRES[encre][2]}" stroke-width="2"/>'
-            f'<path d="M{x - 16 * s} {y}q2-12 10-20" fill="none" stroke="#fff" stroke-width="{3 * s}" stroke-linecap="round" opacity=".55"/>')
+def spirale(cx: float, cy: float, r: float, tours: float = 1.6, sens: int = 1) -> str:
+    pts = []
+    for i in range(61):
+        a = i / 60 * tours * 2 * math.pi
+        rr = r * (1 - i / 66)
+        pts.append((cx + sens * rr * math.cos(a), cy + rr * math.sin(a)))
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
 
 
-def visage(x: float, y: float, humeur: str) -> str:
-    """Visage d'une Goutte ; « dort » : yeux fermés."""
-    if humeur == "dort":
-        return (f'<path d="M{x - 15} {y + 8}q5 5 10 0M{x + 5} {y + 8}q5 5 10 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'
-                f'<path d="M{x - 5} {y + 24}q5 3 10 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>')
-    return yeux(x, y + 8, humeur, 0, ecart=9, taille=.8) + bouche(x, y + 24, humeur).replace('stroke="#3a2230"', 'stroke="#fff"').replace('fill="#3a2230"', 'fill="#fff"')
+def trait(d: str, w: float = 3.2, fill: str = "none") -> str:
+    return f'<path d="{d}" fill="{fill}" stroke="{T}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" filter="url(#tremble)"/>'
+
+
+def rond(x: float, y: float, r: float) -> str:
+    return f"M{x - r:.1f} {y:.1f}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0"
+
+
+GOUTTE = "M0 -44C-12 -22 -34 -6 -34 16C-34 38 -18 48 0 48C18 48 34 38 34 16C34 -6 12 -22 0 -44z"
+
+
+def corps_esprit(ident: str, clair: str, base: str, ombre: str) -> str:
+    hach = "".join(f'<path d="M{-10 + i * 6} 60l34 -34" stroke="{T}" stroke-width="1.2" opacity=".35"/>' for i in range(-4, 9))
+    return (f'<clipPath id="cb-{ident}"><path d="{GOUTTE}"/></clipPath><clipPath id="co-{ident}"><ellipse cx="26" cy="28" rx="30" ry="40"/></clipPath>'
+            f'<path d="{GOUTTE}" fill="{base}" filter="url(#aqua)"/>'
+            f'<g clip-path="url(#cb-{ident})"><ellipse cx="26" cy="28" rx="30" ry="40" fill="{ombre}" opacity=".75" filter="url(#aqua)"/>'
+            f'<g clip-path="url(#co-{ident})">{hach}</g><ellipse cx="-12" cy="-2" rx="15" ry="22" fill="{clair}" opacity=".8" filter="url(#aqua)"/>'
+            f'<rect x="-40" y="-50" width="80" height="100" filter="url(#grain)" opacity=".45"/></g>' + trait(GOUTTE, 3.4)
+            + '<path d="M-21 4q2 -14 10 -24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>')
+
+
+def visage_esprit(humeur: str, iris: str) -> str:
+    """Yeux, sourcils et bouche. Humeurs : malin, colere, clin, doux, surpris, triste, dort, chante, fier."""
+    o = []
+    for dx in (-12, 12):
+        if humeur in ("doux", "dort") or (humeur == "clin" and dx == 12):
+            o.append(trait(f"M{dx - 7} 6q7 {6 if humeur == 'dort' else -6} 14 0", 2.6))
+            continue
+        r = 1.18 if humeur == "surpris" else 1
+        o.append(f'<ellipse cx="{dx}" cy="6" rx="{7.5 * r}" ry="{9 * r}" fill="#fffaf0"/><ellipse cx="{dx + 1.5}" cy="8" rx="4.8" ry="6.4" fill="{iris}"/>'
+                 f'<ellipse cx="{dx + 1.8}" cy="9" rx="2.4" ry="3.4" fill="{T}"/><circle cx="{dx + 3.5}" cy="5" r="1.8" fill="#fff"/>')
+        if humeur == "malin":
+            o.append(trait(f"M{dx - 7} 1q7 -4 14 0", 2.2))
+    sourcils = {"colere": "M-21 -6l12 5M21 -6l-12 5", "triste": "M-21 -3l12 -5M21 -3l-12 -5", "surpris": "M-20 -10q8 -6 16 0M4 -10q8 -6 16 0",
+                "fier": "M-20 -6q8 -4 14 0M6 -6q8 -4 14 0"}
+    if humeur in sourcils:
+        o.append(trait(sourcils[humeur], 3))
+    bouches = {"colere": "M-7 24q7 -3 14 0", "triste": "M-8 27q8 -7 16 0", "dort": "M-4 25q4 2 8 0", "fier": "M-8 22q8 6 16 -2",
+               "malin": "M-8 22q8 8 16 -1", "clin": "M-8 22q8 8 16 -1"}
+    if humeur in ("doux", "chante", "surpris"):
+        o.append(f'<path d="{"M-9 21q9 12 18 0z" if humeur == "doux" else rond(0, 25, 5 if humeur == "chante" else 4)}" fill="{T}"/>')
+        if humeur == "doux":
+            o.append('<path d="M-4 26q4 4 8 0" fill="#ff8aa8"/>')
+    else:
+        o.append(trait(bouches.get(humeur, "M-8 22q8 8 16 -1"), 2.6))
+    o.append('<ellipse cx="-22" cy="22" rx="6" ry="3.5" fill="#ff7f8f" opacity=".45"/><ellipse cx="22" cy="22" rx="6" ry="3.5" fill="#ff7f8f" opacity=".45"/>')
+    return "".join(o)
+
+
+def pieds(base: str, ombre: str) -> str:
+    return "".join(f'<ellipse cx="{dx}" cy="49" rx="11" ry="6" fill="{ombre}"/>' + trait(f"M{dx - 11} 49a11 6 0 1 0 22 0a11 6 0 1 0 -22 0", 2.6) for dx in (-14, 14))
+
+
+def bras(base: str, clair: str, cote: int, leve: bool) -> str:
+    d = f"M{30 * cote} 14q{16 * cote} -6 {22 * cote} -26" if leve else f"M{30 * cote} 16q{16 * cote} 6 {20 * cote} 20"
+    mx, my = (52 * cote, -14) if leve else (50 * cote, 37)
+    return (f'<path d="{d}" fill="none" stroke="{T}" stroke-width="7.5" stroke-linecap="round" filter="url(#tremble)"/>'
+            f'<path d="{d}" fill="none" stroke="{base}" stroke-width="3.6" stroke-linecap="round"/>'
+            f'<circle cx="{mx}" cy="{my}" r="6.5" fill="{clair}"/>' + trait(rond(mx, my, 6.5), 2.6))
+
+
+def flammes() -> str:
+    o = []
+    for dx, h, c, pen in ((-20, 44, "#ffb347", -12), (20, 40, "#ffb347", 12), (-6, 64, "#ff6a3d", -8), (9, 56, "#ff8a3d", 10)):
+        bx, by = dx, -22
+        tx, ty = bx + pen, by - h
+        d = (f"M{bx - 13} {by}C{bx - 26} {by - h * .35} {bx + 6} {by - h * .5} {bx - 6} {by - h * .72}C{bx - 10} {by - h * .85} {tx - 10} {ty + 6} {tx} {ty}"
+             f"C{tx + 4} {ty + 12} {bx + 20} {by - h * .5} {bx + 12} {by - h * .3}C{bx + 20} {by - h * .2} {bx + 16} {by - 6} {bx + 13} {by}z")
+        coeur = f"M{bx - 5} {by}C{bx - 9} {by - h * .25} {bx + 4} {by - h * .3} {bx} {by - h * .45}C{bx + 8} {by - h * .3} {bx + 8} {by - 8} {bx + 5} {by}z"
+        o.append(f'<path d="{d}" fill="{c}" filter="url(#aqua)"/><path d="{coeur}" fill="#ffe08a" opacity=".85"/>' + trait(d, 2.6)
+                 + trait(spirale(tx + (4 if pen > 0 else -4), ty + 7, 4.5, 1.3, 1 if pen > 0 else -1), 1.8))
+    return "".join(o)
+
+
+def feuilles(ailes: bool = False) -> str:
+    o = []
+    for a in (-70, -40, -12, 16, 44):
+        r = math.radians(a - 90)
+        ex, ey = 52 * math.cos(r), -30 + 52 * math.sin(r)
+        d = (f"M0 -34Q{ex / 2 - 14 * math.sin(r):.1f} {(-34 + ey) / 2 + 14 * math.cos(r):.1f} {ex:.1f} {ey:.1f}"
+             f"Q{ex / 2 + 10 * math.sin(r):.1f} {(-34 + ey) / 2 - 10 * math.cos(r):.1f} 0 -34z")
+        o.append(f'<path d="{d}" fill="#5fbf6a" filter="url(#aqua)"/>' + trait(d, 2.4) + f'<path d="M0 -34L{ex:.1f} {ey:.1f}" stroke="{T}" stroke-width="1" opacity=".5"/>')
+    if ailes:
+        for c in (-1, 1):
+            d = f"M{24 * c} -2C{54 * c} -30 {78 * c} -20 {80 * c} -6C{70 * c} -4 {60 * c} 2 {50 * c} 6C{60 * c} 8 {66 * c} 14 {62 * c} 20C{48 * c} 22 {34 * c} 14 {24 * c} 8z"
+            o.append(f'<g class="aile"><path d="{d}" fill="#d9f5c9" opacity=".95" filter="url(#aqua)"/>' + trait(d, 2.4)
+                     + trait(f"M{28 * c} 2Q{52 * c} -10 {74 * c} -8M{30 * c} 6Q{46 * c} 8 {58 * c} 16", 1.2) + "</g>")
+    return "".join(o)
+
+
+def accessoires(qui: str, devant: bool) -> str:
+    """Ce qui va derrière le corps (devant=False) ou devant (devant=True)."""
+    if qui == "flammeche":
+        if not devant:
+            return flammes()
+        return (trait("M38 52L60 -40", 4.5) + '<path d="M38 52L60 -40" stroke="#c98a4b" stroke-width="2"/>' + trait(spirale(64, -50, 12, 1.7), 3)
+                + '<circle cx="64" cy="-50" r="4" fill="#ff6a3d"/>' + "".join(trait(spirale(px, py, r, 1.3), 1.8) for px, py, r in ((-52, -20, 7), (-46, 30, 5))))
+    if qui == "zephyrine":
+        return "" if devant else feuilles()
+    if qui == "ondin":
+        if not devant:
+            v = "M-28 -18C-30 -44 -8 -62 14 -58C30 -54 34 -36 22 -30C14 -26 8 -36 14 -40"
+            return f'<path d="{v}" fill="none" stroke="#7cc4f5" stroke-width="12" stroke-linecap="round" filter="url(#aqua)"/>' + trait(v, 2.6)
+        return (trait(f"{rond(-12, 6, 9)}{rond(12, 6, 9)}M-3 5h6", 2.4)
+                + "".join(trait(rond(bx, by, r), 1.8) + f'<circle cx="{bx - r / 3:.1f}" cy="{by - r / 3:.1f}" r="{r / 4}" fill="#fff"/>' for bx, by, r in ((48, -30, 6), (58, -50, 4), (44, -62, 3))))
+    if qui == "aurore":
+        if not devant:
+            rayons = []
+            for a in range(-170, 11, 30):
+                g, c, d_ = (math.radians(a - 11), math.radians(a), math.radians(a + 11))
+                d = (f"M{32 * math.cos(g):.1f} {-26 + 32 * math.sin(g):.1f}Q{50 * math.cos(c - .1):.1f} {-26 + 50 * math.sin(c - .1):.1f} {60 * math.cos(c):.1f} {-26 + 60 * math.sin(c):.1f}"
+                     f"Q{50 * math.cos(c + .1):.1f} {-26 + 50 * math.sin(c + .1):.1f} {32 * math.cos(d_):.1f} {-26 + 32 * math.sin(d_):.1f}z")
+                rayons.append(f'<path d="{d}" fill="#ffd36b" filter="url(#aqua)"/>' + trait(d, 2.2))
+            rayons = "".join(rayons)
+            return f'<circle cx="0" cy="-30" r="40" fill="#ffe08a" opacity=".55" filter="url(#aqua)"/>' + rayons
+        fleur = "".join(f'<ellipse cx="{6 * math.cos(math.radians(a)):.1f}" cy="{-46 + 6 * math.sin(math.radians(a)):.1f}" rx="5" ry="4" fill="#fff4d6" stroke="{T}" stroke-width="1.6"/>' for a in range(0, 360, 72))
+        return fleur + '<circle cx="0" cy="-46" r="3.5" fill="#f2aa3d"/>'
+    if qui == "mirage":
+        if not devant:
+            lune = "M-26 -44A30 30 0 1 1 26 -74A23 23 0 1 0 -26 -44z"
+            fumee = "".join(trait(f"M{px} {py}q-10 -12 0 -22" + spirale(px + 2, py - 26, 5, 1.3).replace("M", "L", 1), 1.8) for px, py in ((-50, 30), (50, 20)))
+            return f'<path d="{lune}" fill="#f6edff" filter="url(#aqua)"/>' + trait(lune, 2.6) + fumee
+        return (f'<path d="M0 -22l7 8l-7 8l-7 -8z" fill="#c8a6ff"/>' + trait("M0 -22l7 8l-7 8l-7 -8z", 2) + '<ellipse cx="0" cy="-14" rx="2.2" ry="3.5" fill="#3b2416"/>'
+                + "".join(f'<path d="M{sx} {sy - 5}Q{sx} {sy} {sx + 5} {sy}Q{sx} {sy} {sx} {sy + 5}Q{sx} {sy} {sx - 5} {sy}Q{sx} {sy} {sx} {sy - 5}z" fill="#ffe9a8"/>' for sx, sy in ((-46, -40), (44, -58))))
+    if qui == "boulon":
+        if not devant:
+            return ""
+        casque = "M-30 -6C-30 -40 30 -40 30 -6C18 -12 -18 -12 -30 -6z"
+        return (f'<path d="{casque}" fill="#c9d0d8" filter="url(#aqua)"/>' + trait(casque, 3) + trait("M0 -34v22", 1.6)
+                + "".join(f'<circle cx="{rx}" cy="{ry}" r="2.4" fill="#55616d"/>' for rx, ry in ((-20, -14), (-8, -20), (8, -20), (20, -14)))
+                + trait("M-46 54L-60 -8", 4.5) + '<path d="M-46 54L-60 -8" stroke="#c98a4b" stroke-width="2"/>'
+                + '<rect x="-76" y="-24" width="32" height="18" rx="4" fill="#9ba7b3" transform="rotate(-14 -60 -15)"/>'
+                + trait("M-76 -24h32v18h-32z", 2.6).replace("/>", ' transform="rotate(-14 -60 -15)"/>') + trait(spirale(56, 34, 8, 1.4), 1.8))
+    return ""
+
+
+def esprit(qui: str, ident: str, visages: list | None = None, bras_leve: tuple = (False, False), ailes: bool = False) -> str:
+    """Un esprit dessiné en (0, 0) (corps de -44 à 48, pieds à 55). visages : [(classe, humeur)], le premier visible."""
+    _, _, clair, base, ombre, iris, _ = ESPRITS[qui]
+    visages = visages or [("", "malin")]
+    faces = "".join(f'<g class="{c}"{"" if i == 0 else " opacity=\"0\""}>{visage_esprit(h, iris)}</g>' for i, (c, h) in enumerate(visages))
+    derriere = feuilles(ailes) if qui == "zephyrine" else accessoires(qui, False)
+    return ('<ellipse cx="0" cy="55" rx="36" ry="7" fill="#3b2416" opacity=".18"/>' + derriere + pieds(base, ombre)
+            + corps_esprit(ident, clair, base, ombre) + bras(base, clair, -1, bras_leve[0]) + bras(base, clair, 1, bras_leve[1])
+            + faces + accessoires(qui, True))
+
+
+def portrait_esprit(qui: str) -> str:
+    """Portrait pour la galerie : l'esprit dans un cadre de papier."""
+    pose = {"aurore": (True, False), "zephyrine": (False, True), "flammeche": (False, False), "ondin": (False, False), "mirage": (False, False), "boulon": (False, False)}[qui]
+    humeur = {"aurore": "doux", "mirage": "malin", "zephyrine": "clin", "flammeche": "colere", "ondin": "fier", "boulon": "fier"}[qui]
+    return (f'<svg viewBox="0 0 220 220" role="img" aria-label="{e(ESPRITS[qui][0])}, esprit d\'encre {e(ESPRITS[qui][1])}"><defs>{FILTRES}</defs>'
+            f'<rect width="220" height="220" rx="14" fill="#fbf5e6"/><rect width="220" height="220" rx="14" filter="url(#grain)" opacity=".5"/>'
+            f'<g transform="translate(110 138) scale(1.1)">{esprit(qui, "p-" + qui, [("", humeur)], pose)}</g></svg>')
+
+
+def decor() -> str:
+    """Ciel lavé à l'aquarelle, collines, sol, nuages en spirale : le décor commun des épisodes (640 × 360)."""
+    nuages = "".join(trait(f"M{x} {y}q14 -16 30 -4q12 -14 28 0q14 -4 16 8" + spirale(x + 76, y + 2, 5, 1.2).replace("M", "M", 1), 2) for x, y in ((60, 70), (250, 46)))
+    return ('<linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f1dcb2"/></linearGradient>'
+            '<rect width="640" height="360" fill="url(#ciel)"/>'
+            '<path d="M0 250Q120 196 250 236T470 222T640 232V360H0z" fill="#d5c48f" opacity=".75" filter="url(#aqua)"/>'
+            '<path d="M0 292Q160 280 320 292T640 288V360H0z" fill="#c4a96d" filter="url(#aqua)"/>' + trait("M0 292Q160 280 320 292T640 288", 2.4)
+            + nuages + '<rect width="640" height="360" filter="url(#grain)" opacity=".5"/>')
+
+
+def bulle_anim(ident: str, texte: str, cx: float, haut: float, pointe: tuple) -> str:
+    lignes_ = texte.split("|")
+    l = max(len(x) for x in lignes_) * 10 + 34
+    h = 24 * len(lignes_) + 18
+    px, py = pointe
+    tspans = "".join(f'<tspan x="{cx}" dy="{0 if i == 0 else 24}">{e(t)}</tspan>' for i, t in enumerate(lignes_))
+    return (f'<g class="{ident}"><path d="M{cx - 10} {haut + h - 3}L{px} {py}L{cx + 10} {haut + h - 3}z" fill="#fffaf0" stroke="{T}" stroke-width="2.2"/>'
+            f'<rect x="{cx - l / 2}" y="{haut}" width="{l}" height="{h}" rx="16" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
+            f'<rect x="{cx - 9}" y="{haut + h - 5}" width="18" height="6" fill="#fffaf0"/>'
+            f'<text x="{cx}" y="{haut + 28}" text-anchor="middle" font-size="19" font-weight="700" fill="{T}" font-family="Georgia, serif">{tspans}</text></g>')
 
 
 def cles(nom: str, duree: float, points: list) -> str:
@@ -245,91 +432,136 @@ def cles(nom: str, duree: float, points: list) -> str:
     return f"@keyframes {nom}{{" + "".join(f"{round(t / duree * 100, 2)}%{{{v}}}" for t, v in points) + "}"
 
 
-def bulle_anim(ident: str, texte: str, cx: float, haut: float, pointe: tuple) -> str:
-    l = max(len(x) for x in texte.split("|")) * 9 + 30
-    lignes_ = texte.split("|")
-    h = 22 * len(lignes_) + 16
-    px, py = pointe
-    tspans = "".join(f'<tspan x="{cx}" dy="{0 if i == 0 else 22}">{e(t)}</tspan>' for i, t in enumerate(lignes_))
-    return (f'<g class="{ident}"><path d="M{cx - 10} {haut + h - 2}L{px} {py}L{cx + 10} {haut + h - 2}z" fill="#fff" stroke="#2a1440" stroke-width="2"/>'
-            f'<rect x="{cx - l / 2}" y="{haut}" width="{l}" height="{h}" rx="14" fill="#fff" stroke="#2a1440" stroke-width="2"/>'
-            f'<rect x="{cx - 9}" y="{haut + h - 4}" width="18" height="5" fill="#fff"/>'
-            f'<text x="{cx}" y="{haut + 26}" text-anchor="middle" font-size="17" font-weight="600" fill="#221c35">{tspans}</text></g>')
+def portee(css: str, ident: str) -> str:
+    """Isole le CSS d'un épisode : sélecteurs sous #anim-<ident>, animations préfixées par <ident>-."""
+    return css.replace(".anime", f"#anim-{ident}").replace("@keyframes ", f"@keyframes {ident}-").replace("animation:", f"animation:{ident}-")
+
+
+def fondu(classe: str, d: float, apparait: float, disparait: float | None = None) -> str:
+    """Images clés d'apparition (et de disparition) en fondu de 0,2 s."""
+    pts = [(0, "opacity:1")] if apparait < 0 else [(0, "opacity:0"), (apparait, "opacity:0"), (apparait + .2, "opacity:1")]
+    pts += [(disparait, "opacity:1"), (disparait + .2, "opacity:0"), (d, "opacity:0")] if disparait else [(d, "opacity:1")]
+    return cles(classe, d, pts)
+
+
+def compteur(x: float, y: float, avant: int, apres: int) -> str:
+    return (f'<g transform="translate({x} {y})"><rect width="110" height="42" rx="12" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
+            f'<path d="M20 9l9 12l-9 12l-9 -12z" fill="#f1cf7a" stroke="{T}" stroke-width="1.8"/>'
+            f'<text x="38" y="28" font-size="15" fill="{T}" font-weight="700" font-family="Georgia, serif">Lore</text>'
+            f'<text class="lore-a" x="96" y="29" text-anchor="end" font-size="21" fill="{T}" font-weight="700">{avant}</text>'
+            f'<text class="lore-b" x="96" y="29" text-anchor="end" font-size="21" fill="{T}" font-weight="700" opacity="0">{apres}</text></g>')
+
+
+def legende(l1: str, l2: str) -> str:
+    return (f'<g class="legende" opacity="0"><rect x="16" y="14" width="608" height="54" rx="14" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
+            f'<text x="320" y="37" text-anchor="middle" font-size="16.5" font-weight="700" fill="{T}" font-family="Georgia, serif">{e(l1)}</text>'
+            f'<text x="320" y="58" text-anchor="middle" font-size="16.5" font-weight="700" fill="{T}" font-family="Georgia, serif">{e(l2)}</text></g>')
+
+
+def scene(texte: list, contenu: str) -> str:
+    return f'<svg viewBox="0 0 640 360" role="img" aria-label="{e(" ".join(texte))}" class="scene"><defs>{FILTRES}</defs>{decor()}{contenu}</svg>'
 
 
 def anime_insaisissable() -> tuple:
-    """Épisode test « Insaisissable » : (svg, css, texte de l'épisode). 14 s, une seule lecture, l'état final reste."""
+    """« Insaisissable » : Flammèche défie Zéphyrine, épuisée mais en l'air. (titre, svg, css, texte) ; 14 s."""
     D = 14
-    defs = "<defs>" + "".join(f'<linearGradient id="g-{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="{f}"/></linearGradient>'
-                              for k, (c, f, _) in ENCRES.items() if k in ("rubis", "emeraude")) + "</defs>"
-    fond = ('<rect width="640" height="360" fill="#2a2350"/>'
-            + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffd45a" opacity=".5"/>' for x, y, r in ((60, 40, 2), (210, 70, 1.5), (330, 30, 2), (560, 60, 2), (610, 140, 1.5), (120, 120, 1.5)))
-            + '<path d="M0 300Q160 285 320 298T640 296V360H0z" fill="#352d63"/><path d="M0 312Q200 300 420 314T640 310" fill="none" stroke="#7b3fb0" stroke-width="2" opacity=".6"/>')
-    compteur = ('<g transform="translate(520 18)"><rect width="104" height="40" rx="12" fill="#1d1838" stroke="#b8862a" stroke-width="2"/>'
-                '<text x="14" y="27" font-size="15" fill="#f1cf7a" font-weight="700">Lore</text>'
-                '<text class="lore-a" x="90" y="28" text-anchor="end" font-size="20" fill="#fff" font-weight="700">16</text>'
-                '<text class="lore-b" x="90" y="28" text-anchor="end" font-size="20" fill="#fff" font-weight="700" opacity="0">18</text></g>')
-    ex, ey = 470, 262                                                  # Émeraude
-    ailes = (f'<g class="ailes"><path d="M{ex - 24} {ey - 6}q-30 -22 -38 4q16 2 38 8z" fill="#bff0d6" stroke="#0f3f2a" stroke-width="2"/>'
-             f'<path d="M{ex + 24} {ey - 6}q30 -22 38 4q-16 2 -38 8z" fill="#bff0d6" stroke="#0f3f2a" stroke-width="2"/></g>')
-    emeraude = (f'<g class="em-vol"><g class="em-dort">{ailes}{corps(ex, ey, "emeraude")}'
-                f'<g class="em-eveil">{visage(ex, ey, "joie")}</g><g class="em-yeux-clos" opacity="0">{visage(ex, ey, "dort")}</g></g></g>')
-    rx, ry = 160, 268                                                  # Rubis
-    epee = f'<path d="M{rx + 26} {ry + 4}l30 -30" stroke="#c9d3de" stroke-width="5" stroke-linecap="round"/><path d="M{rx + 30} {ry - 4}l8 8" stroke="#5e1018" stroke-width="4" stroke-linecap="round"/>'
-    rubis = (f'<g class="ru-course"><g class="ru-saut"><g class="ru-ecrase">{epee}{corps(rx, ry, "rubis")}'
-             f'<g class="ru-a">{visage(rx, ry, "decide")}</g><g class="ru-b" opacity="0">{visage(rx, ry, "surpris")}</g><g class="ru-c" opacity="0">{visage(rx, ry, "triste")}</g></g></g></g>')
-    gemme = (f'<g class="gemme" opacity="0"><path d="M{ex - 10} {ey - 206}l12 12-12 14-12-14z" fill="#f1cf7a" stroke="#b8862a" stroke-width="2"/>'
-             f'<text x="{ex + 10}" y="{ey - 186}" font-size="20" font-weight="700" fill="#f1cf7a">+2</text></g>')
-    zzz = f'<text class="zzz" x="{ex + 44}" y="{ey - 160}" font-size="18" font-weight="700" fill="#bff0d6" opacity="0">z z z</text>'
-    paf = f'<text class="paf" x="{rx + 250}" y="{ry - 22}" text-anchor="middle" font-size="22" font-weight="800" fill="#f1cf7a" opacity="0">splotch !</text>'
-    bulles = (bulle_anim("b1", "Je pars à l'aventure !", 470, 120, (470, 210))
-              + bulle_anim("b2", "Elle est épuisée.|Je la défie !", 190, 120, (170, 222))
-              + bulle_anim("b3", "Insaisissable… zzz", 320, 96, (430, 132))
-              + bulle_anim("b4", "Il me faut des ailes.", 320, 168, (400, 230)))
-    legende = ('<g class="legende" opacity="0"><rect x="16" y="14" width="488" height="50" rx="12" fill="#fffcf5"/>'
-               '<text x="260" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#221c35">Insaisissable : seul un personnage Insaisissable</text>'
-               '<text x="260" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="#221c35">peut le défier. Même quand il est épuisé.</text></g>')
-    texte = ["Émeraude, une Goutte Insaisissable, part à l'aventure : 2 points de Lore. Elle s'épuise et s'endort, en l'air.",
-             "Rubis : « Elle est épuisée. Je la défie ! » Il fonce, saute… et passe dessous. Splotch.",
-             "Émeraude, en dormant : « Insaisissable… zzz »",
-             "Rubis : « Il me faut des ailes. »",
+    texte = ["Zéphyrine, l'esprit d'Émeraude, est Insaisissable. Elle part à l'aventure : 2 points de Lore. Elle s'épuise et s'endort, en l'air.",
+             "Flammèche, l'esprit de Rubis : « Elle est épuisée. Je la défie ! » Il fonce, saute… et passe dessous. Splotch.",
+             "Zéphyrine, en dormant : « Insaisissable… zzz »",
+             "Flammèche : « Il me faut des ailes. »",
              "Insaisissable : seul un personnage Insaisissable peut le défier. Même quand il est épuisé."]
-    svg = (f'<svg viewBox="0 0 640 360" role="img" aria-label="{e(" ".join(texte))}" class="scene">{defs}{fond}{compteur}{emeraude}{gemme}{zzz}{rubis}{paf}{bulles}{legende}</svg>')
-    k = [
-        cles("em-vol", D, [(0, "transform:translateY(0)"), (.8, "transform:translateY(0)"), (1.8, "transform:translateY(-132px)"), (D, "transform:translateY(-132px)")]),
-        cles("em-dort", D, [(0, "transform:rotate(0)"), (2.6, "transform:rotate(0)"), (3.2, "transform:rotate(90deg)"), (D, "transform:rotate(90deg)")]),
-        cles("em-eveil", D, [(0, "opacity:1"), (2.7, "opacity:1"), (2.9, "opacity:0"), (D, "opacity:0")]),
-        cles("em-clos", D, [(0, "opacity:0"), (2.7, "opacity:0"), (2.9, "opacity:1"), (D, "opacity:1")]),
-        cles("ailes", .35, [(0, "transform:scaleY(1)"), (.17, "transform:scaleY(.55)"), (.35, "transform:scaleY(1)")]),
-        cles("gemme", D, [(0, "opacity:0;transform:translateY(0)"), (1.9, "opacity:0;transform:translateY(0)"), (2.2, "opacity:1;transform:translateY(-6px)"), (3, "opacity:1;transform:translateY(-22px)"), (3.4, "opacity:0;transform:translateY(-30px)"), (D, "opacity:0")]),
-        cles("lore-a", D, [(0, "opacity:1"), (2.2, "opacity:1"), (2.4, "opacity:0"), (D, "opacity:0")]),
-        cles("lore-b", D, [(0, "opacity:0"), (2.2, "opacity:0"), (2.4, "opacity:1"), (D, "opacity:1")]),
-        cles("zzz", D, [(0, "opacity:0;transform:translateY(0)"), (3.2, "opacity:0;transform:translateY(0)"), (3.6, "opacity:1;transform:translateY(-4px)"), (D, "opacity:1;transform:translateY(-12px)")]),
-        cles("ru-course", D, [(0, "transform:translateX(0)"), (5.2, "transform:translateX(0)"), (6.3, "transform:translateX(250px)"), (D, "transform:translateX(250px)")]),
-        cles("ru-saut", D, [(0, "transform:translateY(0)"), (5.9, "transform:translateY(0)"), (6.4, "transform:translateY(-24px)"), (6.9, "transform:translateY(0)"), (D, "transform:translateY(0)")]),
-        cles("ru-ecrase", D, [(0, "transform:scale(1,1)"), (6.9, "transform:scale(1,1)"), (7.05, "transform:scale(1.35,.55)"), (7.6, "transform:scale(1.15,.8)"), (8.2, "transform:scale(1,1)"), (D, "transform:scale(1,1)")]),
-        cles("ru-a", D, [(0, "opacity:1"), (5.9, "opacity:1"), (6, "opacity:0"), (D, "opacity:0")]),
-        cles("ru-b", D, [(0, "opacity:0"), (5.9, "opacity:0"), (6, "opacity:1"), (7.6, "opacity:1"), (7.7, "opacity:0"), (D, "opacity:0")]),
-        cles("ru-c", D, [(0, "opacity:0"), (7.6, "opacity:0"), (7.7, "opacity:1"), (D, "opacity:1")]),
-        cles("paf", D, [(0, "opacity:0"), (6.9, "opacity:0"), (7, "opacity:1"), (7.9, "opacity:1"), (8.2, "opacity:0"), (D, "opacity:0")]),
-        cles("b1", D, [(0, "opacity:0"), (.2, "opacity:1"), (1.7, "opacity:1"), (1.9, "opacity:0"), (D, "opacity:0")]),
-        cles("b2", D, [(0, "opacity:0"), (3.4, "opacity:0"), (3.6, "opacity:1"), (5.1, "opacity:1"), (5.3, "opacity:0"), (D, "opacity:0")]),
-        cles("b3", D, [(0, "opacity:0"), (8.3, "opacity:0"), (8.5, "opacity:1"), (10.1, "opacity:1"), (10.3, "opacity:0"), (D, "opacity:0")]),
-        cles("b4", D, [(0, "opacity:0"), (10.4, "opacity:0"), (10.6, "opacity:1"), (12.2, "opacity:1"), (12.4, "opacity:0"), (D, "opacity:0")]),
-        cles("legende", D, [(0, "opacity:0"), (12.4, "opacity:0"), (12.8, "opacity:1"), (D, "opacity:1")]),
-    ]
-    j = ".anime.joue "
-    regles = [f"{j}.em-vol{{animation:em-vol {D}s linear forwards}}", f"{j}.em-dort{{animation:em-dort {D}s ease-in-out forwards}}",
-              f"{j}.em-eveil{{animation:em-eveil {D}s forwards}}", f"{j}.em-yeux-clos{{animation:em-clos {D}s forwards}}",
-              f"{j}.ailes{{animation:ailes .35s linear infinite}}", f"{j}.gemme{{animation:gemme {D}s forwards}}",
-              f"{j}.lore-a{{animation:lore-a {D}s forwards}}", f"{j}.lore-b{{animation:lore-b {D}s forwards}}", f"{j}.zzz{{animation:zzz {D}s linear forwards}}",
-              f"{j}.ru-course{{animation:ru-course {D}s ease-in forwards}}", f"{j}.ru-saut{{animation:ru-saut {D}s ease-out forwards}}",
-              f"{j}.ru-ecrase{{animation:ru-ecrase {D}s forwards}}", f"{j}.ru-a{{animation:ru-a {D}s forwards}}", f"{j}.ru-b{{animation:ru-b {D}s forwards}}",
-              f"{j}.ru-c{{animation:ru-c {D}s forwards}}", f"{j}.paf{{animation:paf {D}s forwards}}",
-              *(f"{j}.{b}{{animation:{b} {D}s forwards}}" for b in ("b1", "b2", "b3", "b4")), f"{j}.legende{{animation:legende {D}s forwards}}",
-              ".anime .b1,.anime .b2,.anime .b3,.anime .b4{opacity:0}",
-              ".anime .em-dort,.anime .ru-ecrase,.anime .ailes{transform-box:fill-box;transform-origin:center}",
-              ".anime .ru-ecrase{transform-origin:center bottom}",
-              ".anime.fini .em-vol{transform:translateY(-132px)}.anime.fini .em-dort{transform:rotate(90deg)}.anime.fini .em-eveil,.anime.fini .lore-a,.anime.fini .ru-a{opacity:0}"
-              ".anime.fini .em-yeux-clos,.anime.fini .lore-b,.anime.fini .zzz,.anime.fini .ru-c,.anime.fini .legende{opacity:1}.anime.fini .ru-course{transform:translateX(250px)}"]
-    return svg, "".join(k) + "".join(regles), texte
+    zeph = esprit("zephyrine", "a-z", [("z-eveil", "clin"), ("z-dort", "dort")], (False, True), ailes=True)
+    flam = esprit("flammeche", "a-f", [("f-a", "colere"), ("f-b", "surpris"), ("f-c", "triste")])
+    contenu = (compteur(512, 16, 16, 18)
+               + f'<g transform="translate(450 238)"><g class="z-vol"><g class="z-bascule">{zeph}</g></g></g>'
+               + '<g class="gemme" opacity="0"><path d="M340 66l12 14l-12 14l-12 -14z" fill="#f1cf7a"/>' + trait("M340 66l12 14l-12 14l-12 -14z", 2) + f'<text x="358" y="88" font-size="22" font-weight="700" fill="{T}">+2</text></g>'
+               + f'<text class="zzz" x="536" y="100" font-size="20" font-weight="700" fill="{T}" font-family="Georgia, serif" opacity="0">z z z</text>'
+               + f'<g transform="translate(150 238)"><g class="f-course"><g class="f-saut"><g class="f-ecrase">{flam}</g></g></g></g>'
+               + f'<text class="paf" x="300" y="150" text-anchor="middle" font-size="24" font-weight="800" fill="#b8361f" font-family="Georgia, serif" opacity="0">splotch !</text>'
+               + bulle_anim("b1", "Je pars à l'aventure !", 330, 70, (420, 150))
+               + bulle_anim("b2", "Elle est épuisée.|Je la défie !", 200, 50, (165, 140))
+               + bulle_anim("b3", "Insaisissable… zzz", 250, 70, (380, 104))
+               + bulle_anim("b4", "Il me faut des ailes.", 170, 90, (270, 160))
+               + legende("Insaisissable : seul un personnage Insaisissable", "peut le défier. Même quand il est épuisé."))
+    k = [cles("z-vol", D, [(0, "transform:translateY(0)"), (.8, "transform:translateY(0)"), (1.8, "transform:translateY(-130px)"), (D, "transform:translateY(-130px)")]),
+         cles("z-bascule", D, [(0, "transform:rotate(0)"), (2.6, "transform:rotate(0)"), (3.2, "transform:rotate(24deg)"), (D, "transform:rotate(24deg)")]),
+         fondu("z-eveil", D, -1, 2.7), fondu("z-dort", D, 2.7),
+         cles("aile", .4, [(0, "transform:scaleY(1)"), (.2, "transform:scaleY(.6)"), (.4, "transform:scaleY(1)")]),
+         cles("gemme", D, [(0, "opacity:0;transform:translateY(0)"), (1.9, "opacity:0;transform:translateY(0)"), (2.2, "opacity:1;transform:translateY(-6px)"), (3, "opacity:1;transform:translateY(-18px)"), (3.4, "opacity:0"), (D, "opacity:0")]),
+         fondu("lore-a", D, -1, 2.2), fondu("lore-b", D, 2.2),
+         cles("zzz", D, [(0, "opacity:0;transform:translateY(0)"), (3.2, "opacity:0;transform:translateY(0)"), (3.6, "opacity:1"), (D, "opacity:1;transform:translateY(-12px)")]),
+         cles("f-course", D, [(0, "transform:translateX(0)"), (5.2, "transform:translateX(0)"), (6.3, "transform:translateX(150px)"), (D, "transform:translateX(150px)")]),
+         cles("f-saut", D, [(0, "transform:translateY(0)"), (5.9, "transform:translateY(0)"), (6.4, "transform:translateY(-20px)"), (6.9, "transform:translateY(0)"), (D, "transform:translateY(0)")]),
+         cles("f-ecrase", D, [(0, "transform:scale(1,1)"), (6.9, "transform:scale(1,1)"), (7.05, "transform:scale(1.3,.6)"), (7.6, "transform:scale(1.12,.82)"), (8.2, "transform:scale(1,1)"), (D, "transform:scale(1,1)")]),
+         fondu("f-a", D, -1, 5.8), cles("f-b", D, [(0, "opacity:0"), (5.8, "opacity:0"), (5.9, "opacity:1"), (7.6, "opacity:1"), (7.7, "opacity:0"), (D, "opacity:0")]), fondu("f-c", D, 7.6),
+         cles("paf", D, [(0, "opacity:0"), (6.9, "opacity:0"), (7, "opacity:1"), (7.9, "opacity:1"), (8.2, "opacity:0"), (D, "opacity:0")]),
+         fondu("b1", D, .2, 1.7), fondu("b2", D, 3.4, 5.1), fondu("b3", D, 8.3, 10.1), fondu("b4", D, 10.4, 12.2), fondu("legende", D, 12.4)]
+    anim = {"z-vol": "linear", "z-bascule": "ease-in-out", "z-eveil": "", "z-dort": "", "gemme": "", "lore-a": "", "lore-b": "", "zzz": "linear",
+            "f-course": "ease-in", "f-saut": "ease-out", "f-ecrase": "", "f-a": "", "f-b": "", "f-c": "", "paf": "", "b1": "", "b2": "", "b3": "", "b4": "", "legende": ""}
+    regles = [f".anime.joue .{c}{{animation:{c} {D}s {f} forwards}}" for c, f in anim.items()]
+    regles += [".anime.joue .aile{animation:aile .4s linear infinite}",
+               ".anime .b1,.anime .b2,.anime .b3,.anime .b4,.anime .z-dort,.anime .f-b,.anime .f-c{opacity:0}",
+               ".anime .z-bascule,.anime .aile{transform-box:fill-box;transform-origin:center}.anime .f-ecrase{transform-box:fill-box;transform-origin:center bottom}",
+               ".anime.fini .z-vol{transform:translateY(-130px)}.anime.fini .z-bascule{transform:rotate(24deg)}.anime.fini .z-eveil,.anime.fini .lore-a,.anime.fini .f-a{opacity:0}",
+               ".anime.fini .z-dort,.anime.fini .lore-b,.anime.fini .zzz,.anime.fini .f-c,.anime.fini .legende{opacity:1}.anime.fini .f-course{transform:translateX(150px)}"]
+    return "Insaisissable", scene(texte, contenu), portee("".join(k) + "".join(regles), "insaisissable"), texte
+
+
+def anime_chanter() -> tuple:
+    """« Chanter » : Aurore (coût 3) rate une chanson de coût 5, Ondin (Chanteur 5) la chante gratuitement. (titre, svg, css, texte) ; 15 s."""
+    D = 15
+    texte = ["Une chanson de coût 5 est sur la table. Aurore, l'esprit d'Ambre, un personnage de coût 3 : « Je la chante ! » Elle chante… couac.",
+             "Ondin, l'esprit de Saphir : « Coût 3. Il en faut 5. » Puis : « Moi, j'ai Chanteur 5. »",
+             "Ondin s'épuise et chante : la chanson se joue sans dépenser d'encre.",
+             "Aurore : « Gratuit ?! »",
+             "Chanter : un personnage de coût 5 ou plus (ou avec Chanteur 5) peut s'épuiser pour jouer gratuitement une chanson de coût 5."]
+    aurore = esprit("aurore", "a-a", [("a-a", "chante"), ("a-b", "triste"), ("a-c", "surpris")], (True, False))
+    ondin = esprit("ondin", "a-o", [("o-a", "malin"), ("o-b", "fier"), ("o-c", "chante")])
+    chanson = (f'<g class="chanson"><rect x="230" y="88" width="140" height="62" rx="8" fill="#fffaf0" stroke="{T}" stroke-width="2.4" filter="url(#tremble)"/>'
+               f'<text x="300" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="{T}" font-family="Georgia, serif">Chanson</text>'
+               f'<text x="300" y="135" text-anchor="middle" font-size="15" fill="{T}" font-family="Georgia, serif">coût 5</text>'
+               f'<path d="M346 96l8 5v9l-8 5l-8 -5v-9z" fill="#f1cf7a" stroke="{T}" stroke-width="1.6"/><text x="346" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="{T}">5</text></g>')
+    halo = '<g class="halo" opacity="0"><rect x="220" y="78" width="160" height="82" rx="14" fill="#ffe08a" opacity=".6" filter="url(#aqua)"/></g>'
+
+    def note(cl, x, y, c="#3b2416"):
+        return f'<g class="{cl}" opacity="0"><path d="M{x} {y}v-24l14 -4v22" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><ellipse cx="{x - 4}" cy="{y}" rx="6" ry="4.5" fill="{c}"/><ellipse cx="{x + 10}" cy="{y - 2}" rx="6" ry="4.5" fill="{c}"/></g>'
+    notes = note("na1", 170, 170) + note("na2", 196, 150) + note("na3", 150, 140) + note("no1", 470, 170, "#1f5a99") + note("no2", 446, 146, "#1f5a99") + note("no3", 494, 140, "#1f5a99")
+    etiquettes = (f'<g><rect x="104" y="306" width="92" height="28" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/><text x="150" y="325" text-anchor="middle" font-size="14.5" font-weight="700" fill="{T}" font-family="Georgia, serif">coût 3</text></g>'
+                  f'<g><rect x="414" y="306" width="112" height="28" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/><text x="470" y="325" text-anchor="middle" font-size="14.5" font-weight="700" fill="{T}" font-family="Georgia, serif">Chanteur 5</text></g>')
+    contenu = (halo + chanson + etiquettes
+               + f'<g transform="translate(150 238)"><g class="a-tremble">{aurore}</g></g>'
+               + f'<g transform="translate(470 238)"><g class="o-epuise">{ondin}</g></g>'
+               + notes + f'<text class="couac" x="196" y="206" font-size="24" font-weight="800" fill="#b86e16" font-family="Georgia, serif" opacity="0">couac !</text>'
+               + f'<text class="gratuit" x="300" y="186" text-anchor="middle" font-size="22" font-weight="800" fill="#1f5a99" font-family="Georgia, serif" opacity="0">0 encre dépensée</text>'
+               + bulle_anim("b1", "Je la chante !", 150, 66, (150, 140))
+               + bulle_anim("b2", "Coût 3.|Il en faut 5.", 470, 40, (470, 140))
+               + bulle_anim("b3", "Moi, j'ai Chanteur 5.", 506, 66, (480, 140))
+               + bulle_anim("b4", "Gratuit ?!", 150, 66, (150, 140))
+               + legende("Une chanson de coût 5 se joue gratuitement en épuisant", "un personnage de coût 5 ou plus, ou avec Chanteur 5."))
+
+    def vol(cl, debut, dx, dy):
+        return cles(cl, D, [(0, "opacity:0;transform:translate(0,0)"), (debut, "opacity:0;transform:translate(0,0)"), (debut + .2, "opacity:1;transform:translate(0,0)"),
+                            (debut + 1.3, f"opacity:1;transform:translate({dx}px,{dy}px)"), (debut + 1.6, f"opacity:0;transform:translate({dx}px,{dy}px)"), (D, "opacity:0")])
+
+    def chute(cl, debut):
+        return cles(cl, D, [(0, "opacity:0;transform:translate(0,0)"), (debut, "opacity:0;transform:translate(0,0)"), (debut + .2, "opacity:1;transform:translate(0,-20px)"),
+                            (1.1 + debut, "opacity:1;transform:translate(0,-34px)"), (1.6 + debut, "opacity:0;transform:translate(6px,40px) rotate(40deg)"), (D, "opacity:0")])
+    k = [fondu("b1", D, .2, 1.7), chute("na1", 1.9), chute("na2", 2.1), chute("na3", 2.3),
+         cles("couac", D, [(0, "opacity:0"), (3.3, "opacity:0"), (3.4, "opacity:1"), (4.4, "opacity:1"), (4.6, "opacity:0"), (D, "opacity:0")]),
+         fondu("a-a", D, -1, 3.3), cles("a-b", D, [(0, "opacity:0"), (3.3, "opacity:0"), (3.4, "opacity:1"), (11.6, "opacity:1"), (11.7, "opacity:0"), (D, "opacity:0")]), fondu("a-c", D, 11.6),
+         cles("a-tremble", D, [(0, "transform:translateX(0)"), (3.4, "transform:translateX(0)"), (3.5, "transform:translateX(-3px)"), (3.6, "transform:translateX(3px)"), (3.7, "transform:translateX(-3px)"), (3.8, "transform:translateX(0)"), (D, "transform:translateX(0)")]),
+         fondu("b2", D, 4.8, 6.4), fondu("b3", D, 6.6, 8.2),
+         fondu("o-a", D, -1, 6.5), cles("o-b", D, [(0, "opacity:0"), (6.5, "opacity:0"), (6.6, "opacity:1"), (8.6, "opacity:1"), (8.7, "opacity:0"), (D, "opacity:0")]), fondu("o-c", D, 8.6),
+         cles("o-epuise", D, [(0, "transform:rotate(0)"), (8.5, "transform:rotate(0)"), (9.1, "transform:rotate(-20deg)"), (D, "transform:rotate(-20deg)")]),
+         vol("no1", 9.2, -150, -40), vol("no2", 9.4, -126, -20), vol("no3", 9.6, -174, -20),
+         cles("halo", D, [(0, "opacity:0"), (10.4, "opacity:0"), (10.7, "opacity:1"), (12.4, "opacity:1"), (12.7, "opacity:0"), (D, "opacity:0")]),
+         fondu("gratuit", D, 10.6, 12.2), fondu("b4", D, 11.7, 12.6), fondu("legende", D, 12.8)]
+    anim = ["b1", "na1", "na2", "na3", "couac", "a-a", "a-b", "a-c", "a-tremble", "b2", "b3", "o-a", "o-b", "o-c", "o-epuise", "no1", "no2", "no3", "halo", "gratuit", "b4", "legende"]
+    regles = [f".anime.joue .{c}{{animation:{c} {D}s {'ease-in-out' if c == 'o-epuise' else 'linear'} forwards}}" for c in anim]
+    regles += [".anime .b1,.anime .b2,.anime .b3,.anime .b4,.anime .a-b,.anime .a-c,.anime .o-b,.anime .o-c{opacity:0}",
+               ".anime .o-epuise{transform-box:fill-box;transform-origin:center bottom}",
+               ".anime.fini .o-epuise{transform:rotate(-20deg)}.anime.fini .a-a,.anime.fini .o-a{opacity:0}.anime.fini .a-c,.anime.fini .o-c,.anime.fini .legende{opacity:1}"]
+    return "Chanter", scene(texte, contenu), portee("".join(k) + "".join(regles), "chanter"), texte
+
+
+ANIMES = [anime_chanter, anime_insaisissable]                   # le plus récent en tête

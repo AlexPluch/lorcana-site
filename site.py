@@ -1218,12 +1218,18 @@ def page_strips() -> str:
         degrade = '<defs><linearGradient id="encre-portrait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset="1" stop-color="#3b1c5e"/></linearGradient></defs>' if qui == "goutte" else ""
         return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
                 f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
-    svg, css, texte = STRIPS.anime_insaisissable()
-    anime = (f'<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les Gouttes en mouvement</h2>'
-             f'<p class="texte-libre">Épisode test : les Gouttes d’encre, une par couleur, jouent les règles du jeu en quatorze secondes. Ici, Rubis contre Émeraude.</p>'
-             f'<style>{css}</style><figure class="anime" id="anim-insaisissable">{svg}</figure>'
-             f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-insaisissable">Lancer l\'épisode</button></p>'
-             f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></section>')
+    episodes_animes = []
+    for fabrique in STRIPS.ANIMES:
+        titre, svg, css, texte = fabrique()
+        ident = fabrique.__name__.removeprefix("anime_")
+        episodes_animes.append(f'<article class="episode-anime"><h3>{e(titre)}</h3><style>{css}</style><figure class="anime" id="anim-{ident}">{svg}</figure>'
+                               f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-{ident}">Lancer l\'épisode</button></p>'
+                               f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></article>')
+    galerie = "".join(f'<li><figure>{STRIPS.portrait_esprit(q)}<figcaption><strong>{e(v[0])}</strong> <span class="info">{e(v[1])}</span><span>{e(v[6])}</span></figcaption></figure></li>'
+                      for q, v in STRIPS.ESPRITS.items())
+    anime = (f'<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les esprits d’encre</h2>'
+             f'<p class="texte-libre">Six esprits, un par encre, nés dans l’encrier des Illumineurs. Dans leurs épisodes animés, ils jouent les règles du jeu en quinze secondes.</p>'
+             f'<ul class="esprits">{galerie}</ul>{"".join(episodes_animes)}</section>')
     persos = (portrait("leo", "Léo", "Débute à Lorcana, adore les cartes brillantes, oublie souvent de compter.")
               + portrait("margaux", "Margaux", "Joue des tournois depuis le premier chapitre. A déjà tout vu, et ça se voit.")
               + portrait("goutte", "Goutte", "Une goutte d'encre échappée de la réserve. Elle commente, et elle a souvent raison."))
