@@ -1932,10 +1932,13 @@ def page_arbitre() -> str:
         for fr, en, de, it in g["liste"]) + "</ul>" for g in d["phrases"])
     echelle = "".join(f"<dt>{e(n)}</dt><dd>{e(t)}</dd>" for n, t in d["echelle"])
     nombre = sum(len(t["cas"]) for t in d["themes"])
+    connus = {x["id"] for t in d["themes"] for x in t["cas"]}
+    if inconnus := [x[3] for x in d["droit"] if x[3] not in connus]:
+        sys.exit(f"arbitre.json : situation inconnue dans « droit » : {inconnus}")
     return f"""<h1>Arbitre de poche</h1>
 <p class="chapo">Quoi faire quand la partie déraille, d'après le règlement officiel. Et quoi dire quand l'adversaire ne parle pas français.</p>
 <p class="regle-or"><strong>Un doute, une erreur, un désaccord ?</strong> Arrête-toi, ne touche plus aux cartes et appelle un <b>Guide de Lore</b>, le nom des arbitres de Lorcana. L'appeler n'est jamais une accusation.</p>
-<p class="actions"><a href="#situations">{nombre} situations</a><a href="#echelle">Les sanctions</a><a href="#a-l-etranger">Phrases en anglais, allemand et italien</a></p>
+<p class="actions"><a href="#situations">{nombre} situations</a><a href="#echelle">Les sanctions</a><a href="#droit">Le jeu « As-tu le droit ? »</a><a href="#a-l-etranger">Phrases en anglais, allemand et italien</a></p>
 <h2 id="situations">Que se passe-t-il ?</h2>
 <div id="filtre-cas" class="champ" hidden><label for="cherche-cas">Chercher une situation</label><input type="search" id="cherche-cas" placeholder="retard, encrier, téléphone…"></div>
 <p id="etat-cas" class="note" role="status"></p>
@@ -1943,6 +1946,13 @@ def page_arbitre() -> str:
 <h2 id="echelle">L'échelle des sanctions</h2>
 <dl class="echelle">{echelle}</dl>
 <p class="texte-libre">Le Guide de Lore principal peut s'écarter de ce barème dans un cas exceptionnel. Le niveau du tournoi, occasionnel ou compétitif, est annoncé par l'organisateur.</p>
+<h2 id="droit">As-tu le droit ?</h2>
+<p class="texte-libre">{len(d["droit"])} gestes de tournoi. Certains piègent même les habitués.</p>
+<div id="jeu-droit" class="jeu-droit" hidden><p id="droit-numero" class="note"></p><p id="droit-geste" class="geste"></p>
+<p class="actions"><button type="button" id="droit-oui">Oui</button><button type="button" id="droit-non">Non</button><button type="button" id="droit-suite" hidden>Continuer</button></p>
+<p id="droit-reponse" role="status"></p></div>
+<noscript><ul class="texte">{"".join(f"<li><strong>{e(g)}</strong> : {'oui' if ok else 'non'}. {e(p)}</li>" for g, ok, p, _ in d["droit"])}</ul></noscript>
+<script type="application/json" id="donnees-droit">{json_page(d["droit"])}</script>
 <h2 id="a-l-etranger">Jouer à l'étranger</h2>
 <p class="texte-libre">Turin, Zurich, Utrecht, Düsseldorf : touche une phrase pour l'afficher en grand, puis tourne-la vers ton adversaire. À Utrecht, l'anglais suffit.</p>
 <div id="langues" class="choix-antiseche" role="group" aria-label="Langue des phrases" hidden><button type="button" value="en">Anglais</button><button type="button" value="de">Allemand</button><button type="button" value="it">Italien</button></div>

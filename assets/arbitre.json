@@ -39,6 +39,20 @@
       {"id": "compter", "q": "Puis-je compter mon deck en piles ?", "faire": ["Oui, une seule fois par partie, avant de mélanger."], "regle": "Il faut ensuite mélanger, puis proposer à l'adversaire de mélanger ou de couper.", "sanction": null, "ref": "RT 3.4"}
     ]}
   ],
+  "droit": [
+    ["Regarder les cartes de mon propre encrier", false, "Tu peux les compter, jamais les regarder.", "carte-vue"],
+    ["Demander combien de cartes l'adversaire a en main", true, "Le nombre de cartes d'une main est public, à tout moment.", "questions"],
+    ["Écrire la main que l'adversaire vient de révéler", false, "Pendant une partie, seuls les totaux de Lore s'écrivent.", "cartes-revelees"],
+    ["Relire mon antisèche entre deux parties du même match", false, "Des notes préparées avant le match sont de l'aide extérieure jusqu'à la fin du match. Entre deux rondes, aucun problème.", "notes"],
+    ["Proposer un nul à mon adversaire", true, "Une seule fois par match, et sans rien offrir en échange.", "nul-convenu"],
+    ["Demander à mon adversaire de concéder", false, "Il peut concéder de lui-même, mais personne ne peut le lui demander.", "arrangement"],
+    ["Montrer une carte à encrer, puis en choisir une autre", true, "Oui, si tu le dis aussitôt et si un Guide de Lore l'accepte. Montrer la carte ne compte pas comme une information apprise.", "revenir"],
+    ["Me taire quand l'adversaire oublie un effet obligatoire", false, "Les deux joueurs répondent de l'état de la partie.", "effet-adverse"],
+    ["Lancer un dé pour décider du résultat du match", false, "Le dé sert à choisir qui commence. Pour un résultat, c'est une disqualification en compétitif.", "arrangement"],
+    ["Jouer une carte signée par son illustrateur", true, "Oui, tant que l'illustration reste intacte.", "cartes-modifiees"],
+    ["Compter mon deck en piles avant de le mélanger", true, "Une fois par partie, puis il faut mélanger.", "compter"],
+    ["Demander au Guide de Lore principal de revoir une décision", true, "Oui, une fois l'explication terminée. Sa réponse est définitive.", "arbitre-absent"]
+  ],
   "echelle": [
     ["Rappel", "On te demande de faire attention. Rien n'est noté."],
     ["Avertissement", "Il est noté. Au 3e pour la même erreur de règle, ou au 2e pour la même erreur de tournoi ou de comportement, il devient une partie perdue."],

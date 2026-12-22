@@ -15,6 +15,27 @@
   const ouvrir = () => { const c = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c?.classList.contains('cas')) { c.open = true; c.scrollIntoView(); } };
   addEventListener('hashchange', ouvrir); ouvrir();
 
+  // « As-tu le droit ? » : ordre tiré au hasard, la règle après chaque réponse, le score à la fin
+  const $ = id => document.getElementById(id), gestes = JSON.parse($('donnees-droit').textContent);
+  let tour = 0, bons = 0;
+  function poser() {
+    if (tour === 0) { bons = 0; for (let i = gestes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [gestes[i], gestes[j]] = [gestes[j], gestes[i]]; } }
+    const fini = tour >= gestes.length;
+    $('droit-oui').hidden = $('droit-non').hidden = fini; $('droit-suite').hidden = !fini; $('droit-suite').textContent = fini ? 'Rejouer' : 'Continuer'; $('droit-reponse').replaceChildren();
+    $('droit-numero').textContent = fini ? 'Terminé' : `Geste ${tour + 1} sur ${gestes.length}`;
+    $('droit-geste').textContent = !fini ? `${gestes[tour][0]} ?` : `${bons} sur ${gestes.length}. ${bons === gestes.length ? 'Tu pourrais arbitrer.' : bons >= gestes.length - 3 ? 'Tu peux t’asseoir à la table tranquille.' : 'Relis les situations avant ton prochain tournoi.'}`;
+    if (fini) tour = -1;
+  }
+  function repondre(oui) {
+    const [, ok, pourquoi, cas] = gestes[tour], juste = oui === ok; bons += juste;
+    $('droit-oui').hidden = $('droit-non').hidden = true; $('droit-suite').hidden = false; $('droit-suite').focus({ preventScroll: true });
+    $('droit-reponse').replaceChildren(Object.assign(document.createElement('strong'), { textContent: `${juste ? 'Bien vu' : 'Raté'} : c’est ${ok ? 'oui' : 'non'}. ` }), `${pourquoi} `,
+      Object.assign(document.createElement('a'), { href: `#${cas}`, textContent: 'La situation en détail' }));
+  }
+  $('jeu-droit').hidden = false; poser();
+  $('droit-oui').addEventListener('click', () => repondre(true)); $('droit-non').addEventListener('click', () => repondre(false));
+  $('droit-suite').addEventListener('click', () => { tour++; poser(); });
+
   // Phrases : une langue à la fois, et la phrase en grand quand on la touche
   const bloc = document.getElementById('phrases'), langues = document.getElementById('langues'), CLE = 'lorcana-langue';
   const fenetre = document.getElementById('grande-phrase'), grand = fenetre.querySelector('.grand'), petit = fenetre.querySelector('.petit-fr'), dire = document.getElementById('dire');
