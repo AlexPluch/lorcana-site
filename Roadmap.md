@@ -46,7 +46,10 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Aperçus de liens partagés par page (carte phare d'un guide)
 - [ ] Relire les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) et le classement de `assets/tierlist.json`
 - [x] Guides : « Quoi encrer en premier » dans chaque guide (22/12)
-- [ ] Guides : « Les erreurs fréquentes » dans chaque guide
+- [x] Guides : « Les erreurs fréquentes » dans les 7 guides (22/12)
+- [ ] Relire les sections « Les erreurs fréquentes » des 7 guides (déduites des guides et du texte des cartes)
+- [ ] Compteur : garder l'historique des 10 dernières rondes, et ouvrir la feuille de score en plein écran (idées du 22/12)
+- [ ] Formulaire pour proposer du contenu, avec validation par Alexandre (idée du 22/12)
 - [ ] Relire les sections « Quoi encrer en premier » des 7 guides
 - [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord
 - [ ] Esprits d'encre : épisodes suivants (Boulon et Résistance, Mirage et la pioche) ; avis d'Alexandre sur « Chanter ».

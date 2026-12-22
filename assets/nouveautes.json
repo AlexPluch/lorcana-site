@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Guides : les erreurs fréquentes",
+      "texte": "Chaque guide de deck a une nouvelle section : six erreurs courantes, pourquoi elles coûtent cher et quoi faire à la place.",
+      "lien": "decks.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Épisode animé : la course au 20ᵉ point",
       "texte": "Flammèche défie tout ce qui bouge pendant qu'Ondin part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
       "lien": "strips.html"
