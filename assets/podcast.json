@@ -1,5 +1,5 @@
 {
-  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne.",
+  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »).",
   "episodes": [
     {
       "id": "2026-12-22",
@@ -10,8 +10,8 @@
         {
           "titre": "Bienvenue",
           "texte": [
-            "Bonjour, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Épisode spécial : le lendemain de Tampa, les créateurs font le bilan. On a écouté Quest For Two, Prashaun, HarlanSweete, les Lorcana Goons et Inkkery, publiés entre le dix-neuf et le vingt-deux décembre.",
-            "Au programme : les chiffres du tournoi, le deck gagnant, Detectives, le retour de l'agressif, les decks de contrôle, des conseils pour les championnats de set, et la suite du jeu."
+            "Bonjour à toi, Illumineur, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Installe-toi : aujourd'hui, c'est le lendemain de Tampa, et toute la communauté fait ses comptes. On a écouté pour toi Quest For Two, Prashaun, HarlanSweete, les Lorcana Goons et Inkkery, publiés entre le dix-neuf et le vingt-deux décembre.",
+            "Au programme : les chiffres du tournoi, le deck qui a tout raflé, Detectives, le retour de l'agressif, les decks de contrôle, quelques conseils pour les championnats de set, et ce qui nous attend au prochain chapitre. Allez, on y va."
           ]
         },
         {
@@ -77,7 +77,7 @@
           "titre": "À regarder et au revoir",
           "texte": [
             "Si tu as une heure, regarde la finale de Tampa commentée par Bao Plays Lorcana, Ambre Émeraude contre Ambre Améthyste. Les liens de toutes les vidéos sont sur la page du podcast.",
-            "Merci d'avoir écouté l'Encre du lundi. Bonne route, et à bientôt."
+            "Merci de m'avoir écouté. Bonne route, Illumineur, et que ton encre ne sèche jamais. À très vite dans l'Encre du lundi."
           ]
         }
       ],

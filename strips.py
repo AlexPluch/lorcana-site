@@ -627,4 +627,59 @@ def anime_leviathan() -> tuple:
     return "Le Léviathan", scene(texte, contenu), portee("".join(k) + "".join(regles), "leviathan"), texte
 
 
-ANIMES = [anime_leviathan, anime_chanter, anime_insaisissable]                   # le plus récent en tête
+def anime_course() -> tuple:
+    """« La course au 20ᵉ point » : Flammèche défie, Ondin part à l'aventure et gagne. (titre, svg, css, texte) ; 15 s."""
+    D = 15
+    texte = ["Flammèche, l'esprit de Rubis, a 17 points de Lore. En face, Ondin, l'esprit de Saphir, en a 18. Boulon, l'esprit d'Acier, est épuisé : il est parti à l'aventure au tour d'avant.",
+             "Flammèche : « Je vais tous vous bannir ! » Il défie Boulon, épuisé, qui encaisse sans broncher. Bong.",
+             "Ondin : « Pendant ce temps, je pars à l'aventure. » Il s'épuise et gagne 2 points de Lore : 18 + 2 = 20. Il gagne la partie.",
+             "Flammèche : « Attends, j'avais pas fini ! »",
+             "On gagne dès qu'on atteint 20 points de Lore, tout de suite, même au milieu du tour. Bannir des personnages ne rapporte pas de Lore."]
+    flam = esprit("flammeche", "c-f", [("f-a", "colere"), ("f-b", "surpris"), ("f-c", "triste")])
+    boulon = esprit("boulon", "c-b", [("", "fier")])
+    ondin = esprit("ondin", "c-o", [("o-a", "malin"), ("o-b", "doux")])
+
+    def tableau(x, nom, avant, apres=None):
+        b = "" if apres is None else f'<text class="lore-b" x="{x + 176}" y="42" text-anchor="end" font-size="22" font-weight="700" fill="{T}" opacity="0">{apres}</text>'
+        a = f'<text{"" if apres is None else " class=\"lore-a\""} x="{x + 176}" y="42" text-anchor="end" font-size="22" font-weight="700" fill="{T}">{avant}</text>'
+        return (f'<rect x="{x}" y="16" width="190" height="42" rx="12" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
+                f'<path d="M{x + 18} 25l9 12l-9 12l-9 -12z" fill="#f1cf7a" stroke="{T}" stroke-width="1.8"/>'
+                f'<text x="{x + 34}" y="42" font-size="15.5" font-weight="700" fill="{T}" font-family="Georgia, serif">{e(nom)}</text>{a}{b}')
+    victoire = (f'<g class="victoire" opacity="0"><rect x="190" y="96" width="260" height="58" rx="16" fill="#f1cf7a" stroke="{T}" stroke-width="3" filter="url(#tremble)"/>'
+                f'<text x="320" y="133" text-anchor="middle" font-size="24" font-weight="800" fill="{T}" font-family="Georgia, serif">20 : Ondin gagne !</text>'
+                + "".join(trait(spirale(x, y, 7, 1.4), 2) for x, y in ((176, 108), (466, 112), (210, 172), (430, 172))) + '</g>')
+    contenu = (tableau(16, "Flammèche", 17) + tableau(434, "Ondin", 18, 20)
+               + f'<g transform="translate(360 238)"><g class="b-epuise">{boulon}</g></g>'
+               + f'<g transform="translate(530 238)"><g class="o-quete">{ondin}</g></g>'
+               + f'<g transform="translate(120 238)"><g class="f-course"><g class="f-ecrase">{flam}</g></g></g>'
+               + f'<text class="bong" x="420" y="176" text-anchor="middle" font-size="26" font-weight="800" fill="#55616d" font-family="Georgia, serif" opacity="0">bong !</text>'
+               + '<g class="gemme" opacity="0"><path d="M530 120l12 14l-12 14l-12 -14z" fill="#f1cf7a"/>' + trait("M530 120l12 14l-12 14l-12 -14z", 2)
+               + f'<text x="550" y="142" font-size="22" font-weight="700" fill="{T}">+2</text></g>'
+               + victoire
+               + bulle_anim("b1", "Je vais tous vous bannir !", 230, 76, (140, 160))
+               + bulle_anim("b2", "Pendant ce temps,|je pars à l'aventure.", 410, 70, (510, 160))
+               + bulle_anim("b3", "Attends, j'avais pas fini !", 250, 186, (210, 196))
+               + legende("On gagne dès 20 points de Lore, tout de suite.", "Bannir des personnages ne rapporte pas de Lore."))
+    k = [fondu("b1", D, .2, 1.9),
+         cles("f-course", D, [(0, "transform:translateX(0)"), (2.0, "transform:translateX(0)"), (2.8, "transform:translateX(150px)"), (3.2, "transform:translateX(60px)"), (D, "transform:translateX(60px)")]),
+         cles("f-ecrase", D, [(0, "transform:scale(1,1)"), (2.8, "transform:scale(1,1)"), (2.95, "transform:scale(.7,1.2)"), (3.4, "transform:scale(1.1,.9)"), (3.8, "transform:scale(1,1)"), (D, "transform:scale(1,1)")]),
+         cles("bong", D, [(0, "opacity:0"), (2.8, "opacity:0"), (2.9, "opacity:1"), (3.9, "opacity:1"), (4.2, "opacity:0"), (D, "opacity:0")]),
+         fondu("f-a", D, -1, 2.85), cles("f-b", D, [(0, "opacity:0"), (2.85, "opacity:0"), (2.9, "opacity:1"), (10.3, "opacity:1"), (10.4, "opacity:0"), (D, "opacity:0")]), fondu("f-c", D, 10.3),
+         fondu("b2", D, 4.4, 6.2),
+         cles("o-quete", D, [(0, "transform:rotate(0)"), (6.4, "transform:rotate(0)"), (6.9, "transform:rotate(-20deg)"), (D, "transform:rotate(-20deg)")]),
+         fondu("o-a", D, -1, 7.6), fondu("o-b", D, 7.6),
+         cles("gemme", D, [(0, "opacity:0;transform:translateY(0)"), (6.9, "opacity:0;transform:translateY(0)"), (7.1, "opacity:1;transform:translateY(-6px)"), (7.9, "opacity:1;transform:translateY(-40px)"), (8.2, "opacity:0;transform:translateY(-50px)"), (D, "opacity:0")]),
+         fondu("lore-a", D, -1, 7.8), fondu("lore-b", D, 7.8),
+         cles("victoire", D, [(0, "opacity:0;transform:scale(.4)"), (8.0, "opacity:0;transform:scale(.4)"), (8.3, "opacity:1;transform:scale(1.08)"), (8.5, "opacity:1;transform:scale(1)"), (12.0, "opacity:1;transform:scale(1)"), (12.3, "opacity:0;transform:scale(1)"), (D, "opacity:0")]),
+         fondu("b3", D, 10.4, 12.0), fondu("legende", D, 12.4)]
+    anim = ["b1", "f-course", "f-ecrase", "bong", "f-a", "f-b", "f-c", "b2", "o-quete", "o-a", "o-b", "gemme", "lore-a", "lore-b", "victoire", "b3", "legende"]
+    regles = [f".anime.joue .{c}{{animation:{c} {D}s {'ease-in' if c == 'f-course' else 'linear'} forwards}}" for c in anim]
+    regles += [".anime .b1,.anime .b2,.anime .b3,.anime .f-b,.anime .f-c,.anime .o-b{opacity:0}",
+               ".anime .o-quete{transform-box:fill-box;transform-origin:center bottom}.anime .f-ecrase{transform-box:fill-box;transform-origin:center bottom}",
+               ".anime .victoire{transform-box:fill-box;transform-origin:center}.anime .b-epuise{transform:rotate(20deg);transform-box:fill-box;transform-origin:center bottom}",
+               ".anime.fini .f-course{transform:translateX(60px)}.anime.fini .o-quete{transform:rotate(-20deg)}",
+               ".anime.fini .f-a,.anime.fini .o-a,.anime.fini .lore-a{opacity:0}.anime.fini .f-c,.anime.fini .o-b,.anime.fini .lore-b,.anime.fini .legende{opacity:1}"]
+    return "La course au 20ᵉ point", scene(texte, contenu), portee("".join(k) + "".join(regles), "course"), texte
+
+
+ANIMES = [anime_course, anime_leviathan, anime_chanter, anime_insaisissable]                   # le plus récent en tête

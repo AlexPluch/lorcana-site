@@ -85,7 +85,10 @@ const Magie = (() => {
       }
       parts = parts.filter(p => p.age < p.vie);
       if ((parts.length || trace.length) && visible && !document.hidden && active()) lancer();
-      else if (!parts.length || !active()) g.clearRect(0, 0, largeur, hauteur);
+      else {   // boucle arrêtée (onglet caché, canvas hors écran, magie éteinte) : jamais d'étincelle figée à l'écran
+        parts = parts.filter(p => p.fond); trace = [];
+        g.clearRect(0, 0, largeur, hauteur);
+      }
     }
     // Traînée : un ruban d'encre lissé qui suit les 420 dernières ms du pointeur, s'affine et s'efface par la queue.
     const DUREE = 420;
@@ -164,7 +167,8 @@ const Magie = (() => {
     voile.etincelles(x, y, n, { force, gravite: 220, cols: couleurs ?? rubrique(document.body), grand });
   }
   if (!sobre) document.addEventListener('pointerdown', ev => {
-    const cible = ev.target.closest('button, .tuile, .actions a, nav a');
+    // Seulement les boutons et liens de navigation : un clic dans le contenu ne doit pas faire passer d'étincelles sur le texte
+    const cible = ev.target.closest('.tete button, .tete a, nav a, .tuile');
     if (cible && !cible.disabled) gerbe(ev.clientX, ev.clientY, { n: 10, force: 110 });
   });
 

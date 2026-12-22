@@ -48,7 +48,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Guides : « Les erreurs fréquentes » dans chaque guide
 - [ ] Relire les sections « Quoi encrer en premier » des 7 guides
 - [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord
-- [ ] Esprits d'encre : épisodes suivants (course au 20ᵉ point, Boulon et Résistance, Mirage et la pioche) ; avis d'Alexandre sur « Chanter ».
+- [ ] Esprits d'encre : épisodes suivants (Boulon et Résistance, Mirage et la pioche) ; avis d'Alexandre sur « Chanter ».
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
 - [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage

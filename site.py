@@ -1989,6 +1989,7 @@ def page_collection(base: dict, version: str) -> str:
 <form id="classeur" data-source="cartes.json?v={version}">
 <div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
 <div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option><option value="cherche">Celles que je cherche</option></select></div>
+<div class="champ"><label for="tri">Trier par</label><select id="tri"><option value="numero">Numéro (chapitre puis n°)</option><option value="nom">Nom</option><option value="prix">Prix, du plus cher</option><option value="quantite">Quantité possédée</option></select></div>
 <div class="champ"><label for="q">Nom ou numéro</label><input type="search" id="q" autocomplete="off"></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span></p>

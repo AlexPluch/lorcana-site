@@ -43,6 +43,12 @@
     const tout = collection.lire(), veux = souhaits.lire(), set = $('set').value, voir = $('voir').value, q = plat($('q').value.trim());
     montrees = versions.filter(v => (!set || v.groupe === set) && (!q || (/^\d+$/.test(q) ? numero(v.i) === Number(q) : q.split(' ').every(m => v.noms.includes(m)))) &&
       (voir === 'cherche' ? v.cle in veux : !voir || (voir === 'oui') === (tout[v.cle] > 0)));
+    // Tri : par défaut, ordre des chapitres du menu puis numéro de la carte (comme dans un classeur)
+    const rang = new Map([...$('set').options].map((o, k) => [o.value, k])), prix = v => v.i.prix || v.i.foil || 0;
+    const tri = $('tri').value, parNum = (a, b) => (rang.get(a.groupe) ?? 999) - (rang.get(b.groupe) ?? 999) || numero(a.i) - numero(b.i) || !!a.i.vo - !!b.i.vo;
+    montrees.sort(tri === 'nom' ? (a, b) => a.c.nom.localeCompare(b.c.nom, 'fr') || parNum(a, b)
+      : tri === 'prix' ? (a, b) => prix(b) - prix(a) || parNum(a, b)
+      : tri === 'quantite' ? (a, b) => (tout[b.cle] ?? 0) - (tout[a.cle] ?? 0) || parNum(a, b) : parNum);
     $('compte').textContent = montrees.length ? `${entier(montrees.length)} carte${montrees.length > 1 ? 's' : ''}` :
       voir === 'cherche' && !q ? 'Aucun souhait ici. Touche le cœur d’une carte pour l’ajouter.' : voir === 'non' && !q ? 'Complet, bravo !' : voir === 'oui' && !q ? 'Tu n’as encore compté aucune carte ici.' : 'Aucune carte ne correspond.';
     grille.classList.toggle('commencee', !voir && Object.keys(tout).length > 0);   // griser ce qui manque, sauf si tout manque

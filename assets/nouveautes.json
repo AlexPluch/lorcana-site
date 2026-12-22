@@ -3,6 +3,18 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Épisode animé : la course au 20ᵉ point",
+      "texte": "Flammèche défie tout ce qui bouge pendant qu'Ondin part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
+      "lien": "strips.html"
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Collection : trier par numéro",
+      "texte": "La page Ma collection se trie par chapitre puis numéro de carte, comme un classeur, ou par nom, prix ou quantité possédée.",
+      "lien": "collection.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Épisode animé : Le Léviathan",
       "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des esprits d'encre explique Le Léviathan.",
       "lien": "strips.html"
