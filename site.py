@@ -94,7 +94,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -1218,12 +1218,19 @@ def page_strips() -> str:
         degrade = '<defs><linearGradient id="encre-portrait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset="1" stop-color="#3b1c5e"/></linearGradient></defs>' if qui == "goutte" else ""
         return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
                 f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
+    svg, css, texte = STRIPS.anime_insaisissable()
+    anime = (f'<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les Gouttes en mouvement</h2>'
+             f'<p class="texte-libre">Épisode test : les Gouttes d’encre, une par couleur, jouent les règles du jeu en quatorze secondes. Ici, Rubis contre Émeraude.</p>'
+             f'<style>{css}</style><figure class="anime" id="anim-insaisissable">{svg}</figure>'
+             f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-insaisissable">Lancer l\'épisode</button></p>'
+             f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></section>')
     persos = (portrait("leo", "Léo", "Débute à Lorcana, adore les cartes brillantes, oublie souvent de compter.")
               + portrait("margaux", "Margaux", "Joue des tournois depuis le premier chapitre. A déjà tout vu, et ça se voit.")
               + portrait("goutte", "Goutte", "Une goutte d'encre échappée de la réserve. Elle commente, et elle a souvent raison."))
     return f"""<h1>L'Atelier d'encre</h1>
 <p class="chapo">Les petites misères des joueurs de Lorcana, en trois cases. Chaque strip finit par une morale et renvoie à la leçon de l'École de stratégie qui va avec.</p>
 <ul class="persos">{persos}</ul>
+{anime}
 {"".join(blocs)}
 <p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
 

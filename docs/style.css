@@ -913,3 +913,8 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .regions-lien { margin: 4px 0; line-height: 1.9; } .regions-lien a { white-space: nowrap; }
 .region-lq li { margin-top: 8px; } .dates-champ { list-style: none; padding: 0; margin: 2px 0 0; font-size: 15px; } .dates-champ li { margin-top: 2px; }
 .complet { font-size: 13px; font-weight: 700; color: var(--texte); border: 1.5px solid var(--non); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+
+/* ---------- Les Gouttes en mouvement (strips.html) ---------- */
+.anime { margin: 12px 0 0; max-width: 720px; } .anime .scene { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: var(--ombre); }
+.en-mouvement details { margin-top: 8px; max-width: 720px; }
+@media (prefers-reduced-motion: reduce) { .anime.joue * { animation: none !important; } }

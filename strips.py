@@ -217,3 +217,119 @@ def case(c: dict, n: int, total: int, ep: str) -> str:
 def episode(ep: dict) -> list:
     """Les cases d'un épisode, en SVG."""
     return [case(c, i, len(ep["cases"]), ep["id"]) for i, c in enumerate(ep["cases"], 1)]
+
+
+# ---------- Les Gouttes en mouvement : épisodes animés (SVG + CSS, lancés par un clic) ----------
+ENCRES = {"rubis": ("#e2574c", "#8e1f2a", "#5e1018"), "emeraude": ("#4cc28a", "#1d6e4a", "#0f3f2a"),
+          "ambre": ("#f2b545", "#b06a12", "#6b3e06"), "saphir": ("#4fa3e0", "#1c5c96", "#0e355a"),
+          "amethyste": ("#a46ad8", "#5b2a8e", "#36184f"), "acier": ("#a3adb8", "#55606c", "#2e353d")}   # clair, foncé, trait
+
+
+def corps(x: float, y: float, encre: str, s: float = 1) -> str:
+    """Corps d'une Goutte de couleur (même forme que Goutte), dégradé #g-<encre> défini par anime()."""
+    return (f'<path d="M{x} {y - 40 * s}C{x - 14 * s} {y - 18 * s} {x - 28 * s} {y - 6 * s} {x - 28 * s} {y + 10 * s}'
+            f'a{28 * s} {26 * s} 0 0 0 {56 * s} 0C{x + 28 * s} {y - 6 * s} {x + 14 * s} {y - 18 * s} {x} {y - 40 * s}z" fill="url(#g-{encre})" stroke="{ENCRES[encre][2]}" stroke-width="2"/>'
+            f'<path d="M{x - 16 * s} {y}q2-12 10-20" fill="none" stroke="#fff" stroke-width="{3 * s}" stroke-linecap="round" opacity=".55"/>')
+
+
+def visage(x: float, y: float, humeur: str) -> str:
+    """Visage d'une Goutte ; « dort » : yeux fermés."""
+    if humeur == "dort":
+        return (f'<path d="M{x - 15} {y + 8}q5 5 10 0M{x + 5} {y + 8}q5 5 10 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'
+                f'<path d="M{x - 5} {y + 24}q5 3 10 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>')
+    return yeux(x, y + 8, humeur, 0, ecart=9, taille=.8) + bouche(x, y + 24, humeur).replace('stroke="#3a2230"', 'stroke="#fff"').replace('fill="#3a2230"', 'fill="#fff"')
+
+
+def cles(nom: str, duree: float, points: list) -> str:
+    """@keyframes à partir de (seconde, déclarations CSS) : l'état tient jusqu'au point suivant."""
+    return f"@keyframes {nom}{{" + "".join(f"{round(t / duree * 100, 2)}%{{{v}}}" for t, v in points) + "}"
+
+
+def bulle_anim(ident: str, texte: str, cx: float, haut: float, pointe: tuple) -> str:
+    l = max(len(x) for x in texte.split("|")) * 9 + 30
+    lignes_ = texte.split("|")
+    h = 22 * len(lignes_) + 16
+    px, py = pointe
+    tspans = "".join(f'<tspan x="{cx}" dy="{0 if i == 0 else 22}">{e(t)}</tspan>' for i, t in enumerate(lignes_))
+    return (f'<g class="{ident}"><path d="M{cx - 10} {haut + h - 2}L{px} {py}L{cx + 10} {haut + h - 2}z" fill="#fff" stroke="#2a1440" stroke-width="2"/>'
+            f'<rect x="{cx - l / 2}" y="{haut}" width="{l}" height="{h}" rx="14" fill="#fff" stroke="#2a1440" stroke-width="2"/>'
+            f'<rect x="{cx - 9}" y="{haut + h - 4}" width="18" height="5" fill="#fff"/>'
+            f'<text x="{cx}" y="{haut + 26}" text-anchor="middle" font-size="17" font-weight="600" fill="#221c35">{tspans}</text></g>')
+
+
+def anime_insaisissable() -> tuple:
+    """Épisode test « Insaisissable » : (svg, css, texte de l'épisode). 14 s, une seule lecture, l'état final reste."""
+    D = 14
+    defs = "<defs>" + "".join(f'<linearGradient id="g-{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="{f}"/></linearGradient>'
+                              for k, (c, f, _) in ENCRES.items() if k in ("rubis", "emeraude")) + "</defs>"
+    fond = ('<rect width="640" height="360" fill="#2a2350"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffd45a" opacity=".5"/>' for x, y, r in ((60, 40, 2), (210, 70, 1.5), (330, 30, 2), (560, 60, 2), (610, 140, 1.5), (120, 120, 1.5)))
+            + '<path d="M0 300Q160 285 320 298T640 296V360H0z" fill="#352d63"/><path d="M0 312Q200 300 420 314T640 310" fill="none" stroke="#7b3fb0" stroke-width="2" opacity=".6"/>')
+    compteur = ('<g transform="translate(520 18)"><rect width="104" height="40" rx="12" fill="#1d1838" stroke="#b8862a" stroke-width="2"/>'
+                '<text x="14" y="27" font-size="15" fill="#f1cf7a" font-weight="700">Lore</text>'
+                '<text class="lore-a" x="90" y="28" text-anchor="end" font-size="20" fill="#fff" font-weight="700">16</text>'
+                '<text class="lore-b" x="90" y="28" text-anchor="end" font-size="20" fill="#fff" font-weight="700" opacity="0">18</text></g>')
+    ex, ey = 470, 262                                                  # Émeraude
+    ailes = (f'<g class="ailes"><path d="M{ex - 24} {ey - 6}q-30 -22 -38 4q16 2 38 8z" fill="#bff0d6" stroke="#0f3f2a" stroke-width="2"/>'
+             f'<path d="M{ex + 24} {ey - 6}q30 -22 38 4q-16 2 -38 8z" fill="#bff0d6" stroke="#0f3f2a" stroke-width="2"/></g>')
+    emeraude = (f'<g class="em-vol"><g class="em-dort">{ailes}{corps(ex, ey, "emeraude")}'
+                f'<g class="em-eveil">{visage(ex, ey, "joie")}</g><g class="em-yeux-clos" opacity="0">{visage(ex, ey, "dort")}</g></g></g>')
+    rx, ry = 160, 268                                                  # Rubis
+    epee = f'<path d="M{rx + 26} {ry + 4}l30 -30" stroke="#c9d3de" stroke-width="5" stroke-linecap="round"/><path d="M{rx + 30} {ry - 4}l8 8" stroke="#5e1018" stroke-width="4" stroke-linecap="round"/>'
+    rubis = (f'<g class="ru-course"><g class="ru-saut"><g class="ru-ecrase">{epee}{corps(rx, ry, "rubis")}'
+             f'<g class="ru-a">{visage(rx, ry, "decide")}</g><g class="ru-b" opacity="0">{visage(rx, ry, "surpris")}</g><g class="ru-c" opacity="0">{visage(rx, ry, "triste")}</g></g></g></g>')
+    gemme = (f'<g class="gemme" opacity="0"><path d="M{ex - 10} {ey - 206}l12 12-12 14-12-14z" fill="#f1cf7a" stroke="#b8862a" stroke-width="2"/>'
+             f'<text x="{ex + 10}" y="{ey - 186}" font-size="20" font-weight="700" fill="#f1cf7a">+2</text></g>')
+    zzz = f'<text class="zzz" x="{ex + 44}" y="{ey - 160}" font-size="18" font-weight="700" fill="#bff0d6" opacity="0">z z z</text>'
+    paf = f'<text class="paf" x="{rx + 250}" y="{ry - 22}" text-anchor="middle" font-size="22" font-weight="800" fill="#f1cf7a" opacity="0">splotch !</text>'
+    bulles = (bulle_anim("b1", "Je pars à l'aventure !", 470, 120, (470, 210))
+              + bulle_anim("b2", "Elle est épuisée.|Je la défie !", 190, 120, (170, 222))
+              + bulle_anim("b3", "Insaisissable… zzz", 320, 96, (430, 132))
+              + bulle_anim("b4", "Il me faut des ailes.", 320, 168, (400, 230)))
+    legende = ('<g class="legende" opacity="0"><rect x="16" y="14" width="488" height="50" rx="12" fill="#fffcf5"/>'
+               '<text x="260" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#221c35">Insaisissable : seul un personnage Insaisissable</text>'
+               '<text x="260" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="#221c35">peut le défier. Même quand il est épuisé.</text></g>')
+    texte = ["Émeraude, une Goutte Insaisissable, part à l'aventure : 2 points de Lore. Elle s'épuise et s'endort, en l'air.",
+             "Rubis : « Elle est épuisée. Je la défie ! » Il fonce, saute… et passe dessous. Splotch.",
+             "Émeraude, en dormant : « Insaisissable… zzz »",
+             "Rubis : « Il me faut des ailes. »",
+             "Insaisissable : seul un personnage Insaisissable peut le défier. Même quand il est épuisé."]
+    svg = (f'<svg viewBox="0 0 640 360" role="img" aria-label="{e(" ".join(texte))}" class="scene">{defs}{fond}{compteur}{emeraude}{gemme}{zzz}{rubis}{paf}{bulles}{legende}</svg>')
+    k = [
+        cles("em-vol", D, [(0, "transform:translateY(0)"), (.8, "transform:translateY(0)"), (1.8, "transform:translateY(-132px)"), (D, "transform:translateY(-132px)")]),
+        cles("em-dort", D, [(0, "transform:rotate(0)"), (2.6, "transform:rotate(0)"), (3.2, "transform:rotate(90deg)"), (D, "transform:rotate(90deg)")]),
+        cles("em-eveil", D, [(0, "opacity:1"), (2.7, "opacity:1"), (2.9, "opacity:0"), (D, "opacity:0")]),
+        cles("em-clos", D, [(0, "opacity:0"), (2.7, "opacity:0"), (2.9, "opacity:1"), (D, "opacity:1")]),
+        cles("ailes", .35, [(0, "transform:scaleY(1)"), (.17, "transform:scaleY(.55)"), (.35, "transform:scaleY(1)")]),
+        cles("gemme", D, [(0, "opacity:0;transform:translateY(0)"), (1.9, "opacity:0;transform:translateY(0)"), (2.2, "opacity:1;transform:translateY(-6px)"), (3, "opacity:1;transform:translateY(-22px)"), (3.4, "opacity:0;transform:translateY(-30px)"), (D, "opacity:0")]),
+        cles("lore-a", D, [(0, "opacity:1"), (2.2, "opacity:1"), (2.4, "opacity:0"), (D, "opacity:0")]),
+        cles("lore-b", D, [(0, "opacity:0"), (2.2, "opacity:0"), (2.4, "opacity:1"), (D, "opacity:1")]),
+        cles("zzz", D, [(0, "opacity:0;transform:translateY(0)"), (3.2, "opacity:0;transform:translateY(0)"), (3.6, "opacity:1;transform:translateY(-4px)"), (D, "opacity:1;transform:translateY(-12px)")]),
+        cles("ru-course", D, [(0, "transform:translateX(0)"), (5.2, "transform:translateX(0)"), (6.3, "transform:translateX(250px)"), (D, "transform:translateX(250px)")]),
+        cles("ru-saut", D, [(0, "transform:translateY(0)"), (5.9, "transform:translateY(0)"), (6.4, "transform:translateY(-24px)"), (6.9, "transform:translateY(0)"), (D, "transform:translateY(0)")]),
+        cles("ru-ecrase", D, [(0, "transform:scale(1,1)"), (6.9, "transform:scale(1,1)"), (7.05, "transform:scale(1.35,.55)"), (7.6, "transform:scale(1.15,.8)"), (8.2, "transform:scale(1,1)"), (D, "transform:scale(1,1)")]),
+        cles("ru-a", D, [(0, "opacity:1"), (5.9, "opacity:1"), (6, "opacity:0"), (D, "opacity:0")]),
+        cles("ru-b", D, [(0, "opacity:0"), (5.9, "opacity:0"), (6, "opacity:1"), (7.6, "opacity:1"), (7.7, "opacity:0"), (D, "opacity:0")]),
+        cles("ru-c", D, [(0, "opacity:0"), (7.6, "opacity:0"), (7.7, "opacity:1"), (D, "opacity:1")]),
+        cles("paf", D, [(0, "opacity:0"), (6.9, "opacity:0"), (7, "opacity:1"), (7.9, "opacity:1"), (8.2, "opacity:0"), (D, "opacity:0")]),
+        cles("b1", D, [(0, "opacity:0"), (.2, "opacity:1"), (1.7, "opacity:1"), (1.9, "opacity:0"), (D, "opacity:0")]),
+        cles("b2", D, [(0, "opacity:0"), (3.4, "opacity:0"), (3.6, "opacity:1"), (5.1, "opacity:1"), (5.3, "opacity:0"), (D, "opacity:0")]),
+        cles("b3", D, [(0, "opacity:0"), (8.3, "opacity:0"), (8.5, "opacity:1"), (10.1, "opacity:1"), (10.3, "opacity:0"), (D, "opacity:0")]),
+        cles("b4", D, [(0, "opacity:0"), (10.4, "opacity:0"), (10.6, "opacity:1"), (12.2, "opacity:1"), (12.4, "opacity:0"), (D, "opacity:0")]),
+        cles("legende", D, [(0, "opacity:0"), (12.4, "opacity:0"), (12.8, "opacity:1"), (D, "opacity:1")]),
+    ]
+    j = ".anime.joue "
+    regles = [f"{j}.em-vol{{animation:em-vol {D}s linear forwards}}", f"{j}.em-dort{{animation:em-dort {D}s ease-in-out forwards}}",
+              f"{j}.em-eveil{{animation:em-eveil {D}s forwards}}", f"{j}.em-yeux-clos{{animation:em-clos {D}s forwards}}",
+              f"{j}.ailes{{animation:ailes .35s linear infinite}}", f"{j}.gemme{{animation:gemme {D}s forwards}}",
+              f"{j}.lore-a{{animation:lore-a {D}s forwards}}", f"{j}.lore-b{{animation:lore-b {D}s forwards}}", f"{j}.zzz{{animation:zzz {D}s linear forwards}}",
+              f"{j}.ru-course{{animation:ru-course {D}s ease-in forwards}}", f"{j}.ru-saut{{animation:ru-saut {D}s ease-out forwards}}",
+              f"{j}.ru-ecrase{{animation:ru-ecrase {D}s forwards}}", f"{j}.ru-a{{animation:ru-a {D}s forwards}}", f"{j}.ru-b{{animation:ru-b {D}s forwards}}",
+              f"{j}.ru-c{{animation:ru-c {D}s forwards}}", f"{j}.paf{{animation:paf {D}s forwards}}",
+              *(f"{j}.{b}{{animation:{b} {D}s forwards}}" for b in ("b1", "b2", "b3", "b4")), f"{j}.legende{{animation:legende {D}s forwards}}",
+              ".anime .b1,.anime .b2,.anime .b3,.anime .b4{opacity:0}",
+              ".anime .em-dort,.anime .ru-ecrase,.anime .ailes{transform-box:fill-box;transform-origin:center}",
+              ".anime .ru-ecrase{transform-origin:center bottom}",
+              ".anime.fini .em-vol{transform:translateY(-132px)}.anime.fini .em-dort{transform:rotate(90deg)}.anime.fini .em-eveil,.anime.fini .lore-a,.anime.fini .ru-a{opacity:0}"
+              ".anime.fini .em-yeux-clos,.anime.fini .lore-b,.anime.fini .zzz,.anime.fini .ru-c,.anime.fini .legende{opacity:1}.anime.fini .ru-course{transform:translateX(250px)}"]
+    return svg, "".join(k) + "".join(regles), texte
