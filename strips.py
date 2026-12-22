@@ -564,4 +564,67 @@ def anime_chanter() -> tuple:
     return "Chanter", scene(texte, contenu), portee("".join(k) + "".join(regles), "chanter"), texte
 
 
-ANIMES = [anime_chanter, anime_insaisissable]                   # le plus récent en tête
+def anime_leviathan() -> tuple:
+    """« Le Léviathan » : deux cartes à la défausse, puis 10 de force bannis d'un coup. (titre, svg, css, texte) ; 16 s."""
+    D = 16
+    texte = ["Flammèche, l'esprit de Rubis, défausse deux cartes : deux cartes sont allées dans sa défausse ce tour-ci.",
+             "Flammèche : « Deux dans la défausse. À toi, Léviathan ! » Il joue la carte Le Léviathan.",
+             "Il choisit Mirage (force 2), Ondin (force 3) et Boulon (force 5) : 2 + 3 + 5 = 10. Une vague d'encre rouge les bannit tous les trois.",
+             "Zéphyrine, seule rescapée : « Et moi ? » Flammèche : « Toi, tu fais 4. Avec toi, ça ferait 14. »",
+             "Le Léviathan : quand on le joue, si 2 cartes ou plus sont allées dans ta défausse ce tour-ci, il bannit autant de personnages adverses que tu veux, d'une force totale de 10 ou moins."]
+    flam = esprit("flammeche", "l-f", [("f-a", "malin"), ("f-b", "fier")], (False, True))
+    victimes = [("mirage", 300, 2), ("ondin", 385, 3), ("boulon", 470, 5)]
+    groupe = ""
+    for qui, x, force in victimes:
+        groupe += (f'<g class="banni"><g transform="translate({x} 250) scale(.72)">{esprit(qui, "l-" + qui, [("v-a", "malin"), ("v-b", "surpris")])}</g>'
+                   f'<rect x="{x - 32}" y="300" width="64" height="26" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/>'
+                   f'<text x="{x}" y="318" text-anchor="middle" font-size="14" font-weight="700" fill="{T}" font-family="Georgia, serif">force {force}</text></g>')
+    zeph = (f'<g transform="translate(565 250) scale(.72)">{esprit("zephyrine", "l-z", [("z-a", "malin"), ("z-b", "surpris")])}</g>'
+            f'<rect x="533" y="300" width="64" height="26" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/>'
+            f'<text x="565" y="318" text-anchor="middle" font-size="14" font-weight="700" fill="{T}" font-family="Georgia, serif">force 4</text>')
+    defausse = (f'<g transform="translate(16 16)"><rect width="176" height="42" rx="12" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
+                f'<text x="14" y="27" font-size="15" font-weight="700" fill="{T}" font-family="Georgia, serif">Défausse ce tour</text>'
+                + "".join(f'<text class="d{n}" x="160" y="29" text-anchor="end" font-size="21" font-weight="700" fill="{T}"{"" if n == 0 else " opacity=\"0\""}>{n}</text>' for n in range(3))
+                + '</g>')
+    vol_carte = "".join(f'<g class="c{n}" opacity="0"><rect x="150" y="196" width="22" height="30" rx="3" fill="#f6edde" stroke="{T}" stroke-width="2"/>'
+                        f'<path d="M156 204h10M156 211h10M156 218h6" stroke="{T}" stroke-width="1.4"/></g>' for n in (1, 2))
+    carte = (f'<g class="carte-l" opacity="0"><rect x="170" y="70" width="112" height="150" rx="10" fill="#fffaf0" stroke="{T}" stroke-width="3" filter="url(#tremble)"/>'
+             f'<rect x="180" y="80" width="92" height="66" rx="6" fill="#e2574c" opacity=".85" filter="url(#aqua)"/>'
+             + trait(spirale(226, 113, 22, 2.2), 2.4)
+             + f'<text x="226" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="{T}" font-family="Georgia, serif">Le Léviathan</text>'
+             f'<text x="226" y="192" text-anchor="middle" font-size="12.5" fill="{T}" font-family="Georgia, serif">force totale ≤ 10</text>'
+             f'<path d="M264 196l9 5v10l-9 5l-9 -5v-10z" fill="#e2574c" stroke="{T}" stroke-width="1.6"/></g>')
+    vague_d = "M-150 300C-90 296 -30 260 0 170C30 120 70 92 120 100C170 108 190 150 170 170C156 184 136 170 146 156C160 140 210 150 230 200C250 250 270 270 300 300z"
+    vague = (f'<g class="vague"><path d="{vague_d}" fill="#e2574c" opacity=".92"/><path d="{vague_d}" fill="none" stroke="{T}" stroke-width="3"/>'
+             f'<path d="M-60 270q40 -30 80 0t80 0t80 0" fill="none" stroke="#ffc8a3" stroke-width="5" stroke-linecap="round"/></g>')
+    total = f'<text class="total" x="385" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#b8361f" font-family="Georgia, serif" opacity="0">2 + 3 + 5 = 10</text>'
+    contenu = (defausse + groupe + vague + zeph + f'<g transform="translate(100 238)">{flam}</g>' + vol_carte + carte + total
+               + bulle_anim("b1", "Je défausse deux cartes.", 200, 70, (120, 150))
+               + bulle_anim("b2", "Deux dans la défausse.|À toi, Léviathan !", 330, 66, (160, 160))
+               + bulle_anim("b3", "Et moi ?", 520, 110, (560, 196))
+               + bulle_anim("b4", "Toi, tu fais 4.|Avec toi, ça ferait 14.", 300, 76, (150, 160))
+               + legende("Le Léviathan bannit des personnages adverses d'une force", "totale de 10 ou moins, si 2 cartes sont allées à ta défausse."))
+
+    def vole(cl, debut):
+        return cles(cl, D, [(0, "opacity:0;transform:translate(0,0) rotate(0)"), (debut, "opacity:0;transform:translate(0,0) rotate(0)"),
+                            (debut + .1, "opacity:1;transform:translate(0,0) rotate(0)"), (debut + .6, "opacity:1;transform:translate(-110px,-170px) rotate(-200deg)"),
+                            (debut + .7, "opacity:0;transform:translate(-110px,-170px) rotate(-200deg)"), (D, "opacity:0")])
+    k = [fondu("b1", D, .2, 1.9), vole("c1", 1.0), vole("c2", 1.5),
+         fondu("d0", D, -1, 1.6), cles("d1", D, [(0, "opacity:0"), (1.6, "opacity:0"), (1.7, "opacity:1"), (2.1, "opacity:1"), (2.2, "opacity:0"), (D, "opacity:0")]), fondu("d2", D, 2.1),
+         fondu("b2", D, 2.4, 4.0), fondu("f-a", D, -1, 2.4), fondu("f-b", D, 2.4),
+         cles("carte-l", D, [(0, "opacity:0;transform:scale(1.7)"), (4.1, "opacity:0;transform:scale(1.7)"), (4.4, "opacity:1;transform:scale(1)"),
+                             (5.7, "opacity:1;transform:scale(1)"), (5.95, "opacity:0;transform:scale(1)"), (D, "opacity:0")]),
+         fondu("v-a", D, -1, 4.3), fondu("v-b", D, 4.3), fondu("z-a", D, -1, 7.6), fondu("z-b", D, 7.6),
+         fondu("total", D, 4.8, 6.3),
+         cles("vague", D, [(0, "opacity:0;transform:translateX(-170px)"), (5.9, "opacity:0;transform:translateX(-170px)"), (6.0, "opacity:1;transform:translateX(-150px)"), (7.3, "opacity:1;transform:translateX(780px)"), (D, "opacity:1;transform:translateX(780px)")]),
+         cles("banni", D, [(0, "opacity:1;transform:translateY(0)"), (6.45, "opacity:1;transform:translateY(0)"), (6.6, "opacity:0;transform:translateY(30px)"), (D, "opacity:0;transform:translateY(30px)")]),
+         fondu("b3", D, 7.7, 9.2), fondu("b4", D, 9.4, 11.8), fondu("legende", D, 12.0)]
+    anim = ["b1", "c1", "c2", "d0", "d1", "d2", "b2", "f-a", "f-b", "carte-l", "v-a", "v-b", "z-a", "z-b", "total", "vague", "banni", "b3", "b4", "legende"]
+    regles = [f".anime.joue .{c}{{animation:{c} {D}s {'ease-out' if c == 'carte-l' else 'linear'} forwards}}" for c in anim]
+    regles += [".anime .b1,.anime .b2,.anime .b3,.anime .b4,.anime .f-b,.anime .v-b,.anime .z-b{opacity:0}",
+               ".anime .carte-l{transform-box:fill-box;transform-origin:center}.anime .vague{opacity:0}",
+               ".anime.fini .banni,.anime.fini .d0,.anime.fini .f-a,.anime.fini .z-a{opacity:0}.anime.fini .d2,.anime.fini .f-b,.anime.fini .z-b,.anime.fini .legende{opacity:1}"]
+    return "Le Léviathan", scene(texte, contenu), portee("".join(k) + "".join(regles), "leviathan"), texte
+
+
+ANIMES = [anime_leviathan, anime_chanter, anime_insaisissable]                   # le plus récent en tête

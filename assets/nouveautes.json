@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Épisode animé : Le Léviathan",
+      "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des esprits d'encre explique Le Léviathan.",
+      "lien": "strips.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Les esprits d'encre en mouvement",
       "texte": "Six esprits, un par encre, dessinés à la plume et à l'aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
       "lien": "strips.html"
