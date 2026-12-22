@@ -10,6 +10,7 @@
 !/journal.py
 !/verifier.py
 !/podcast.py
+!/podcast_pocket.py
 !/strips.py
 !/veille_videos.py
 !/assets/

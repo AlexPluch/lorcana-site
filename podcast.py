@@ -15,6 +15,9 @@ Seuls les GARDER derniers épisodes restent dans docs/ : les plus anciens MP3 vo
 Piper : venv ~/.local/share/lorcana-podcast/venv (pip install piper-tts), voix fr_FR-upmc-medium
 dans ~/.local/share/lorcana-podcast/voix. Autres chemins : PODCAST_PIPER, PODCAST_VOIX.
 
+Moteur (PODCAST_MOTEUR) : « pocket » par défaut, Pocket TTS de Kyutai (podcast_pocket.py, lancé avec le Python
+de ~/.local/share/lorcana-podcast/pocket-venv), plus naturel ; « piper » en secours, plus rapide.
+
 Duo : un paragraphe qui commence par « Jessica : » ou « Pierre : » est lu par cette voix (ANIMATEURS) ;
 sans nom, par la première. Le titre du chapitre est lu par la première voix.
 """
@@ -34,7 +37,10 @@ ARCHIVES = Path.home() / "projets" / "archives" / "lorcana-podcast"
 DONNEES = Path.home() / ".local" / "share" / "lorcana-podcast"
 PIPER = Path(os.environ.get("PODCAST_PIPER", DONNEES / "venv" / "bin" / "piper"))
 VOIX = Path(os.environ.get("PODCAST_VOIX", DONNEES / "voix" / "fr_FR-upmc-medium.onnx"))
-ANIMATEURS = {"Jessica": "0", "Pierre": "1"}   # nom écrit dans le texte → locuteur de la voix upmc
+ANIMATEURS = {"Jessica": "0", "Pierre": "1"}   # nom écrit dans le texte → locuteur de la voix upmc (Piper)
+VOIX_POCKET = {"Jessica": "estelle", "Pierre": "jean"}   # voix du catalogue Pocket TTS
+POCKET = Path(os.environ.get("PODCAST_POCKET", DONNEES / "pocket-venv" / "bin" / "python"))
+MOTEUR = os.environ.get("PODCAST_MOTEUR", "pocket" if POCKET.exists() else "piper")
 NOM = re.compile(r"^(" + "|".join(ANIMATEURS) + r") : ")
 SILENCE_REPLIQUE = 0.25  # secondes entre deux répliques
 GARDER = 4
@@ -90,15 +96,20 @@ def repliques(titre: str, paragraphes: list) -> list:
 
 
 def lire_chapitre(titre: str, paragraphes: list, wav: Path) -> None:
-    multi = "speaker_id_map" in json.loads(Path(f"{VOIX}.json").read_text(encoding="utf-8"))
-    morceaux = []
-    for n, (qui, texte) in enumerate(repliques(titre, paragraphes)):
-        bout = wav.with_name(f"{wav.stem}-{n:02d}.wav")
+    morceaux = [wav.with_name(f"{wav.stem}-{n:02d}.wav") for n, _ in enumerate(repliques(titre, paragraphes))]
+    if MOTEUR == "pocket":   # une seule fois le modèle par chapitre
+        travail = [{"voix": VOIX_POCKET[qui], "texte": pour_la_voix(texte), "sortie": str(b)}
+                   for (qui, texte), b in zip(repliques(titre, paragraphes), morceaux)]
+        subprocess.run([str(POCKET), str(RACINE / "podcast_pocket.py")], input=json.dumps(travail), text=True,
+                       check=True, capture_output=True)
+    multi = MOTEUR == "piper" and "speaker_id_map" in json.loads(Path(f"{VOIX}.json").read_text(encoding="utf-8"))
+    for (qui, texte), bout in zip(repliques(titre, paragraphes), morceaux):
+        if MOTEUR == "pocket":
+            continue
         subprocess.run([str(PIPER), "-m", str(VOIX), "-f", str(bout), "--length-scale", VITESSE,
                         "--noise-scale", BRUIT, "--noise-w-scale", BRUIT_RYTHME, "--sentence-silence", SILENCE_PHRASE]
                        + (["-s", ANIMATEURS[qui]] if multi else []),
                        input=pour_la_voix(texte), text=True, check=True, capture_output=True)
-        morceaux.append(bout)
     entrees = sum((["-i", str(m)] for m in morceaux), [])
     filtre = "".join(f"[{i}]apad=pad_dur={SILENCE_REPLIQUE}[a{i}];" for i in range(len(morceaux)))
     filtre += "".join(f"[a{i}]" for i in range(len(morceaux))) + f"concat=n={len(morceaux)}:v=0:a=1"
@@ -174,7 +185,9 @@ def main() -> None:
     if a.dry_run:
         print("(simulation : rien n'a été écrit)")
         return
-    if a_faire and not (PIPER.exists() and VOIX.exists()):
+    if a_faire and MOTEUR == "pocket":
+        print(f"moteur : Pocket TTS ({', '.join(f'{k} = {v}' for k, v in VOIX_POCKET.items())}), environ 2,5 fois la durée de l'épisode")
+    elif a_faire and not (PIPER.exists() and VOIX.exists()):
         raise SystemExit(f"Piper ou la voix manque : {PIPER}, {VOIX} (voir l'aide : python3 -I podcast.py -h)")
     for e in a_faire:
         print(f"{e['id']} :")
