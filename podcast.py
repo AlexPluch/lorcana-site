@@ -12,8 +12,11 @@ avec ffmpeg, ses tags et ses chapitres. Écrit docs/podcast/<id>.mp3 et docs/pod
 Seuls les GARDER derniers épisodes restent dans docs/ : les plus anciens MP3 vont dans
 ~/projets/archives/lorcana-podcast/ (déplacés, jamais effacés).
 
-Piper : venv ~/.local/share/lorcana-podcast/venv (pip install piper-tts), voix fr_FR-siwis-medium
+Piper : venv ~/.local/share/lorcana-podcast/venv (pip install piper-tts), voix fr_FR-upmc-medium
 dans ~/.local/share/lorcana-podcast/voix. Autres chemins : PODCAST_PIPER, PODCAST_VOIX.
+
+Duo : un paragraphe qui commence par « Jessica : » ou « Pierre : » est lu par cette voix (ANIMATEURS) ;
+sans nom, par la première. Le titre du chapitre est lu par la première voix.
 """
 import argparse
 import json
@@ -30,7 +33,10 @@ SORTIE = RACINE / "docs" / "podcast"
 ARCHIVES = Path.home() / "projets" / "archives" / "lorcana-podcast"
 DONNEES = Path.home() / ".local" / "share" / "lorcana-podcast"
 PIPER = Path(os.environ.get("PODCAST_PIPER", DONNEES / "venv" / "bin" / "piper"))
-VOIX = Path(os.environ.get("PODCAST_VOIX", DONNEES / "voix" / "fr_FR-siwis-medium.onnx"))
+VOIX = Path(os.environ.get("PODCAST_VOIX", DONNEES / "voix" / "fr_FR-upmc-medium.onnx"))
+ANIMATEURS = {"Jessica": "0", "Pierre": "1"}   # nom écrit dans le texte → locuteur de la voix upmc
+NOM = re.compile(r"^(" + "|".join(ANIMATEURS) + r") : ")
+SILENCE_REPLIQUE = 0.25  # secondes entre deux répliques
 GARDER = 4
 VITESSE = "1.04"        # Piper : plus grand = plus lent
 BRUIT = "0.72"           # Piper noise-scale : plus de variations d'intonation (défaut 0.667)
@@ -69,11 +75,34 @@ def pour_la_voix(texte: str) -> str:
     return texte
 
 
-def lire_chapitre(texte: str, wav: Path) -> None:
-    texte = pour_la_voix(texte)
-    subprocess.run([str(PIPER), "-m", str(VOIX), "-f", str(wav), "--length-scale", VITESSE,
-                    "--noise-scale", BRUIT, "--noise-w-scale", BRUIT_RYTHME, "--sentence-silence", SILENCE_PHRASE],
-                   input=texte, text=True, check=True, capture_output=True)
+def repliques(titre: str, paragraphes: list) -> list:
+    """[(animateur, texte)] : le titre puis les paragraphes, les répliques voisines du même animateur regroupées."""
+    premier = next(iter(ANIMATEURS))
+    sortie = [(premier, f"{titre}.")]
+    for p in paragraphes:
+        m = NOM.match(p)
+        qui, texte = (m.group(1), p[m.end():]) if m else (premier, p)
+        if sortie[-1][0] == qui:
+            sortie[-1] = (qui, sortie[-1][1] + "\n" + texte)
+        else:
+            sortie.append((qui, texte))
+    return sortie
+
+
+def lire_chapitre(titre: str, paragraphes: list, wav: Path) -> None:
+    multi = "speaker_id_map" in json.loads(Path(f"{VOIX}.json").read_text(encoding="utf-8"))
+    morceaux = []
+    for n, (qui, texte) in enumerate(repliques(titre, paragraphes)):
+        bout = wav.with_name(f"{wav.stem}-{n:02d}.wav")
+        subprocess.run([str(PIPER), "-m", str(VOIX), "-f", str(bout), "--length-scale", VITESSE,
+                        "--noise-scale", BRUIT, "--noise-w-scale", BRUIT_RYTHME, "--sentence-silence", SILENCE_PHRASE]
+                       + (["-s", ANIMATEURS[qui]] if multi else []),
+                       input=pour_la_voix(texte), text=True, check=True, capture_output=True)
+        morceaux.append(bout)
+    entrees = sum((["-i", str(m)] for m in morceaux), [])
+    filtre = "".join(f"[{i}]apad=pad_dur={SILENCE_REPLIQUE}[a{i}];" for i in range(len(morceaux)))
+    filtre += "".join(f"[a{i}]" for i in range(len(morceaux))) + f"concat=n={len(morceaux)}:v=0:a=1"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *entrees, "-filter_complex", filtre, "-c:a", "pcm_s16le", str(wav)], check=True)
 
 
 def fabriquer(ep: dict) -> None:
@@ -83,7 +112,7 @@ def fabriquer(ep: dict) -> None:
         morceaux, debuts, t = [], [], 0.0
         for i, ch in enumerate(ep["chapitres"]):
             wav = tmp / f"c{i:02d}.wav"
-            lire_chapitre(f"{ch['titre']}.\n" + "\n".join(ch["texte"]), wav)
+            lire_chapitre(ch["titre"], ch["texte"], wav)
             if i == 0:   # même format que la voix pour la concaténation : silence, puis carillon entouré de silence
                 taux = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(wav)],
                                       capture_output=True, text=True, check=True).stdout.strip()

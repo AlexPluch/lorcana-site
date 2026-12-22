@@ -633,6 +633,12 @@ def minutes(s: float) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
+def replique(t: str) -> str:
+    """Un paragraphe du podcast : « Jessica : … » affiche le nom de l'animateur en gras."""
+    m = re.match(r"^(Jessica|Pierre) : ", t)
+    return f"<p><strong>{m.group(1)}</strong> : {e(t[m.end():])}</p>" if m else f"<p>{e(t)}</p>"
+
+
 def page_podcast() -> str:
     """Le résumé audio des vidéos de la semaine : lecteur, chapitres, texte et sources (assets/podcast.js)."""
     blocs = ""
@@ -648,7 +654,7 @@ def page_podcast() -> str:
                        f'<h3>Chapitres</h3><ol class="chapitres-podcast">{chap}</ol>')
         else:
             lecteur = '<p class="note">Le son de cet épisode n\'est pas encore prêt : son texte est ci-dessous.</p>'
-        texte = "".join(f'<h4>{e(c["titre"])}</h4>' + "".join(f"<p>{e(t)}</p>" for t in c["texte"]) for c in x["chapitres"])
+        texte = "".join(f'<h4>{e(c["titre"])}</h4>' + "".join(replique(t) for t in c["texte"]) for c in x["chapitres"])
         sources = "".join(f'<li><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(v["titre"])}</a> <span class="chaine">{e(v["chaine"])}</span></li>' for v in x["sources"])
         blocs += (f'<article class="episode" id="ep-{e(x["id"])}"><h2><span class="date-ep">{date_fr(x["date"])}</span> {e(x["titre"])}</h2>'
                   f'<p>{e(x["resume"])}</p>{lecteur}'

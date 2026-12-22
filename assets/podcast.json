@@ -1,5 +1,5 @@
 {
-  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »).",
+  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »). Duo : chaque paragraphe commence par « Jessica : » ou « Pierre : » (voix Piper upmc), en dialogue : l'un expose, l'autre relance par une question courte ou réagit.",
   "episodes": [
     {
       "id": "2026-12-22",
@@ -10,74 +10,107 @@
         {
           "titre": "Bienvenue",
           "texte": [
-            "Bonjour à toi, Illumineur, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Installe-toi : aujourd'hui, c'est le lendemain de Tampa, et toute la communauté fait ses comptes. On a écouté pour toi Quest For Two, Prashaun, HarlanSweete, les Lorcana Goons et Inkkery, publiés entre le dix-neuf et le vingt-deux décembre.",
-            "Au programme : les chiffres du tournoi, le deck qui a tout raflé, Detectives, le retour de l'agressif, les decks de contrôle, quelques conseils pour les championnats de set, et ce qui nous attend au prochain chapitre. Allez, on y va."
+            "Jessica : Bonjour à toi, Illumineur, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Je suis Jessica.",
+            "Pierre : Et moi, c'est Pierre. Aujourd'hui, c'est le lendemain de Tampa, et toute la communauté fait ses comptes.",
+            "Jessica : On a écouté pour toi Quest For Two, Prashaun, HarlanSweete, les Lorcana Goons et Inkkery, publiés entre le dix-neuf et le vingt-deux décembre.",
+            "Pierre : Au programme : les chiffres du tournoi, le deck qui a tout raflé, Detectives, le retour de l'agressif, les decks de contrôle, des conseils pour les championnats de set, et le prochain chapitre.",
+            "Jessica : Allez, on y va."
           ]
         },
         {
           "titre": "Tampa en chiffres",
           "texte": [
-            "Quest For Two ouvre avec le tableau du méta du Main Event un. Premier constat : le terrain est très ouvert. Le deck le plus joué, Detectives, ne pèse que quinze pour cent des joueurs. Viennent ensuite Circle of Life, autour de douze pour cent, puis Améthyste Acier, autour de dix pour cent, et l'agressif Ambre Émeraude, près de huit pour cent.",
-            "Émeraude Acier continue de baisser, sous les huit pour cent. Pour Quest For Two, son rôle de deck rapide est pris par de vrais decks agressifs, et son rôle de deck qui punit l'agressif est pris par Améthyste Acier.",
-            "Les decks qui ont le mieux réussi, c'est-à-dire plus de cinquante pour cent de victoires et une bonne conversion : Detectives, Ambre Améthyste avec cinquante-six pour cent de victoires sur peu de joueurs, et Rétro Émeraude Améthyste, à cinquante-cinq pour cent. À l'inverse, Ambre Acier agressif et Rubis Améthyste ont fait une très mauvaise semaine."
+            "Pierre : Quest For Two ouvre avec le tableau du méta du Main Event un. Et premier constat, Jessica : le terrain est très ouvert.",
+            "Jessica : Très ouvert ? C'est-à-dire ?",
+            "Pierre : Le deck le plus joué, Detectives, ne pèse que quinze pour cent des joueurs. Ensuite, Circle of Life, autour de douze pour cent, Améthyste Acier, autour de dix, et l'agressif Ambre Émeraude, près de huit.",
+            "Jessica : Et Émeraude Acier ? On le voyait partout il y a un mois.",
+            "Pierre : Il continue de baisser, sous les huit pour cent. Pour Quest For Two, son rôle de deck rapide est pris par de vrais decks agressifs, et son rôle de deck qui punit l'agressif est pris par Améthyste Acier.",
+            "Jessica : Et ceux qui ont le mieux réussi ?",
+            "Pierre : Plus de cinquante pour cent de victoires et une bonne conversion : Detectives, Ambre Améthyste, avec cinquante-six pour cent de victoires sur peu de joueurs, et Rétro Émeraude Améthyste, à cinquante-cinq. À l'inverse, Ambre Acier agressif et Rubis Améthyste ont fait une très mauvaise semaine."
           ]
         },
         {
           "titre": "Le deck gagnant : Ambre Améthyste",
           "texte": [
-            "Le Main Event un est gagné par Jared avec Ambre Améthyste milieu de gamme, un deck que peu de gens jouaient. Les Lorcana Goons et Prashaun racontent qu'il a été coaché par DKP, qui défendait ce deck depuis des semaines et disait que son seul mauvais matchup était Rubis Émeraude. Aucun Rubis Émeraude n'est arrivé en top huit.",
-            "Les cartes à retenir : Goliath, qui gagne Charge et Insaisissable avec Demona puis déplace des dégâts en défaussant, et Lionheart, joué en deux exemplaires ou plus pour finir les parties. Les Goons notent aussi Dale, qui donne de la force aux autres personnages et que Detectives a du mal à retirer.",
-            "Quest For Two reste prudent. Ambre Améthyste bat Detectives à cinquante-quatre pour cent à Tampa, ce qui le surprend. Pour lui, le deck est beaucoup plus faible quand il commence second, et Detectives peut se défendre, par exemple avec deux copies de Raging Storm. Son avis : un bon deck, pas le nouveau roi du méta."
+            "Jessica : Le Main Event un est gagné par Jared, avec Ambre Améthyste milieu de gamme. Un deck que peu de gens jouaient !",
+            "Pierre : Et il y a une histoire derrière. Les Lorcana Goons et Prashaun racontent qu'il a été coaché par DKP, qui défendait ce deck depuis des semaines.",
+            "Jessica : Oui, et DKP disait que son seul mauvais matchup était Rubis Émeraude. Résultat : aucun Rubis Émeraude en top huit.",
+            "Pierre : Les cartes à retenir ?",
+            "Jessica : Goliath, qui gagne Charge et Insaisissable avec Demona, puis déplace des dégâts en défaussant. Et Lionheart, joué en deux exemplaires ou plus pour finir les parties. Les Goons notent aussi Dale, qui donne de la force aux autres personnages, et que Detectives a du mal à retirer.",
+            "Pierre : Mais Quest For Two reste prudent. Ambre Améthyste bat Detectives à cinquante-quatre pour cent à Tampa, et ça le surprend. Pour lui, le deck est beaucoup plus faible quand il commence second, et Detectives peut se défendre, par exemple avec deux copies de Raging Storm.",
+            "Jessica : Donc, son verdict ?",
+            "Pierre : Un bon deck. Pas le nouveau roi du méta."
           ]
         },
         {
           "titre": "Detectives, toujours la référence",
           "texte": [
-            "Detectives est le deck le plus joué et celui qui convertit le mieux : selon Prashaun, vingt-trois pour cent de ses joueurs ont atteint le top soixante-quatre, et c'est aussi le deck le moins cher à construire.",
-            "HarlanSweete le décrit comme le deck le plus régulier du moment. Il ne bat pas tout, mais il écrase les deux decks de contrôle, Rubis Émeraude Léviathan et Rétro. Sa vraie faiblesse reste l'agressif. Il note deux constructions : avec Grandmother Willow, ou avec Pluto et Priscilla, qu'il préfère parce qu'elle laisse plus de choix."
+            "Jessica : Parlons du roi, justement. Detectives est le deck le plus joué, et celui qui convertit le mieux.",
+            "Pierre : Selon Prashaun, vingt-trois pour cent de ses joueurs ont atteint le top soixante-quatre. Et en plus, c'est le deck le moins cher à construire.",
+            "Jessica : HarlanSweete le décrit comme le deck le plus régulier du moment. Il ne bat pas tout, mais il écrase les deux decks de contrôle, Rubis Émeraude Léviathan et Rétro.",
+            "Pierre : Sa vraie faiblesse ?",
+            "Jessica : L'agressif, toujours. Et HarlanSweete note deux constructions : avec Grandmother Willow, ou avec Pluto et Priscilla. Il préfère la seconde, parce qu'elle laisse plus de choix."
           ]
         },
         {
           "titre": "Le retour de l'agressif",
           "texte": [
-            "Le finaliste, Justin Nguyen, jouait Ambre Émeraude agressif, sans chansons. HarlanSweete explique pourquoi c'est l'agressif le plus solide : beaucoup de personnages à quatre de volonté, Dale, et quatre Mickey Mouse Amber Champion, qui rend les personnages Ambre très difficiles à retirer. Eleanor devient une carte de fin de partie.",
-            "Les Goons relèvent qu'il ne joue plus que trois Ursula et deux Mowgli : on garde ces cartes pour le milieu de partie, quand l'adversaire tient ses chansons. Deux Chief Powhatan aident contre les decks Acier. Les mauvais matchups restent Émeraude Acier et Améthyste Acier, mais en commençant, le deck peut les gagner à la vitesse.",
-            "Pour Prashaun, c'est un cycle : Detectives domine, l'agressif monte pour le battre, puis les decks milieu de gamme reviennent pour punir l'agressif."
+            "Pierre : Et l'agressif, justement, a fait une belle semaine. Le finaliste, Justin Nguyen, jouait Ambre Émeraude agressif, sans chansons.",
+            "Jessica : Pourquoi celui-là plutôt qu'un autre ?",
+            "Pierre : HarlanSweete l'explique : beaucoup de personnages à quatre de volonté, Dale, et quatre Mickey Mouse Amber Champion, qui rend les personnages Ambre très difficiles à retirer. Eleanor devient une carte de fin de partie.",
+            "Jessica : Les Goons relèvent un détail : il ne joue plus que trois Ursula et deux Mowgli. On garde ces cartes pour le milieu de partie, quand l'adversaire tient ses chansons. Et deux Chief Powhatan aident contre les decks Acier.",
+            "Pierre : Ses mauvais matchups restent Émeraude Acier et Améthyste Acier. Mais quand il commence, il peut les gagner à la vitesse.",
+            "Jessica : Prashaun résume ça comme un cycle : Detectives domine, l'agressif monte pour le battre, puis les decks milieu de gamme reviennent pour punir l'agressif.",
+            "Pierre : Et on recommence !"
           ]
         },
         {
           "titre": "Rétro et Léviathan",
           "texte": [
-            "Le Main Event deux est remporté par Gabe, avec Émeraude Améthyste ; sa liste n'est pas encore publiée. Pour Prashaun, Rétro et Circle of Life profitent de leurs balayages d'un seul côté du plateau, mais demandent beaucoup de décisions.",
-            "Les Goons voient Rubis Émeraude Léviathan comme le deck de contrôle du moment, devant Rétro, parce qu'il résiste mieux à l'agressif, avec des cartes comme Roller Bob. Kaikami finit onzième avec une liste qui ajoute Tail to Spin pour trouver plus vite ses pièces. Leur conseil : avec ce deck, on a l'impression de perdre jusqu'au moment où l'on gagne."
+            "Jessica : Le Main Event deux est remporté par Gabe, avec Émeraude Améthyste. Sa liste n'est pas encore publiée.",
+            "Pierre : Pour Prashaun, Rétro et Circle of Life profitent de leurs balayages d'un seul côté du plateau. Mais ce sont des decks qui demandent beaucoup de décisions.",
+            "Jessica : Et Léviathan ?",
+            "Pierre : Les Goons le voient comme le deck de contrôle du moment, devant Rétro, parce qu'il résiste mieux à l'agressif, avec des cartes comme Roller Bob. Kaikami finit onzième avec une liste qui ajoute Tail to Spin, pour trouver plus vite ses pièces.",
+            "Jessica : Et leur conseil m'a fait sourire : avec ce deck, on a l'impression de perdre jusqu'au moment où l'on gagne."
           ]
         },
         {
           "titre": "Et pour Rubis Émeraude ?",
           "texte": [
-            "Ce qu'il faut retenir si tu joues Léviathan. Bonne nouvelle : Ambre Améthyste, le deck à la mode, est justement ton bon matchup, d'après son propre coach. Mauvaise nouvelle : Detectives reste le deck le plus joué, et c'est ton matchup le plus difficile.",
-            "Les Goons conseillent de garder une ou deux réponses aux objets dans les decks Émeraude Acier, pour arrêter Rétro et Léviathan. Attends-toi donc à voir plus d'Aladdin et d'autres cartes contre les objets en face."
+            "Pierre : Alors, si tu joues Léviathan, Illumineur, qu'est-ce qu'il faut retenir ?",
+            "Jessica : Bonne nouvelle d'abord : Ambre Améthyste, le deck à la mode, est justement ton bon matchup. C'est son propre coach qui le dit.",
+            "Pierre : Et la mauvaise ?",
+            "Jessica : Detectives reste le deck le plus joué, et c'est ton matchup le plus difficile.",
+            "Pierre : Autre chose : les Goons conseillent aux joueurs d'Émeraude Acier de garder une ou deux réponses aux objets, pour arrêter Rétro et Léviathan. Attends-toi donc à voir plus d'Aladdin et d'autres cartes contre les objets en face."
           ]
         },
         {
           "titre": "Pour les championnats de set",
           "texte": [
-            "Le conseil de Quest For Two est simple : choisis un deck dont le style te plaît et joue-le énormément. Pour un championnat de set, la maîtrise compte plus que les cartes techniques.",
-            "Il a aussi mesuré l'effet des prix pour le meilleur joueur de chaque paire d'encres : au Main Event deux de Tampa, un quart des joueurs ont apporté une paire peu jouée, contre un sur six au Main Event un. Dans un petit tournoi avec ce type de prix, attends-toi à des decks plus inattendus."
+            "Jessica : Pour les championnats de set, le conseil de Quest For Two est simple : choisis un deck dont le style te plaît, et joue-le énormément.",
+            "Pierre : La maîtrise compte plus que les cartes techniques. Je suis bien d'accord.",
+            "Jessica : Il a aussi mesuré l'effet des prix pour le meilleur joueur de chaque paire d'encres. Au Main Event deux de Tampa, un quart des joueurs ont apporté une paire peu jouée, contre un sur six au Main Event un.",
+            "Pierre : Donc, dans un petit tournoi avec ce type de prix, attends-toi à des decks plus inattendus."
           ]
         },
         {
           "titre": "La suite du jeu",
           "texte": [
-            "Inkkery résume le chapitre quinze, Into the Inkdark. Sortie annoncée le douze février deux mille vingt-sept, avant-premières le cinq février. Thème des méchants, avec Hadès, Gaston et Mère Gothel, et l'arrivée des personnages du film Pixar En avant.",
-            "Nouveauté : des boosters collectionneurs, avec douze cartes toutes brillantes, et des cartes numérotées très rares. Plus d'informations sont promises le douze janvier, dans une émission sur la chaîne Twitch officielle. Beaucoup d'autres images circulent, mais ce sont des fuites : on attendra les annonces officielles."
+            "Pierre : Côté nouveautés, Inkkery résume le chapitre quinze, Into the Inkdark. Sortie annoncée le douze février deux mille vingt-sept, avant-premières le cinq février.",
+            "Jessica : Avec un thème des méchants : Hadès, Gaston, Mère Gothel. Et l'arrivée des personnages du film Pixar En avant.",
+            "Pierre : Nouveauté aussi : des boosters collectionneurs, avec douze cartes toutes brillantes, et des cartes numérotées très rares.",
+            "Jessica : Plus d'informations sont promises le douze janvier, dans une émission sur la chaîne Twitch officielle.",
+            "Pierre : Beaucoup d'autres images circulent, mais ce sont des fuites. Nous, on attendra les annonces officielles."
           ]
         },
         {
           "titre": "À regarder et au revoir",
           "texte": [
-            "Si tu as une heure, regarde la finale de Tampa commentée par Bao Plays Lorcana, Ambre Émeraude contre Ambre Améthyste. Les liens de toutes les vidéos sont sur la page du podcast.",
-            "Merci de m'avoir écouté. Bonne route, Illumineur, et que ton encre ne sèche jamais. À très vite dans l'Encre du lundi."
+            "Jessica : Si tu as une heure, regarde la finale de Tampa commentée par Bao Plays Lorcana : Ambre Émeraude contre Ambre Améthyste.",
+            "Pierre : Les liens de toutes les vidéos sont sur la page du podcast.",
+            "Jessica : Merci de nous avoir écoutés. C'était Jessica.",
+            "Pierre : Et Pierre. Bonne route, Illumineur, et que ton encre ne sèche jamais.",
+            "Jessica : À très vite dans l'Encre du lundi !"
           ]
         }
       ],
