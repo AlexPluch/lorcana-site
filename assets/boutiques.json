@@ -1,62 +1,84 @@
 {
- "_note": "Boutiques rattachées aux Local Qualifiers Nord et Sud, d'après une liste communautaire (feuille Google). Recopiée telle quelle ; à relever de nouveau quand la feuille change. Exception à la règle « aucune boutique dans le dépôt », décidée par Alexandre le 22/12/2026 : liste nationale complète.",
+ "_note": "Boutiques rattachées aux Local Qualifiers Nord et Sud, d'après une liste communautaire (feuille Google). Recopiée telle quelle ; à relever de nouveau quand la feuille change. Exception à la règle « aucune boutique dans le dépôt », décidée par Alexandre le 22/12/2026 : liste nationale complète. Champs `playhub` (identifiant de la boutique sur Ravensburger Play Hub) et `ville` relus à la main le 22/12 ; sans eux, la boutique n'est pas reliée à ses championnats.",
  "source": "https://docs.google.com/spreadsheets/d/1zhAHfQFRgY6l9pZ4kL2T1ZAplINdR0yTpAA4QoHfGsI/edit?gid=0#gid=0",
  "releve": "2026-12-22",
  "boutiques": [
   {
    "nom": "Le Domaine des jeux",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2994,
+   "ville": "Bonneville"
   },
   {
    "nom": "Les 7 Royaumes",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3048,
+   "ville": "Grenoble"
   },
   {
    "nom": "La Manufacture Des Jeux",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2913,
+   "ville": "Vénissieux"
   },
   {
    "nom": "LA DIAGONALE DU FOU",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2885,
+   "ville": "Valence"
   },
   {
    "nom": "La Croisée des Jeux",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2879,
+   "ville": "Brioude"
   },
   {
    "nom": "La Parenthèse ludique",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2938,
+   "ville": "Tullins"
   },
   {
    "nom": "La Taverne du Gobelin Farci",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2966,
+   "ville": "Saint-Étienne"
   },
   {
    "nom": "CHIFOUMI",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 810,
+   "ville": "Saint-Just-Saint-Rambert"
   },
   {
    "nom": "ANIMACARDS",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 181,
+   "ville": "La Tour-du-Pin"
   },
   {
    "nom": "Baraka Jeux Grenoble",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 16476,
+   "ville": "Échirolles"
   },
   {
    "nom": "Card'Era",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 47102,
+   "ville": "Lyon"
   },
   {
    "nom": "Echoppe des Jeux",
@@ -66,22 +88,30 @@
   {
    "nom": "la Tanière des jeux",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2962,
+   "ville": "Monistrol-sur-Loire"
   },
   {
    "nom": "Le Farfa'des",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2996,
+   "ville": "Gannat"
   },
   {
    "nom": "Le Dragon Joueur",
    "region": "Auvergne-Rhône-Alpes",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2995,
+   "ville": "Saint-Chamond"
   },
   {
    "nom": "Tokyozyma poké",
    "region": "Bourgogne-Franche-Comté",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 5024,
+   "ville": "Audincourt"
   },
   {
    "nom": "RETRO GAMES25",
@@ -91,67 +121,93 @@
   {
    "nom": "Source du Héros",
    "region": "Bourgogne-Franche-Comté",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 26335,
+   "ville": "Genlis"
   },
   {
    "nom": "Temple du Jeu VANNES",
    "region": "Bretagne",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 4606,
+   "ville": "Vannes"
   },
   {
    "nom": "Ludotrotter Quimper",
    "region": "Bretagne",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3195,
+   "ville": "Quimper"
   },
   {
    "nom": "Legacy : L'héritage Du Jeu",
    "region": "Bretagne",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3001,
+   "ville": "Trégueux"
   },
   {
    "nom": "Casa Familia",
    "region": "Bretagne",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 745,
+   "ville": "Morlaix"
   },
   {
    "nom": "Plume et pion",
    "region": "Centre-Val de Loire",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 17084,
+   "ville": "Saint-Avertin"
   },
   {
    "nom": "Ludivers",
    "region": "Centre-Val de Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3180,
+   "ville": "Gellainville"
   },
   {
    "nom": "Autour des Jeux",
    "region": "Centre-Val de Loire",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 301,
+   "ville": "Tours"
   },
   {
    "nom": "Tonton Renard",
    "region": "Centre-Val de Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 5031,
+   "ville": "Vendôme"
   },
   {
    "nom": "Octopus game",
    "region": "Centre-Val de Loire",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3657,
+   "ville": "Bourges"
   },
   {
    "nom": "O barjeux",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 43629,
+   "ville": "Reims"
   },
   {
    "nom": "Fairplay",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 30196,
+   "ville": "Mulhouse"
   },
   {
    "nom": "Odysseo",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3662,
+   "ville": "Cernay"
   },
   {
    "nom": "Bulle de Jeux Reims",
@@ -161,42 +217,58 @@
   {
    "nom": "La cachette ludique",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2861,
+   "ville": "Petersbach"
   },
   {
    "nom": "CARDACCESS",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 638,
+   "ville": "Troyes"
   },
   {
    "nom": "L'Auberge Du Joueur",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2973,
+   "ville": "Lunéville"
   },
   {
    "nom": "Fungames",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 1715,
+   "ville": "Lampertheim"
   },
   {
    "nom": "Geek Factory Mulhouse",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2085,
+   "ville": "Mulhouse"
   },
   {
    "nom": "Bien Jouets",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 412,
+   "ville": "Calais"
   },
   {
    "nom": "Estami'Dés",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 19467,
+   "ville": "Dunkerque"
   },
   {
    "nom": "La Caverne D'Asgard",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 30266,
+   "ville": "Calais"
   },
   {
    "nom": "Village du Jeu",
@@ -206,42 +278,58 @@
   {
    "nom": "Le Bar'Jeu",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2981,
+   "ville": "Cambrai"
   },
   {
    "nom": "Antre de mondes",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2927,
+   "ville": "Compiègne"
   },
   {
    "nom": "Le Coin Des Barons Lille",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 19367,
+   "ville": "Lille"
   },
   {
    "nom": "L'instant ludique",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3116,
+   "ville": "Béthune"
   },
   {
    "nom": "MAXI REVES",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3325,
+   "ville": "Abbeville"
   },
   {
    "nom": "L'Antre du Jouet",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2932,
+   "ville": "Saint-Martin-Boulogne"
   },
   {
    "nom": "Le Repère des Curieux Lutins",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3045,
+   "ville": "Laon"
   },
   {
    "nom": "WILBOX",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 5356,
+   "ville": "Cormeilles-en-Parisis"
   },
   {
    "nom": "Playin Rivoli",
@@ -251,7 +339,9 @@
   {
    "nom": "ARK-Games",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 24215,
+   "ville": "Saint-Ouen-l'Aumône"
   },
   {
    "nom": "KAZAJEUX",
@@ -261,7 +351,9 @@
   {
    "nom": "Le Troll Savant",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3078,
+   "ville": "Créteil"
   },
   {
    "nom": "Play-in By magicbazar",
@@ -271,7 +363,9 @@
   {
    "nom": "Les Gentlemen du Jeu - Gambetta",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3058,
+   "ville": "Paris"
   },
   {
    "nom": "Drakkar Ludik'",
@@ -281,27 +375,37 @@
   {
    "nom": "TOFOPOLIS",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 5019,
+   "ville": "Poissy"
   },
   {
    "nom": "Les Dés Givrés",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3053,
+   "ville": "Coulommiers"
   },
   {
    "nom": "LUDIWORLD",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3183,
+   "ville": "Bussy-Saint-Georges"
   },
   {
    "nom": "Chasseur de jeux",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3187,
+   "ville": "Aulnay-sous-Bois"
   },
   {
    "nom": "Chasseur de jeux Drancy",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 56732,
+   "ville": "Drancy"
   },
   {
    "nom": "Goupiya",
@@ -311,7 +415,9 @@
   {
    "nom": "LA COMPAGNIE DES JEUX",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2875,
+   "ville": "Nanterre"
   },
   {
    "nom": "Planetgeek",
@@ -331,12 +437,16 @@
   {
    "nom": "Royaume des Jeux",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3047,
+   "ville": "Mantes-la-Jolie"
   },
   {
    "nom": "Otaku-Tengoku",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 17000,
+   "ville": "Val-de-Reuil"
   },
   {
    "nom": "Le noctambulle",
@@ -346,12 +456,16 @@
   {
    "nom": "Geek Factory Touques",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2086,
+   "ville": "Touques"
   },
   {
    "nom": "Eldar",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 740,
+   "ville": "Caen"
   },
   {
    "nom": "Taverne & Donjon Infinite",
@@ -361,7 +475,9 @@
   {
    "nom": "La Boîte-Monde",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2853,
+   "ville": "Évreux"
   },
   {
    "nom": "Au Coin du Dé",
@@ -371,67 +487,93 @@
   {
    "nom": "Arcanis Argentan",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 32440,
+   "ville": "Argentan"
   },
   {
    "nom": "RUNIK",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 4162,
+   "ville": "Bègles"
   },
   {
    "nom": "Landes of Cards",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2921,
+   "ville": "Dax"
   },
   {
    "nom": "Le Joker",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3023,
+   "ville": "Saintes"
   },
   {
    "nom": "As2Pik",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 247,
+   "ville": "Parentis-en-Born"
   },
   {
    "nom": "LE COIN DES BARONS - Bordeaux",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 25279,
+   "ville": "Bordeaux"
   },
   {
    "nom": "GORAKOU",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 16656,
+   "ville": "Limoges"
   },
   {
    "nom": "LUDIKLANDES",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3175,
+   "ville": "Mont-de-Marsan"
   },
   {
    "nom": "Artefacts Bordeaux",
    "region": "Nouvelle-Aquitaine",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 244,
+   "ville": "Bordeaux"
   },
   {
    "nom": "Pikastore",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 4201,
+   "ville": "Carcassonne"
   },
   {
    "nom": "L'ARENA TCG",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 54452,
+   "ville": "Claira"
   },
   {
    "nom": "Chez Donovan",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 807,
+   "ville": "Lavaur"
   },
   {
    "nom": "Le Cercle du Jeu",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2982,
+   "ville": "Plaisance-du-Touch"
   },
   {
    "nom": "La Comète du Jeu",
@@ -441,7 +583,9 @@
   {
    "nom": "Esport Nimes Arena",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 1490,
+   "ville": "Nîmes"
   },
   {
    "nom": "Le coin des barons Narbonne",
@@ -451,47 +595,65 @@
   {
    "nom": "Logigames",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3131,
+   "ville": "Carcassonne"
   },
   {
    "nom": "Sortilèges Nantes",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 4344,
+   "ville": "Nantes"
   },
   {
    "nom": "Trop fastoche",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 49468,
+   "ville": "Challans"
   },
   {
    "nom": "Bo'Jeux",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 500,
+   "ville": "Les Sables-d'Olonne"
   },
   {
    "nom": "Ludotrotter Angers",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3186,
+   "ville": "Angers"
   },
   {
    "nom": "La Tanière du Jeu",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 2963,
+   "ville": "Les Herbiers"
   },
   {
    "nom": "Galaxie Games / Retro Level80",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 1758,
+   "ville": "La Chapelle-sur-Erdre"
   },
   {
    "nom": "Ludotrotter Nantes - Orvault",
    "region": "Pays de la Loire",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3193,
+   "ville": "Orvault"
   },
   {
    "nom": "GG Collector's Games",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 24244,
+   "ville": "Les Pennes-Mirabeau"
   },
   {
    "nom": "LE PETIT JOUEUR",
@@ -501,22 +663,30 @@
   {
    "nom": "Au dé Chanceux",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 292,
+   "ville": "Aix-en-Provence"
   },
   {
    "nom": "VENI VIDI",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 5255,
+   "ville": "Morières-lès-Avignon"
   },
   {
    "nom": "Yakajouer",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 5419,
+   "ville": "Brignoles"
   },
   {
    "nom": "L'Antre des Jeux",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2929,
+   "ville": "Gap"
   },
   {
    "nom": "Parkage Pertuis",
@@ -526,17 +696,23 @@
   {
    "nom": "Ludotrotter Salon de Provence",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3196,
+   "ville": "Salon-de-Provence"
   },
   {
    "nom": "Au Café des Meeples",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 286,
+   "ville": "Avignon"
   },
   {
    "nom": "Jeux m'evade",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 2669,
+   "ville": "Avignon"
   }
  ]
 }

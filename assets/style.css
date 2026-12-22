@@ -910,3 +910,6 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .regions-lq { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .region-lq { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 12px 16px; }
 .region-lq h3 { margin: 0 0 6px; font-size: 18px; } .region-lq ul { margin: 0; padding-left: 18px; } .region-lq li + li { margin-top: 2px; }
+.regions-lien { margin: 4px 0; line-height: 1.9; } .regions-lien a { white-space: nowrap; }
+.region-lq li { margin-top: 8px; } .dates-champ { list-style: none; padding: 0; margin: 2px 0 0; font-size: 15px; } .dates-champ li { margin-top: 2px; }
+.complet { font-size: 13px; font-weight: 700; color: var(--texte); border: 1.5px solid var(--non); border-radius: 999px; padding: 0 7px; white-space: nowrap; }

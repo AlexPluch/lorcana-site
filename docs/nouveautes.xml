@@ -6,6 +6,13 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Le championnat de set de chaque boutique</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-lechampionnatdesetdechaqueboutique</guid>
+   <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/boutiques.html</link>
+   <description>La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d&#x27;inscription sur Play Hub.</description>
+  </item>
+  <item>
    <title>Les boutiques des Local Qualifiers</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-lesboutiquesdeslocalqualifiers</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>

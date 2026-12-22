@@ -1,4 +1,5 @@
-"""Relève les tournois Lorcana de la région sur Lorcanahunter et les écrit dans assets/region.json.
+"""Relève les tournois Lorcana de la région sur Lorcanahunter (assets/region.json) et les championnats de set
+de France sur Ravensburger Play Hub (assets/championnats.json, page des boutiques des Local Qualifiers).
 
     python3 -I tournois.py --dry-run    # affiche sans écrire
     python3 -I tournois.py              # puis : python3 -I site.py
@@ -6,6 +7,9 @@
 Deux sources publiques : la page des championnats de set (avec coordonnées) et les événements à venir, ville par ville.
 On ne copie que la région, pas leur base. Une pause sépare les requêtes.
 Une entrée avec "manuel": true (recopiée de la newsletter) est gardée d'une fois sur l'autre.
+Play Hub : son API publique, sans compte (robots.txt : use=reference). On ne garde que les championnats de set
+français à venir : date, boutique, inscrits, lien d'inscription. La recherche par nom en perd quelques-uns d'une
+page à l'autre : on cherche « Champ » puis « Set » et on réunit les deux.
 """
 import argparse
 import datetime
@@ -16,6 +20,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import zoneinfo
 from pathlib import Path
 
 SORTIE = Path(__file__).resolve().parent / "assets" / "region.json"
@@ -24,6 +29,9 @@ NOM = "Alpes et Suisse romande"
 CENTRE, RAYON = (46.2, 6.14), 95                               # Genève ; kilomètres
 VILLES = ["Annecy", "Sallanches", "Bonneville", "Thonon-les-Bains", "Chambéry", "Orbe"]       # pas « Fribourg » : le site désigne ainsi Freiburg, en Allemagne
 PAUSE = 2
+CHAMPIONNATS = SORTIE.parent / "championnats.json"
+PLAYHUB = "https://api.cloudflare.ravensburgerplay.com/hydraproxy/api/v2/events/"
+PHASE = "Participate in the preliminary rounds for the Disney Lorcana Set Champ"     # phase du modèle « championnat de set »
 
 
 def lire(chemin: str) -> str:
@@ -70,6 +78,29 @@ def en_boutique(ville: str) -> list:
     return trouves
 
 
+def championnats_france() -> list:
+    """Championnats de set à venir en France, depuis l'API de Play Hub (centre de la France, 650 miles)."""
+    trouves, paris = {}, zoneinfo.ZoneInfo("Europe/Paris")
+    for mot in ("Champ", "Set"):
+        page = 1
+        while page:
+            time.sleep(PAUSE)
+            q = urllib.parse.urlencode({"game_slug": "disney-lorcana", "display_statuses": "upcoming", "latitude": 46.6, "longitude": 2.4, "num_miles": 650,
+                                        "name": mot, "ordering": "start_datetime", "page_size": 100, "page": page})
+            demande = urllib.request.Request(f"{PLAYHUB}?{q}", headers={"User-Agent": "lorcana-site/1.0 (site de fan)"})
+            with urllib.request.urlopen(demande, timeout=40) as r:
+                d = json.load(r)
+            for x in d["results"]:
+                if x["store"]["country"] == "FR" and any(p.get("phase_description", "").startswith(PHASE) for p in x.get("tournament_phases") or []):
+                    debut = datetime.datetime.fromisoformat(x["start_datetime"]).astimezone(paris)
+                    trouves[x["id"]] = {"id": x["id"], "debut": debut.date().isoformat(), "heure": debut.strftime("%H:%M"), "nom": x["name"].strip(),
+                                        "boutique": x["store"]["id"], "inscrits": x.get("registered_user_count") or 0, "places": x.get("capacity") or 0}
+            page = d.get("next")
+    if not trouves:
+        raise SystemExit("Play Hub n'a renvoyé aucun championnat de set français : rien n'a été écrit.")
+    return sorted(trouves.values(), key=lambda x: (x["debut"], x["heure"]))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dry-run", action="store_true")
@@ -83,11 +114,14 @@ def main() -> None:
     evenements = sorted((x for x in tous.values() if x["debut"] >= aujourdhui), key=lambda x: (x["debut"], x["ville"]))
     for x in evenements:
         print(x["debut"], x["ville"], "|", x["boutique"], "|", x["nom"])
+    champs = championnats_france()
+    print(f"Play Hub : {len(champs)} championnats de set en France, du {champs[0]['debut']} au {champs[-1]['debut']}")
     if a.dry_run:
         print("(simulation : rien n'a été écrit)")
         return
     SORTIE.write_text(json.dumps({"nom": NOM, "releve": aujourdhui, "evenements": evenements}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"ok : {len(evenements)} tournois")
+    CHAMPIONNATS.write_text(json.dumps({"source": "Ravensburger Play Hub", "releve": aujourdhui, "evenements": champs}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"ok : {len(evenements)} tournois de la région, {len(champs)} championnats de set en France")
 
 
 if __name__ == "__main__":

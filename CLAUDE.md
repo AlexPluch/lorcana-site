@@ -12,7 +12,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - `docs/` est généré : modifier `assets/` (style.css, site.js, cartes.js, deck-*.json) ou `site.py`, puis relancer `site.py`.
 - Un deck = `assets/deck-<nom>.json` (quantité + nom anglais complet), ajouté dans `DECKS` et `DOSSIERS` de `site.py`. `site.py` s'arrête si le deck est invalide.
 - Règles : `assets/mots-cles.json` ; `site.py` s'arrête si un mot-clé des cartes y manque. Liens officiels : constantes `REGLES_FR`, `TOURNOI_FR`, `BANS_FR`.
-- Tournois de la région : `python3 -I tournois.py --dry-run`, puis sans l'option, puis `site.py`. Ne pas ajouter « Fribourg » : le site désigne Freiburg (Allemagne).
+- Tournois de la région et championnats de set de France (Play Hub → `assets/championnats.json`) : `python3 -I tournois.py --dry-run`, puis sans l'option, puis `site.py`. Une boutique de `boutiques.json` est reliée à ses championnats par son identifiant `playhub`, relu à la main. Ne pas ajouter « Fribourg » : le site désigne Freiburg (Allemagne).
 - Actualités : ajouter l'édition en tête de `editions` dans `assets/actus.json`. Duels.ink : jamais de script, relevé à la main dans `meta`.
 - Jamais ma commune ni mes boutiques habituelles dans le dépôt. Seule exception, décidée le 22/12/2026 : la liste nationale des boutiques des Local Qualifiers (`assets/boutiques.json`, page `boutiques.html`), recopiée d'une feuille communautaire, sans dire lesquelles je fréquente.
 - Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.

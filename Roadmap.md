@@ -3,7 +3,7 @@
 ## Tâche récurrente : garder le site à jour (chaque semaine, et après chaque grand tournoi)
 Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
-2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région) ; chacun d'abord en `--dry-run`.
+2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région et championnats de set de France) ; chacun d'abord en `--dry-run`.
 3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
 4. Listes : si une liste du top change un deck du site, l'ajouter (`assets/deck-*.json`, `DECKS`, `DOSSIERS`) ; Lorcanahunter, jamais InkDecks (Cloudflare).
 5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
@@ -37,6 +37,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
 - [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an) ; libres le 22/12 : `illumineurs.fr`, `atelierdencre.fr`, `strategie-lorcana.fr`, `illumineurs.com`, `encrier.gg` (voir `About.md`)
 - [ ] Boutiques des Local Qualifiers : relever de nouveau la feuille communautaire quand elle change (`assets/boutiques.json`, `releve`)
+- [ ] Boutiques pas encore reliées à Play Hub (19) : chercher leur fiche quand elles créent leur championnat (`playhub` et `ville` dans `boutiques.json`)
 - [x] Page « Meilleurs decks du chapitre » (tier list expliquée et datée) : `tier-list.html` (21/12)
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)

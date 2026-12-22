@@ -1140,26 +1140,61 @@ def page_puzzles(base: dict) -> str:
 {donnees_page(citees, base)}"""
 
 
+def slug(t: str) -> str:
+    """Ancre lisible : minuscules, sans accent, tirets (« Île-de-France » → « ile-de-france »)."""
+    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()).strip("-")
+
+
 def page_boutiques() -> str:
-    """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région, avec un filtre."""
+    """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région,
+    avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub)."""
     doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
+    champs = json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))
+    par_boutique = collections.defaultdict(list)
+    for x in champs["evenements"]:
+        par_boutique[x["boutique"]].append(x)
+    jours = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+    mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+    def jour(iso: str) -> str:
+        d = datetime.date.fromisoformat(iso)
+        return f"{jours[d.weekday()]} {d.day} {mois[d.month - 1]}"
+
+    def boutique(b: dict) -> str:
+        ville = f' <span class="info">{e(b["ville"])}</span>' if b.get("ville") else ""
+        if "playhub" not in b:
+            suite = '<span class="info bloc">Pas encore reliée à Play Hub</span>'
+        elif not par_boutique[b["playhub"]]:
+            suite = '<span class="info bloc">Aucun championnat de set annoncé sur Play Hub</span>'
+        else:
+            dates = "".join(
+                f'<li><a href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener">{jour(x["debut"])} à {x["heure"].replace(":", " h ")}</a>'
+                + (' <span class="complet">complet</span>' if x["places"] and x["inscrits"] >= x["places"] else (f' <span class="info">{x["inscrits"]} inscrits sur {x["places"]}</span>' if x["places"] else ""))
+                + "</li>" for x in par_boutique[b["playhub"]])
+            suite = f'<ul class="dates-champ" aria-label="Championnats de set">{dates}</ul>'
+        return f'<li><strong>{e(b["nom"])}</strong>{ville}{suite}</li>'
+
     par = collections.defaultdict(lambda: collections.defaultdict(list))
     for b in doc["boutiques"]:
         if b["lq"] not in ("Nord", "Sud"):
             raise SystemExit(f"boutiques.json : qualifier inconnu pour {b['nom']} : {b['lq']}")
-        par[b["lq"]][b["region"]].append(b["nom"])
-    blocs = []
+        par[b["lq"]][b["region"]].append(b)
+    blocs, sommaire = [], []
     for lq in ("Nord", "Sud"):
-        regions = "".join(f'<section class="region-lq"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(f"<li>{e(x)}</li>" for x in sorted(n, key=str.casefold))}</ul></section>'
-                          for r, n in sorted(par[lq].items()))
-        total = sum(map(len, par[lq].values()))
-        blocs.append(f'<h2 id="{lq.lower()}">Local Qualifier {lq} <span class="info">({total} boutiques)</span></h2><div class="regions-lq">{regions}</div>')
+        regions = sorted(par[lq].items())
+        sommaire.append(f'<p class="regions-lien"><strong>{lq} :</strong> ' + " · ".join(f'<a href="#{lq.lower()}-{slug(r)}">{e(r)}</a>' for r, _ in regions) + "</p>")
+        cases = "".join(f'<section class="region-lq" id="{lq.lower()}-{slug(r)}"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(map(boutique, sorted(n, key=lambda b: b["nom"].casefold())))}</ul></section>'
+                        for r, n in regions)
+        total = sum(len(n) for _, n in regions)
+        blocs.append(f'<h2 id="{lq.lower()}">Local Qualifier {lq} <span class="info">({total} boutiques)</span></h2><div class="regions-lq">{cases}</div>')
+    reliees = sum(1 for b in doc["boutiques"] if "playhub" in b)
     return f"""<h1>Boutiques des Local Qualifiers</h1>
-<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, d'après une liste tenue par la communauté.</p>
+<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
 <p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a></p>
-<form class="filtre-boutiques" role="search"><label for="filtre-boutique">Chercher une boutique ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"><p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+{"".join(sommaire)}
+<form class="filtre-boutiques" role="search"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"><p class="info" id="compte-boutiques" aria-live="polite"></p></form>
 {"".join(blocs)}
-<p class="note">Source : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Elle n'est pas officielle : vérifie les dates et les inscriptions auprès de la boutique, et sur Ravensburger Play Hub. Les prochains tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+<p class="note">Liste des boutiques : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
 
 
 def lire_strips() -> list:

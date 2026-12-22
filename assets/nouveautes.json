@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Le championnat de set de chaque boutique",
+      "texte": "La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d'inscription sur Play Hub.",
+      "lien": "boutiques.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Les boutiques des Local Qualifiers",
       "texte": "Les 107 boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, avec une recherche.",
       "lien": "boutiques.html"

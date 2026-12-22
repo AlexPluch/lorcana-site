@@ -10,7 +10,7 @@
     for (const r of regions) {
       const region = plat(r.querySelector('h3').firstChild.textContent);
       let vus = 0;
-      for (const li of r.querySelectorAll('li')) {
+      for (const li of r.querySelectorAll(":scope > ul > li")) {
         const ok = !q || region.includes(q) || plat(li.textContent).includes(q);
         li.hidden = !ok;
         vus += ok;

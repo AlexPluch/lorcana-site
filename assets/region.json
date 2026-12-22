@@ -1,6 +1,6 @@
 {
  "nom": "Alpes et Suisse romande",
- "releve": "2026-12-21",
+ "releve": "2026-12-22",
  "evenements": [
   {
    "id": "1327232",
@@ -73,6 +73,22 @@
    "boutique": "TERRE _DE_JEUX",
    "ville": "Sallanches",
    "championnat": true
+  },
+  {
+   "id": "1327237",
+   "debut": "2027-01-22",
+   "nom": "Ligue Lorcana 22/01/27",
+   "boutique": "Mondes Fantastiques",
+   "ville": "Annecy",
+   "format": "Core"
+  },
+  {
+   "id": "1327246",
+   "debut": "2027-01-22",
+   "nom": "Tournoi Lorcana 22/01/27",
+   "boutique": "Mondes Fantastiques",
+   "ville": "Annecy",
+   "format": "Core"
   },
   {
    "id": "1317165",
