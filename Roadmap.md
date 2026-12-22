@@ -48,7 +48,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Guides : « Quoi encrer en premier » dans chaque guide (22/12)
 - [x] Guides : « Les erreurs fréquentes » dans les 7 guides (22/12)
 - [ ] Relire les sections « Les erreurs fréquentes » des 7 guides (déduites des guides et du texte des cartes)
-- [ ] Compteur : garder l'historique des 10 dernières rondes, et ouvrir la feuille de score en plein écran (idées du 22/12)
+- [x] Compteur : historique des 10 dernières rondes, et feuille de score en plein écran (22/12)
+- [ ] Essayer l'historique des rondes et la feuille en plein écran sur mon téléphone
 - [ ] Formulaire pour proposer du contenu, avec validation par Alexandre (idée du 22/12)
 - [ ] Relire les sections « Quoi encrer en premier » des 7 guides
 - [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord

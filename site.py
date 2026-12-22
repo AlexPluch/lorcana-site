@@ -1941,7 +1941,7 @@ def page_compteur() -> str:
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}
-<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Annuler</span></button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
+<div class="minuteur"><span id="temps" role="timer">50:00</span><button type="button" id="marche">Démarrer</button><button type="button" id="tour" hidden>Tour suivant</button><button type="button" id="annuler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Annuler</span></button><button type="button" id="voir-feuille">Feuille</button><button type="button" id="plein">Plein écran</button><p id="consigne" role="status"></p></div>
 {joueur(0, "Toi")}
 {joueur(2, "Joueur 3")}
 {joueur(3, "Joueur 4")}
@@ -1950,7 +1950,7 @@ def page_compteur() -> str:
 <section id="feuille" aria-labelledby="titre-feuille"><h2 id="titre-feuille">Feuille de score</h2>
 <p class="info">Comme sur papier : chaque ligne est ce qui a été ajouté ou retiré, puis le nouveau total. Les touches d'un même joueur à moins de 4 secondes d'écart comptent ensemble.</p>
 <p id="feuille-vide">Rien pour l'instant : la feuille se remplit à chaque « + » ou « − ».</p>
-<div class="tableau" hidden><table class="comparatif feuille"><thead><tr id="feuille-tete"></tr></thead><tbody id="feuille-corps"></tbody></table></div></section>
+<div id="feuille-partie"></div><div id="feuille-finies"></div></section>
 <div id="reglages">
 <p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
 <div class="champ"><label for="joueurs">Nombre de joueurs</label><select id="joueurs"><option>2</option><option>3</option><option>4</option></select></div>
@@ -1961,8 +1961,19 @@ def page_compteur() -> str:
 </div>
 <dialog id="confirmer" class="confirmer" aria-labelledby="titre-confirmer"><form method="dialog">
 <h2 id="titre-confirmer">Commencer une nouvelle ronde ?</h2>
-<p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. Les noms, les encres et les réglages restent.</p>
+<p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. La ronde finie est gardée dans « Dernières rondes ». Les noms, les encres et les réglages restent.</p>
 <p class="actions"><button value="oui">Nouvelle ronde</button><button value="non" class="second" autofocus>Garder la ronde en cours</button></p></form></dialog>
+<section id="rondes" aria-labelledby="titre-rondes"><h2 id="titre-rondes">Dernières rondes</h2>
+<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ».</p>
+<p id="rondes-vide">Aucune ronde gardée pour l'instant.</p>
+<ul class="rondes" id="rondes-liste"></ul>
+<p class="actions"><button type="button" class="second" id="rondes-effacer" hidden>Effacer l'historique</button></p></section>
+<dialog id="confirmer-effacer" class="confirmer" aria-labelledby="titre-effacer"><form method="dialog">
+<h2 id="titre-effacer">Effacer les dernières rondes ?</h2>
+<p>Elles seront supprimées de ce navigateur, sans retour possible. La ronde en cours ne change pas.</p>
+<p class="actions"><button value="oui">Effacer</button><button value="non" class="second" autofocus>Garder</button></p></form></dialog>
+<dialog id="feuille-jeu" class="confirmer" aria-labelledby="titre-feuille-jeu"><form method="dialog"><h2 id="titre-feuille-jeu">Feuille de score</h2><button autofocus>Fermer</button></form>
+<div id="feuille-jeu-corps"></div></dialog>
 <p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
 
 

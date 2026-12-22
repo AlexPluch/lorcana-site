@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Compteur : les dernières rondes",
+      "texte": "Le compteur garde les 10 dernières rondes avec le détail de chaque partie, et la feuille de score s'ouvre en plein écran.",
+      "lien": "compteur.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Guides : les erreurs fréquentes",
       "texte": "Chaque guide de deck a une nouvelle section : six erreurs courantes, pourquoi elles coûtent cher et quoi faire à la place.",
       "lien": "decks.html"

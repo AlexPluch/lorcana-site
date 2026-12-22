@@ -238,7 +238,8 @@ h2[id] { scroll-margin-top: 12px; }
 #reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: 24px; align-items: end; max-width: 760px; } #reglages .actions, #reglages .cases { grid-column: 1 / -1; margin: 0; }
 .nuancier { border: 0; margin: 0; padding: 0; min-width: 0; } .nuancier label { position: relative; display: inline-block; margin-right: 6px; cursor: pointer; } .nuancier span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .nuancier input { appearance: none; width: 40px; height: 40px; min-height: 0; padding: 0; margin: 0; border: 3px solid var(--surface); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--trait); cursor: pointer; } .nuancier input:checked { box-shadow: 0 0 0 3px var(--texte); }
-#table.jeu { position: fixed; inset: 0; z-index: 10; height: auto; border-radius: 0; } body:has(#table.jeu) { overflow: hidden; }
+#table.jeu { position: fixed; inset: 0; z-index: 10; height: auto; border-radius: 0; gap: 10px; align-items: stretch; }   /* gap et align-items : annulent ceux de « .jeu » (carte mystère), qui donnaient des camps de hauteur nulle */
+#table .joueur { margin: 0; } body:has(#table.jeu) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .niveau svg { animation: houle 7s linear infinite; } @keyframes houle { to { translate: -50% 0; } }
   .joueur output.bond { animation: bond .3s cubic-bezier(.16, 1, .3, 1); } @keyframes bond { from { scale: 1.16; } }
@@ -585,6 +586,15 @@ kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding:
 .feuille { min-width: 0; width: 100%; max-width: 560px; table-layout: fixed; font-variant-numeric: tabular-nums; } .feuille :is(th, td) { padding-right: 16px; overflow-wrap: anywhere; }
 .feuille td.gain strong { color: var(--accent); } .feuille td.perte strong { color: var(--doux); }
 .feuille tbody tr:last-child td:not(:empty) { font-weight: 650; }
+/* Dernières rondes, et la feuille par-dessus le plein écran */
+table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: left; } .rondes details > p { margin: 0 0 4px; }
+#voir-feuille { display: none; } #table.jeu #voir-feuille { display: inline-block; }
+#feuille-finies:not(:empty) { margin-top: 14px; } #feuille-finies summary, .rondes summary { min-height: 44px; padding-block: 10px; font-size: 16px; }
+#rondes { margin-top: 36px; } #rondes h2 { margin-bottom: 4px; } #rondes > p { margin: 0 0 12px; }
+.rondes { list-style: none; margin: 0; padding: 0; max-width: 640px; } .rondes li { border-top: 1px solid var(--trait); } .rondes details { margin-top: 0; } .rondes details details { margin-left: 18px; }
+.rondes summary strong { color: var(--texte); } .rondes summary .info { display: inline-block; margin-left: 10px; }
+#feuille-jeu { width: min(94vw, 620px); max-height: 88svh; padding-top: 0; overflow: auto; overscroll-behavior: contain; }
+#feuille-jeu form { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 10px; background: var(--surface); } #feuille-jeu h2 { margin: 0; } #feuille-jeu h3 { margin: 18px 0 6px; }
 
 /* Encyclopédie */
 .filtre-encyclo { display: grid; gap: 6px; max-width: 520px; margin-bottom: 18px; } .filtre-encyclo label { font-weight: 600; }

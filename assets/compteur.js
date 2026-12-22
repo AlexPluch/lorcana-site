@@ -4,7 +4,7 @@
   const CLE = 'lorcana-compteur', TOURS = 5;
   const $ = id => document.getElementById(id);
   const NOMS = ['Toi', 'Adversaire', 'Joueur 3', 'Joueur 4'], zeros = () => [0, 0, 0, 0];
-  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], feuille: [], encres: [['rubis', 'emeraude'], ['amethyste', 'saphir'], ['ambre', 'acier'], ['emeraude', 'saphir']], premier: null });
+  const neuf = () => ({ lore: zeros(), parties: zeros(), joueurs: 2, noms: ['', '', '', ''], but: 20, minutes: 50, reste: 50 * 60e3, fin: null, tour: null, retour: true, avant: [], feuille: [], manches: [], encres: [['rubis', 'emeraude'], ['amethyste', 'saphir'], ['ambre', 'acier'], ['emeraude', 'saphir']], premier: null });
   let e = neuf(), verrou = null;
   try { e = { ...e, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage bloqué ou illisible : on repart de zéro */ }
   const quatre = (t, defaut) => defaut.map((x, i) => t?.[i] ?? x);   // état enregistré quand le compteur n'avait que 2 joueurs
@@ -16,6 +16,7 @@
   function jeu(oui) {
     $('table').classList.toggle('jeu', oui);
     $('plein').textContent = oui ? 'Quitter' : 'Plein écran';
+    if (!oui && $('feuille-jeu').open) $('feuille-jeu').close();
     if (oui) document.documentElement.requestFullscreen?.().catch(() => {});
     else if (document.fullscreenElement) document.exitFullscreen();
   }
@@ -24,7 +25,7 @@
   let annonce = null;
   const annoncer = t => { annonce = t ? { t, fin: Date.now() + 8000 } : null; temps(); };
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch { /* navigation privée */ } };
-  const noter = quoi => { e.avant.push([[...e.lore], [...e.parties], e.feuille.map(x => ({ ...x })), quoi]); e.avant = e.avant.slice(-50); };
+  const noter = quoi => { e.avant.push([[...e.lore], [...e.parties], e.feuille.map(x => ({ ...x })), quoi, e.manches.length]); e.avant = e.avant.slice(-50); };
   /* Feuille de score, comme sur papier : chaque ajout ou retrait, puis le total. Les touches d'un même joueur
      à moins de ENSEMBLE ms d'écart font une seule ligne (trois « + » pour une aventure à 3 Lore = « +3 »). */
   const ENSEMBLE = 4000;
@@ -36,23 +37,67 @@
     } else e.feuille.push({ j: i, d: pas, t: e.lore[i], h: maintenant });
   }
   const signe = n => n > 0 ? `+${n}` : `−${-n}`;
+  const creer = (balise, props = {}, ...enfants) => { const x = Object.assign(document.createElement(balise), props); x.append(...enfants); return x; };
+  const nomDans = (noms, i) => noms[i] || NOMS[i];
+  // Tableau d'une feuille : une colonne par joueur, une ligne par ajout ou retrait
+  function tableau(lignes, joueurs, noms) {
+    const cols = Array.from({ length: joueurs }, (_, i) => i);
+    return creer('div', { className: 'tableau' }, creer('table', { className: 'comparatif feuille' },
+      creer('thead', {}, creer('tr', {}, ...cols.map(i => creer('th', { scope: 'col', textContent: nomDans(noms, i) })))),
+      creer('tbody', {}, ...lignes.filter(x => x.j < joueurs).map(x => creer('tr', {}, ...cols.map(i => i !== x.j ? creer('td')
+        : creer('td', { className: x.d > 0 ? 'gain' : 'perte' }, creer('strong', { textContent: signe(x.d) }), ` → ${x.t}`)))))));
+  }
+  // Parties d'une ronde, chacune dans un volet : { g: gagnant ou null, lore, feuille }
+  const parties = (manches, joueurs, noms) => manches.map((m, k) => creer('details', {},
+    creer('summary', { textContent: `Partie ${k + 1} : ${m.lore.slice(0, joueurs).join(' à ')}, ${m.g !== null ? `gagnée par ${nomDans(noms, m.g)}` : 'sans gagnant compté'}` }),
+    m.feuille.some(x => x.j < joueurs) ? tableau(m.feuille, joueurs, noms) : creer('p', { className: 'info', textContent: 'Aucun détail noté.' })));
+  let vues = null;                                           // parties déjà affichées : ne pas refermer un volet ouvert à chaque « + »
   function feuille() {
-    const joueurs = Array.from({ length: e.joueurs }, (_, i) => i), lignes = e.feuille.filter(x => x.j < e.joueurs);
-    $('feuille-tete').replaceChildren(...joueurs.map(i => Object.assign(document.createElement('th'), { scope: 'col', textContent: nom(i) })));
-    $('feuille-corps').replaceChildren(...lignes.map(x => {
-      const tr = document.createElement('tr');
-      for (const i of joueurs) {
-        const td = document.createElement('td');
-        if (i === x.j) {
-          td.className = x.d > 0 ? 'gain' : 'perte';
-          td.append(Object.assign(document.createElement('strong'), { textContent: signe(x.d) }), ` → ${x.t}`);
-        }
-        tr.append(td);
-      }
-      return tr;
-    }));
-    $('feuille-vide').hidden = lignes.length > 0;
-    $('feuille').querySelector('.tableau').hidden = !lignes.length;
+    const vide = !e.feuille.some(x => x.j < e.joueurs), cle = JSON.stringify([e.manches, e.joueurs, e.noms]);
+    $('feuille-vide').hidden = !vide;
+    $('feuille-partie').replaceChildren(...vide ? [] : [tableau(e.feuille, e.joueurs, e.noms)]);
+    if (cle !== vues) { vues = cle; $('feuille-finies').replaceChildren(...parties(e.manches, e.joueurs, e.noms)); }
+  }
+
+  /* Dernières rondes : gardées à part de la ronde en cours, dans ce navigateur, la plus récente en tête. */
+  const CLE_RONDES = 'lorcana-rondes', GARDEES = 10;
+  let rondes = [];
+  try { const r = JSON.parse(localStorage.getItem(CLE_RONDES)); if (Array.isArray(r)) rondes = r; } catch { /* illisible : historique vide */ }
+  const garderRondes = () => { try { localStorage.setItem(CLE_RONDES, JSON.stringify(rondes)); } catch { /* navigation privée */ } };
+  function archiver() {
+    const manches = [...e.manches], gagnees = [...e.parties];
+    if (e.lore.some(Boolean)) {                              // partie en cours : comptée si un seul joueur a atteint le but
+      const finis = e.lore.flatMap((n, i) => n >= e.but && i < e.joueurs ? [i] : []), g = finis.length === 1 ? finis[0] : null;
+      if (g !== null) gagnees[g]++;
+      manches.push({ g, lore: [...e.lore], feuille: e.feuille });
+    }
+    if (!manches.length && !gagnees.some(Boolean)) return;   // rien n'a été joué
+    rondes = [{ d: Date.now(), joueurs: e.joueurs, noms: [...e.noms], encres: e.encres.map(x => [...x]), parties: gagnees, manches }, ...rondes].slice(0, GARDEES);
+    garderRondes();
+  }
+  const encreNom = x => document.querySelector(`[name=encre0][value="${x}"]`)?.nextElementSibling.textContent ?? x;
+  const listeRondes = () => rondes.map(r => {
+    const cols = Array.from({ length: r.joueurs }, (_, i) => i), n = i => nomDans(r.noms, i);
+    const score = r.joueurs === 2 ? `${n(0)} ${r.parties[0]} – ${r.parties[1]} ${n(1)}` : cols.map(i => `${n(i)} ${r.parties[i]}`).join(' · ');
+    const quand = new Date(r.d).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    return creer('li', {}, creer('details', {},
+      creer('summary', {}, creer('strong', { textContent: score }), creer('span', { className: 'info', textContent: quand })),
+      creer('p', { className: 'info', textContent: cols.map(i => `${n(i)} : ${r.encres[i].map(encreNom).join('/')}`).join(' · ') }),
+      ...parties(r.manches, r.joueurs, r.noms)));
+  });
+  function dessinerRondes() {
+    $('rondes-liste').replaceChildren(...listeRondes());
+    $('rondes-vide').hidden = rondes.length > 0;
+    $('rondes-effacer').hidden = !rondes.length;
+  }
+  // La même chose par-dessus le plein écran, sans le quitter
+  function ouvrirFeuille() {
+    const bloc = (titre, ...contenu) => contenu.length ? [creer('h3', { textContent: titre }), ...contenu] : [];
+    $('feuille-jeu-corps').replaceChildren(
+      ...bloc('Partie en cours', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
+      ...bloc('Parties finies de cette ronde', ...parties(e.manches, e.joueurs, e.noms)),
+      ...bloc('Dernières rondes', ...rondes.length ? [creer('ul', { className: 'rondes' }, ...listeRondes())] : []));
+    $('feuille-jeu').showModal(); $('feuille-jeu').scrollTop = 0;
   }
 
   // Empêche l'écran de s'éteindre pendant que le minuteur tourne (si le navigateur le permet)
@@ -136,19 +181,20 @@
         e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
         if (e.lore[i] !== avant) inscrire(i, e.lore[i] - avant);
       }
-      else { e.parties[i]++; e.lore = zeros(); e.feuille = []; e.premier = null; }
+      else { e.parties[i]++; e.manches.push({ g: i, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
     } else if (b.id === 'tour') e.tour++;
-    else if (b.id === 'annuler') { const [l, p, f = []] = e.avant.pop(); e.lore = quatre(l, zeros()); e.parties = quatre(p, zeros()); e.feuille = f; annoncer(''); }
+    else if (b.id === 'annuler') { const [l, p, f = [], , m = e.manches.length] = e.avant.pop(); e.manches = e.manches.slice(0, m); e.lore = quatre(l, zeros()); e.parties = quatre(p, zeros()); e.feuille = f; annoncer(''); }
+    else if (b.id === 'voir-feuille') { ouvrirFeuille(); return; }
     else if (b.id === 'plein') { jeu(!$('table').classList.contains('jeu')); return; }
     dessiner();
   });
   $('reglages').addEventListener('click', ev => {
     if (ev.target.id === 'partie') {
       if (!e.lore.some(Boolean)) return;
-      noter('la remise à 0'); e.lore = zeros(); e.feuille = [];
+      noter('la remise à 0'); e.manches.push({ g: null, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = [];
       annoncer('Lore remise à 0. « Annuler » la rétablit.');
       $('table').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -166,10 +212,14 @@
   });
   // Nouvelle ronde : scores, étoiles et minuteur à zéro ; les noms, encres et réglages restent
   function ronde() {
+    archiver(); dessinerRondes();
     e = { ...neuf(), but: e.but, minutes: e.minutes, reste: e.minutes * 60e3, retour: e.retour, encres: e.encres, joueurs: e.joueurs, noms: e.noms };
     annoncer(''); veiller(); dessiner();
   }
   $('confirmer').addEventListener('close', () => { if ($('confirmer').returnValue === 'oui') ronde(); });
+  $('rondes-effacer').addEventListener('click', () => $('confirmer-effacer').showModal());
+  $('confirmer-effacer').addEventListener('close', () => { if ($('confirmer-effacer').returnValue === 'oui') { rondes = []; garderRondes(); dessinerRondes(); } });
+  for (const d of [$('confirmer'), $('confirmer-effacer')]) d.addEventListener('cancel', () => { d.returnValue = ''; });   // Échap = non, même après un « oui » précédent
   $('reglages').addEventListener('change', ev => {
     if (ev.target.name?.startsWith('encre')) {              // deux encres au plus : la troisième remplace la plus ancienne
       const i = ev.target.name.at(-1), autres = e.encres[i].filter(x => x !== ev.target.value);
@@ -189,8 +239,8 @@
     if (ev.target.id.startsWith('nom')) { e.noms[ev.target.id.at(-1)] = ev.target.value.trim(); dessiner(); }
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) jeu(false); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('table').classList.contains('jeu')) jeu(false); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('feuille-jeu').open && $('table').classList.contains('jeu')) jeu(false); });
   document.addEventListener('visibilitychange', () => { veiller(); temps(); });
   setInterval(temps, 250);
-  veiller(); dessiner();
+  veiller(); dessiner(); dessinerRondes();
 })();
