@@ -30,6 +30,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Nouvelle rareté : l'ajouter dans `page_cartes` (`site.py` s'arrête sinon) et dans `RANGS` (`assets/cartes.js`).
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
 - Hors ligne : `assets/sw.js` est un modèle, `site.py` y écrit la version et la liste des fichiers (pages, `STATIQUES`, `cartes.json`). Rien à faire pour une nouvelle page. Icônes : `ICONES`, `assets/icones/`.
+- Part de chaque deck : `part` par archétype dans `assets/meta.json` (source et date dans `parts`), lue par `parts_decks` ; sans elle, la part de la paire est partagée entre ses archétypes.
 - Part du méta des matchups : `meta` dans `assets/matchups.json`, relevé à la main (paires d'encres d'un grand tournoi), avec source et date.
 - À quoi faut-il toucher ? `python3 -I verifier.py` (lecture seule ; `--hors-ligne` sans tester les liens).
 - Histoire : `assets/chroniques.json` (un résumé par chapitre, `site.py` s'arrête s'il en manque un). Méta du chapitre : `assets/meta.json` (palmarès, archétypes, vidéos sources, même syntaxe `{Nom anglais|libellé}`).

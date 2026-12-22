@@ -4,7 +4,7 @@
 Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
 2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région et championnats de set de France) ; chacun d'abord en `--dry-run`.
-3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta dans `matchups.json`, sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
+3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta par paire dans `matchups.json` et par archétype dans `meta.json` (`part`, `parts` ; page du tournoi sur Lorcanahunter, « Par archétype »), sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
 4. Listes : si une liste du top change un deck du site, l'ajouter (`assets/deck-*.json`, `DECKS`, `DOSSIERS`) ; Lorcanahunter, jamais InkDecks (Cloudflare).
 5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
 6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
@@ -72,6 +72,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Relire les guides Améthyste/Acier, Ambre/Améthyste et Rétro vert-violet (`assets/guide-amethyste-acier-corps.html`, `guide-ambre-amethyste-corps.html`, `guide-retro-corps.html`) : verdicts des matchups, surtout Ambre/Améthyste contre Detectives (« Incertain », aucune source)
 - [ ] Ambre/Acier aggro et Ligne à haute tension : pas de guide tant qu'ils restent marginaux (6 et 4 decks dans le top 250 de Tampa) ; à refaire s'ils remontent
 - [ ] Relire le guide Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts des matchups (avis de lorcanatheo et HarlanSweete)
+- [x] Guide Princesses aggro et archétype séparé de Circle of Life (23/12)
+- [ ] Relire le guide Princesses aggro (`assets/guide-princesses-corps.html`) : verdicts, main de départ et plan, écrits d'après des vidéos et le texte des cartes
 - [ ] Relire le guide Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
 - [x] Écrire une fiche de matchup pour Ambre/Acier aggro et Ambre/Rubis « Ligne à haute tension » (le méta dit « pas encore de fiche »)
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup

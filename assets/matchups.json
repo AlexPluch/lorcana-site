@@ -107,8 +107,8 @@
       "sources": ["w6", "s3", "s4"]
     },
     {
-      "id": "princesses", "nom": "Princesses aggro", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt défavorable",
-      "observe": "Aucune partie analysée. Tuaphyx l'estimait à 55/45 pour Princesses fin octobre.",
+      "id": "princesses", "nom": "Princesses aggro", "archetype": "princesses", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt défavorable",
+      "observe": "Aucune partie analysée. Tuaphyx l'estimait à 55/45 pour Princesses fin octobre ; Tintin les place aussi devant dans ses données du 22 novembre au 12 décembre.",
       "resume": "L'ordre de jeu décide souvent : gagnable en premier, difficile en second.",
       "menaces": ["{Rapunzel - Tower Defender|Raiponce} renvoie le Léviathan en main contre une carte défaussée."],
       "plan": [
@@ -116,7 +116,7 @@
         "Garde une main rapide. C'est l'un des rares matchups où un Léviathan en main de départ se défend."
       ],
       "pieges": ["{Piercing Attack|Attaque perforante} arrive trop tard s'ils ont déjà quatre personnages au tour 2."],
-      "sources": ["s3"]
+      "sources": ["s3", "x1"]
     },
     {
       "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Plutôt favorable",

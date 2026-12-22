@@ -1,6 +1,6 @@
 {
  "note": "Entraîneur de mulligan (mulligan.html). Règles tirées de la section « Choisir ta main de départ » de chaque guide, rien d'autre. Par carte (« regles », la première qui s'applique gagne) : cartes (noms anglais), conseil garder | renvoyer | libre, conditions facultatives ordre (premier | second), contre / sauf_contre (archétypes de meta.json), min_copies (au moins n de ces cartes en main), max (au-delà de n cartes du groupe, renvoyer les suivantes). Sur la main (« mains ») : aucune (aucune de ces cartes), aucun_personnage (aucun personnage de coût ≤ cout), non_encrables (au moins n non encrables). Agressifs = decks pressants pour les conseils « contre l'aggro ».",
- "agressifs": ["amber-steel", "green-steel", "powerline"],
+ "agressifs": ["amber-steel", "green-steel", "powerline", "princesses"],
  "decks": {
   "leviathan": {
    "listes": ["leviathan-tampa", "leviathan-standard", "leviathan-sky"],
@@ -92,6 +92,90 @@
    ],
    "mains": [
     {"type": "non_encrables", "n": 3, "texte": "Trop de cartes non encrables (Taram, Don Carnage pirate, Tout le monde connaît Juanita, Sous l'océan)."}
+   ]
+  },
+  "princesses": {
+   "listes": [
+    "princesses-nguyen",
+    "princesses-pidgeypotpie"
+   ],
+   "regles": [
+    {
+     "cartes": [
+      "Aurora - Holding Court",
+      "Pluto - Friendly Pooch"
+     ],
+     "conseil": "garder",
+     "raison": "Aurore et Pluto se posent au tour 1 et rendent la suite moins chère."
+    },
+    {
+     "cartes": [
+      "Pocahontas - Guiding the Tribe",
+      "Grandmother Willow - Ancient Advisor"
+     ],
+     "conseil": "garder",
+     "raison": "Le tour 2 voulu : deux personnages d'un coup, ou un de moins cher à chaque tour."
+    },
+    {
+     "cartes": [
+      "Elinor - Renowned Diplomat"
+     ],
+     "ordre": "premier",
+     "conseil": "garder",
+     "max": 1,
+     "raison": "En jouant premier, Elinor au tour 4 (ou 3) est ton meilleur plan."
+    },
+    {
+     "cartes": [
+      "Dale - Ready for His Shot"
+     ],
+     "ordre": "second",
+     "conseil": "garder",
+     "max": 1,
+     "raison": "En jouant second, Tac reprend le plateau : tes petits défient avec leur Volonté."
+    },
+    {
+     "cartes": [
+      "Ursula - Deceiver",
+      "Mowgli - Man Cub"
+     ],
+     "contre": [
+      "circle"
+     ],
+     "conseil": "garder",
+     "raison": "Une chanson retirée de leur main retarde leur balayage."
+    },
+    {
+     "cartes": [
+      "Thomas - Wide-Eyed Recruit",
+      "Mickey Mouse - Best in Town",
+      "Bobby Zimuruski - Spray Cheese Kid"
+     ],
+     "conseil": "libre",
+     "raison": "Un personnage à 1 suffit pour le tour 1 ; garde les autres si ta courbe est déjà là."
+    },
+    {
+     "cartes": [
+      "Lionheart - Incumbent Mayor",
+      "Pocahontas - Peacekeeper",
+      "Mickey Mouse - Amber Champion",
+      "Under the Sea"
+     ],
+     "conseil": "renvoyer",
+     "raison": "Trop cher pour les trois premiers tours : tu le piocheras plus tard."
+    }
+   ],
+   "mains": [
+    {
+     "type": "non_encrables",
+     "n": 4,
+     "texte": "Quatre cartes non encrables ou plus : il te faut trois encres aux trois premiers tours."
+    },
+    {
+     "type": "aucun_personnage",
+     "cout": 1,
+     "texte": "Aucun personnage à 1 : le guide renvoie presque tout pour en trouver un."
+    }
    ]
   }
  }

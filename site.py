@@ -32,7 +32,7 @@ PRIVE = RACINE / "prive"                                      # ignoré par Git 
 NOM_SITE = "En quête de Lore"   # choisi par Alexandre le 22/12
 NOM_COURT = "Quête de Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
@@ -87,6 +87,12 @@ DOSSIERS = {"Leviathan Retro": [
     ("retro-jordenjorden.html", "Liste de jordenjorden", ""),
     ("retro-blazinazn.html", "Liste de BlazinAzn", ""),
     ("comparer.html?a=retro-jordenjorden&b=retro-blazinazn", "Comparer", ""),
+], "Princesses aggro": [
+    ("guide-princesses.html", "Jouer le deck", "Le départ, Elinor ou Tac, le tour où tout part à l'aventure et les matchups."),
+    ("guide-princesses.html#matchups", "Matchups", ""),
+    ("princesses-nguyen.html", "Liste de Justin Nguyen", ""),
+    ("princesses-pidgeypotpie.html", "Liste de Pidgeypotpie", ""),
+    ("comparer.html?a=princesses-nguyen&b=princesses-pidgeypotpie", "Comparer", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -137,6 +143,9 @@ RUBRIQUES = {
     "guide-ambre-amethyste.html": ("ambre", ["Lionheart - Incumbent Mayor", "Isis Vanderchill - Ice Queen of St. Canard", "Grandmother Willow - Ancient Advisor"]),
     "ambre-amethyste-doutor.html": ("ambre", ["Gaston - Superior Archer", "Mowgli - Man Cub", "Hamm - Piggy Bank"]),
     "ambre-amethyste-zubrin.html": ("ambre", ["Mickey Mouse - Best in Town", "Stitch - Carefree Surfer", "Tigger - Bouncing All the Way"]),
+    "guide-princesses.html": ("ambre", ["Pocahontas - Peacekeeper", "Elinor - Renowned Diplomat", "Dale - Ready for His Shot"]),
+    "princesses-nguyen.html": ("ambre", ["Pocahontas - Guiding the Tribe", "Mike Wazowski - Heroic Climber", "Mickey Mouse - Amber Champion"]),
+    "princesses-pidgeypotpie.html": ("ambre", ["Aurora - Holding Court", "Mickey Mouse - Expedition Leader", "Rapunzel - Tower Defender"]),
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
@@ -1130,6 +1139,14 @@ NUANCES = {"Le point faible": "Défavorable", "Légèrement défavorable": "Plut
 POIDS = {"Favorable": 2, "Plutôt favorable": 1, "Équilibré": 0, "Plutôt défavorable": -1, "Défavorable": -2}
 
 
+def parts_decks(m: dict, matchups: dict) -> dict:
+    """{archétype: part du terrain en %} : champ « part » de meta.json (mesurée par archétype, source dans « parts »).
+    Sans lui, la part de la paire d'encres partagée entre les archétypes de cette paire."""
+    paires = matchups["meta"]["paires"]
+    meme = collections.Counter(paire(a["encres"]) for a in m["archetypes"])
+    return {a["id"]: a.get("part", round(paires.get(paire(a["encres"]), 0) / meme[paire(a["encres"])], 1)) for a in m["archetypes"]}
+
+
 def avis_guides(m: dict, matchups: dict) -> tuple:
     """(decks, avis) : decks = [(guide, archétype)] de ceux qui ont un guide ; avis[(guide, guide adverse)] = [verdicts].
     Lus dans les tableaux de matchups des guides (lien vers le guide adverse dans la ligne) et dans matchups.json pour Leviathan."""
@@ -1375,7 +1392,7 @@ def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
     par_id = {a["id"]: a for a in m["archetypes"]}
     decks, avis = avis_guides(m, matchups)
     guide_de = {a["id"]: f for f, a in decks}
-    parts, vus, blocs = matchups["meta"]["paires"], set(), []
+    parts, vus, blocs = parts_decks(m, matchups), set(), []
     for t in doc["tiers"]:
         if t["rang"] not in TIERS:
             raise SystemExit(f"tierlist.json : rang inconnu : {t['rang']}")
@@ -1383,7 +1400,7 @@ def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
         for d in t["decks"]:
             a = par_id.get(d["archetype"]) or sys.exit(f"tierlist.json : archétype inconnu : {d['archetype']}")
             vus.add(a["id"])
-            part = parts.get(paire(a["encres"]))
+            part = parts[a["id"]]
             f = guide_de.get(a["id"])
             bilan = ""
             if f:
@@ -1396,7 +1413,7 @@ def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
             liens.append(f'<a href="meta.html#{e(a["id"])}">Sa fiche du méta</a>')
             fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}"><h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
                           f'<p>{d["pourquoi"]}</p><ul class="chiffres-tier">'
-                          + (f'<li>Paire {e(paire(a["encres"]))} : <b>{nombre(part)} %</b> des decks à Tampa.</li>' if part else "")
+                          + (f'<li><b>{nombre(part)} %</b> des decks à Tampa.</li>' if part else "")
                           + f'{bilan}</ul><p class="liens-fiche">{" · ".join(liens)}</p></article>')
         blocs.append(f'<section class="tier tier-{t["rang"].lower()}"><h2 id="tier-{t["rang"].lower()}"><span class="rang">{t["rang"]}</span> {e(TIERS[t["rang"]])}</h2>{"".join(fiches)}</section>')
     manquants = [a["id"] for a in m["archetypes"] if a["id"] not in vus]
@@ -1420,12 +1437,11 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
     """Une fiche courte par deck qui a un guide : la main de départ (tirée de la section #depart du guide) et une ligne
     par adversaire (tableau #matchups du guide, ou matchups.json pour Leviathan), à lire entre deux rondes ou à imprimer."""
     decks, _ = avis_guides(m, matchups)
-    parts = matchups["meta"]["paires"]
+    parts = parts_decks(m, matchups)
     par_guide = {f: a for f, a in decks}
 
-    def part(encres):
-        p = parts.get(paire(encres)) if encres else None
-        return f'<span class="part">{e(paire(encres))} : {str(p).replace(".", ",")} %</span>' if p else ""
+    def part(aid):
+        return f'<span class="part">{nombre(parts[aid])} % à Tampa</span>' if aid in parts else ""
 
     choix, fiches = "", ""
     for f, a in decks:
@@ -1439,17 +1455,17 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         main = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{e(en_texte(x, base))}</li>" for x in listes[h])}</ul></div>' for h in ("À garder", "À renvoyer"))
         lignes = []
         if f == "guide.html":
-            for x in sorted(matchups["matchups"], key=lambda x: -parts.get(paire(x["encres"]), 0)):
+            for x in sorted(matchups["matchups"], key=lambda x: -parts.get(x.get("archetype"), 0)):
                 conseils = [x["resume"]] + x["plan"][:2]
-                lignes.append((x["nom"], x["verdict"], part(x["encres"]), conseils))
+                lignes.append((x["nom"], x["verdict"], part(x.get("archetype")), conseils))
         else:
             i = corps.index('id="matchups"')
             table = corps[i:corps.index("</table>", i)]
             rangs = []
             for th, td, plan in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', table, re.S):
                 cible = re.search(r'href="(guide[^"#]*\.html)"', th)
-                enc = par_guide[cible[1]]["encres"] if cible and cible[1] in par_guide else (a["encres"] if en_texte(th, base) == "Miroir" else None)
-                rangs.append((-(parts.get(paire(enc), 0) if enc else 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(enc), [en_texte(plan, base)])))
+                aid = par_guide[cible[1]]["id"] if cible and cible[1] in par_guide else (a["id"] if en_texte(th, base) == "Miroir" else None)
+                rangs.append((-parts.get(aid, 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(aid), [en_texte(plan, base)])))
             lignes = [r[2] for r in sorted(rangs)]
         adv = "".join(f'<li><p class="adversaire"><strong>{e(n)}</strong> {verdict(v)} {p}</p>{"".join(f"<p>{e(en_texte(c, base))}</p>" for c in cs)}</li>'
                       for n, v, p, cs in lignes)
@@ -1457,7 +1473,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         choix += f'<button type="button" data-deck="{e(a["id"])}" aria-pressed="false">{e(nom)}</button>'
         fiches += (f'<section class="antiseche" id="as-{e(a["id"])}" data-deck="{e(a["id"])}"><h2>{e(nom)} {pastilles(a["encres"])}</h2>'
                    f'<p class="note">Résumé du <a href="{e(f)}">guide</a>{" et des <a href=\"matchups.html\">matchups</a>" if f == "guide.html" else ""}. '
-                   f'Adversaires du plus joué au moins joué (part de leur paire d’encres à Tampa).</p>'
+                   f'Adversaires du plus joué au moins joué (part de chaque deck à Tampa).</p>'
                    f'<h3 class="titre-bloc">Main de départ</h3><div class="duo main-depart">{main}</div>'
                    f'<h3 class="titre-bloc">Contre qui je joue</h3><ol class="adversaires">{adv}</ol></section>\n')
     return f"""<h1>Antisèche de tournoi</h1>
@@ -1513,9 +1529,8 @@ def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
         mains = [{k: v for k, v in h.items() if k != "cartes"} | ({"cles": cles(h["cartes"])} if "cartes" in h else {}) for h in x["mains"]]
         a = archetypes[aid]
         donnees[aid] = {"nom": a["nom"], "guide": "guide.html" if aid == "leviathan" else a.get("lien", ""), "listes": listes, "regles": regles, "mains": mains}
-    parts = matchups["meta"]["paires"]
-    meme = collections.Counter(paire(a["encres"]) for a in m["archetypes"])
-    adv = [{"id": a["id"], "nom": a["nom"], "poids": round(parts.get(paire(a["encres"]), 0) / meme[paire(a["encres"])], 2)} for a in m["archetypes"]]
+    parts = parts_decks(m, matchups)
+    adv = [{"id": a["id"], "nom": a["nom"], "poids": parts[a["id"]]} for a in m["archetypes"]]
     choix = "".join(f'<button type="button" data-deck="{e(i)}" aria-pressed="false">{e(x["nom"])}</button>' for i, x in donnees.items())
     return f"""<h1>Entraîneur de mulligan</h1>
 <p class="chapo">Une main de 7 cartes, un adversaire tiré selon le méta et un ordre de jeu : choisis les cartes à renvoyer, puis compare avec les conseils du guide.</p>
@@ -1995,8 +2010,8 @@ def matrice_avis(m: dict, matchups: dict) -> list:
 
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
-    parts = matchups["meta"]["paires"]
-    decks = [{"id": a["id"], "nom": a["nom"], "part": parts.get(paire(a["encres"]), 0), "encres": a["encres"],
+    parts = parts_decks(m, matchups)
+    decks = [{"id": a["id"], "nom": a["nom"], "part": parts[a["id"]], "encres": a["encres"],
               "guide": "guide.html" if a["id"] == "leviathan" else a["lien"] if (a.get("lien") or "").startswith("guide-") else ""} for a in m["archetypes"]]
     avis = matrice_avis(m, matchups)
     decks.append({"id": "autres", "nom": "Autres decks", "part": round(100 - sum(d["part"] for d in decks), 1), "encres": [], "guide": ""})
@@ -2028,7 +2043,7 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p class="actions"><button type="button" id="avancer" disabled>Voir la semaine d'après</button></p>
 <p class="texte-libre">Ce bouton suppose qu'un tiers des joueurs passe aux decks qui viennent de réussir. Appuie plusieurs fois : le méta tourne, et le bon choix aussi.</p>
 <h2 id="methode">D'où viennent ces chiffres</h2>
-<ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque paire d'encres au {e(matchups["meta"]["source"])} ({milliers(matchups["meta"]["decks"])} decks, relevé du {date_fr(matchups["meta"]["releve"])}). Une paire peut cacher plusieurs decks : toutes les listes Ambre/Émeraude sont comptées avec Circle of Life.</li>
+<ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque deck dans le classement par archétype de <a href="{e(m["parts"]["url"])}" target="_blank" rel="noopener">{e(m["parts"]["source"])}</a> ({milliers(m["parts"]["decks"])} decks, relevé du {date_fr(m["parts"]["releve"])}). Les versions Merida et milieu de gamme d'Ambre/Améthyste comptent avec le contrôle.</li>
 <li><strong>Les matchups</strong> : les avis des <a href="meta.html">guides du site</a>, traduits en chances de gagner. Ce sont des opinions de joueurs, pas des mesures. « Plutôt favorable » compte pour moitié.</li>
 <li><strong>Sans avis</strong>, un matchup compte 50/50. Quand deux guides se contredisent, la page prend le milieu.</li></ul>
 <script type="application/json" id="donnees-terrain">{json_page({"decks": donnees, "avis": avis})}</script>
@@ -2512,6 +2527,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Ambre/Améthyste contrôle : la rampe jusqu'à Démona, les réponses, la main de départ et les matchups.")
     ajouter("guide-retro.html", "Jouer Rétro vert-violet", page_guide(base, "guide-retro-corps.html", "retro"),
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
+    ajouter("guide-princesses.html", "Jouer Princesses aggro", page_guide(base, "guide-princesses-corps.html", "princesses"),
+            "Princesses aggro (Ambre/Émeraude) : le départ, Elinor, Tac, le tour de Pocahontas, la main de départ et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d["resume"])
     ajouter("comparer.html", "Comparer les listes", page_comparer(decks, base),
