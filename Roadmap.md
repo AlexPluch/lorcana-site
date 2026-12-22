@@ -23,6 +23,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes (20/12 : liste hybride ajoutée, `leviathan-tampa`)
 - [ ] Essayer le mode hors ligne et l'installation sur mon téléphone
 - [ ] Écouter l'épisode 1 du podcast en voiture et s'abonner au flux `podcast.xml` dans une appli de podcast
+- [ ] Podcast : écouter l'épisode du 22/12 lu par Pocket TTS ; pour une vraie voix française d'homme (Pierre), accepter les conditions de huggingface.co/kyutai/pocket-tts puis `hf auth login`, et demander à Claude de copier une voix
 - [x] Magie de l'encre, histoire de Lorcana, méta du chapitre 14, carte mystère, page 404, `verifier.py` (2026-12-19)
 - [ ] Relire les textes de `chroniques.json` et `meta.json`
 - [x] Trésors du royaume, cartes d'un personnage, lien direct vers une carte, quiz des mots-clés (2026-12-19)
