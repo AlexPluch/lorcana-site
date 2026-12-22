@@ -537,10 +537,20 @@ def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
     return re.sub(r"\{([^}]+)\}", lien, corps), citees
 
 
+def bloc_encrables(slug: str, base: dict) -> str:
+    """<!--encrables:<deck>--> d'un guide : combien de cartes de cette liste vont en encre, et lesquelles ne le peuvent jamais (calculé)."""
+    d = charger_deck(slug, base)
+    jamais = [(q, c) for q, c in d["liste"] if not c["encrable"]]
+    noms = ", ".join(f'{q} × {{{c["en"]}}}' for q, c in jamais)
+    return (f'Liste de référence, <a href="{slug}.html">{e(d["titre"])}</a> : <strong>{d["encrables"]} cartes encrables sur {d["total"]}</strong>. '
+            + (f'Ne peuvent jamais aller en encre : {noms}.' if jamais else 'Toutes peuvent aller en encre.'))
+
+
 def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
     """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
     archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
-    corps, citees = rendre(base, source)
+    texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), (ASSETS / source).read_text(encoding="utf-8"))
+    corps, citees = rendre(base, source, texte)
     if archetype:
         siens = [x for x in lire_replays() if archetype in x["decks"]]
         if siens:

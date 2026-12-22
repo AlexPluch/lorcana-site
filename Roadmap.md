@@ -42,7 +42,9 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Défi du jour (puzzle et carte mystère, série, partage) et « Quoi de neuf » sur l'accueil, flux `nouveautes.xml` (21/12)
 - [ ] Aperçus de liens partagés par page (carte phare d'un guide)
 - [ ] Relire les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) et le classement de `assets/tierlist.json`
-- [ ] Guides : ajouter « Quoi encrer en premier » et « Les erreurs fréquentes » à chaque guide
+- [x] Guides : « Quoi encrer en premier » dans chaque guide (22/12)
+- [ ] Guides : « Les erreurs fréquentes » dans chaque guide
+- [ ] Relire les sections « Quoi encrer en premier » des 7 guides
 - [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
