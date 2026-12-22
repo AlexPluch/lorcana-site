@@ -12,6 +12,9 @@
 !/podcast.py
 !/podcast_pocket.py
 !/strips.py
+!/video.py
+!/video_main_cachee.py
+!/rendu.mjs
 !/veille_videos.py
 !/assets/
 !/docs/
@@ -23,3 +26,5 @@
 # Exception : icônes de l'appli, dessinées depuis le logo du site (aucun visuel Disney)
 !/assets/icones/icone-*.png
 !/docs/icone-*.png
+# Images d'attente des vidéos, dessinées par video.py
+!/docs/videos/*.jpg

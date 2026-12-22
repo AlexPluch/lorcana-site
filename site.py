@@ -38,6 +38,10 @@ MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
 STRIPS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(STRIPS)
+sys.modules["strips"] = STRIPS                                 # video_main_cachee.py l'importe par son nom
+_spec = importlib.util.spec_from_file_location("video_main_cachee", RACINE / "video_main_cachee.py")   # titre et texte de la vidéo
+VIDEO = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(VIDEO)
 ECOLE = json.loads((ASSETS / "ecole.json").read_text(encoding="utf-8"))["lecons"]   # École de stratégie : textes dans assets/ecole/<id>.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
@@ -1293,6 +1297,8 @@ def page_strips() -> str:
         return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
                 f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
     episodes_animes = []
+    if bloc_video():
+        episodes_animes.append(bloc_video())
     for fabrique in STRIPS.ANIMES:
         titre, svg, css, texte = fabrique()
         ident = fabrique.__name__.removeprefix("anime_")
@@ -1313,6 +1319,15 @@ def page_strips() -> str:
 {anime}
 {"".join(blocs)}
 <p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
+
+
+def bloc_video() -> str:
+    """« La main cachée » en tête des épisodes ; rien si video.py --site n'a pas encore écrit docs/videos/. Rien ne se charge avant la lecture, sauf l'image."""
+    if not (DOCS / "videos" / "la-main-cachee.mp4").exists():
+        return ""
+    return (f'<article class="episode-anime episode-video" id="la-main-cachee"><h3>{e(VIDEO.TITRE)}</h3><p class="info">Vidéo avec le son, {VIDEO.DUREE:.0f} secondes</p>'
+            f'<video controls playsinline preload="none" width="720" height="1280" poster="videos/la-main-cachee.jpg" src="videos/la-main-cachee.mp4" aria-label="{e(VIDEO.TITRE)}, épisode animé"></video>'
+            f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in VIDEO.TEXTE)}</ol></details></article>')
 
 
 def titres_puzzles() -> dict:
@@ -2447,6 +2462,9 @@ def main() -> None:
                     src = DOCS / "podcast" / f"{x['id']}{ext}"
                     if src.exists() and (not (dossier / "podcast" / src.name).exists() or (dossier / "podcast" / src.name).stat().st_mtime < src.stat().st_mtime):
                         (dossier / "podcast" / src.name).write_bytes(src.read_bytes())
+            (dossier / "videos").mkdir(exist_ok=True)         # de même pour docs/videos/, écrit par video.py --site
+            for src in (DOCS / "videos").glob("*"):
+                (dossier / "videos" / src.name).write_bytes(src.read_bytes())
     print("(simulation : rien n'a été écrit)" if a.dry_run else "ok : python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site")
 
 

@@ -28,8 +28,8 @@ const copie = req => caches.match(req, { ignoreSearch: true });
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // Podcast : le lecteur audio demande le MP3 par morceaux (réponses 206, qu'un cache ne garde pas) ; le navigateur s'en charge seul
-  if (/\/podcast(\/|\.xml)/.test(new URL(req.url).pathname)) return;
+  // Podcast et vidéos : le lecteur demande le MP3 ou le MP4 par morceaux (réponses 206, qu'un cache ne garde pas) ; le navigateur s'en charge seul
+  if (/\/(podcast(\/|\.xml)|videos\/)/.test(new URL(req.url).pathname)) return;
   if (req.mode === 'navigate') {
     // Pages : le réseau d'abord, pour voir la dernière version ; la copie s'il est lent ou absent
     ev.respondWith(new Promise(servir => {

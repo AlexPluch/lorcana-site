@@ -77,3 +77,14 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Étape 4 : journal de parties (JSON) et winrates par matchup
 - [x] Étape 5 : publication (dépôt public, GitHub Pages)
 - [x] Choisir le nom définitif du site
+
+## Plus tard, par Alexandre (noté le 22/12)
+Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, achat du domaine (détail dans les cases plus haut), puis :
+- [ ] Annoncer le site : Discord de l'équipe, puis communautés francophones (une fois le domaine et le formulaire prêts ; Claude peut préparer le texte)
+
+## Vidéos (idées du 22/12, rien de commencé)
+- [ ] Meilleurs moments : page avec lien vers l'instant exact. Départ : extraits publics de twitch.tv/disneylorcana triés par vues, vidéos commentées sous-titrées. Les rediffusions Twitch des Mondiaux (4 au 6/12) finiront par expirer
+- [ ] Vidéos dans un style propre : à définir avec Alexandre (références, format, voix, lieu de publication)
+- [x] Épisode animé « La main cachée » : première version (22/12), `prive/videos/la-main-cachee.mp4`
+- [x] « La main cachée » sur la page des strips (22/12)
+- [ ] Décider d'une chaîne YouTube ou TikTok pour les vidéos, une fois le nom et le domaine réglés
