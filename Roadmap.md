@@ -35,7 +35,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
 - [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
 - [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
-- [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an)
+- [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an) ; libres le 22/12 : `illumineurs.fr`, `atelierdencre.fr`, `strategie-lorcana.fr`, `illumineurs.com`, `encrier.gg` (voir `About.md`)
+- [ ] Boutiques des Local Qualifiers : relever de nouveau la feuille communautaire quand elle change (`assets/boutiques.json`, `releve`)
 - [x] Page « Meilleurs decks du chapitre » (tier list expliquée et datée) : `tier-list.html` (21/12)
 - [x] Puzzles « gagne ce tour » (21/12 : 5 puzzles, `puzzles.html`)
 - [x] Puzzles Detectives et Circle of Life (21/12 : 3 chacun, filtre par thème)

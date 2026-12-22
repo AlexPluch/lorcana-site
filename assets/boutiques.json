@@ -1,0 +1,542 @@
+{
+ "_note": "Boutiques rattachées aux Local Qualifiers Nord et Sud, d'après une liste communautaire (feuille Google). Recopiée telle quelle ; à relever de nouveau quand la feuille change. Exception à la règle « aucune boutique dans le dépôt », décidée par Alexandre le 22/12/2026 : liste nationale complète.",
+ "source": "https://docs.google.com/spreadsheets/d/1zhAHfQFRgY6l9pZ4kL2T1ZAplINdR0yTpAA4QoHfGsI/edit?gid=0#gid=0",
+ "releve": "2026-12-22",
+ "boutiques": [
+  {
+   "nom": "Le Domaine des jeux",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Les 7 Royaumes",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "La Manufacture Des Jeux",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "LA DIAGONALE DU FOU",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "La Croisée des Jeux",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "La Parenthèse ludique",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "La Taverne du Gobelin Farci",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "CHIFOUMI",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "ANIMACARDS",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Baraka Jeux Grenoble",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Card'Era",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Echoppe des Jeux",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "la Tanière des jeux",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Le Farfa'des",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Le Dragon Joueur",
+   "region": "Auvergne-Rhône-Alpes",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Tokyozyma poké",
+   "region": "Bourgogne-Franche-Comté",
+   "lq": "Sud"
+  },
+  {
+   "nom": "RETRO GAMES25",
+   "region": "Bourgogne-Franche-Comté",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Source du Héros",
+   "region": "Bourgogne-Franche-Comté",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Temple du Jeu VANNES",
+   "region": "Bretagne",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Ludotrotter Quimper",
+   "region": "Bretagne",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Legacy : L'héritage Du Jeu",
+   "region": "Bretagne",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Casa Familia",
+   "region": "Bretagne",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Plume et pion",
+   "region": "Centre-Val de Loire",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Ludivers",
+   "region": "Centre-Val de Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Autour des Jeux",
+   "region": "Centre-Val de Loire",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Tonton Renard",
+   "region": "Centre-Val de Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Octopus game",
+   "region": "Centre-Val de Loire",
+   "lq": "Sud"
+  },
+  {
+   "nom": "O barjeux",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Fairplay",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Odysseo",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Bulle de Jeux Reims",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "La cachette ludique",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "CARDACCESS",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "L'Auberge Du Joueur",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Fungames",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Geek Factory Mulhouse",
+   "region": "Grand Est",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Bien Jouets",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Estami'Dés",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "La Caverne D'Asgard",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Village du Jeu",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Le Bar'Jeu",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Antre de mondes",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Le Coin Des Barons Lille",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "L'instant ludique",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "MAXI REVES",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "L'Antre du Jouet",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Le Repère des Curieux Lutins",
+   "region": "Hauts-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "WILBOX",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Playin Rivoli",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "ARK-Games",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "KAZAJEUX",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Le Troll Savant",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Play-in By magicbazar",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Les Gentlemen du Jeu - Gambetta",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Drakkar Ludik'",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "TOFOPOLIS",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Les Dés Givrés",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "LUDIWORLD",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Chasseur de jeux",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Chasseur de jeux Drancy",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Goupiya",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "LA COMPAGNIE DES JEUX",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Planetgeek",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "La cabane de Ludo",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Multivers",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Royaume des Jeux",
+   "region": "Île-de-France",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Otaku-Tengoku",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Le noctambulle",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Geek Factory Touques",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Eldar",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Taverne & Donjon Infinite",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "La Boîte-Monde",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Au Coin du Dé",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Arcanis Argentan",
+   "region": "Normandie",
+   "lq": "Nord"
+  },
+  {
+   "nom": "RUNIK",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Landes of Cards",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Le Joker",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "As2Pik",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "LE COIN DES BARONS - Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "GORAKOU",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "LUDIKLANDES",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Artefacts Bordeaux",
+   "region": "Nouvelle-Aquitaine",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Pikastore",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "L'ARENA TCG",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Chez Donovan",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Le Cercle du Jeu",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "La Comète du Jeu",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Esport Nimes Arena",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Le coin des barons Narbonne",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Logigames",
+   "region": "Occitanie",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Sortilèges Nantes",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Trop fastoche",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Bo'Jeux",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Ludotrotter Angers",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "La Tanière du Jeu",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Galaxie Games / Retro Level80",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "Ludotrotter Nantes - Orvault",
+   "region": "Pays de la Loire",
+   "lq": "Nord"
+  },
+  {
+   "nom": "GG Collector's Games",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "LE PETIT JOUEUR",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Au dé Chanceux",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "VENI VIDI",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Yakajouer",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "L'Antre des Jeux",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Parkage Pertuis",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Ludotrotter Salon de Provence",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Au Café des Meeples",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  },
+  {
+   "nom": "Jeux m'evade",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lq": "Sud"
+  }
+ ]
+}

@@ -14,7 +14,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Règles : `assets/mots-cles.json` ; `site.py` s'arrête si un mot-clé des cartes y manque. Liens officiels : constantes `REGLES_FR`, `TOURNOI_FR`, `BANS_FR`.
 - Tournois de la région : `python3 -I tournois.py --dry-run`, puis sans l'option, puis `site.py`. Ne pas ajouter « Fribourg » : le site désigne Freiburg (Allemagne).
 - Actualités : ajouter l'édition en tête de `editions` dans `assets/actus.json`. Duels.ink : jamais de script, relevé à la main dans `meta`.
-- Jamais ma commune ni mes boutiques habituelles dans le dépôt.
+- Jamais ma commune ni mes boutiques habituelles dans le dépôt. Seule exception, décidée le 22/12/2026 : la liste nationale des boutiques des Local Qualifiers (`assets/boutiques.json`, page `boutiques.html`), recopiée d'une feuille communautaire, sans dire lesquelles je fréquente.
 - Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.
 - Matchups : `assets/matchups.json`. `{Nom anglais|libellé}` crée un lien vers la carte ; un nom inconnu arrête `site.py`. Chaque fiche cite ses sources publiques. Champ `archetype` = identifiant d'un archétype de `meta.json` (`site.py` s'arrête s'il est inconnu) ; même nom que dans le méta. Verdicts possibles : `VERDICTS` dans `site.py`.

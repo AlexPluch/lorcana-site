@@ -89,12 +89,12 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("strips.html", "Les strips", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -1036,7 +1036,7 @@ def page_encyclopedie(base: dict, mots: list) -> str:
     total = sum(len(f["termes"]) for f in familles)
     return f"""<h1>Encyclopédie</h1>
 <p class="chapo">{e(doc["intro"])}</p>
-<form class="filtre-encyclo" role="search" onsubmit="return false"><label for="terme">Chercher parmi les {total} termes</label><input type="search" id="terme" autocomplete="off" placeholder="Aggro, sec, top cut, Insaisissable…" aria-keyshortcuts="/"></form>
+<form class="filtre-encyclo" role="search"><label for="terme">Chercher parmi les {total} termes</label><input type="search" id="terme" autocomplete="off" placeholder="Aggro, sec, top cut, Insaisissable…" aria-keyshortcuts="/"></form>
 <p class="actions">{ancres}</p>
 <p id="aucun" role="status"></p>
 {corps}
@@ -1138,6 +1138,28 @@ def page_puzzles(base: dict) -> str:
 {"".join(articles)}
 <p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
 {donnees_page(citees, base)}"""
+
+
+def page_boutiques() -> str:
+    """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région, avec un filtre."""
+    doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
+    par = collections.defaultdict(lambda: collections.defaultdict(list))
+    for b in doc["boutiques"]:
+        if b["lq"] not in ("Nord", "Sud"):
+            raise SystemExit(f"boutiques.json : qualifier inconnu pour {b['nom']} : {b['lq']}")
+        par[b["lq"]][b["region"]].append(b["nom"])
+    blocs = []
+    for lq in ("Nord", "Sud"):
+        regions = "".join(f'<section class="region-lq"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(f"<li>{e(x)}</li>" for x in sorted(n, key=str.casefold))}</ul></section>'
+                          for r, n in sorted(par[lq].items()))
+        total = sum(map(len, par[lq].values()))
+        blocs.append(f'<h2 id="{lq.lower()}">Local Qualifier {lq} <span class="info">({total} boutiques)</span></h2><div class="regions-lq">{regions}</div>')
+    return f"""<h1>Boutiques des Local Qualifiers</h1>
+<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, d'après une liste tenue par la communauté.</p>
+<p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a></p>
+<form class="filtre-boutiques" role="search"><label for="filtre-boutique">Chercher une boutique ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"><p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+{"".join(blocs)}
+<p class="note">Source : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Elle n'est pas officielle : vérifie les dates et les inscriptions auprès de la boutique, et sur Ravensburger Play Hub. Les prochains tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
 
 
 def lire_strips() -> list:
@@ -2067,6 +2089,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
+        "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
         "strips.html": "L'Atelier d'encre : les strips des joueurs de Disney Lorcana",
         "podcast.html": "L'Encre du lundi : le podcast Disney Lorcana en français",
         "chroniques.html": "L'histoire de Disney Lorcana : Illuminarium et chapitres",
@@ -2097,6 +2120,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             f"Les decks Disney Lorcana du chapitre {meta['chapitre']} classés par force, avec la raison de chaque rang, la part de méta et les matchups.")
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
+    ajouter("boutiques.html", "Boutiques des Local Qualifiers", page_boutiques(), "Les boutiques rattachées aux Local Qualifiers Disney Lorcana Nord et Sud en France, région par région, d'après une liste communautaire.")
     ajouter("strips.html", "Les strips", page_strips(), "L'Atelier d'encre : des strips sur les petites misères des joueurs de Disney Lorcana, avec la leçon de stratégie qui va avec.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
