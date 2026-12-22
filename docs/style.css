@@ -567,7 +567,7 @@ p, li, dd { text-wrap: pretty; }                      /* pas de mot seul sur la 
 main :is(p, li) { max-width: 65ch; }                 /* lignes lisibles, même dans les colonnes larges */
 .archetype p, .archetype li { max-width: 65ch; }
 .texte-libre { max-width: 62ch; }
-.duo ol { margin: 0; padding-left: 22px; }
+.duo ol { margin: 0; padding-left: 22px; } .duo :is(.reglettes, .classement-decks, .liste-rondes) { max-width: none; margin-block: 14px; padding-left: 0; }
 .resume .chiffres { padding: 16px 18px; border-radius: 14px; background: var(--surface); }
 .evitement { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 10px; background: var(--texte); color: var(--fond); font-weight: 600; text-decoration: none; }
 .evitement:focus { top: 12px; }
@@ -937,3 +937,44 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .esprits figure { margin: 0; } .esprits svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--ombre); }
 .esprits figcaption { margin-top: 8px; font-size: 15px; line-height: 1.45; } .esprits figcaption span:last-child { display: block; color: var(--doux); }
 .episode-anime { margin-top: 28px; } .episode-video video { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin-top: 12px; border-radius: 18px; background: #2b1a45; box-shadow: var(--ombre); } .episode-anime h3 { margin-bottom: 4px; }
+
+/* Compétition : arbitre de poche, quel deck, mon tournoi */
+body { --gagne: #1d6b3a; --perd: #a81a35; } @media (prefers-color-scheme: dark) { body { --gagne: #8fd8a2; --perd: #ff9fae; } }
+.regle-or { max-width: 72ch; margin: 0 0 18px; padding: 16px 20px; border-radius: 14px; background: var(--surface); box-shadow: var(--ombre); font-size: 17px; }
+.cas { max-width: 780px; margin: 0; font-size: 16px; border-bottom: 1px solid var(--trait); scroll-margin-top: 16px; }
+.cas summary { padding: 13px 2px; font-weight: 600; font-size: 17px; color: var(--texte); } .cas[open] summary { color: var(--accent); }
+.cas ol { margin: 0 0 10px; padding-left: 24px; font-weight: 550; } .cas li { margin: 4px 0; } .cas p { margin: 0 0 10px; max-width: 70ch; } .cas .info { padding-bottom: 6px; }
+#filtre-cas { max-width: 420px; } #filtre-cas input { width: 100%; }
+.echelle { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; max-width: 780px; margin: 0 0 16px; } .echelle dt { font-weight: 700; } .echelle dd { margin: 0; }
+.phrases ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.phrases li button { display: grid; gap: 3px; align-content: start; width: 100%; height: 100%; padding: 12px 16px; text-align: left; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--texte); font-weight: 500; }
+.phrases .fr { color: var(--doux); font-size: 14px; } .phrases li [lang] { font-size: 17px; font-weight: 600; }
+.phrases.active li [lang] { display: none; } .phrases[data-langue="en"] [lang="en"], .phrases[data-langue="de"] [lang="de"], .phrases[data-langue="it"] [lang="it"] { display: block !important; }
+#grande-phrase { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: var(--fond); color: var(--texte); }
+#grande-phrase[open] { display: grid; grid-template-rows: 1fr auto; gap: 16px; } #grande-phrase .actions { justify-content: center; margin: 0; }
+.texte-phrase { display: grid; align-content: center; justify-items: center; text-align: center; min-height: 0; overflow: auto; } .retourne .texte-phrase { transform: rotate(180deg); }
+.grand { margin: 0 0 18px; max-width: 18ch; font: 700 clamp(34px, 9vw, 84px)/1.15 var(--titre); overflow-wrap: break-word; } .petit-fr { margin: 0; color: var(--doux); font-size: 18px; }
+.reglettes { list-style: none; margin: 14px 0 18px; padding: 0; } .reglettes li { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 0 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--trait); }
+.reglettes label { grid-column: 1 / -1; font-weight: 600; } .reglettes .encres { font-weight: 400; font-size: 14px; color: var(--doux); margin-left: 6px; } .reglettes output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; background: none; }
+.classement-decks { list-style: none; margin: 14px 0; padding: 0; } .classement-decks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+.classement-decks .valeur { font-weight: 700; font-variant-numeric: tabular-nums; } .classement-decks .ecart, .classement-decks .info { grid-column: 1 / -1; }
+.ecart { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--doux) 0 calc(50% + 1px), transparent 0), color-mix(in srgb, var(--doux) 18%, transparent); }
+.ecart i { position: absolute; top: 0; bottom: 0; background: var(--gagne); border-radius: 0 4px 4px 0; } .ecart i.contre { background: var(--perd); border-radius: 4px 0 0 4px; }
+#top8 th:first-child { text-align: left; } #top8 td.mieux { color: var(--gagne); font-weight: 700; } #top8 td.moins { color: var(--perd); font-weight: 700; }
+.tableau-bord { padding: 22px 24px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombre); } .tableau-bord h2 { margin: 0 0 4px; font-size: 22px; }
+.etat-tournoi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; } .etat-tournoi p { margin: 0; } #mon-bilan { font: 700 40px/1 var(--titre); margin-right: 8px; }
+.issues { list-style: none; margin: 18px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; min-height: 84px; } .issues li { --c: var(--accent); display: grid; gap: 5px; align-content: start; }
+.issues li.gagne { --c: var(--gagne); } .issues li.perte { --c: var(--perd); } .issues li.nul { --c: var(--doux); } .issues strong { font-size: 24px; line-height: 1.2; }
+.jauge { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--doux) 18%, transparent); overflow: hidden; } .jauge i { display: block; height: 100%; background: var(--c); border-radius: 4px; } #conseil { margin: 0; font-size: 17px; min-height: 1.55em; }
+#ajout-ronde, #reglages-tournoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; } #ajout-ronde :is(input, select), #reglages-tournoi :is(input, select) { width: 100%; }
+.scores { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; } .scores button { --c: var(--doux); background: var(--surface); color: var(--texte); border: 2px solid var(--c); padding-inline: 10px; } .scores .gagne { --c: var(--gagne); } .scores .perte { --c: var(--perd); }
+.liste-rondes { list-style: none; margin: 14px 0; padding: 0; } .liste-rondes li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--trait); } .liste-rondes li > span:not(.numero-ronde) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.numero-ronde { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--doux); font-weight: 700; } .gagne > .numero-ronde { border-color: var(--gagne); } .perte > .numero-ronde { border-color: var(--perd); }
+#contre-qui th { text-align: left; }
+.chemins.egaux { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); } .chemin h3 { margin: 0 0 4px; } .raccourcis small { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
+.etapes-circuit { list-style: none; counter-reset: etape; margin: 0 0 16px; padding: 0; max-width: 760px; } .etapes-circuit li { counter-increment: etape; position: relative; padding: 0 0 20px 56px; }
+.etapes-circuit li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--b); color: var(--sb); font: 700 18px/1 var(--titre); }
+.etapes-circuit li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 4px; width: 2px; background: var(--trait); } .etapes-circuit h3 { margin: 0 0 4px; padding-top: 6px; } .etapes-circuit p { margin: 0; }
+@media (max-width: 480px) { .echelle { grid-template-columns: 1fr; gap: 2px; } .echelle dd { margin-bottom: 10px; } .tableau-bord { padding: 18px; } .issues { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .issues li:only-child { grid-column: 1 / -1; } .issues strong { font-size: 19px; } .issues span { font-size: 14px; } }
+.choix-deck { max-width: 340px; margin-bottom: 12px; } .choix-deck select { width: 100%; } .a-travailler { max-width: 760px; }

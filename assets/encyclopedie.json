@@ -38,7 +38,7 @@
    {"terme": "Deck", "en": "Deck", "def": "Le paquet que tu amènes : au moins 60 cartes, une ou deux encres, quatre exemplaires au plus de chaque carte.", "lien": "testeur.html"},
    {"terme": "Liste", "en": "Decklist", "def": "Le détail d'un deck, carte par carte et avec les quantités. En tournoi, elle est souvent publiée après les rondes.", "lien": "decks.html"},
    {"terme": "Archétype", "en": "Archetype", "def": "Une famille de decks qui partagent le même plan, même si les listes diffèrent de quelques cartes.", "lien": "meta.html"},
-   {"terme": "Aggro", "en": "Aggro", "def": "Un deck rapide qui pose des personnages pas chers et gagne la course à la Lore avant que l'adversaire s'installe."},
+   {"terme": "Aggro", "en": "Aggro", "def": "Un deck rapide qui pose des personnages pas chers et gagne la course au Lore avant que l'adversaire s'installe."},
    {"terme": "Milieu de gamme", "en": "Midrange", "def": "Un deck qui joue de bons personnages à chaque tour, s'adapte à l'adversaire et gagne sur la valeur de ses cartes."},
    {"terme": "Contrôle", "en": "Control", "def": "Un deck qui retire tout ce que l'adversaire pose, puis gagne tard, une fois la partie sous contrôle."},
    {"terme": "Combo", "en": "Combo", "def": "Deux cartes ou plus qui, jouées ensemble, font bien plus que séparément. Un deck combo cherche à les réunir.", "ex": "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}.", "lien": "guide-circle.html#combo"},

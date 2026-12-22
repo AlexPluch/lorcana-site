@@ -3,6 +3,30 @@
   "entrees": [
     {
       "date": "2026-12-22",
+      "titre": "Espace compétition",
+      "texte": "Le chemin de la boutique aux Mondiaux, les dates en Europe et les outils pour avant, pendant et après le tournoi.",
+      "lien": "competition.html"
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Mon tournoi : ai-je encore ma chance ?",
+      "texte": "Note tes résultats : la page calcule ce que vaut une victoire, un nul ou une défaite pour ton top 8.",
+      "lien": "mon-tournoi.html"
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Quel deck jouer ?",
+      "texte": "Règle le terrain que tu attends. Le site classe les decks contre lui, puis joue 1 500 tournois.",
+      "lien": "quel-deck.html"
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Arbitre de poche",
+      "texte": "28 situations de tournoi avec la règle et la sanction, et 25 phrases à montrer en anglais, allemand ou italien.",
+      "lien": "arbitre.html"
+    },
+    {
+      "date": "2026-12-22",
       "titre": "Vidéo : la main cachée",
       "texte": "Mirage jure qu'elle n'a pas de chanson en main. Sa main n'est pas d'accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.",
       "lien": "strips.html#la-main-cachee"

@@ -6,6 +6,34 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Espace compétition</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-espacecompetition</guid>
+   <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/competition.html</link>
+   <description>Le chemin de la boutique aux Mondiaux, les dates en Europe et les outils pour avant, pendant et après le tournoi.</description>
+  </item>
+  <item>
+   <title>Mon tournoi : ai-je encore ma chance ?</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-montournoiaijeencoremachance</guid>
+   <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/mon-tournoi.html</link>
+   <description>Note tes résultats : la page calcule ce que vaut une victoire, un nul ou une défaite pour ton top 8.</description>
+  </item>
+  <item>
+   <title>Quel deck jouer ?</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-queldeckjouer</guid>
+   <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/quel-deck.html</link>
+   <description>Règle le terrain que tu attends. Le site classe les decks contre lui, puis joue 1 500 tournois.</description>
+  </item>
+  <item>
+   <title>Arbitre de poche</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-arbitredepoche</guid>
+   <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/arbitre.html</link>
+   <description>28 situations de tournoi avec la règle et la sanction, et 25 phrases à montrer en anglais, allemand ou italien.</description>
+  </item>
+  <item>
    <title>Vidéo : la main cachée</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-videolamaincachee</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>

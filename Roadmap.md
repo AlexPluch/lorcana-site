@@ -88,3 +88,12 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [x] Épisode animé « La main cachée » : première version (22/12), `prive/videos/la-main-cachee.mp4`
 - [x] « La main cachée » sur la page des strips (22/12)
 - [ ] Décider d'une chaîne YouTube ou TikTok pour les vidéos, une fois le nom et le domaine réglés
+
+## Espace compétition (22/12)
+- [x] Quel deck jouer, Mon tournoi, Arbitre de poche, page du circuit
+- [ ] Faire relire les phrases allemandes et italiennes de `assets/arbitre.json` par quelqu'un qui parle la langue
+- [ ] Essayer « Mon tournoi » pendant un vrai tournoi, sur téléphone, et comparer avec le classement de Play Hub
+- [ ] Matchups encore inconnus (Detectives contre Ambre/Améthyste, Ambre/Acier, Ligne à haute tension) : compléter les guides, « Quel deck jouer ? » suit tout seul
+- [ ] Idée : page « À revoir », les grands moments en français avec un lien à la bonne seconde
+- [ ] Idée : quiz du règlement tiré des 28 situations
+- [ ] Idée : bilan partagé, chacun envoie son tournoi anonyme par le formulaire, et les avis deviennent des mesures

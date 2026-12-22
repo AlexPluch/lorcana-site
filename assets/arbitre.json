@@ -1,0 +1,84 @@
+{
+  "_note": "Arbitre de poche. Sources : règlement de tournoi du 14/07/2026 (RT) et Play Correction Guidelines anglaises du 21/05/2024 (PCG), la version liée par la page officielle des ressources. Le PDF français des sanctions date de 2023 et diffère : ne pas s'y fier. sanction : [occasionnel, compétitif], ou null. Textes reformulés, jamais recopiés. Phrases : traductions du site, mots de jeu repris des règles officielles allemandes et italiennes.",
+  "verifie": "2026-12-22",
+  "themes": [
+    {"id": "partie", "nom": "Pendant la partie", "cas": [
+      {"id": "effet-oublie", "q": "J'ai oublié un effet déclenché", "faire": ["Dis-le dès que tu t'en rends compte.", "Si ton tour n'est pas fini, appliquez l'effet : c'est réparé, sans sanction.", "Sinon, c'est ton adversaire qui choisit s'il s'applique maintenant."], "regle": "Un effet avec « peut » est considéré comme refusé. Si plus d'un tour complet est passé, on continue sans lui. En tournoi compétitif, oublier un effet qui te désavantage vaut un avertissement.", "sanction": ["Rappel", "Rappel"], "ref": "PCG 2.1"},
+      {"id": "effet-adverse", "q": "Mon adversaire oublie un de ses effets", "faire": ["Effet obligatoire : signale-le tout de suite, même s'il t'arrange de te taire.", "Effet avec « peut » : tu n'es pas obligé de le dire, mais c'est conseillé."], "regle": "Les deux joueurs répondent de l'état de la partie. Laisser passer exprès une erreur dont tu profites, c'est de la triche.", "sanction": null, "ref": "RT 5.4, PCG 4.4"},
+      {"id": "revenir", "q": "Je veux annuler ce que je viens de faire", "faire": ["Arrête-toi et ne touche plus à rien.", "Appelle un Guide de Lore : lui seul peut accepter.", "Explique ce que tu voulais faire à la place."], "regle": "Possible seulement pour ta dernière action, et si tu n'as rien appris entre-temps : pas de carte piochée, pas d'effet résolu, pas de réaction adverse. Exemple accepté : montrer une carte à encrer, puis vouloir en encrer une autre.", "sanction": null, "ref": "RT 3.7"},
+      {"id": "action-illegale", "q": "Une action interdite a été jouée", "faire": ["Arrêtez-vous là, sans remettre les cartes en place vous-mêmes.", "Appelez un Guide de Lore et racontez les faits dans l'ordre."], "regle": "Exemples : défier un personnage évasif sans être évasif, partir à l'aventure avec un personnage Combattant, payer le mauvais coût. Le Guide de Lore revient en arrière ou laisse la partie en l'état, selon ce qui s'est passé depuis.", "sanction": ["Rappel", "Avertissement"], "ref": "PCG 2.4, RT 3.7.2"},
+      {"id": "carte-en-trop", "q": "J'ai pioché ou encré une carte de trop", "faire": ["Ne mélange pas la carte à ta main.", "Appelle un Guide de Lore, même si ton adversaire n'a rien vu."], "regle": "On cherche quelles cartes sont bien à leur place, puis on en retire au hasard parmi les autres. S'en rendre compte et se taire, c'est de la triche.", "sanction": ["Rappel", "Avertissement"], "ref": "PCG 2.3 et 4.4"},
+      {"id": "carte-vue", "q": "J'ai vu une carte que je ne devais pas voir", "faire": ["Dis-le et appelle un Guide de Lore."], "regle": "Cela vaut aussi pour ton propre encrier : tu peux compter ses cartes, jamais les regarder. Une carte vue sur la pioche est remélangée. Recommencer avec l'encrier peut être jugé comme de la triche.", "sanction": ["Rappel", "Avertissement"], "ref": "PCG 2.2"},
+      {"id": "desaccord-lore", "q": "On n'a pas le même total de Lore", "faire": ["Refaites le compte ensemble, tour par tour.", "Si ça ne tombe pas juste, appelez un Guide de Lore."], "regle": "Chaque gain ou perte s'annonce avec le nouveau total. Écrire les totaux est encouragé : la feuille de score du compteur sert à ça.", "sanction": null, "ref": "RT 5.4 et 5.2"},
+      {"id": "questions", "q": "Qu'ai-je le droit de demander ?", "faire": ["Demande le nombre de cartes en main ou dans l'encrier, l'état d'un personnage, le texte d'une carte en jeu."], "regle": "Tout ce qui est face visible est public, défausse comprise. Pour une main ou une pioche, seul le nombre de cartes est public. Donner une information fausse qui change une décision est sanctionné.", "sanction": ["Rappel", "Avertissement"], "ref": "RT 5.4, PCG 3.6"},
+      {"id": "cartes-revelees", "q": "Une main ou une carte est révélée", "faire": ["Demande que les cartes soient posées à plat sur la table.", "Prends le temps de toutes les lire, puis dis que c'est bon."], "regle": "Une carte révélée est publique tant qu'elle est révélée. Tu peux la retenir de tête, mais pas l'écrire.", "sanction": null, "ref": "RT 5.4, PCG 3.6"},
+      {"id": "nommer", "q": "Je dois nommer une carte et j'ai oublié son nom", "faire": ["Décris-la assez précisément pour qu'une seule carte corresponde."], "regle": "« La carte bleue » ne suffit pas. En cas de doute, le Guide de Lore tranche.", "sanction": null, "ref": "RT 5.6"},
+      {"id": "lenteur", "q": "Mon adversaire joue très lentement", "faire": ["Demande-lui poliment d'accélérer.", "Si rien ne change, appelle un Guide de Lore sans attendre la fin du temps."], "regle": "Le Guide de Lore l'incite d'abord à jouer. S'il doit sanctionner, le match gagne deux tours supplémentaires à la fin du temps. Ralentir exprès, c'est de la triche.", "sanction": ["Rappel", "Avertissement"], "ref": "PCG 3.2 et 4.4"}
+    ]},
+    {"id": "aide", "nom": "Téléphone, notes et spectateurs", "cas": [
+      {"id": "notes", "q": "Ai-je le droit à des notes ?", "faire": ["Pendant une partie, n'écris que les totaux de Lore.", "Range ton antisèche avant de t'asseoir : elle se lit entre deux rondes."], "regle": "Consulter des notes préparées avant le match compte comme de l'aide extérieure. C'est vrai pour une feuille, un site ou un message. C'est l'une des sanctions les plus lourdes pour une simple étourderie.", "sanction": ["Partie perdue", "Match perdu"], "ref": "RT 5.2, PCG 3.8"},
+      {"id": "telephone", "q": "Ai-je le droit à mon téléphone ?", "faire": ["Laisse-le bien visible des deux joueurs.", "Pour un message ou un appel, préviens d'abord un Guide de Lore."], "regle": "L'application officielle est citée comme usage autorisé pour compter le Lore et lire le texte des cartes. Pour un autre compteur, demande au Guide de Lore avant la première ronde.", "sanction": null, "ref": "RT 5.3 et 3.11"},
+      {"id": "spectateur", "q": "Quelqu'un me souffle un conseil", "faire": ["Ne réponds pas et appelle un Guide de Lore."], "regle": "Demander un conseil coûte la partie, ou le match en compétitif. En recevoir un sans l'avoir demandé vaut un avertissement, et le spectateur doit s'éloigner.", "sanction": ["Partie perdue", "Match perdu"], "ref": "PCG 3.8"},
+      {"id": "je-regarde", "q": "Je regarde un match et je vois une erreur", "faire": ["Demande aux joueurs de faire une pause, sans dire pourquoi.", "Va prévenir un Guide de Lore."], "regle": "Ne donne aucun détail aux joueurs : ce serait déjà une information.", "sanction": null, "ref": "RT 2.6"}
+    ]},
+    {"id": "ronde", "nom": "La ronde et le résultat", "cas": [
+      {"id": "retard", "q": "Je suis en retard", "faire": ["Préviens un Guide de Lore avant de t'éloigner, même pour les toilettes : ce n'est alors pas un retard."], "regle": "En compétitif : avertissement jusqu'à 2 minutes, partie perdue à partir de 3 minutes, match perdu et sortie du tournoi à 10 minutes. En occasionnel : rappel, avertissement, puis la même sortie à 10 minutes.", "sanction": ["Selon la durée", "Selon la durée"], "ref": "PCG 3.1"},
+      {"id": "qui-commence", "q": "Qui commence ?", "faire": ["Première partie : tirez au sort celui qui choisit.", "Parties suivantes : le perdant de la précédente choisit."], "regle": "Le choix se fait avant de regarder sa main. En top cut, le mieux classé des rondes suisses choisit pour la première partie.", "sanction": null, "ref": "RT 3.3"},
+      {"id": "fin-du-temps", "q": "Le temps est écoulé", "faire": ["Le joueur actif finit son tour.", "Jouez encore cinq tours en tout, les deux joueurs compris."], "regle": "Une partie non finie compte comme nulle. Celui qui a gagné le plus de parties gagne le match ; à égalité, le match est nul. En élimination directe, on joue cinq tours de plus à égalité de parties, puis le Lore départage.", "sanction": null, "ref": "RT 3.4"},
+      {"id": "nul-convenu", "q": "Peut-on convenir d'un nul ?", "faire": ["Oui, à tout moment avant la fin du match.", "Ne le propose qu'une seule fois, et sans rien offrir en échange."], "regle": "Le match est noté 0-0-3 et chacun marque 1 point. Le suivi de tournoi calcule si ce point te suffit.", "sanction": null, "ref": "RT 3.6"},
+      {"id": "arrangement", "q": "On me propose un arrangement", "faire": ["Refuse, et appelle un Guide de Lore."], "regle": "Un lot contre une concession, ou un dé pour décider du résultat : c'est interdit à celui qui propose comme à celui qui accepte. Tu peux concéder quand tu veux, mais personne ne peut te le demander.", "sanction": ["Match perdu", "Disqualification"], "ref": "RT 3.6, PCG 4.5"},
+      {"id": "partage", "q": "Peut-on partager les lots en finale ?", "faire": ["Prévenez l'organisateur avant de vous mettre d'accord."], "regle": "C'est possible en occasionnel et en compétitif si tous les joueurs restants acceptent, et si le partage ne dépend pas du résultat d'un match. L'organisateur peut refuser.", "sanction": null, "ref": "RT 7.1"},
+      {"id": "arbitre-absent", "q": "Je ne suis pas d'accord avec la décision", "faire": ["Laisse le Guide de Lore finir son explication.", "Demande ensuite à voir le Guide de Lore principal."], "regle": "Sa décision est définitive. Faire appel avant la fin de l'explication, ou réclamer une sanction contre l'adversaire, est un comportement antisportif.", "sanction": null, "ref": "RT 2.2, PCG 4.1"},
+      {"id": "interruption", "q": "Un arbitre a interrompu la partie", "faire": ["Demande combien de temps vous est rendu, avant de reprendre."], "regle": "Une pause de plus d'une minute est rendue en temps. Pour un contrôle de deck, on ajoute 3 minutes de plus.", "sanction": null, "ref": "RT 3.12"}
+    ]},
+    {"id": "deck", "nom": "Le deck et le matériel", "cas": [
+      {"id": "liste", "q": "Mon deck ne correspond pas à ma liste", "faire": ["Dis-le à un Guide de Lore avant la prochaine partie."], "regle": "Si la liste est légale et que tu as les cartes, on remet le deck conforme : avertissement. S'il faut modifier la liste, ou si la 60e carte est introuvable, c'est une partie perdue.", "sanction": ["Avertissement ou partie perdue", "Avertissement ou partie perdue"], "ref": "PCG 3.3 et 3.4"},
+      {"id": "boite", "q": "Que laisser dans ma boîte de deck ?", "faire": ["Retires-en toutes tes cartes en trop avant la première ronde."], "regle": "Des cartes Lorcana qui traînent dans la boîte peuvent être comptées dans ton deck. Seules exceptions : les promos reçues sur place et les cartes repères pour l'encrier, qui ne doivent pas être des cartes Lorcana.", "sanction": null, "ref": "PCG 3.3"},
+      {"id": "proteges", "q": "Mes protège-cartes sont abîmés", "faire": ["Change-les tous avant le tournoi, et garde un paquet de rechange du même modèle."], "regle": "Même taille, même couleur, dos opaque. Une carte repérable de dos est une carte marquée. Si c'est facile à exploiter, la sanction monte à une partie perdue en compétitif.", "sanction": ["Avertissement", "Avertissement"], "ref": "RT 3.11, PCG 3.7"},
+      {"id": "cartes-modifiees", "q": "Cartes peintes, signées ou proxys", "faire": ["Montre-les à l'organisateur avant de jouer."], "regle": "En compétitif, seules les vraies cartes non modifiées passent. Une signature est acceptée si l'illustration reste intacte. Un proxy n'est possible que si le Guide de Lore principal le fournit, par exemple pour une carte abîmée pendant une partie.", "sanction": null, "ref": "RT 3.11 et 2.2"},
+      {"id": "compter", "q": "Puis-je compter mon deck en piles ?", "faire": ["Oui, une seule fois par partie, avant de mélanger."], "regle": "Il faut ensuite mélanger, puis proposer à l'adversaire de mélanger ou de couper.", "sanction": null, "ref": "RT 3.4"}
+    ]}
+  ],
+  "echelle": [
+    ["Rappel", "On te demande de faire attention. Rien n'est noté."],
+    ["Avertissement", "Il est noté. Au 3e pour la même erreur de règle, ou au 2e pour la même erreur de tournoi ou de comportement, il devient une partie perdue."],
+    ["Partie perdue", "Tu perds la partie en cours, ou la prochaine si vous étiez entre deux parties."],
+    ["Match perdu", "Tu perds la ronde en cours, ou la suivante si vous étiez entre deux rondes."],
+    ["Disqualification", "Tu quittes le tournoi. La triche y mène, même en boutique."]
+  ],
+  "phrases": [
+    {"groupe": "Avant de jouer", "liste": [
+      ["Bonjour, bonne partie !", "Hi, have a good game!", "Hallo, viel Spaß!", "Ciao, buona partita!"],
+      ["Je parle mal ta langue, je te montre mon téléphone.", "I don't speak your language well. I'll show you my phone.", "Ich spreche deine Sprache nicht gut. Ich zeige dir mein Handy.", "Non parlo bene la tua lingua. Ti mostro il telefono."],
+      ["Veux-tu couper mon deck ?", "Would you like to cut my deck?", "Möchtest du mein Deck abheben?", "Vuoi tagliare il mio mazzo?"],
+      ["Je commence.", "I'll go first.", "Ich fange an.", "Inizio io."],
+      ["Commence, je t'en prie.", "You go first, please.", "Fang du bitte an.", "Inizia tu, prego."]
+    ]},
+    {"groupe": "Pendant la partie", "liste": [
+      ["Combien de cartes as-tu en main ?", "How many cards do you have in hand?", "Wie viele Karten hast du auf der Hand?", "Quante carte hai in mano?"],
+      ["Combien d'encre te reste-t-il ?", "How much ink do you have left?", "Wie viel Tinte hast du noch?", "Quanto inchiostro ti rimane?"],
+      ["Combien de Lore avons-nous chacun ?", "What are our lore totals?", "Wie viele Legenden haben wir beide?", "Quanta leggenda abbiamo entrambi?"],
+      ["Puis-je lire cette carte ?", "May I read that card?", "Darf ich diese Karte lesen?", "Posso leggere quella carta?"],
+      ["Ce personnage est-il épuisé ?", "Is that character exerted?", "Ist dieser Charakter erschöpft?", "Questo personaggio è impegnato?"],
+      ["Attends, s'il te plaît : un effet se déclenche.", "Wait, please: an ability triggers.", "Warte bitte: Eine Fähigkeit wird ausgelöst.", "Aspetta, per favore: si innesca un'abilità."],
+      ["Peux-tu poser les cartes révélées sur la table ?", "Could you lay the revealed cards on the table, please?", "Könntest du die aufgedeckten Karten bitte auf den Tisch legen?", "Puoi mettere le carte rivelate sul tavolo, per favore?"],
+      ["Peux-tu jouer un peu plus vite, s'il te plaît ?", "Could you play a little faster, please?", "Könntest du bitte etwas schneller spielen?", "Puoi giocare un po' più velocemente, per favore?"],
+      ["J'ai fini, à toi.", "I'm done. Your turn.", "Ich bin fertig. Du bist dran.", "Ho finito. Tocca a te."]
+    ]},
+    {"groupe": "Un problème", "liste": [
+      ["Arbitre, s'il vous plaît !", "Judge, please!", "Lore Guide, bitte!", "Lore Guide, per favore!"],
+      ["Je crois qu'il y a une erreur.", "I think there's been a mistake.", "Ich glaube, da ist ein Fehler passiert.", "Credo che ci sia stato un errore."],
+      ["Appelons un arbitre, simplement pour être sûrs.", "Let's call a judge, just to be sure.", "Rufen wir einen Lore Guide, nur um sicherzugehen.", "Chiamiamo una Lore Guide, solo per sicurezza."],
+      ["Je voudrais annuler ma dernière action.", "I'd like to request a takeback.", "Ich möchte um eine Rücknahme bitten.", "Vorrei chiedere un annullamento."],
+      ["Je voudrais l'avis de l'arbitre principal.", "I'd like to appeal to the head judge.", "Ich möchte den obersten Lore Guide sprechen.", "Vorrei parlare con la Lore Guide principale."],
+      ["Y a-t-il un arbitre qui parle français ?", "Is there a judge who speaks French?", "Gibt es einen Lore Guide, der Französisch spricht?", "C'è una Lore Guide che parla francese?"]
+    ]},
+    {"groupe": "Fin du match", "liste": [
+      ["Es-tu d'accord pour un nul ?", "Would you agree to an intentional draw?", "Wärst du mit einem absichtlichen Unentschieden einverstanden?", "Saresti d'accordo per un pareggio intenzionale?"],
+      ["Non merci, je préfère jouer.", "No thanks, I'd rather play.", "Nein danke, ich möchte lieber spielen.", "No grazie, preferisco giocare."],
+      ["Je concède cette partie.", "I concede this game.", "Ich gebe dieses Spiel auf.", "Concedo questa partita."],
+      ["On vérifie le résultat ensemble ?", "Shall we check the result together?", "Prüfen wir das Ergebnis zusammen?", "Controlliamo il risultato insieme?"],
+      ["Merci, bien joué !", "Thanks, well played!", "Danke, gut gespielt!", "Grazie, ben giocato!"]
+    ]}
+  ]
+}

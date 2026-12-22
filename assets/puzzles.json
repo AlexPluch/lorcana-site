@@ -78,7 +78,7 @@
           "explication": "Improviser est une action, pas une chanson : toujours 4 chansons en défausse. Et la force ne rapporte pas de Lore : 19."
         }
       ],
-      "lecon": "Fais chanter le personnage qui rapporte le moins, et regarde ce qui change la Lore des autres avant de partir à l'aventure."
+      "lecon": "Fais chanter le personnage qui rapporte le moins, et regarde ce qui change le Lore des autres avant de partir à l'aventure."
     },
     {
       "id": "alter-le-tour-meme",
@@ -151,7 +151,7 @@
           "explication": "Il ne reste que A : 3 Lore, il finit à 19. A, B et E (force 10 aussi) marchait également. Les deux plus gros personnages ne sont pas forcément les bons à bannir."
         }
       ],
-      "lecon": "Le Léviathan compte la force, mais c'est la Lore qui fait gagner : choisis selon la Lore qui restera en face."
+      "lecon": "Le Léviathan compte la force, mais c'est le Lore qui fait gagner : choisis selon le Lore qui restera en face."
     },
     {
       "id": "insaisissable",

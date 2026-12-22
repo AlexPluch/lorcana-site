@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Compétition Disney Lorcana en français : circuit et outils</title>
+<meta name="description" content="La compétition Disney Lorcana en français : le chemin jusqu&#x27;aux Mondiaux, les dates en Europe et les outils pour chaque moment du tournoi.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/competition.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="En quête de Lore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Espace compétition">
+<meta property="og:description" content="La compétition Disney Lorcana en français : le chemin jusqu&#x27;aux Mondiaux, les dates en Europe et les outils pour chaque moment du tournoi.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/competition.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=86009b6a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Tournois", "item": "https://alexpluch.github.io/lorcana-site/tournois.html"}, {"@type": "ListItem", "position": 3, "name": "Espace compétition", "item": "https://alexpluch.github.io/lorcana-site/competition.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="recherche.js?v=9d42a166" defer></script>
+</head><body class="ambre"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg><span class="enseigne">En quête de Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
+<div class="bandeau"><div class="intro">
+<h1>Espace compétition</h1>
+<p class="chapo">De la boutique du coin aux Mondiaux : le chemin, les règles et les outils, en français.</p>
+<nav class="sous" aria-label="Tournois"><a href="competition.html" aria-current=page>Espace compétition</a><a href="tournois.html">Calendrier et rondes</a><a href="quel-deck.html">Quel deck jouer ?</a><a href="mon-tournoi.html">Mon tournoi</a><a href="arbitre.html">Arbitre de poche</a><a href="antiseche.html">Antisèche</a><a href="compteur.html">Compteur de partie</a><a href="mulligan.html">Entraîneur de mulligan</a><a href="puzzles.html">Puzzles</a><a href="boutiques.html">Boutiques des qualifiers</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/223_4b9dc2ca24885db5edb53892554b3a20549ecf8b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/224_557a597883d57bfda9696f8292497a2403714eed.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/223_fc4183ae337554f478478d0c1fd1afe0f80ef07a.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<h2 id="outils">Les outils, dans l'ordre de ta journée</h2>
+<div class="chemins egaux">
+<section class="chemin"><h3>Avant</h3><ul class="raccourcis"><li><a href="quel-deck.html"><span>Quel deck jouer ?<small>Le meilleur choix contre le terrain que tu attends</small></span></a></li><li><a href="tier-list.html"><span>Tier list<small>Les decks classés, avec les raisons</small></span></a></li><li><a href="mulligan.html"><span>Entraîneur de mulligan<small>Garder ou renvoyer, avec corrigé</small></span></a></li><li><a href="testeur.html"><span>Testeur de deck<small>Ta liste est-elle légale et régulière ?</small></span></a></li></ul></section>
+<section class="chemin"><h3>Sur place</h3><ul class="raccourcis"><li><a href="mon-tournoi.html"><span>Mon tournoi<small>Ce que vaut une victoire, un nul ou une défaite</small></span></a></li><li><a href="arbitre.html"><span>Arbitre de poche<small>Une erreur, un doute, un adversaire étranger</small></span></a></li><li><a href="compteur.html"><span>Compteur de partie<small>Le Lore, le temps et les cinq derniers tours</small></span></a></li><li><a href="antiseche.html"><span>Antisèche<small>Un plan par adversaire, entre deux rondes</small></span></a></li></ul></section>
+<section class="chemin"><h3>Après</h3><ul class="raccourcis"><li><a href="mon-tournoi.html#historique-tournois"><span>Mes tournois<small>Tes bilans, et contre qui tu gagnes</small></span></a></li><li><a href="replays.html"><span>Replays<small>Tes matchups joués par les meilleurs</small></span></a></li><li><a href="puzzles.html"><span>Puzzles<small>Trouver la ligne qui gagne le tour</small></span></a></li><li><a href="ecole-tournoi.html"><span>La leçon du tournoi<small>Se préparer, puis apprendre de ses rondes</small></span></a></li></ul></section>
+</div>
+<h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
+<p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
+<ol class="etapes-circuit">
+<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Il sert aussi à se qualifier pour le tournoi suivant. <a href="tournois.html#region">Les dates près des Alpes</a>.</p></li>
+<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>.</p></li>
+<li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
+<li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
+<li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
+<p class="note">Vérifié le <time class="age" datetime="2026-12-22" data-seuil="60">22/12/2026</time> sur la <a href="https://disneylorcana.com/fr/play/lorcana-challenge/" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
+<h2 id="rendez-vous">Les prochains rendez-vous en Europe</h2>
+<ul class="agenda" id="dates-europe"><li data-debut="2027-01-16" data-fin="2027-01-17"><span class="info">16/01/2027 au 17/01/2027</span><span><strong>Qualification de Wakefield</strong><span class="info">Royaume-Uni</span></span></li><li data-debut="2027-03-05" data-fin="2027-03-07"><span class="info">05/03/2027 au 07/03/2027</span><span><strong>Challenge de Turin</strong><span class="info">Italie</span></span></li><li data-debut="2027-03-20" data-fin="2027-03-21"><span class="info">20/03/2027 au 21/03/2027</span><span><strong>Qualification de Zurich</strong><span class="info">Suisse</span></span></li><li data-debut="2027-05-07" data-fin="2027-05-09"><span class="info">07/05/2027 au 09/05/2027</span><span><strong>Challenge de Lyon</strong><span class="info">France</span></span></li><li data-debut="2027-05-28" data-fin="2027-05-30"><span class="info">28/05/2027 au 30/05/2027</span><span><strong>Challenge d&#x27;Utrecht</strong><span class="info">Pays-Bas</span></span></li><li data-debut="2027-07-23" data-fin="2027-07-25"><span class="info">23/07/2027 au 25/07/2027</span><span><strong>Challenge de Düsseldorf</strong><span class="info">Allemagne</span></span></li></ul>
+<p><a href="tournois.html#calendrier">Tout le calendrier</a> · <a href="meta.html">Les résultats des derniers grands tournois</a></p>
+<details class="jargon"><summary>Les mots des tournois</summary><dl><dt>Core</dt><dd>Le format de tournoi principal : seuls les chapitres récents y sont autorisés, les plus anciens en sortent à chaque rotation.</dd><dt>DLC</dt><dd>Un grand tournoi officiel, ouvert à tous, sur un week-end.</dd><dt>Main Event</dt><dd>Le tournoi principal d&#x27;un week-end de DLC.</dd><dt>Top cut</dt><dd>Les meilleurs joueurs après les rondes suisses, qui finissent en élimination directe (top 8, top 16…).</dd><dt>Bilan</dt><dd>Victoires, défaites et nuls d&#x27;un joueur, écrits « 11-4-0 ». Une victoire vaut 3 points, un nul 1.</dd></dl><p><a href="encyclopedie.html">Tous les termes dans l'encyclopédie</a></p></details>
+<script>for (const li of document.querySelectorAll('#dates-europe li')) li.hidden = li.dataset.fin < new Date().toISOString().slice(0, 10);</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p><a href="mentions.html">Mentions légales et vie privée</a></p></footer>
+</body></html>

@@ -3,10 +3,10 @@
   "lexique": [
     {"terme": "Le royaume de Lorcana", "en": "Lorcana", "texte": "Le monde du jeu : un royaume où les histoires prennent vie grâce à une encre magique."},
     {"terme": "Le Grand Illuminarium", "en": "Great Illuminary", "texte": "La grande bibliothèque du royaume, qui garde la trace de toutes les histoires. C'est de là que partent la plupart des aventures… et des catastrophes."},
-    {"terme": "Illumineuse, Illumineur", "en": "Illumineer", "texte": "Toi, le joueur : quelqu'un qui manie l'encre pour invoquer des personnages et rassembler la Lore."},
+    {"terme": "Illumineuse, Illumineur", "en": "Illumineer", "texte": "Toi, le joueur : quelqu'un qui manie l'encre pour invoquer des personnages et rassembler le Lore."},
     {"terme": "Glimmer", "en": "Glimmer", "texte": "Un personnage Disney fait d'encre. Il peut avoir sa forme habituelle ou une forme réimaginée."},
     {"terme": "Storyborn, Dreamborn, Floodborn", "en": "Storyborn, Dreamborn, Floodborn", "texte": "Les trois classifications des Glimmers : tel que dans son histoire, réimaginé par un Illumineur, ou transformé par l'inondation d'encre (ces derniers ont souvent le mot-clé Alter)."},
-    {"terme": "La Lore", "en": "Lore", "texte": "Des éclats d'histoire que les Illumineurs ramènent au Grand Illuminarium. Dans le jeu, c'est le score : le premier à 20 gagne."},
+    {"terme": "Le Lore", "en": "Lore", "texte": "Des éclats d'histoire que les Illumineurs ramènent au Grand Illuminarium. Dans le jeu, c'est le score : le premier à 20 gagne."},
     {"terme": "L'encrier", "en": "Inkwell", "texte": "La réserve d'encre de chaque joueur. Les cartes marquées d'un cadre spécial y sont posées face cachée pour payer les suivantes."},
     {"terme": "Les six encres", "en": "Inks", "texte": "Ambre, Améthyste, Émeraude, Rubis, Saphir et Acier. Un deck en mélange au plus deux : chacune a son style de jeu."}
   ],
@@ -19,9 +19,9 @@
     {"encre": "Acier", "texte": "Force, dégâts, personnages robustes."}
   ],
   "chapitres": {
-    "1": {"titre": "Les premiers Illumineurs", "resume": "Le Grand Illuminarium s'éveille et appelle de nouveaux Illumineurs. Avec six encres magiques, ils invoquent leurs premiers Glimmers, sous des formes connues ou réimaginées, et partent rassembler la Lore.", "url": "https://disneylorcana.com/fr/product/the-first-chapter/"},
+    "1": {"titre": "Les premiers Illumineurs", "resume": "Le Grand Illuminarium s'éveille et appelle de nouveaux Illumineurs. Avec six encres magiques, ils invoquent leurs premiers Glimmers, sous des formes connues ou réimaginées, et partent rassembler le Lore.", "url": "https://disneylorcana.com/fr/product/the-first-chapter/"},
     "2": {"titre": "L'inondation d'encre", "resume": "Un Illumineur trop curieux ouvre un livre scellé au fond du Grand Illuminarium. Une vague d'encre mêlée s'en échappe, emporte des éclats de Lore et change des Glimmers en Floodborn, plus puissants mais éloignés de leur histoire.", "url": "https://disneylorcana.com/fr/product/rise-of-the-floodborn/"},
-    "3": {"titre": "Expédition aux confins", "resume": "L'inondation a dispersé la Lore jusque dans les Terres d'Encres. Des Illumineurs partent la récupérer aux confins du royaume, avant qu'elle ne tombe entre de mauvaises mains.", "url": "https://disneylorcana.com/fr/product/into-the-inklands/"},
+    "3": {"titre": "Expédition aux confins", "resume": "L'inondation a dispersé le Lore jusque dans les Terres d'Encres. Des Illumineurs partent la récupérer aux confins du royaume, avant qu'elle ne tombe entre de mauvaises mains.", "url": "https://disneylorcana.com/fr/product/into-the-inklands/"},
     "4": {"titre": "La tempête de la sorcière des mers", "resume": "Une puissante Glimmer d'Ursula s'est échappée du Grand Illuminarium. Une tempête s'abat sur le royaume : la sorcière des mers veut régner sur tout Lorcana.", "url": "https://disneylorcana.com/fr/product/ursulas-return/"},
     "5": {"titre": "La grande fête", "resume": "Après la tempête, la fête. Illumineurs et Glimmers se retrouvent près du Grand Illuminarium pour jouer, danser et festoyer. Les héros des Mondes de Ralph arrivent de leur salle d'arcade.", "url": "https://disneylorcana.com/fr/product/shimmering-skies/"},
     "6": {"titre": "Cap sur l'horizon", "resume": "Une carte ancienne mène les Illumineurs sur une mer belle mais imprévisible. À bord : pirates kakamora, Nouveaux Héros, Rangers du Risque, et un mystère qui tourbillonne sous les vagues.", "url": "https://disneylorcana.com/fr/product/azurite-sea/"},

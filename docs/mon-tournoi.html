@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?</title>
+<meta name="description" content="Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.">
+<link rel="canonical" href="https://alexpluch.github.io/lorcana-site/mon-tournoi.html">
+<meta name="jouees" content="jouees.json?v=36e765ed">
+<meta property="og:site_name" content="En quête de Lore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mon tournoi">
+<meta property="og:description" content="Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.">
+<meta property="og:url" content="https://alexpluch.github.io/lorcana-site/mon-tournoi.html">
+<meta property="og:image" content="https://alexpluch.github.io/lorcana-site/icone-512.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202C10%2011%205%2015%205%2021a11%2010%200%200%200%2022%200C27%2015%2022%2011%2016%202Z%22%20fill%3D%22%23ffc24a%22/%3E%3Cpath%20d%3D%22M16%2012c.8%205.5%202.5%207.2%208%208-5.5.8-7.2%202.5-8%208-.8-5.5-2.5-7.2-8-8%205.5-.8%207.2-2.5%208-8Z%22%20fill%3D%22%234a1a3c%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#43204f">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=86009b6a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Tournois", "item": "https://alexpluch.github.io/lorcana-site/tournois.html"}, {"@type": "ListItem", "position": 3, "name": "Mon tournoi", "item": "https://alexpluch.github.io/lorcana-site/mon-tournoi.html"}]}</script>
+<script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="recherche.js?v=9d42a166" defer></script><script src="simulation.js?v=eb72f677" defer></script><script src="mon-tournoi.js?v=2ca13453" defer></script>
+</head><body class="ambre"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg><span class="enseigne">En quête de Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="cartes.html">Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
+<div class="bandeau"><div class="intro">
+<h1>Mon tournoi</h1>
+<p class="chapo">Note tes résultats entre deux rondes. La page te dit ce que vaut une victoire, un nul ou une défaite pour la suite.</p>
+<nav class="sous" aria-label="Tournois"><a href="competition.html">Espace compétition</a><a href="tournois.html">Calendrier et rondes</a><a href="quel-deck.html">Quel deck jouer ?</a><a href="mon-tournoi.html" aria-current=page>Mon tournoi</a><a href="arbitre.html">Arbitre de poche</a><a href="antiseche.html">Antisèche</a><a href="compteur.html">Compteur de partie</a><a href="mulligan.html">Entraîneur de mulligan</a><a href="puzzles.html">Puzzles</a><a href="boutiques.html">Boutiques des qualifiers</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/223_4b9dc2ca24885db5edb53892554b3a20549ecf8b.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/224_557a597883d57bfda9696f8292497a2403714eed.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/223_fc4183ae337554f478478d0c1fd1afe0f80ef07a.jpg" alt="" width="367" height="512"></div></div>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="tableau-bord" aria-labelledby="ou-j-en-suis"><div class="etat-tournoi"><h2 id="ou-j-en-suis">Avant la ronde 1</h2><p><strong id="mon-bilan">0-0-0</strong> <span id="mes-points">0 point</span></p></div>
+<ul id="issues" class="issues"></ul><p id="conseil" role="status"></p></section>
+<div class="duo"><section><h2 id="titre-ajout">Résultat de la ronde 1</h2>
+<form id="ajout-ronde"><div class="champ"><label for="adversaire">Deck adverse</label><select id="adversaire" name="adversaire"><option value="">Je ne sais pas</option><option value="circle">Circle of Life et chansons</option><option value="detectives">Detectives</option><option value="green-steel">Émeraude/Acier évasif</option><option value="retro">Rétro vert-violet</option><option value="leviathan">Leviathan Retro</option><option value="purple-steel">Améthyste/Acier</option><option value="amber-steel">Ambre/Acier aggro</option><option value="powerline">Ambre/Rubis « Ligne à haute tension »</option><option value="yurple">Ambre/Améthyste contrôle</option><option value="autre">Autre deck</option></select></div>
+<div class="champ"><label for="note-ronde">Note (facultatif)</label><input id="note-ronde" name="note" maxlength="200" autocomplete="off" placeholder="Ce qui a fait la différence"></div>
+<div id="scores" class="scores" role="group" aria-label="Résultat"><button type="submit" value="2-0" class="gagne">Gagné 2-0</button><button type="submit" value="2-1" class="gagne">Gagné 2-1</button><button type="submit" value="1-2" class="perte">Perdu 1-2</button><button type="submit" value="0-2" class="perte">Perdu 0-2</button><button type="submit" value="1-1" class="nul">Nul</button><button type="submit" value="nul" class="nul">Nul convenu</button><button type="submit" value="bye" class="gagne">Sans adversaire</button></div></form>
+<p id="message-tournoi" class="note" role="status"></p>
+<ol id="liste-rondes" class="liste-rondes"></ol>
+<p class="actions" id="fin-tournoi" hidden><button type="button" id="copier-tournoi" class="second">Copier le résumé</button><button type="button" id="ranger-tournoi" class="second">Terminer et ranger</button></p></section>
+<section><h2 id="ce-tournoi">Le tournoi</h2>
+<form id="reglages-tournoi"><div class="champ large"><label for="nom-tournoi">Nom</label><input id="nom-tournoi" name="nom" maxlength="80" autocomplete="off" placeholder="Championnat de set"></div>
+<div class="champ"><label for="nb-joueurs">Joueurs (8 à 3 000)</label><input type="number" id="nb-joueurs" name="joueurs" min="8" max="3000" inputmode="numeric" aria-describedby="erreur-joueurs"></div>
+<div class="champ"><label for="nb-rondes">Rondes suisses</label><select id="nb-rondes" name="rondes"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></div>
+<p id="erreur-joueurs" class="note large" role="alert" hidden>Indique un nombre entre 8 et 3 000.</p>
+<div class="champ"><label for="objectif">Mon objectif</label><select id="objectif" name="objectif"><option value="4">Top 4</option><option value="8">Top 8</option><option value="16">Top 16</option><option value="32">Top 32</option><option value="64">Top 64</option><option value="128">Top 128</option><option value="points">Un nombre de points</option></select></div>
+<div class="champ" id="champ-seuil" hidden><label for="seuil">Points à atteindre</label><input type="number" id="seuil" name="seuil" min="1" max="60" inputmode="numeric"></div>
+<div class="champ"><label for="mon-deck">Mon deck</label><select id="mon-deck" name="deck"><option value="">Non précisé</option><option value="circle">Circle of Life et chansons</option><option value="detectives">Detectives</option><option value="green-steel">Émeraude/Acier évasif</option><option value="retro">Rétro vert-violet</option><option value="leviathan">Leviathan Retro</option><option value="purple-steel">Améthyste/Acier</option><option value="amber-steel">Ambre/Acier aggro</option><option value="powerline">Ambre/Rubis « Ligne à haute tension »</option><option value="yurple">Ambre/Améthyste contrôle</option><option value="autre">Autre deck</option></select></div>
+<div class="champ large"><label for="niveau">Mes chances de gagner une ronde : <output id="valeur-niveau" for="niveau">50 %</output></label><input type="range" id="niveau" name="niveau" min="30" max="75" step="5"></div></form></section></div>
+<section id="historique-tournois" hidden><h2>Mes tournois</h2><ul id="liste-tournois" class="liste-rondes"></ul>
+<div id="table-contre-qui"><h3>Contre qui je gagne</h3><div class="tableau"><table><thead><tr><th>Adversaire</th><th>Rondes</th><th>Bilan</th></tr></thead><tbody id="contre-qui"></tbody></table></div></div></section>
+<h2 id="calcul">Comment c'est calculé</h2>
+<ul class="texte"><li>Le navigateur rejoue le tournoi entier des centaines de fois : tes rondes passées gardent leur résultat, les autres joueurs ont une chance sur deux, avec quelques nuls.</li>
+<li>À égalité de points, la page compare la force des adversaires rencontrés. C'est une estimation : le règlement ne détaille pas le départage, et les abandons ne sont pas comptés. Le classement de Play Hub fait foi.</li>
+<li>Le nombre de rondes suit le <a href="tournois.html#rondes">barème conseillé</a>. Change-le si l'organisateur fait autrement.</li>
+<li>Tout reste dans ton navigateur. Rien n'est envoyé.</li></ul>
+<p class="note">Entre deux rondes seulement : pendant un match, consulter des notes est de l'<a href="arbitre.html#notes">aide extérieure</a>.</p>
+<noscript><p>Le suivi a besoin de JavaScript.</p></noscript>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p><a href="mentions.html">Mentions légales et vie privée</a></p></footer>
+</body></html>

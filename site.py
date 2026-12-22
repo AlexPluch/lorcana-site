@@ -95,12 +95,15 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
+    ("tournois.html", "Tournois", [("competition.html", "Espace compétition", ""), ("tournois.html", "Calendrier et rondes", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("arbitre.html", "Arbitre de poche", ""), ("antiseche.html", "Antisèche", ""), ("compteur.html", "Compteur de partie", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("strips.html", "Les strips", ""), ("proposer.html", "Proposer du contenu", ""), ("mentions.html", "Mentions légales", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
+SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_Guidelines_052124update.pdf"   # la version française (2023) est périmée
+CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
+CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js"]           # écrits à la main dans assets/, copiés dans docs/
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -109,7 +112,7 @@ FORMULAIRE = ""
 DEPOT = "https://github.com/AlexPluch/lorcana-site"
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
-SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
+SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
     "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
@@ -865,8 +868,8 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     chemins = f"""<div class="chemins">
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
-{tuile("compteur.html", "Compteur de partie", "La Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("tier-list.html", "La tier list"), ("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), ("pioche.html", "Chances de pioche"), *journal)}</section>
+{tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
+{liens(("competition.html", "Espace compétition"), ("quel-deck.html", "Quel deck jouer ?"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?"), ("arbitre.html", "Arbitre de poche"), ("tier-list.html", "La tier list"), ("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), *journal)}</section>
 <section class="chemin"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir")}
 {liens(("ecole.html", "École de stratégie"), ("regles.html", "Toutes les règles"), ("encyclopedie.html", "Encyclopédie des termes"), ("quiz.html", "Quiz des mots-clés"), ("chroniques.html", "L'histoire de Lorcana"))}</section>
@@ -971,7 +974,7 @@ def page_mentions() -> str:
 <h2 id="contact">Nous écrire</h2>
 <p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
 <h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
-<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes réponses aux quiz et aux puzzles et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
+<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
 <h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
 <p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul class="texte">
@@ -1794,14 +1797,14 @@ def page_apprendre(base: dict) -> str:
              (17, 65, "L'encre", "Le symbole et la couleur : ici, Émeraude. Un deck en mélange deux au plus."),
              (75, 65, "Les sous-types", "D'autres cartes s'en servent, par exemple « vos personnages Super »."),
              (50, 70.5, "La capacité", "Ce que la carte fait en plus. En cas de conflit avec les règles, c'est la carte qui a raison."),
-             (92, 72, "La Lore", "Un losange par Lore gagnée quand il part à l'aventure : 2.")]
+             (92, 72, "Le Lore", "Un losange par Lore gagnée quand il part à l'aventure : 2.")]
     reperes = "".join(f'<span class="repere" style="left:{x}%;top:{y}%" aria-hidden="true">{i}</span>' for i, (x, y, _, _) in enumerate(zones, 1))
     legende = "".join(f"<li><strong>{e(t)}</strong> {e(p)}</li>" for _, _, t, p in zones)
     return f"""<h1>Apprendre à jouer</h1>
 <p class="chapo">Le jeu en six étapes. Compte dix minutes de lecture, puis lance une partie : c'est là que tout s'éclaire.</p>
 <ol class="etapes">
 <li><h2>Le but : 20 éclats de Lore</h2>
-<p>Tu es un Illumineur : tu fais apparaître des personnages Disney avec de l'encre magique. Tes personnages partent à l'aventure et rapportent de la <strong>Lore</strong>. Le premier joueur à 20 gagne aussitôt.</p>
+<p>Tu es un Illumineur : tu fais apparaître des personnages Disney avec de l'encre magique. Tes personnages partent à l'aventure et rapportent du <strong>Lore</strong>. Le premier joueur à 20 gagne aussitôt.</p>
 <p>Tu perds aussi si ta pioche est vide à la fin de ton tour, mais c'est rare.</p></li>
 <li><h2>Lire une carte</h2>
 <div class="anatomie"><div class="planche"><img src="{e(base["images"] + fred["imp"][0]["img"])}" alt="Carte {e(fred["nom"])}, avec huit repères numérotés" width="1468" height="2048">{reperes}</div>
@@ -1811,7 +1814,7 @@ def page_apprendre(base: dict) -> str:
 {carte("Abuelita - Loving Grandmother", "<strong>Personnage.</strong> Il reste en jeu, part à l'aventure et défie.")}
 {carte("Inner Strength", "<strong>Action.</strong> Tu appliques son effet, puis elle part à la défausse.")}
 {carte("Plunger Crossbow", "<strong>Objet.</strong> Il reste en jeu et sert à plusieurs reprises.")}
-{carte("Paradise Falls - Exotic Destination", "<strong>Lieu.</strong> Il rapporte de la Lore au début de ton tour, s'il en affiche.")}
+{carte("Paradise Falls - Exotic Destination", "<strong>Lieu.</strong> Il rapporte du Lore au début de ton tour, s'il en affiche.")}
 </div></li>
 <li><h2>Préparer la partie</h2>
 <ul class="texte"><li>Chacun a son deck : 60 cartes au moins, deux encres au plus.</li>
@@ -1904,8 +1907,192 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <ol class="texte"><li>Le joueur actif finit son tour.</li>
 <li>Il reste ensuite 5 tours en tout, les deux joueurs compris.</li>
 <li>Si la partie n'est pas finie, elle compte comme nulle. Celui qui a gagné le plus de parties gagne le match.</li>
-<li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, celui qui a le plus de Lore gagne.</li></ol>
+<li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, on joue cinq tours de plus, puis celui qui a le plus de Lore gagne.</li></ol>
 <p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
+
+
+def page_arbitre() -> str:
+    """Arbitre de poche (assets/arbitre.json, assets/arbitre.js) : que faire quand la partie déraille, et des phrases en trois langues."""
+    d = json.loads((ASSETS / "arbitre.json").read_text(encoding="utf-8"))
+
+    def sanction(x):
+        if not x["sanction"]:
+            return ""
+        occasionnel, competitif = x["sanction"]
+        return (f'<p class="sanction"><strong>Sanction prévue :</strong> {e(competitif)}</p>' if occasionnel == competitif else
+                f'<p class="sanction"><strong>Sanction prévue :</strong> {e(occasionnel)} en occasionnel, {e(competitif[0].lower() + competitif[1:])} en compétitif</p>')
+
+    def cas(x):
+        return (f'<details class="cas" id="{e(x["id"])}"><summary>{e(x["q"])}</summary><ol>{"".join(f"<li>{e(f)}</li>" for f in x["faire"])}</ol>'
+                f'<p>{e(x["regle"])}</p>{sanction(x)}<p class="info">Source : {e(x["ref"])}</p></details>')
+
+    themes = "".join(f'<section class="theme-cas"><h3 id="t-{e(t["id"])}">{e(t["nom"])}</h3>{"".join(map(cas, t["cas"]))}</section>' for t in d["themes"])
+    phrases = "".join(f'<h3>{e(g["groupe"])}</h3><ul>' + "".join(
+        f'<li><button type="button"><span class="fr">{e(fr)}</span><span lang="en">{e(en)}</span><span lang="de">{e(de)}</span><span lang="it">{e(it)}</span></button></li>'
+        for fr, en, de, it in g["liste"]) + "</ul>" for g in d["phrases"])
+    echelle = "".join(f"<dt>{e(n)}</dt><dd>{e(t)}</dd>" for n, t in d["echelle"])
+    nombre = sum(len(t["cas"]) for t in d["themes"])
+    return f"""<h1>Arbitre de poche</h1>
+<p class="chapo">Quoi faire quand la partie déraille, d'après le règlement officiel. Et quoi dire quand l'adversaire ne parle pas français.</p>
+<p class="regle-or"><strong>Un doute, une erreur, un désaccord ?</strong> Arrête-toi, ne touche plus aux cartes et appelle un <b>Guide de Lore</b>, le nom des arbitres de Lorcana. L'appeler n'est jamais une accusation.</p>
+<p class="actions"><a href="#situations">{nombre} situations</a><a href="#echelle">Les sanctions</a><a href="#a-l-etranger">Phrases en anglais, allemand et italien</a></p>
+<h2 id="situations">Que se passe-t-il ?</h2>
+<div id="filtre-cas" class="champ" hidden><label for="cherche-cas">Chercher une situation</label><input type="search" id="cherche-cas" placeholder="retard, encrier, téléphone…"></div>
+<p id="etat-cas" class="note" role="status"></p>
+{themes}
+<h2 id="echelle">L'échelle des sanctions</h2>
+<dl class="echelle">{echelle}</dl>
+<p class="texte-libre">Le Guide de Lore principal peut s'écarter de ce barème dans un cas exceptionnel. Le niveau du tournoi, occasionnel ou compétitif, est annoncé par l'organisateur.</p>
+<h2 id="a-l-etranger">Jouer à l'étranger</h2>
+<p class="texte-libre">Turin, Zurich, Utrecht, Düsseldorf : touche une phrase pour l'afficher en grand, puis tourne-la vers ton adversaire. À Utrecht, l'anglais suffit.</p>
+<div id="langues" class="choix-antiseche" role="group" aria-label="Langue des phrases" hidden><button type="button" value="en">Anglais</button><button type="button" value="de">Allemand</button><button type="button" value="it">Italien</button></div>
+<div id="phrases" class="phrases">{phrases}</div>
+<dialog id="grande-phrase" aria-label="Phrase en grand"><div class="texte-phrase"><p class="grand"></p><p class="petit-fr" lang="fr"></p></div>
+<p class="actions"><button type="button" id="tourner">Tourner vers l'adversaire</button><button type="button" class="second" id="dire" hidden>Écouter</button><button type="button" class="second" id="fermer-phrase">Fermer</button></p></dialog>
+<p class="note">Vérifié le {date_age(d["verifie"], 120)}. Sources : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> (RT) du 14/07/2026 et <a href="{SANCTIONS_EN}" target="_blank" rel="noopener">Play Correction Guidelines</a> (PCG) du 21/05/2024, en anglais. Une version française des sanctions circule encore, mais elle date de 2023 et diffère.
+Résumé non officiel : sur place, la parole du Guide de Lore l'emporte. Les phrases sont traduites par le site, avec les mots de jeu des règles allemandes et italiennes.</p>"""
+
+
+def matrice_avis(m: dict, matchups: dict) -> list:
+    """avis[i][j] pour les archétypes de meta.json : moyenne des verdicts connus (-2 à 2), vus des deux côtés, donc avis[i][j] = -avis[j][i].
+    None quand aucun guide ne parle du matchup."""
+    decks, avis = avis_guides(m, matchups)
+    guide = {a["id"]: f for f, a in decks}
+    vus = {}                                                    # (archétype, archétype adverse) -> [poids]
+    for (f, g), verdicts in avis.items():
+        a, b = (next(i for i, x in guide.items() if x == y) for y in (f, g))
+        vus.setdefault((a, b), []).extend(POIDS[v] for v in verdicts if v in POIDS)
+    # Adversaires sans guide, reconnus à leur nom dans les tableaux
+    noms = {"amber-steel": "Ambre/Acier", "powerline": "Ligne à haute tension"}
+    for a, f in guide.items():
+        if f == "guide.html":
+            lignes = [(x["nom"], x["verdict"], x.get("archetype")) for x in matchups["matchups"]]
+        else:
+            corps = (ASSETS / f"{f[:-5]}-corps.html").read_text(encoding="utf-8")
+            table = corps[corps.index('id="matchups"'):]
+            lignes = [(th, NUANCES.get(td, td), None) for th, td in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td>', table[:table.index("</table>")])]
+        for th, v, arch in lignes:
+            for b, nom in noms.items():
+                if (arch == b or (arch is None and nom in th)) and v in POIDS:
+                    vus.setdefault((a, b), []).append(POIDS[v])
+    ids = [a["id"] for a in m["archetypes"]]
+
+    def valeur(a, b):
+        moyennes = [signe * sum(v) / len(v) for signe, v in ((1, vus.get((a, b))), (-1, vus.get((b, a)))) if v]
+        return round(sum(moyennes) / len(moyennes), 3) if moyennes and a != b else None
+    return [[valeur(a, b) for b in ids] for a in ids]
+
+
+def page_quel_deck(m: dict, matchups: dict) -> str:
+    """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
+    parts = matchups["meta"]["paires"]
+    decks = [{"id": a["id"], "nom": a["nom"], "part": parts.get(paire(a["encres"]), 0), "encres": a["encres"],
+              "guide": "guide.html" if a["id"] == "leviathan" else a["lien"] if (a.get("lien") or "").startswith("guide-") else ""} for a in m["archetypes"]]
+    avis = matrice_avis(m, matchups)
+    decks.append({"id": "autres", "nom": "Autres decks", "part": round(100 - sum(d["part"] for d in decks), 1), "encres": [], "guide": ""})
+    avis = [ligne + [None] for ligne in avis] + [[None] * len(decks)]
+    ordre = sorted(range(len(decks)), key=lambda i: (decks[i]["id"] == "autres", -decks[i]["part"]))
+    decks, avis = [decks[i] for i in ordre], [[avis[i][j] for j in ordre] for i in ordre]
+    reglettes = "".join(f'<li><label for="part-{d["id"]}">{e(d["nom"])} <span class="encres">{pastilles(d["encres"])}</span></label>'
+                        f'<input type="range" id="part-{d["id"]}" name="part-{d["id"]}" min="0" max="60" step="1" value="{round(d["part"])}"><output for="part-{d["id"]}">{str(d["part"]).replace(".", ",")} %</output></li>' for d in decks)
+    donnees = [{k: v for k, v in d.items() if k != "encres"} for d in decks]
+    return f"""<h1>Quel deck jouer ?</h1>
+<p class="chapo">Dis ce que tu penses croiser : la page classe les decks du site contre ce terrain, puis joue le tournoi des centaines de fois.</p>
+<div class="duo terrain"><section><h2 id="terrain-attendu">Le terrain attendu</h2>
+<div id="modeles" class="choix-antiseche" role="group" aria-label="Partir d'un terrain type"><button type="button" value="tampa" class="second petit">Comme à Tampa</button><button type="button" value="detectives" class="second petit">Beaucoup de Detectives</button><button type="button" value="circle" class="second petit">Beaucoup de Circle</button><button type="button" value="egal" class="second petit">Un peu de tout</button></div>
+<form id="terrain"><ul class="reglettes">{reglettes}</ul>
+<div class="champ"><label for="poids">Un matchup favorable se gagne</label><select id="poids" name="poids"><option value="55">55 fois sur 100</option><option value="60" selected>60 fois sur 100</option><option value="65">65 fois sur 100</option></select></div></form></section>
+<section><h2 id="resultat">Les decks les mieux placés</h2>
+<p id="resume-terrain" class="texte-libre" role="status"></p>
+<ol id="classement-decks" class="classement-decks"></ol>
+<p class="note">Le pourcentage est la part des matchs gagnés à niveau égal. Un deck que tu connais par cœur vaut souvent plus que deux ou trois points ici.</p></section></div>
+<h2 id="preparation">Avec mon deck, que travailler d'abord ?</h2>
+<div class="champ choix-deck"><label for="mon-choix">Mon deck</label><select id="mon-choix">{"".join(f'<option value="{e(d["id"])}">{e(d["nom"])}</option>' for d in decks if d["guide"])}</select></div>
+<p id="phrase-preparation" class="texte-libre" role="status"></p>
+<ol id="a-travailler" class="classement-decks a-travailler"></ol>
+<p class="note">Sur 7 rondes. En tête : les adversaires que tu croiseras souvent et contre qui tu pars derrière. C'est là qu'une heure d'entraînement rapporte le plus.</p>
+<h2 id="simulation">Et si le tournoi avait lieu ?</h2>
+<p class="texte-libre">128 joueurs, 7 rondes, un top 8. Un deck à « × 1,50 » place une fois et demie plus de joueurs dans le top 8 que sa part du terrain.</p>
+<div class="tableau"><table id="top8"><thead><tr><th>Deck</th><th>Terrain</th><th>Top 8</th><th>Rendement</th></tr></thead><tbody></tbody></table></div>
+<p id="etat-top8" class="note" role="status"></p>
+<p class="actions"><button type="button" id="avancer" disabled>Voir la semaine d'après</button></p>
+<p class="texte-libre">Ce bouton suppose qu'un tiers des joueurs passe aux decks qui viennent de réussir. Appuie plusieurs fois : le méta tourne, et le bon choix aussi.</p>
+<h2 id="methode">D'où viennent ces chiffres</h2>
+<ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque paire d'encres au {e(matchups["meta"]["source"])} ({milliers(matchups["meta"]["decks"])} decks, relevé du {date_fr(matchups["meta"]["releve"])}). Une paire peut cacher plusieurs decks : toutes les listes Ambre/Émeraude sont comptées avec Circle of Life.</li>
+<li><strong>Les matchups</strong> : les avis des <a href="meta.html">guides du site</a>, traduits en chances de gagner. Ce sont des opinions de joueurs, pas des mesures. « Plutôt favorable » compte pour moitié.</li>
+<li><strong>Sans avis</strong>, un matchup compte 50/50. Quand deux guides se contredisent, la page prend le milieu.</li></ul>
+<script type="application/json" id="donnees-terrain">{json_page({"decks": donnees, "avis": avis})}</script>
+<noscript><p>Le calcul a besoin de JavaScript.</p></noscript>"""
+
+
+def page_mon_tournoi(m: dict) -> str:
+    """« Mon tournoi » (assets/mon-tournoi.js) : résultats notés ronde par ronde, chances d'atteindre l'objectif, historique dans le navigateur."""
+    options = "".join(f'<option value="{e(a["id"])}">{e(a["nom"])}</option>' for a in m["archetypes"]) + '<option value="autre">Autre deck</option>'
+    rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
+    objectifs = "".join(f'<option value="{n}">Top {n}</option>' for n in (4, 8, 16, 32, 64, 128)) + '<option value="points">Un nombre de points</option>'
+    scores = "".join(f'<button type="submit" value="{v}" class="{c}">{e(n)}</button>' for v, n, c in (
+        ("2-0", "Gagné 2-0", "gagne"), ("2-1", "Gagné 2-1", "gagne"), ("1-2", "Perdu 1-2", "perte"), ("0-2", "Perdu 0-2", "perte"), ("1-1", "Nul", "nul"), ("nul", "Nul convenu", "nul"), ("bye", "Sans adversaire", "gagne")))
+    return f"""<h1>Mon tournoi</h1>
+<p class="chapo">Note tes résultats entre deux rondes. La page te dit ce que vaut une victoire, un nul ou une défaite pour la suite.</p>
+<section class="tableau-bord" aria-labelledby="ou-j-en-suis"><div class="etat-tournoi"><h2 id="ou-j-en-suis">Avant la ronde 1</h2><p><strong id="mon-bilan">0-0-0</strong> <span id="mes-points">0 point</span></p></div>
+<ul id="issues" class="issues"></ul><p id="conseil" role="status"></p></section>
+<div class="duo"><section><h2 id="titre-ajout">Résultat de la ronde 1</h2>
+<form id="ajout-ronde"><div class="champ"><label for="adversaire">Deck adverse</label><select id="adversaire" name="adversaire"><option value="">Je ne sais pas</option>{options}</select></div>
+<div class="champ"><label for="note-ronde">Note (facultatif)</label><input id="note-ronde" name="note" maxlength="200" autocomplete="off" placeholder="Ce qui a fait la différence"></div>
+<div id="scores" class="scores" role="group" aria-label="Résultat">{scores}</div></form>
+<p id="message-tournoi" class="note" role="status"></p>
+<ol id="liste-rondes" class="liste-rondes"></ol>
+<p class="actions" id="fin-tournoi" hidden><button type="button" id="copier-tournoi" class="second">Copier le résumé</button><button type="button" id="ranger-tournoi" class="second">Terminer et ranger</button></p></section>
+<section><h2 id="ce-tournoi">Le tournoi</h2>
+<form id="reglages-tournoi"><div class="champ large"><label for="nom-tournoi">Nom</label><input id="nom-tournoi" name="nom" maxlength="80" autocomplete="off" placeholder="Championnat de set"></div>
+<div class="champ"><label for="nb-joueurs">Joueurs (8 à 3 000)</label><input type="number" id="nb-joueurs" name="joueurs" min="8" max="3000" inputmode="numeric" aria-describedby="erreur-joueurs"></div>
+<div class="champ"><label for="nb-rondes">Rondes suisses</label><select id="nb-rondes" name="rondes">{rondes}</select></div>
+<p id="erreur-joueurs" class="note large" role="alert" hidden>Indique un nombre entre 8 et 3 000.</p>
+<div class="champ"><label for="objectif">Mon objectif</label><select id="objectif" name="objectif">{objectifs}</select></div>
+<div class="champ" id="champ-seuil" hidden><label for="seuil">Points à atteindre</label><input type="number" id="seuil" name="seuil" min="1" max="60" inputmode="numeric"></div>
+<div class="champ"><label for="mon-deck">Mon deck</label><select id="mon-deck" name="deck"><option value="">Non précisé</option>{options}</select></div>
+<div class="champ large"><label for="niveau">Mes chances de gagner une ronde : <output id="valeur-niveau" for="niveau">50 %</output></label><input type="range" id="niveau" name="niveau" min="30" max="75" step="5"></div></form></section></div>
+<section id="historique-tournois" hidden><h2>Mes tournois</h2><ul id="liste-tournois" class="liste-rondes"></ul>
+<div id="table-contre-qui"><h3>Contre qui je gagne</h3><div class="tableau"><table><thead><tr><th>Adversaire</th><th>Rondes</th><th>Bilan</th></tr></thead><tbody id="contre-qui"></tbody></table></div></div></section>
+<h2 id="calcul">Comment c'est calculé</h2>
+<ul class="texte"><li>Le navigateur rejoue le tournoi entier des centaines de fois : tes rondes passées gardent leur résultat, les autres joueurs ont une chance sur deux, avec quelques nuls.</li>
+<li>À égalité de points, la page compare la force des adversaires rencontrés. C'est une estimation : le règlement ne détaille pas le départage, et les abandons ne sont pas comptés. Le classement de Play Hub fait foi.</li>
+<li>Le nombre de rondes suit le <a href="tournois.html#rondes">barème conseillé</a>. Change-le si l'organisateur fait autrement.</li>
+<li>Tout reste dans ton navigateur. Rien n'est envoyé.</li></ul>
+<p class="note">Entre deux rondes seulement : pendant un match, consulter des notes est de l'<a href="arbitre.html#notes">aide extérieure</a>.</p>
+<noscript><p>Le suivi a besoin de JavaScript.</p></noscript>"""
+
+
+def page_competition(agenda: dict, m: dict) -> str:
+    """Porte d'entrée de la compétition : le chemin jusqu'aux Mondiaux, les outils avant, pendant et après le tournoi, le prochain grand rendez-vous."""
+    europe = [x for x in agenda["evenements"] if x.get("europe")]
+    dates = "".join(f'<li data-debut="{x["debut"]}" data-fin="{x["fin"]}"><span class="info">{date_fr(x["debut"])} au {date_fr(x["fin"])}</span><span><strong>{e(x["nom"])}</strong><span class="info">{e(x["lieu"])}</span></span></li>' for x in sorted(europe, key=lambda x: x["debut"]))
+
+    def outils(titre, *liens):
+        return f'<section class="chemin"><h3>{titre}</h3><ul class="raccourcis">' + "".join(f'<li><a href="{f}"><span>{e(n)}<small>{e(t)}</small></span></a></li>' for f, n, t in liens) + "</ul></section>"
+
+    return f"""<h1>Espace compétition</h1>
+<p class="chapo">De la boutique du coin aux Mondiaux : le chemin, les règles et les outils, en français.</p>
+<h2 id="outils">Les outils, dans l'ordre de ta journée</h2>
+<div class="chemins egaux">
+{outils("Avant", ("quel-deck.html", "Quel deck jouer ?", "Le meilleur choix contre le terrain que tu attends"), ("tier-list.html", "Tier list", "Les decks classés, avec les raisons"), ("mulligan.html", "Entraîneur de mulligan", "Garder ou renvoyer, avec corrigé"), ("testeur.html", "Testeur de deck", "Ta liste est-elle légale et régulière ?"))}
+{outils("Sur place", ("mon-tournoi.html", "Mon tournoi", "Ce que vaut une victoire, un nul ou une défaite"), ("arbitre.html", "Arbitre de poche", "Une erreur, un doute, un adversaire étranger"), ("compteur.html", "Compteur de partie", "Le Lore, le temps et les cinq derniers tours"), ("antiseche.html", "Antisèche", "Un plan par adversaire, entre deux rondes"))}
+{outils("Après", ("mon-tournoi.html#historique-tournois", "Mes tournois", "Tes bilans, et contre qui tu gagnes"), ("replays.html", "Replays", "Tes matchups joués par les meilleurs"), ("puzzles.html", "Puzzles", "Trouver la ligne qui gagne le tour"), ("ecole-tournoi.html", "La leçon du tournoi", "Se préparer, puis apprendre de ses rondes"))}
+</div>
+<h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
+<p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
+<ol class="etapes-circuit">
+<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Il sert aussi à se qualifier pour le tournoi suivant. <a href="tournois.html#region">Les dates près des Alpes</a>.</p></li>
+<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>.</p></li>
+<li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
+<li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
+<li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
+<p class="note">Vérifié le {date_age("2026-12-22", 60)} sur la <a href="{CIRCUIT_FR}" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="{CCQ_FR}" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
+<h2 id="rendez-vous">Les prochains rendez-vous en Europe</h2>
+<ul class="agenda" id="dates-europe">{dates}</ul>
+<p><a href="tournois.html#calendrier">Tout le calendrier</a> · <a href="meta.html">Les résultats des derniers grands tournois</a></p>
+{jargon("Core", "DLC", "Main Event", "Top cut", "Bilan")}
+<script>for (const li of document.querySelectorAll('#dates-europe li')) li.hidden = li.dataset.fin < new Date().toISOString().slice(0, 10);</script>"""
 
 
 def page_quiz(mots: list) -> str:
@@ -2035,7 +2222,7 @@ def page_compteur() -> str:
 <p id="feuille-vide">Rien pour l'instant : la feuille se remplit à chaque « + » ou « − ».</p>
 <div id="feuille-partie"></div><div id="feuille-finies"></div></section>
 <div id="reglages">
-<p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre la Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
+<p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre le Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
 <div class="champ"><label for="joueurs">Nombre de joueurs</label><select id="joueurs"><option>2</option><option>3</option><option>4</option></select></div>
 {"".join(encres(i, n) for i, n in enumerate(("Toi", "Adversaire", "Joueur 3", "Joueur 4")))}
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
@@ -2239,6 +2426,10 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "puzzles.html": "Puzzles Disney Lorcana : trouve la ligne qui gagne le tour",
         "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
         "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
+        "competition.html": "Compétition Disney Lorcana en français : circuit et outils",
+        "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
+        "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
+        "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
@@ -2285,6 +2476,10 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
+    ajouter("competition.html", "Espace compétition", page_competition(agenda, meta), "La compétition Disney Lorcana en français : le chemin jusqu'aux Mondiaux, les dates en Europe et les outils pour chaque moment du tournoi.")
+    ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Choisir son deck Disney Lorcana selon le terrain attendu : matchups des guides et tournois simulés.")
+    ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
+    ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore à deux joueurs, avec le minuteur de ronde.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
