@@ -119,8 +119,8 @@
       "sources": ["s3"]
     },
     {
-      "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Selon ta liste",
-      "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans.",
+      "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Plutôt favorable",
+      "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans. Selon Tintin (données du 22 novembre au 12 décembre), Léviathan et Rétro battent ensemble les decks Améthyste milieu de gamme dans environ 60 % des matchs.",
       "resume": "Ils répondent mal aux objets. Photo de la famille Rivera donne du Lore chaque tour et finit par gagner.",
       "menaces": [
         "{Raging Storm|Tempête violente} bannit tous les personnages à partir de 8 encres.",
@@ -133,7 +133,7 @@
         "Une fois devant, cherche le seul scénario qui te ferait perdre (leurs lieux, plus d'Olaf) et ferme-le."
       ],
       "pieges": ["Jouer la liste de SKY sans plan de rechange : elle n'a pas Photo."],
-      "sources": ["s3", "s4"]
+      "sources": ["s3", "s4", "x1"]
     },
     {
       "id": "ambre-rubis", "nom": "Contrôle Ambre/Rubis", "encres": ["Ambre", "Rubis"], "verdict": "Équilibré",

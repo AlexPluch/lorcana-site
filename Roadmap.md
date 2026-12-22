@@ -93,7 +93,9 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [x] Quel deck jouer, Mon tournoi, Arbitre de poche, page du circuit
 - [ ] Faire relire les phrases allemandes et italiennes de `assets/arbitre.json` par quelqu'un qui parle la langue
 - [ ] Essayer « Mon tournoi » pendant un vrai tournoi, sur téléphone, et comparer avec le classement de Play Hub
-- [ ] Matchups encore inconnus (Detectives contre Ambre/Améthyste, Ambre/Acier, Ligne à haute tension) : compléter les guides, « Quel deck jouer ? » suit tout seul
+- [x] Matchups inconnus : 7 des 13 complétés le 22/12 (données de Tintin du 17/12, Dan Arnold, Dragonjonz, Baguich)
+- [ ] Ligne à haute tension : 7 matchups sans avis (tous sauf Detectives). Ne pas y reporter les avis sur les autres decks Ambre/Rubis
+- [ ] Deux avis de guides contredits par les données de Tintin : Circle contre Detectives (guide « Favorable », données proches de 50/50) et Rétro contre Ambre/Améthyste (guide « Plutôt défavorable », données favorables aux gros contrôles) : à trancher
 - [ ] Page « À revoir » : grands moments en français, avec un lien à la bonne seconde. Il faut les avoir vus : les extraits de la chaîne Twitch officielle n'ont que des titres vagues. Attend deux ou trois moments choisis par Alexandre
 - [x] Mini-jeu « As-tu le droit ? » (12 gestes, `droit` dans `arbitre.json`)
 - [ ] Idée : bilan partagé, chacun envoie son tournoi anonyme par le formulaire, et les avis deviennent des mesures

@@ -65,7 +65,9 @@
     ["Émeraude/Acier", "Detectives", "le bat au Main Event 2 de Londres"],
     ["Leviathan Retro", "Circle of Life", "favorable"],
     ["Rétro vert-violet", "Leviathan Retro", "ses destructions d'objets gênent le combo"],
-    ["Ambre/Acier aggro", "Detectives", "lui met la pression"]
+    ["Ambre/Acier aggro", "Detectives", "les aggros avec Ambre gagnent environ deux matchs sur trois"],
+    ["Améthyste/Acier", "Ambre/Acier aggro", "environ 64 % selon Tintin"],
+    ["Ambre/Acier aggro", "Leviathan Retro", "environ 63 % selon Tintin"]
   ],
   "lecons": [
     "Commencer reste un avantage : 56,6 % de victoires en une manche, 52,8 % en deux manches gagnantes, d'après les parties en ligne de la première semaine.",
