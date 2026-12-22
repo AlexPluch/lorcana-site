@@ -1,6 +1,6 @@
 {
- "name": "Lorcana",
- "short_name": "Lorcana",
+ "name": "En quête de Lore",
+ "short_name": "Quête de Lore",
  "description": "Cartes, decks, compteur et outils de tournoi Disney Lorcana, en français.",
  "lang": "fr",
  "start_url": "./",

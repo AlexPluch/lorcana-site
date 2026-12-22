@@ -8,7 +8,7 @@
 <meta name="description" content="Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d&#x27;indices.">
 <link rel="canonical" href="https://alexpluch.github.io/lorcana-site/jeu.html">
 <meta name="jouees" content="jouees.json?v=36e765ed">
-<meta property="og:site_name" content="Lorcana">
+<meta property="og:site_name" content="En quête de Lore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La carte mystère">
 <meta property="og:description" content="Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d&#x27;indices.">
@@ -22,12 +22,12 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#43204f">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cbc57fa3">
+<link rel="stylesheet" href="style.css?v=ad0e793a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/lorcana-site/"}, {"@type": "ListItem", "position": 2, "name": "Cartes", "item": "https://alexpluch.github.io/lorcana-site/cartes.html"}, {"@type": "ListItem", "position": 3, "name": "La carte mystère", "item": "https://alexpluch.github.io/lorcana-site/jeu.html"}]}</script>
 <script src="site.js?v=51d7970b" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="recherche.js?v=9d42a166" defer></script><script src="jeu.js?v=aa29fa5e" defer></script>
 </head><body class="amethyste"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete">
-<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg>Lorcana</a><nav aria-label="Principal"><a href="cartes.html" aria-current=true>Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg><span class="enseigne">En quête de Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="cartes.html" aria-current=true>Cartes</a><a href="regles.html">Règles</a><a href="ressources.html">Ressources</a><a href="decks.html">Decks</a><a href="tournois.html">Tournois</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
 <div class="bandeau"><div class="intro">
 <h1>La carte mystère</h1>
 <p class="chapo">Une carte s'est perdue dans l'encre. Chaque indice éclaircit l'image : trouve son nom avec le moins d'indices possible.</p>
@@ -50,5 +50,5 @@
 <noscript><p>Le jeu a besoin de JavaScript.</p></noscript>
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p><a href="mentions.html">Mentions légales et vie privée</a></p></footer>
 </body></html>

@@ -29,7 +29,9 @@ RACINE = Path(__file__).resolve().parent
 ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
-NOM_SITE = "Lorcana"
+NOM_SITE = "En quête de Lore"   # choisi par Alexandre le 22/12
+NOM_COURT = "Quête de Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
+SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
@@ -90,7 +92,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
     ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier et rondes", ""), ("compteur.html", "Compteur de partie", ""), ("antiseche.html", "Antisèche de tournoi", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
-    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("strips.html", "Les strips", "")])]
+    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("strips.html", "Les strips", ""), ("proposer.html", "Proposer du contenu", ""), ("mentions.html", "Mentions légales", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
@@ -98,6 +100,9 @@ STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "qui
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
+# Formulaire « Proposer du contenu » : lien public Tally (https://tally.so/r/…). Vide : la page et ses liens n'existent que dans la version locale.
+FORMULAIRE = ""
+DEPOT = "https://github.com/AlexPluch/lorcana-site"
 ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
@@ -558,7 +563,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
                     f'Toutes les vidéos : <a href="replays.html?deck={e(archetype)}">les replays de parties</a>.</p>\n'
                     f'<ul class="replays">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
             corps = corps.replace("<h2>Sources</h2>", bloc + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + bloc
-    return f"{corps}\n{donnees_page(citees, base)}"
+    return f"{corps}\n<!--proposer:Une erreur dans ce guide, ou un conseil à ajouter ?-->\n{donnees_page(citees, base)}"
 
 
 def lire_replays() -> list:
@@ -591,7 +596,8 @@ def carte_replay(x: dict) -> str:
             f'<span class="vignette">{vignette}<span class="duree">{e(x["duree"])}</span></span>'
             f'<span class="titre">{e(x["titre"])}</span></a>'
             f'<span class="info">{e(x["chaine"])}, {date_fr(x["date"])}, {langue}</span>'
-            f'<span class="quoi">{e(x["quoi"])}{note}</span></li>')
+            f'<span class="quoi">{e(x["quoi"])}{note}</span>'
+            + (f'<span class="info">Proposé par {e(x["propose"])}</span>' if x.get("propose") else "") + '</li>')
 
 
 def page_replays(meta: dict) -> str:
@@ -611,7 +617,8 @@ def page_replays(meta: dict) -> str:
 <p class="texte-libre">{len(liste)} vidéos publiques, relevées le {date_fr(releve)}. Choisis un deck pour ne garder que ses parties ; chaque guide montre aussi les siennes. Les vidéos s'ouvrent sur YouTube ou Twitch.</p>
 <div class="filtre-replays" role="group" aria-label="Filtrer par deck"><button type="button" data-deck="" aria-pressed="true">Tous ({len(liste)})</button>{filtres}</div>
 <p class="etat-replays" role="status"></p>
-{groupes}<p class="note">Les rediffusions Twitch disparaissent au bout de quelques semaines ; les vidéos YouTube restent en ligne tant que leur chaîne les garde.</p>"""
+{groupes}<p class="note">Les rediffusions Twitch disparaissent au bout de quelques semaines ; les vidéos YouTube restent en ligne tant que leur chaîne les garde.</p>
+<!--proposer:Tu as filmé une partie, ou repéré un bon replay ?-->"""
 
 
 def episodes_podcast() -> list:
@@ -913,6 +920,66 @@ def page_ressources(groupes: list) -> str:
 <p class="note">Ces sites sont indépendants de celui-ci, et la plupart sont faits par des fans.</p>"""
 
 
+def page_proposer() -> str:
+    """Appel à contributions : le formulaire est chez Tally, ouvert par un simple lien (rien n'est chargé de chez eux ici)."""
+    bouton = (f'<a class="bouton" href="{e(FORMULAIRE)}" target="_blank" rel="noopener">Ouvrir le formulaire</a>' if FORMULAIRE
+              else '<span class="info">Le bouton apparaîtra ici quand le lien Tally sera renseigné (FORMULAIRE dans site.py).</span>')
+    return f"""<h1>Proposer du contenu</h1>
+<p class="chapo">Un replay, une liste, une correction, une idée de puzzle : ce site est ouvert aux propositions de tous les Illumineurs.</p>
+<p class="actions">{bouton}</p>
+<p class="note">Le formulaire s'ouvre sur Tally, un service hébergé en Europe. Pas de compte à créer, et aucun e-mail n'est demandé.</p>
+<div class="duo">
+<section><h2 id="quoi">Ce que tu peux proposer</h2><ul>
+<li><strong>Un replay</strong> : le lien YouTube ou Twitch, les deux decks joués et ce qu'on y apprend.</li>
+<li><strong>Une liste de deck</strong> : les 60 cartes, où tu l'as jouée et avec quel résultat.</li>
+<li><strong>Une correction</strong> : la page concernée, ce qui est faux et, si possible, une source.</li>
+<li><strong>Un conseil pour un guide</strong> : une ligne de jeu, un matchup, une erreur à éviter.</li>
+<li><strong>Une idée de puzzle</strong> : le plateau, ta main, l'encre disponible et la bonne réponse.</li>
+</ul></section>
+<section><h2 id="regles">Les règles</h2><ul>
+<li>Pas de carte dévoilée avant son annonce officielle.</li>
+<li>Rien de copié d'un guide payant ou du texte d'un autre site.</li>
+<li>Tes propres vidéos, ou des vidéos déjà publiques.</li>
+<li>Aucune donnée personnelle ni accusation sur un autre joueur.</li>
+</ul></section>
+</div>
+<h2 id="suite">Ce qui se passe ensuite</h2>
+<ol class="texte">
+<li>Chaque proposition est lue et vérifiée avant d'être publiée. Rien n'apparaît tout seul sur le site.</li>
+<li>Le texte peut être corrigé, raccourci ou reformulé. En l'envoyant, tu acceptes qu'il soit publié ici, gratuitement.</li>
+<li>Si elle est retenue, elle est signée « Proposé par » avec ton pseudo, ou reste anonyme si tu n'en donnes pas.</li>
+<li>Il n'y a pas de réponse individuelle. Les ajouts sont annoncés dans <a href="index.html#quoi-de-neuf">Quoi de neuf</a>.</li>
+</ol>
+<p class="texte-libre">Pour faire retirer une de tes propositions, renvoie le formulaire en choisissant « Retrait ».</p>"""
+
+
+def page_mentions() -> str:
+    """Mentions légales et vie privée. À revoir si l'hébergeur, le domaine ou un service externe change (images, vignettes, formulaire)."""
+    contact = ('le <a href="proposer.html">formulaire du site</a>' if FORMULAIRE
+               else f'les <a href="{DEPOT}/issues" target="_blank" rel="noopener">signalements du dépôt GitHub</a> (visibles de tous, avec un compte GitHub)')
+    tally = "<li><strong>Le formulaire</strong> « Proposer du contenu » est chez Tally (Belgique). Ce que tu y écris est lu pour décider d'une publication. Aucun e-mail n'est demandé.</li>\n" if FORMULAIRE else ""
+    return f"""<h1>Mentions légales et vie privée</h1>
+<p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
+<h2 id="editeur">L'éditeur</h2>
+<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet la loi française du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur.</p>
+<h2 id="hebergeur">L'hébergeur</h2>
+<p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
+<h2 id="contact">Nous écrire</h2>
+<p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
+<h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
+<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes réponses aux quiz et aux puzzles et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
+<h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
+<p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
+<ul class="texte">
+<li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>, en anglais.</li>
+<li><strong>Ravensburger</strong> fournit les images des cartes.</li>
+<li><strong>YouTube</strong> (Google) fournit les vignettes des replays. Les vidéos ne se lancent pas ici : elles s'ouvrent chez YouTube ou Twitch, si tu touches le lien.</li>
+{tally}</ul>
+<p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise aucun cookie.</p>
+<h2 id="droits">Droits et marques</h2>
+<p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif.</p>"""
+
+
 def page_actus(actus: dict) -> str:
     def liens(entrees):
         return "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["titre"])}</a><span class="info">{e(x["auteur"])}, en {e(x["langue"])}</span></li>' for x in entrees)
@@ -1143,6 +1210,7 @@ def page_puzzles(base: dict) -> str:
 <div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" hidden><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
 {"".join(articles)}
 <p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
+<!--proposer:Une situation vécue ferait un bon puzzle ?-->
 {donnees_page(citees, base)}"""
 
 
@@ -2061,6 +2129,9 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
     parent, dossier, freres = next((s for s in SOUS_MENUS if fichier in {f for f, _, _ in s[2]}), (None, "", []))
+    proposer = bool(FORMULAIRE) or prive
+    freres = [x for x in freres if proposer or x[0] != "proposer.html"]
+    corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n, _ in freres)
@@ -2105,7 +2176,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
 </head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
-<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg>{e(NOM_SITE)}</a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg>Magie</button></header>
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg><span class="enseigne">{e(NOM_SITE)}<small>{e(SOUS_TITRE)}</small></span></a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
 <div class="bandeau"><div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
@@ -2114,7 +2185,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p></footer>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="mentions.html">Mentions légales et vie privée</a></p></footer>
 </body></html>
 """
 
@@ -2177,6 +2248,11 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
+    if FORMULAIRE or prive:
+        if FORMULAIRE and not re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", FORMULAIRE):
+            raise SystemExit(f"FORMULAIRE : lien public Tally attendu (https://tally.so/r/…), pas {FORMULAIRE}")
+        ajouter("proposer.html", "Proposer du contenu", page_proposer(), "Proposer un replay, une liste, une correction ou un puzzle Disney Lorcana. Chaque proposition est relue avant publication.")
+    ajouter("mentions.html", "Mentions légales et vie privée", page_mentions(), "Éditeur, hébergeur, données gardées dans le navigateur et serveurs contactés par ce site de fan Disney Lorcana.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
     ajouter("ecole.html", "École de stratégie", page_ecole(), "Huit leçons de stratégie Disney Lorcana en français : l'encre, la course au Lore, les défis, le tempo, le mulligan, la construction et le tournoi.")
@@ -2317,7 +2393,7 @@ def index_recherche(sorties: dict, mots: list) -> str:
 
 def manifeste() -> dict:
     """Ce qu'il faut au navigateur pour proposer « Installer l'application » (écran d'accueil du téléphone)."""
-    return {"name": NOM_SITE, "short_name": NOM_SITE, "description": "Cartes, decks, compteur et outils de tournoi Disney Lorcana, en français.",
+    return {"name": NOM_SITE, "short_name": NOM_COURT, "description": "Cartes, decks, compteur et outils de tournoi Disney Lorcana, en français.",
             "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone",
             "background_color": "#fcf1ec", "theme_color": COULEUR_APPLI,
             "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": "any maskable"} for f, t in zip(ICONES, (192, 512))]}

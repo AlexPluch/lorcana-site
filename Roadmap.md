@@ -36,7 +36,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
 - [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
 - [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
-- [ ] Choisir un nom de site qui ne soit pas « Lorcana » seul, et décider d'un nom de domaine (≈ 10 €/an) ; libres le 22/12 : `illumineurs.fr`, `atelierdencre.fr`, `strategie-lorcana.fr`, `illumineurs.com`, `encrier.gg` (voir `About.md`)
+- [x] Nom du site : « En quête de Lore » (22/12)
+- [ ] Décider de l'achat d'`enquetedelore.fr` (≈ 10 €/an, libre le 22/12), après une recherche à l'INPI
 - [ ] Boutiques des Local Qualifiers : relever de nouveau la feuille communautaire quand elle change (`assets/boutiques.json`, `releve`)
 - [ ] Boutiques pas encore reliées à Play Hub (19) : chercher leur fiche quand elles créent leur championnat (`playhub` et `ville` dans `boutiques.json`)
 - [x] Page « Meilleurs decks du chapitre » (tier list expliquée et datée) : `tier-list.html` (21/12)
@@ -50,13 +51,16 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Relire les sections « Les erreurs fréquentes » des 7 guides (déduites des guides et du texte des cartes)
 - [x] Compteur : historique des 10 dernières rondes, et feuille de score en plein écran (22/12)
 - [ ] Essayer l'historique des rondes et la feuille en plein écran sur mon téléphone
-- [ ] Formulaire pour proposer du contenu, avec validation par Alexandre (idée du 22/12)
+- [x] Page « Proposer du contenu » (22/12, visible seulement en local tant que `FORMULAIRE` est vide)
+- [ ] Créer le formulaire Tally (Alexandre), mettre son lien dans `FORMULAIRE` (`site.py`), ajouter la nouveauté, publier
 - [ ] Relire les sections « Quoi encrer en premier » des 7 guides
 - [ ] Strips : un épisode de temps en temps (idées : le compteur d'encre, le méta du mercredi, le défi raté d'un point, « je l'ai vu sur YouTube ») ; plus tard, une image PNG par épisode pour le partage sur Discord
 - [ ] Esprits d'encre : épisodes suivants (Boulon et Résistance, Mirage et la pioche) ; avis d'Alexandre sur « Chanter ».
 - [x] Puzzles Émeraude/Acier et Améthyste/Acier (21/12 : 3 chacun)
 - [x] Puzzles Ambre/Améthyste et Rétro (21/12 : 3 chacun ; chaque guide a maintenant ses puzzles)
-- [ ] Plus tard, si le trafic suit : une page par carte, mentions légales, image de partage
+- [ ] Plus tard, si le trafic suit : une page par carte, image de partage
+- [x] Mentions légales et vie privée : `mentions.html` (22/12)
+- [ ] Vérifier que le compte GitHub porte la vraie identité d'Alexandre (condition pour rester anonyme sur le site)
 - [ ] À chaque nouveau chapitre : vérifier `REGLES_FR`, `TOURNOI_FR`, `BANS_FR` (`site.py`) et les mots-clés
 - [ ] Relire le texte de « Jouer le deck » (`assets/guide-corps.html`)
 - [ ] Relire les 11 matchups et corriger les verdicts selon mon expérience (`assets/matchups.json`)
