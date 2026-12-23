@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Tâche récurrente : garder le site à jour (chaque semaine, et après chaque grand tournoi)
-Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude, qui ne pousse jamais).
+Le but : l'actualité, le méta, les listes, les replays et le podcast les plus récents possible. Dernier passage complet : 2026-12-21. Lancée automatiquement chaque mercredi vers 8 h (tâche planifiée `lorcana-site-maj-hebdo` de l'appli Claude). Deux temps : les relevés sur `main`, publiés si `controle_publication.py` finit par « PUBLIER: oui » ; tout le reste sur la branche locale `a-valider`, qui attend Alexandre.
 1. `python3 -I verifier.py` : liste ce qui a vieilli (seuils par relevé) et les liens morts (dont les rediffusions Twitch expirées).
 2. `python3 -I donnees.py` (cartes et prix ; `--forcer` à la sortie d'un chapitre), puis `python3 -I tournois.py` (tournois de la région et championnats de set de France) ; chacun d'abord en `--dry-run`.
 3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta par paire dans `matchups.json` et par archétype dans `meta.json` (`part`, `parts` ; page du tournoi sur Lorcanahunter, « Par archétype »), sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
@@ -98,6 +98,10 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [x] Matchups inconnus : 7 des 13 complétés le 22/12 (données de Tintin du 17/12, Dan Arnold, Dragonjonz, Baguich)
 - [ ] Ligne à haute tension : 7 matchups sans avis (tous sauf Detectives). Ne pas y reporter les avis sur les autres decks Ambre/Rubis
 - [x] Quatre duels où le chiffre contredisait l'avis : tranchés le 23/12 avec les données de décembre, et 33 verdicts recalés
+- [x] Fiches de duel : les 28 paires (23/12)
+- [ ] Relire les 28 fiches de duel (`duels.html`)
+- [x] Rubrique « Les Illumineurs à suivre » (23/12)
+- [ ] Publication automatique limitée : tâches à créer sous le compte principal (choix du 23/12), puis désactiver celles de l'autre compte
 - [ ] Relire les 33 verdicts changés (surtout Leviathan) : est-ce que ça colle à tes parties ?
 - [ ] Page « À revoir » : grands moments en français, avec un lien à la bonne seconde. Il faut les avoir vus : les extraits de la chaîne Twitch officielle n'ont que des titres vagues. Attend deux ou trois moments choisis par Alexandre
 - [x] Mini-jeu « As-tu le droit ? » (12 gestes, `droit` dans `arbitre.json`)

@@ -1,0 +1,1338 @@
+{
+ "_note": "Une fiche par duel entre deux decks qui ont un guide → duel-<a>-<b>.html. a et b : identifiants de meta.json et duels.json. Pour chaque camp : resume (une phrase), garder et renvoyer (main de départ), plan, craindre (deux à quatre points courts). Syntaxe {Nom anglais|libellé} et [[terme]]. Rien qui ne soit pas déjà dans les guides ou dans le texte des cartes ; les chiffres viennent de duels.json.",
+ "fiches": [
+  {
+   "a": "leviathan",
+   "b": "detectives",
+   "camps": {
+    "leviathan": {
+     "resume": "Un balayage ne suffit pas : il en faut deux en trois tours, sinon leur moteur repart.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "Deux {Retro Evolution Device|Rétro-fusils} : s'ils en font défausser un, il t'en reste un."
+     ],
+     "renvoyer": [
+      "Un Rétro-fusil seul : Elisa Maza arrive trop vite.",
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} et {Rivera Family Photo|Photo de la famille Rivera}."
+     ],
+     "plan": [
+      "Si leur liste ne joue pas {Judy Hopps - On the Case|Judy, Sur l'affaire}, pose le Rétro-fusil tôt : une fois en jeu, Elisa Maza ne peut plus le prendre.",
+      "Rétro-fusil bannit Olaf et joue le Léviathan gratuitement : jusqu'à 10 de force bannie.",
+      "Contre beaucoup de petits personnages, prépare plutôt {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé.",
+      "Garde {Max Goof - Karaoke Star|Max Dingo} redressé jusqu'au balayage, puis envoie-le à l'aventure pour 4 Lore, avec cinq chansons en défausse."
+     ],
+     "craindre": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, qui te fait défausser le Rétro-fusil ou {The Torn Corner|Le coin déchiré}.",
+      "{Gaston - Superior Archer|Gaston} après un [[Soutien]] : il bannit Olaf dès leur tour. Ne pose pas Olaf seul."
+     ]
+    },
+    "detectives": {
+     "resume": "Prive-les du Rétro-fusil, et garde de quoi repartir après leur premier balayage.",
+     "garder": [
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, avec un autre Détective pour l'accompagner.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]] : il n'aura pas de cible assez tôt."
+     ],
+     "plan": [
+      "Joue un petit Détective, puis Elisa Maza : elle regarde leur main et fait défausser le Rétro-fusil.",
+      "S'il est déjà en jeu, {Judy Hopps - On the Case|Judy, Sur l'affaire} le met dans leur [[Réserve d'encre|réserve d'encre]].",
+      "Garde des personnages en main : pose assez pour les presser, jamais tout.",
+      "Un personnage avec Soutien à l'aventure, puis Gaston : Olaf passe à 5 de force et part."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} : jusqu'à 10 de force bannie d'un coup.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout personnage blessé est banni, quelle que soit sa force."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "circle",
+   "camps": {
+    "leviathan": {
+     "resume": "Construis ton premier balayage autour de Prince Philippe : le Léviathan ne peut pas choisir Milo.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "En jouant second, {Retro Evolution Device|le Rétro-fusil} et {White Rabbit - Late Again|le Lapin blanc}."
+     ],
+     "renvoyer": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, trop cher, et {Rivera Family Photo|Photo de la famille Rivera}, qui prend un tour."
+     ],
+     "plan": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} blesse Milo, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} le bannit. Un défi suffit aussi à le blesser.",
+      "Si leur liste ne joue pas {Aladdin - Doing His Part|Aladdin}, pose le Rétro-fusil tôt.",
+      "Garde tes deux premiers {The Torn Corner|Le coin déchiré} : la partie est longue.",
+      "Ne panique pas s'ils sont hauts en Lore : calcule à chaque tour s'ils peuvent vraiment atteindre 20."
+     ],
+     "craindre": [
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, posé tôt grâce à {Akood et Emuti} ou {Circle of Life|L'histoire de la vie} : il peut renvoyer le Léviathan en main.",
+      "{Aladdin - Doing His Part|Aladdin}, dans certaines listes, qui bannit le Rétro-fusil ou Le coin déchiré."
+     ]
+    },
+    "circle": {
+     "resume": "Ils balaient depuis leur main : attaque tôt, et prépare ton retour.",
+     "garder": [
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Sois agressif, mais garde de quoi reconstruire après leur balayage.",
+      "Vise 7 encres : tu pourras rejouer un {Milo Thatch - Getting His Hands Dirty|Milo} juste après.",
+      "Garde {Aladdin - Doing His Part|Aladdin} pour le Rétro-fusil ou Le coin déchiré."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} : jusqu'à 10 de force bannie, mais il ne peut pas choisir Milo.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : là, Milo y passe aussi."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "green-steel",
+   "camps": {
+    "leviathan": {
+     "resume": "Il faut deux balayages rapprochés : après un seul, ils ont le temps de se stabiliser.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "En jouant second, {Retro Evolution Device|le Rétro-fusil} et {White Rabbit - Late Again|le Lapin blanc}."
+     ],
+     "renvoyer": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, trop cher, et {Rivera Family Photo|Photo de la famille Rivera}, qui prend un tour."
+     ],
+     "plan": [
+      "Le premier balayage vise {Elinor - Renowned Diplomat|Elinor} et {Mushu - Stealthy Dragon|Mushu}, le second finit le travail.",
+      "S'il faut exposer une pièce, choisis le Rétro-fusil plutôt qu'Olaf : ils répondent mieux aux personnages.",
+      "Contre {Toulouse - Rough and Tumble|Toulouse}, remplis ta défausse sans action : {Tod - Clever Fox|Rox}, {Max Goof - Karaoke Star|Max Dingo}, ou un petit personnage banni en défiant.",
+      "Garde un Olaf en main si tu peux : il relance après leur réponse."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui retire Olaf.",
+      "{Aladdin - Doing His Part|Aladdin} ou {Wildcat - Unconventional Mechanic|Turbo}, qui cassent tes objets, et {Toulouse - Rough and Tumble|Toulouse}, qui bloque tes actions pendant un tour."
+     ]
+    },
+    "green-steel": {
+     "resume": "Ils sont lents : prends de l'avance, sans remplir le plateau avant leur balayage.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Garde ton retrait pour leurs personnages à 3, 4 ou 5 encres.",
+      "Garde {Aladdin - Doing His Part|Aladdin} pour le Rétro-fusil.",
+      "Garde un ou deux personnages en main pour repartir.",
+      "Laisse {Mushu - Stealthy Dragon|Mushu} partir à l'aventure : il pioche tant qu'ils ont plus de cartes en main que toi."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, qui peut choisir Elinor et Mushu en premier.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout personnage blessé est banni."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "purple-steel",
+   "camps": {
+    "leviathan": {
+     "resume": "Balaye d'abord les personnages, occupe-toi des lieux ensuite.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "En jouant second, {Retro Evolution Device|le Rétro-fusil} et {White Rabbit - Late Again|le Lapin blanc}."
+     ],
+     "renvoyer": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, trop cher, et {Rivera Family Photo|Photo de la famille Rivera}, qui prend un tour."
+     ],
+     "plan": [
+      "Quand ils posent un lieu, ils ne posent pas de personnage : reste sur ton plan.",
+      "Après le balayage, nettoie les lieux, ou pose deux {Max Goof - Karaoke Star|Max Dingo} et termine en deux tours.",
+      "Ne dépense pas de carte sur un lieu avant ton premier balayage."
+     ],
+     "craindre": [
+      "{Merlin's Shop and Smithy - Magical Market|Chez Merlin}, qui leur donne une carte et 1 Lore à chaque tour.",
+      "{Wildcat - Unconventional Mechanic|Turbo} ou {Benja - Guardian of the Dragon Gem|Benja}, dans certaines listes, contre le Rétro-fusil."
+     ]
+    },
+    "purple-steel": {
+     "resume": "Ils balaient depuis leur main : prends du Lore sans tout poser.",
+     "garder": [
+      "{Merlin's Shop and Smithy - Magical Market|Chez Merlin} : la partie peut durer.",
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Utilise {Merlin's Shop and Smithy - Magical Market|Chez Merlin} à chaque tour : 2 encres, une carte et 1 Lore.",
+      "Garde des personnages en main jusqu'à leur combo.",
+      "{Goliath - Clan Leader|Goliath} ramène leur main à 2 cartes à la fin de leur tour : garder toutes les pièces devient difficile.",
+      "Joue {Wildcat - Unconventional Mechanic|Turbo} ou {Benja - Guardian of the Dragon Gem|Benja} sur le Rétro-fusil, si ta liste en a."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} : jusqu'à 10 de force bannie d'un coup.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout personnage blessé est banni."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "yurple",
+   "camps": {
+    "leviathan": {
+     "resume": "Ils répondent mal aux objets : Photo de la famille Rivera gagne la partie à l'usure.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "En jouant second, {Retro Evolution Device|le Rétro-fusil} et {White Rabbit - Late Again|le Lapin blanc}."
+     ],
+     "renvoyer": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, trop cher.",
+      "Photo de la famille Rivera : pose-la plus tard, elle prend un tour."
+     ],
+     "plan": [
+      "Installe {Rivera Family Photo|Photo de la famille Rivera}, puis prends 1 Lore par tour dès que ta défausse compte 10 cartes.",
+      "Joue vite : ces parties sont longues, et le temps de ronde compte.",
+      "Une fois devant, cherche le seul scénario qui te ferait perdre, et ferme-le."
+     ],
+     "craindre": [
+      "{The Horseman Strikes!|Le Cavalier attaque !}, qui bannit Prince Philippe.",
+      "{Merlin's Shop and Smithy - Magical Market|Chez Merlin}, qui leur donne du Lore et des cartes.",
+      "{Raging Storm|Tempête violente}, dans certaines versions, à partir de 8 encres."
+     ]
+    },
+    "yurple": {
+     "resume": "Leur Photo de la famille Rivera marque à chaque tour, et tu ne la retires presque pas : ne laisse pas traîner.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "Si leur liste ne joue pas {Rivera Family Photo|Photo de la famille Rivera}, tu as le temps : garde tes réponses.",
+      "Garde {Gaston - Superior Archer|Gaston} pour le Léviathan ou Prince Philippe, et {The Horseman Strikes!|Le Cavalier attaque !} pour Prince Philippe.",
+      "Ne pose pas tout ton plateau avant leur balayage."
+     ],
+     "craindre": [
+      "{Rivera Family Photo|Photo de la famille Rivera} : 1 Lore par tour dès 10 cartes en défausse.",
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, puis Prince Philippe : deux balayages rapprochés."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "retro",
+   "camps": {
+    "leviathan": {
+     "resume": "Ils ont trop de casse-objets pour que le Rétro-fusil survive longtemps en jeu.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : le meilleur départ, tours 2 et 3.",
+      "En jouant second, {Retro Evolution Device|le Rétro-fusil} et {White Rabbit - Late Again|le Lapin blanc}."
+     ],
+     "renvoyer": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan}, trop cher, et {Rivera Family Photo|Photo de la famille Rivera}, qui prend un tour."
+     ],
+     "plan": [
+      "Garde le Rétro-fusil en main, et pose-le le tour du combo, quand tu peux l'activer aussitôt.",
+      "Contre {Milo Thatch - Getting His Hands Dirty|Milo}, que le Léviathan ne peut pas choisir, passe par {Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}.",
+      "Ne compte pas sur Le coin déchiré pour tenir une partie longue."
+     ],
+     "craindre": [
+      "{Aladdin - Doing His Part|Aladdin}, en quatre exemplaires dans les versions lourdes.",
+      "{Lenny - Toy Binoculars|Lenny}, qui regarde ta main et te fait défausser une action."
+     ]
+    },
+    "retro": {
+     "resume": "Tu as les réponses : Aladdin pour leurs objets, Lenny pour leurs actions.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Garde {Aladdin - Doing His Part|Aladdin} pour le Rétro-fusil.",
+      "{Lenny - Toy Binoculars|Lenny} leur prend l'action de ton choix, par exemple {Malicious, Mean, and Scary|Malin, méchant, vilain}.",
+      "{Taran - Magically Armed|Taram} place deux cartes de leur défausse sous leur pioche : chaque action retirée rend Olaf plus cher.",
+      "Leur combo balaie depuis la main : ne pose pas tout avant."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} : jusqu'à 10 de force bannie, mais il ne peut pas choisir Milo.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui emportent Milo."
+     ]
+    }
+   }
+  },
+  {
+   "a": "leviathan",
+   "b": "princesses",
+   "camps": {
+    "leviathan": {
+     "resume": "L'ordre de jeu décide souvent : gagnable en premier, difficile en second.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "En jouant second, {White Rabbit - Late Again|le Lapin blanc}.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox}.",
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} peut se garder : c'est l'un des rares duels où il se défend."
+     ],
+     "renvoyer": [
+      "{Rivera Family Photo|Photo de la famille Rivera}, trop lente ici.",
+      "Une main qui n'agit pas avant le tour 3."
+     ],
+     "plan": [
+      "Garde une main rapide.",
+      "En second, {White Rabbit - Late Again|le Lapin blanc} est la meilleure ouverture : posé au tour 1, il chante au tour 2.",
+      "Prépare deux balayages : ils gardent souvent de quoi revenir après le premier."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor}, qui pioche, marque et blesse dès que trois personnages sont épuisés.",
+      "{Rapunzel - Tower Defender|Raiponce}, dans certaines listes, qui renvoie le Léviathan en main."
+     ]
+    },
+    "princesses": {
+     "resume": "Ils ont besoin de temps : prends l'avance, et garde de quoi revenir après le premier balayage.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Mets la pression dès le tour 1, mais garde un ou deux personnages en main.",
+      "Avec {Ursula - Deceiver|Ursula, embobineuse}, regarde leur main et prends-leur une chanson.",
+      "Après le premier balayage, repose tout de suite de quoi menacer : deux balayages te mettent à terre."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout personnage blessé est banni, même renforcé par Mickey.",
+      "{Olaf - Snowman of Action|Olaf}, qui te fait perdre 2 Lore en arrivant."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "circle",
+   "camps": {
+    "detectives": {
+     "resume": "Garde leurs chanteurs sous contrôle, et fais défausser la chanson clé.",
+     "garder": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, avec un autre Détective pour l'accompagner.",
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "[[Défier|Défie]] les chanteurs dès qu'ils sont épuisés.",
+      "Joue un petit Détective, puis {Elisa Maza - Hardworking Detective|Elisa Maza} : vise {Circle of Life|L'histoire de la vie} ou {Malicious, Mean, and Scary|Malin, méchant, vilain}.",
+      "Après un balayage, {Fangmeyer - Icy Officer|Cromeyer} récupère un Détective dans ta défausse."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain}, puis L'histoire de la vie sur {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout ton plateau peut partir.",
+      "{Chernabog - Unnatural Force|Chernabog} : il mélange un personnage dans ta pioche, et Cromeyer ne peut plus le reprendre."
+     ]
+    },
+    "circle": {
+     "resume": "Joue pour L'histoire de la vie sur Prince Philippe, et répète les balayages.",
+     "garder": [
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Mets {Prince Phillip - Vanquisher of Foes|Prince Philippe} en défausse tôt, avec {Tod - Clever Fox|Rox} ou {Strike a Good Match|Crois-moi j'ai vu pire}.",
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Circle of Life|L'histoire de la vie} dans le même tour.",
+      "Garde tes Ursula Vanessa : deux suffisent pour chanter L'histoire de la vie."
+     ],
+     "craindre": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, qui te fait défausser ta chanson clé.",
+      "{Nick Wilde - Toy Drive Officer|Nick Wilde}, qui pioche à la fin de chaque tour : ne le laisse pas en jeu."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "green-steel",
+   "camps": {
+    "detectives": {
+     "resume": "Réponds à leurs insaisissables, et prends-leur le retrait.",
+     "garder": [
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Gaston - Superior Archer|Gaston} : presque aucun de leurs personnages n'a 5 de Force.",
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie."
+     ],
+     "plan": [
+      "{Judy Hopps - Lead Detective|Judy, détective en charge} permet à tes Détectives de défier les personnages avec [[Insaisissable]].",
+      "{The Horseman Strikes!|Le Cavalier attaque !}, si ta liste le joue, bannit {Mushu - Stealthy Dragon|Mushu}.",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} ou {Mowgli - Man Cub|Mowgli} s'attaquent à leurs actions."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui vise tes piocheurs, et {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}, qui la rend.",
+      "{Elinor - Renowned Diplomat|Elinor} : une carte, 1 Lore et 1 dommage à chaque tour."
+     ]
+    },
+    "green-steel": {
+     "resume": "Tout dépend du tour où leur moteur démarre : retire leurs piocheurs.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Garde {Strength of a Raging Fire|Plus ardent que le feu des volcans} et {Max Goof - Rebellious Teen|Max Dingo, ado rebelle} pour {Nick Wilde - Toy Drive Officer|Nick Wilde} et {Judy Hopps - Lead Detective|Judy, détective en charge}.",
+      "Pars à l'aventure avec tes insaisissables : peu de leurs personnages peuvent les défier.",
+      "Pose {Elinor - Renowned Diplomat|Elinor} quand trois personnages peuvent s'épuiser le même tour."
+     ],
+     "craindre": [
+      "{Judy Hopps - Lead Detective|Judy, détective en charge}, qui permet à leurs Détectives de défier tes insaisissables.",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, qui te fait défausser ta chanson.",
+      "{The Horseman Strikes!|Le Cavalier attaque !}, dans certaines listes, contre Mushu."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "purple-steel",
+   "camps": {
+    "detectives": {
+     "resume": "Leur deck est construit pour ce duel, qui reste serré : garde des ressources pour la fin.",
+     "garder": [
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "{Gaston - Superior Archer|Gaston} peut bannir {Goliath - Clan Leader|Goliath} ou {Demona - Scourge of the Wyvern Clan|Démona} sans l'aide du [[Soutien]].",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} ou {Mowgli - Man Cub|Mowgli} peuvent leur coûter {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "Rejoue tes Détectives avec {Fangmeyer - Icy Officer|Cromeyer} dans les parties longues."
+     ],
+     "craindre": [
+      "{Shere Khan - Khan Industries CEO|Shere Khan}, qui permet de défier un personnage redressé.",
+      "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
+     ]
+    },
+    "purple-steel": {
+     "resume": "Retire leurs piocheurs et leurs personnages avec Soutien, avant tout le reste.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Vise d'abord {Nick Wilde - Toy Drive Officer|Nick Wilde}, puis les personnages avec [[Soutien]] : sans eux, Gaston perd ses cibles.",
+      "{Goliath - Clan Leader|Goliath} limite leur pioche : garde-le pour quand leur main se remplit.",
+      "Échange tôt avec {Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita}."
+     ],
+     "craindre": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} et {Mowgli - Man Cub|Mowgli}, qui peuvent te faire défausser {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Gaston - Superior Archer|Gaston}, qui bannit Goliath ou Démona dès son arrivée."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "yurple",
+   "camps": {
+    "detectives": {
+     "resume": "Leur Démona fait piocher les deux camps, et tu profites mieux de ces cartes.",
+     "garder": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, avec un autre Détective pour l'accompagner.",
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "Construis ton plateau sans te presser.",
+      "Joue deux personnages par tour : {Nick Wilde - Toy Drive Officer|Nick Wilde} pioche à chaque fois.",
+      "Contre une version avec {Raging Storm|Tempête violente}, garde {Elisa Maza - Hardworking Detective|Elisa Maza} pour elle, et des personnages en main."
+     ],
+     "craindre": [
+      "{Demona - Scourge of the Wyvern Clan|Démona} : elle épuise tout ton plateau, puis leurs personnages défient.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige}, qui épuise le personnage que tu voulais protéger."
+     ]
+    },
+    "yurple": {
+     "resume": "Peu de cibles pour tes réponses : gagne par l'épuisement et les défis.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "{Gaston - Superior Archer|Gaston} : presque aucun de leurs personnages n'a 5 de Force.",
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "Compte sur {Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige}, {Demona - Scourge of the Wyvern Clan|Démona} et les défis de {Luisa Madrigal - Pushing Through|Luisa}.",
+      "Encre {The Horseman Strikes!|Le Cavalier attaque !} s'il n'a pas de cible.",
+      "Vise {Nick Wilde - Toy Drive Officer|Nick Wilde} en premier : c'est lui qui remplit leur main."
+     ],
+     "craindre": [
+      "{Nick Wilde - Toy Drive Officer|Nick Wilde}, qui pioche à la fin de chaque tour.",
+      "Ta propre {Demona - Scourge of the Wyvern Clan|Démona}, qui leur redonne des cartes si leur main est vide."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "retro",
+   "camps": {
+    "detectives": {
+     "resume": "Tu as deux réponses à leur objet : joue-les au bon moment.",
+     "garder": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, avec un autre Détective pour l'accompagner.",
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "Avant qu'il soit posé, {Elisa Maza - Hardworking Detective|Elisa Maza} leur fait défausser le Rétro-fusil.",
+      "Une fois en jeu, {Judy Hopps - On the Case|Judy, Sur l'affaire} le met dans leur réserve d'encre.",
+      "{Gaston - Superior Archer|Gaston} bannit {Taran - Magically Armed|Taram} ou {Prince Phillip - Vanquisher of Foes|Prince Philippe}, mais pas {Milo Thatch - Getting His Hands Dirty|Milo} : [[Hors d'atteinte]] empêche de le choisir."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur} : tes petits personnages disparaissent.",
+      "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé."
+     ]
+    },
+    "retro": {
+     "resume": "Casse leur rythme tôt, puis balaye sans sacrifier Milo.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Blesse leur plateau avec {Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis chante {To Wither a Flower|Je dessèche une fleur} tôt.",
+      "Garde {Milo Thatch - Getting His Hands Dirty|Milo} en jeu : il pioche, et leur Gaston ne peut pas le choisir.",
+      "Pose le Rétro-fusil avec 4 encres : 3 pour le jouer, 1 pour l'utiliser aussitôt."
+     ],
+     "craindre": [
+      "{Elisa Maza - Hardworking Detective|Elisa Maza}, qui te fait défausser le Rétro-fusil.",
+      "{Judy Hopps - On the Case|Judy, Sur l'affaire}, qui l'envoie dans ta réserve d'encre."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "princesses",
+   "camps": {
+    "detectives": {
+     "resume": "Ton deck est lent et le leur part au tour 1 : cherche une main qui joue tout de suite.",
+     "garder": [
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "Une main correcte mais lente : mieux vaut en chercher une forte.",
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "[[Défier|Défie]] tôt, dès qu'un de leurs personnages part à l'aventure.",
+      "Garde un personnage avec [[Soutien]] en jeu : sans lui, Gaston n'a pas de cible.",
+      "Si le duel tourne à la course, compte les Lore des deux camps à chaque tour."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor}, déclenchée très tôt par leurs petits personnages.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui empêche tout défi jusqu'à leur prochain tour."
+     ]
+    },
+    "princesses": {
+     "resume": "Ton meilleur duel : ils sont lents, et Gaston n'a presque pas de cible.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Mets la pression dès le tour 1.",
+      "Tes personnages à 0 ou 1 de Force échappent à Gaston, sauf gros [[Soutien]].",
+      "Quand ils commencent à défier, {Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix} arrête tout pour un tour : envoie tout ce qui peut partir."
+     ],
+     "craindre": [
+      "{Gaston - Superior Archer|Gaston} après un gros Soutien : il peut atteindre {Elinor - Renowned Diplomat|Elinor}.",
+      "{Nick Wilde - Toy Drive Officer|Nick Wilde} : si la partie dure, sa pioche les remet dans la course."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "green-steel",
+   "camps": {
+    "circle": {
+     "resume": "Ils sont plus rapides : accepte les échanges, et oublie L'histoire de la vie.",
+     "garder": [
+      "Le balayage : {Malicious, Mean, and Scary|Malin, méchant, vilain} et {To Wither a Flower|Je dessèche une fleur}.",
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Échange avec {Angel - Siren Singer|Angel} et tes autres petits personnages.",
+      "Balaye avec {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {To Wither a Flower|Je dessèche une fleur}.",
+      "{Aladdin - Doing His Part|Aladdin} gêne leurs petits personnages."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui retire tes chanteurs.",
+      "{Ursula - Deceiver|Ursula, embobineuse}, qui regarde ta main et te prend une chanson."
+     ]
+    },
+    "green-steel": {
+     "resume": "Ils balaient avec des chansons : regarde leur main avant de t'étaler.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Joue {Ursula - Deceiver|Ursula, embobineuse} avant {Elinor - Renowned Diplomat|Elinor}, et prends-leur une chanson.",
+      "Vise leurs chanteurs avec {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "Garde un ou deux personnages en main pour après le balayage."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun de tes personnages.",
+      "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, rejoué par {Circle of Life|L'histoire de la vie}, qui bannit tout ce qui est blessé."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "purple-steel",
+   "camps": {
+    "circle": {
+     "resume": "Ils harcèlent tes chanteurs : reste discipliné, et reconstruis vite après ton balayage.",
+     "garder": [
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "N'envoie pas tes chanteurs à l'aventure sans raison : épuisés, ils se font défier.",
+      "Ne garde pas ta main pour {Circle of Life|L'histoire de la vie} : joue ta courbe, puis {Milo Thatch - Getting His Hands Dirty|Milo}.",
+      "Balaye avec {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} ou {To Wither a Flower|Je dessèche une fleur}."
+     ],
+     "craindre": [
+      "{Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita}, qui frappent fort quand ils défient.",
+      "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
+     ]
+    },
+    "purple-steel": {
+     "resume": "Ils balaient et rejouent leurs personnages : presse-les sans tout exposer.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Pose {Tinker Bell - Giant Fairy|la Fée Clochette géante} tôt, si ta liste la joue : 1 dommage sur chacun de leurs personnages.",
+      "Défie leurs chanteurs dès qu'ils sont épuisés.",
+      "Garde des personnages en main avant {Malicious, Mean, and Scary|Malin, méchant, vilain}."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout ton plateau peut partir en un tour.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, que tes effets ne peuvent pas choisir : épuise-le ou attends qu'il parte à l'aventure, puis défie-le."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "yurple",
+   "camps": {
+    "circle": {
+     "resume": "Fais-leur dépenser leurs réponses à Prince Philippe avant ton tour décisif.",
+     "garder": [
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Présente d'autres menaces d'abord.",
+      "Garde {Milo Thatch - Getting His Hands Dirty|Milo} actif : Gaston ne peut pas le choisir.",
+      "Joue {Prince Phillip - Vanquisher of Foes|Prince Philippe} par {Circle of Life|L'histoire de la vie} quand le balayage est complet : même banni ensuite, il a fait son travail."
+     ],
+     "craindre": [
+      "{The Horseman Strikes!|Le Cavalier attaque !} et {Gaston - Superior Archer|Gaston}, qui bannissent Prince Philippe.",
+      "{Demona - Scourge of the Wyvern Clan|Démona} : elle épuise tes chanteurs, qui ne chantent plus et se font défier."
+     ]
+    },
+    "yurple": {
+     "resume": "Vise les chanteurs d'abord : sans eux, leurs chansons coûtent de l'encre.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "Épuise un chanteur avec {Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige}, puis défie-le.",
+      "{Mowgli - Man Cub|Mowgli} peut leur coûter une chanson.",
+      "Garde {The Horseman Strikes!|Le Cavalier attaque !} ou {Gaston - Superior Archer|Gaston} pour {Prince Phillip - Vanquisher of Foes|Prince Philippe}.",
+      "Pour {Milo Thatch - Getting His Hands Dirty|Milo}, que tu ne peux pas choisir : {Demona - Scourge of the Wyvern Clan|Démona} l'épuise, puis tu le défies."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain}, puis L'histoire de la vie sur Prince Philippe.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, qui pioche à presque chaque tour."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "retro",
+   "camps": {
+    "circle": {
+     "resume": "Tout tourne autour d'Aladdin : garde-le pour le Rétro-fusil.",
+     "garder": [
+      "{Aladdin - Doing His Part|Aladdin}, la carte du duel.",
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Une main sans Aladdin ni moyen de piocher vite.",
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Joue {Aladdin - Doing His Part|Aladdin} dès que le Rétro-fusil arrive.",
+      "Ne laisse pas {Prince Phillip - Vanquisher of Foes|Prince Philippe} dormir en défausse : Taram peut le mettre sous ta pioche.",
+      "Garde de la pioche : une main lente sans Aladdin perd."
+     ],
+     "craindre": [
+      "{Taran - Magically Armed|Taram}, qui place deux cartes de ta défausse sous ta pioche.",
+      "{Lenny - Toy Binoculars|Lenny}, qui regarde ta main et te prend une chanson."
+     ]
+    },
+    "retro": {
+     "resume": "Attaque tôt : leurs réponses visent surtout tes objets.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Un Rétro-fusil seul : ils savent détruire les objets.",
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "{Taran - Magically Armed|Taram} retire {Prince Phillip - Vanquisher of Foes|Prince Philippe} de leur défausse : garde-le pour ce moment.",
+      "{Lenny - Toy Binoculars|Lenny} leur prend la chanson de ton choix.",
+      "Pose le Rétro-fusil avec 4 encres, pour l'utiliser dans le même tour."
+     ],
+     "craindre": [
+      "{Aladdin - Doing His Part|Aladdin}, qui détruit le Rétro-fusil.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain}, puis L'histoire de la vie sur Prince Philippe."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "princesses",
+   "camps": {
+    "circle": {
+     "resume": "Ne pars pas à l'aventure à la légère : prépare ton balayage.",
+     "garder": [
+      "Le balayage : {Malicious, Mean, and Scary|Malin, méchant, vilain} et {To Wither a Flower|Je dessèche une fleur}.",
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Vise {Malicious, Mean, and Scary|Malin, méchant, vilain} suivi de {To Wither a Flower|Je dessèche une fleur}, avant leur Mickey.",
+      "{Max Goof - Rebellious Teen|Max Dingo, ado rebelle} te rend une petite chanson pour balayer de nouveau.",
+      "Une fois Mickey en jeu, passe par {Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé."
+     ],
+     "craindre": [
+      "{Mickey Mouse - Amber Champion|Mickey, champion Ambre} : ses autres personnages Ambre survivent à tes 3 dommages.",
+      "{Ursula - Deceiver|Ursula, embobineuse} et {Mowgli - Man Cub|Mowgli}, qui te font défausser une chanson."
+     ]
+    },
+    "princesses": {
+     "resume": "Prends-leur une chanson, et mets tes personnages hors de portée.",
+     "garder": [
+      "{Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli}, contre leurs chansons.",
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Joue {Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli} avant leur tour de balayage.",
+      "Pose {Mickey Mouse - Amber Champion|Mickey, champion Ambre} : tes autres personnages Ambre survivent à 3 dommages.",
+      "Garde un ou deux personnages en main."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun.",
+      "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé, Mickey ou pas."
+     ]
+    }
+   }
+  },
+  {
+   "a": "green-steel",
+   "b": "purple-steel",
+   "camps": {
+    "green-steel": {
+     "resume": "Ils gagnent les défis : marque avec les insaisissables, sans te battre au sol.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Pars à l'aventure avec tes personnages [[Insaisissable|insaisissables]] : c'est ton plan A.",
+      "Vise leurs personnages à 4 de Volonté, à la portée de {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Angela - Night Warrior|Angela} protège {Elinor - Renowned Diplomat|Elinor} ou {Mushu - Stealthy Dragon|Mushu} pour un tour."
+     ],
+     "craindre": [
+      "{Shere Khan - Khan Industries CEO|Shere Khan}, qui permet de défier un personnage redressé.",
+      "{Peter Pan's Shadow - Elusive Prankster|L'Ombre de Peter Pan}, insaisissable, qui peut défier les tiens."
+     ]
+    },
+    "purple-steel": {
+     "resume": "Nettoie le plateau tôt, avant que leur pioche s'installe.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans} et {Shere Khan - Khan Industries CEO|Shere Khan} dès que possible.",
+      "Vise {Mushu - Stealthy Dragon|Mushu} et {Elinor - Renowned Diplomat|Elinor} avant tout.",
+      "Échange tes personnages à 1 et 2 : ton plateau tient mieux que le leur."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor} et {Mushu - Stealthy Dragon|Mushu}, qui piochent si tu les laisses vivre.",
+      "Leurs insaisissables : garde tes propres insaisissables pour les défier."
+     ]
+    }
+   }
+  },
+  {
+   "a": "green-steel",
+   "b": "yurple",
+   "camps": {
+    "green-steel": {
+     "resume": "Marque vite avec les insaisissables, et protège Elinor.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Pars à l'aventure avec tes [[Insaisissable|insaisissables]] : c'est ton plan A.",
+      "Attire {The Horseman Strikes!|Le Cavalier attaque !} sur {Vixey - Forest Friend|Vixy} plutôt que sur Mushu.",
+      "Contre une version avec {Raging Storm|Tempête violente}, garde un ou deux personnages en main."
+     ],
+     "craindre": [
+      "{The Horseman Strikes!|Le Cavalier attaque !}, qui bannit Mushu.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige}, qui épuise Elinor avant un défi.",
+      "{Demona - Imperious Spellcaster|Démona, ensorceleuse}, qui peut donner Insaisissable à une Gargouille, et défier les tiens."
+     ]
+    },
+    "yurple": {
+     "resume": "Garde tes réponses pour Mushu et Elinor.",
+     "garder": [
+      "{The Horseman Strikes!|Le Cavalier attaque !}, sans l'encrer.",
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "{Gaston - Superior Archer|Gaston} : presque aucun de leurs personnages n'a 5 de Force.",
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "{The Horseman Strikes!|Le Cavalier attaque !} sur {Mushu - Stealthy Dragon|Mushu}, pas sur un petit insaisissable.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} épuise {Elinor - Renowned Diplomat|Elinor}, puis tu la défies.",
+      "{Demona - Imperious Spellcaster|Démona, ensorceleuse} permet à une Gargouille de défier leurs insaisissables."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor} : une carte, 1 Lore et 1 dommage à chaque tour.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui retire tes personnages un par un."
+     ]
+    }
+   }
+  },
+  {
+   "a": "green-steel",
+   "b": "retro",
+   "camps": {
+    "green-steel": {
+     "resume": "Garde ton retrait pour leurs maillons, et Aladdin pour le Rétro-fusil.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans} vise leurs personnages à 3, 4 ou 5 encres : chaque maillon retiré casse la chaîne.",
+      "Garde {Aladdin - Doing His Part|Aladdin} pour le Rétro-fusil.",
+      "{Ursula - Deceiver|Ursula, embobineuse} regarde leur main et leur prend une chanson.",
+      "Ne remplis pas le plateau avant leur balayage."
+     ],
+     "craindre": [
+      "{Don Karnage - Debonair Pirate|Don Carnage} : 1 dommage à chacun, et [[Résistance]] ne protège pas.",
+      "{To Wither a Flower|Je dessèche une fleur} ou {Prince Phillip - Vanquisher of Foes|Prince Philippe} juste après : tout ce qui est blessé est en danger."
+     ]
+    },
+    "retro": {
+     "resume": "Tes petits dommages répétés viennent à bout de leurs petits personnages.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Un Rétro-fusil seul : ils savent détruire les objets.",
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Pose {Don Karnage - Debonair Pirate|Don Carnage} par [[Alter]], ou chante {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {To Wither a Flower|Je dessèche une fleur}.",
+      "{Lenny - Toy Binoculars|Lenny} et {Taran - Magically Armed|Taram} t'aident contre {Strength of a Raging Fire|Plus ardent que le feu des volcans} : l'un dans leur main, l'autre dans leur défausse.",
+      "Pose le Rétro-fusil avec 4 encres, pour l'utiliser dans le même tour."
+     ],
+     "craindre": [
+      "{Aladdin - Doing His Part|Aladdin}, qui détruit le Rétro-fusil.",
+      "{Ursula - Deceiver|Ursula, embobineuse}, qui te fait défausser une chanson.",
+      "{Elinor - Renowned Diplomat|Elinor}, qui creuse l'écart à chaque tour."
+     ]
+    }
+   }
+  },
+  {
+   "a": "green-steel",
+   "b": "princesses",
+   "camps": {
+    "green-steel": {
+     "resume": "Défie efficacement, et vise leur Elinor en premier.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Garde {Strength of a Raging Fire|Plus ardent que le feu des volcans} pour {Elinor - Renowned Diplomat|Elinor} : elle a 4 de Volonté.",
+      "Défie leurs petits personnages dès qu'ils partent à l'aventure.",
+      "Marque avec tes insaisissables : ils n'ont presque rien pour les défier."
+     ],
+     "craindre": [
+      "{Mickey Mouse - Amber Champion|Mickey, champion Ambre}, qui met leurs autres personnages Ambre hors de portée.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui empêche tout défi pendant un tour."
+     ]
+    },
+    "princesses": {
+     "resume": "Leur chanson attend Elinor : montre-leur d'abord une autre menace.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Fais-leur dépenser {Strength of a Raging Fire|Plus ardent que le feu des volcans} avant de poser {Elinor - Renowned Diplomat|Elinor}.",
+      "Pose {Mickey Mouse - Amber Champion|Mickey, champion Ambre} : +2 de Volonté pour tes autres personnages Ambre.",
+      "Joue {Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix} sur une autre Pocahontas le tour où tu envoies tout."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, que {Max Goof - Rebellious Teen|Max Dingo, ado rebelle} leur rend.",
+      "Leurs insaisissables, que tu ne peux presque pas défier."
+     ]
+    }
+   }
+  },
+  {
+   "a": "purple-steel",
+   "b": "yurple",
+   "camps": {
+    "purple-steel": {
+     "resume": "Ils ont le même plan que toi, avec plus de réponses : garde des réserves.",
+     "garder": [
+      "{Merlin's Shop and Smithy - Magical Market|Chez Merlin} : la partie peut durer.",
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Garde des personnages en main pour après leurs Démona.",
+      "Prends l'avantage tôt avec {Shere Khan - Khan Industries CEO|Shere Khan} et tes personnages [[Offensif]].",
+      "Utilise {Merlin's Shop and Smithy - Magical Market|Chez Merlin} à chaque tour où tu le peux."
+     ],
+     "craindre": [
+      "{Demona - Scourge of the Wyvern Clan|Démona} : elle épuise tes personnages avec Offensif avant qu'ils défient.",
+      "{Gaston - Superior Archer|Gaston}, qui bannit ta Démona ou ton Goliath."
+     ]
+    },
+    "yurple": {
+     "resume": "Même plan que le leur, avec plus de réponses : ne les gaspille pas.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "{Demona - Scourge of the Wyvern Clan|Démona} épuise leurs personnages avec [[Offensif]] avant qu'ils défient.",
+      "Garde {Gaston - Superior Archer|Gaston} pour {Goliath - Clan Leader|Goliath} ou leur Démona.",
+      "{The Horseman Strikes!|Le Cavalier attaque !} peut bannir {Peter Pan's Shadow - Elusive Prankster|l'Ombre de Peter Pan}, s'il n'y a pas mieux."
+     ],
+     "craindre": [
+      "{Shere Khan - Khan Industries CEO|Shere Khan}, qui permet de défier un personnage redressé.",
+      "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
+     ]
+    }
+   }
+  },
+  {
+   "a": "purple-steel",
+   "b": "retro",
+   "camps": {
+    "purple-steel": {
+     "resume": "Détruis le Rétro-fusil dès qu'il arrive, et prends le plateau tôt.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Joue {Wildcat - Unconventional Mechanic|Turbo} ou {Benja - Guardian of the Dragon Gem|Benja}, selon ta liste, sur le Rétro-fusil.",
+      "Cherche à jouer premier : c'est là que le duel t'est le plus favorable.",
+      "{Goliath - Clan Leader|Goliath} ramène leur main à 2 cartes : garder toute la chaîne devient difficile."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur} : tes petits personnages disparaissent.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, que tes effets ne peuvent pas choisir."
+     ]
+    },
+    "retro": {
+     "resume": "Ils sont moins rapides depuis la rotation : protège ton Rétro-fusil et balaye.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Un Rétro-fusil seul : ils savent détruire les objets.",
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Attends 4 encres pour le Rétro-fusil : tu l'utilises avant qu'ils le détruisent.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur}, contre leurs petits personnages.",
+      "Garde {Milo Thatch - Getting His Hands Dirty|Milo} en jeu si les chansons suffisent à balayer."
+     ],
+     "craindre": [
+      "{Wildcat - Unconventional Mechanic|Turbo} et {Benja - Guardian of the Dragon Gem|Benja}, qui détruisent le Rétro-fusil.",
+      "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
+     ]
+    }
+   }
+  },
+  {
+   "a": "purple-steel",
+   "b": "princesses",
+   "camps": {
+    "purple-steel": {
+     "resume": "Tes personnages à 1 et 2 gagnent leurs défis : échange tout, puis Démona.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Défie avec {Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita} dès que tu peux.",
+      "{Shere Khan - Khan Industries CEO|Shere Khan} va chercher un personnage redressé, {Elinor - Renowned Diplomat|Elinor} par exemple.",
+      "{Demona - Scourge of the Wyvern Clan|Démona} épuise ce qui reste : tes personnages finissent le travail."
+     ],
+     "craindre": [
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui empêche tout défi jusqu'à leur prochain tour.",
+      "{Dale - Ready for His Shot|Tac}, qui fait frapper leurs personnages avec leur Volonté."
+     ]
+    },
+    "princesses": {
+     "resume": "Leurs défis sont meilleurs que les tiens : cherche le tour où ils ne peuvent pas défier.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Pose des personnages à 4 de Volonté.",
+      "{Dale - Ready for His Shot|Tac} te permet de défier avec cette Volonté.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, jouée sur une autre Pocahontas, arrête tous leurs défis : envoie tout ce tour-là."
+     ],
+     "craindre": [
+      "{Shere Khan - Khan Industries CEO|Shere Khan}, qui permet de défier même un personnage redressé.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, qui épuise tout ton plateau."
+     ]
+    }
+   }
+  },
+  {
+   "a": "yurple",
+   "b": "retro",
+   "camps": {
+    "yurple": {
+     "resume": "Garde chaque réponse pour la bonne cible : Taram et Prince Philippe.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "{Gaston - Superior Archer|Gaston} bannit {Taran - Magically Armed|Taram} ou {Prince Phillip - Vanquisher of Foes|Prince Philippe}.",
+      "{The Horseman Strikes!|Le Cavalier attaque !} bannit {Prince Phillip - Vanquisher of Foes|Prince Philippe}, une fois son balayage passé.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo} ne peut pas être choisi : {Demona - Scourge of the Wyvern Clan|Démona} l'épuise, puis tu le défies."
+     ],
+     "craindre": [
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, qui pioche dès que deux cartes arrivent dans leur défausse.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis Prince Philippe : ne pose pas tout avant."
+     ]
+    },
+    "retro": {
+     "resume": "Fais-leur dépenser leurs réponses avant ton tour décisif.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Montre {Taran - Magically Armed|Taram} d'abord : une réponse de moins pour Prince Philippe.",
+      "Garde {Milo Thatch - Getting His Hands Dirty|Milo} en jeu : Gaston ne peut pas le choisir.",
+      "Ne laisse pas Milo épuisé devant leurs personnages : un défi reste leur meilleure réponse."
+     ],
+     "craindre": [
+      "{The Horseman Strikes!|Le Cavalier attaque !}, qui bannit Prince Philippe.",
+      "{Gaston - Superior Archer|Gaston}, qui bannit Taram ou Prince Philippe.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, qui épuise Milo et le rend défiable."
+     ]
+    }
+   }
+  },
+  {
+   "a": "yurple",
+   "b": "princesses",
+   "camps": {
+    "yurple": {
+     "resume": "Tiens les premiers tours, puis Démona retourne la partie.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "{Gaston - Superior Archer|Gaston} : presque aucun de leurs personnages n'a 5 de Force.",
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "Pose tôt de quoi défier : {Luisa Madrigal - Pushing Through|Luisa}, puis {Cheshire Cat - Inexplicable|le Chat du Cheshire}.",
+      "{Demona - Scourge of the Wyvern Clan|Démona} épuise leur plateau : défie dans le même tour.",
+      "Compte la goutte d'encre que leur {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} te donne à chaque tour : elle avance Démona."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor}, déclenchée très tôt par leurs petits personnages.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui empêche tout défi jusqu'à leur prochain tour."
+     ]
+    },
+    "princesses": {
+     "resume": "Gagne avant Démona, et garde de quoi repartir.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Mets la pression dès le tour 1.",
+      "Garde deux personnages en main à partir de leurs 7 encres.",
+      "Laisse {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} en main si tu as un autre personnage à 1 : il leur donne de l'encre."
+     ],
+     "craindre": [
+      "{Demona - Scourge of the Wyvern Clan|Démona}, qui épuise tout ton plateau.",
+      "{Raging Storm|Tempête violente}, dans certaines versions : elle bannit tout, quelle que soit la Volonté."
+     ]
+    }
+   }
+  },
+  {
+   "a": "retro",
+   "b": "princesses",
+   "camps": {
+    "retro": {
+     "resume": "Une main lente perd : balaye tôt, avant le tour de Pocahontas.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Milo Thatch - Getting His Hands Dirty|Milo}, si la main peut l'attendre.",
+      "{Elsa - Exploring the Unknown|Elsa} et {Junior Woodchuck Guidebook|le Manuel des Castors Juniors}, qui trouvent le reste."
+     ],
+     "renvoyer": [
+      "Une main qui n'agit pas avant le tour 3.",
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain} dès que leur plateau compte trois ou quatre personnages, puis {To Wither a Flower|Je dessèche une fleur}.",
+      "{Don Karnage - Debonair Pirate|Don Carnage}, posé par [[Alter]], fait le même travail sans chanteur.",
+      "Ne pose pas le Rétro-fusil si le plateau te menace déjà : ce tour-là, tu n'ajoutes rien."
+     ],
+     "craindre": [
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui bloque tes défis pendant qu'ils envoient tout.",
+      "{Mickey Mouse - Amber Champion|Mickey, champion Ambre} : ses autres personnages Ambre survivent à 3 dommages.",
+      "{Ursula - Deceiver|Ursula, embobineuse}, qui te fait défausser une chanson."
+     ]
+    },
+    "princesses": {
+     "resume": "Punis le tour où ils posent leur Rétro-fusil : ils n'ajoutent rien au plateau.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "Mets la pression dès le tour 1.",
+      "Envoie tout le tour du Rétro-fusil, si le compte y est.",
+      "Garde un ou deux personnages en main pour après leur balayage."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun.",
+      "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé, Mickey ou pas."
+     ]
+    }
+   }
+  }
+ ]
+}

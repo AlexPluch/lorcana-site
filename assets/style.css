@@ -982,3 +982,24 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 @media (max-width: 480px) { .echelle { grid-template-columns: 1fr; gap: 2px; } .echelle dd { margin-bottom: 10px; } .tableau-bord { padding: 18px; } .issues { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .issues li:only-child { grid-column: 1 / -1; } .issues strong { font-size: 19px; } .issues span { font-size: 14px; } }
 .choix-deck { max-width: 340px; margin-bottom: 12px; } .choix-deck select { width: 100%; } .a-travailler { max-width: 760px; }
 .jeu-droit { max-width: 640px; padding: 20px 24px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombre); } .jeu-droit p { margin: 0 0 14px; } .jeu-droit p:last-child { margin: 0; min-height: 3.1em; } .geste { font: 700 24px/1.25 var(--titre); text-wrap: balance; }
+
+/* Fiche d'un duel (page_duel) */
+.chiffres-duel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 36px; margin: 24px 0 8px; }
+.partage p { margin: 0; } .partage .ou { font-weight: 600; } .partage .note { margin-top: 6px; }
+.partage .scores-duel { max-width: none; } .scores-duel { display: flex; justify-content: space-between; gap: 12px; } .scores-duel b { font-size: 1.5rem; }
+.barre-duel { height: 10px; margin-top: 6px; border-radius: 5px; background: var(--non); overflow: hidden; } .barre-duel i { display: block; height: 100%; background: var(--oui); border-right: 2px solid var(--fond); }
+.choix-camp { display: none; }
+.camps > section { scroll-margin-top: 12px; }
+@media (max-width: 760px) { .choix-camp { display: flex; flex-wrap: wrap; gap: 8px; } .choix-camp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 22px; font-weight: 600; text-decoration: none; } .camps > section + section { border-top: 1px solid var(--trait); margin-top: 28px; padding-top: 8px; } }
+.fiches-duel { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; padding: 0; list-style: none; }
+.fiches-duel a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--trait); border-radius: 22px; background: var(--surface); text-decoration: none; }
+.fiches-duel a:hover { border-color: var(--accent); }
+.grille-duels th[scope=row] { position: sticky; left: 0; z-index: 1; text-align: left; background: var(--fond); white-space: nowrap; } .grille-duels { margin-top: 14px; } .grille-duels thead th:first-child { text-align: left; } .grille-duels thead th { vertical-align: bottom; font-size: 14px; }
+.grille-duels td { padding: 0; } .grille-duels td.vide { text-align: center; color: var(--doux); }
+.grille-duels td a { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; min-height: 48px; font-weight: 600; color: var(--texte); text-decoration: none; }
+.grille-duels td.pour { background: color-mix(in srgb, #1d6b3a 16%, transparent); } .grille-duels td.contre { background: color-mix(in srgb, #a81a35 14%, transparent); }
+.grille-duels td a:hover { text-decoration: underline; }
+
+/* Les Illumineurs à suivre */
+.illumineurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px 36px; margin: 16px 0 36px; padding: 0; list-style: none; }
+.illumineurs li { border-top: 1px solid var(--trait); padding-top: 14px; min-width: 0; } .illumineurs h3 { margin: 0 0 4px; } .illumineurs p { margin: 0; } .illumineurs .derniere { margin-top: 8px; font-size: 15px; overflow-wrap: anywhere; }

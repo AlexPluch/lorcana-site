@@ -1,209 +1,221 @@
 {
-  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
-  "entrees": [
-    {
-      "date": "2026-12-23",
-      "titre": "Ambre/Améthyste : deux versions à ne pas confondre",
-      "texte": "Le deck vainqueur de Tampa et la version Merida n'ont pas les mêmes matchups : le guide les sépare.",
-      "lien": "guide-ambre-amethyste.html"
-    },
-    {
-      "date": "2026-12-23",
-      "titre": "Des matchups recalés sur les parties de décembre",
-      "texte": "Trente-trois verdicts changent, d'après trois semaines de parties en ligne et les matchs de Tampa. Le classement de « Quel deck jouer ? » bouge avec eux.",
-      "lien": "quel-deck.html"
-    },
-    {
-      "date": "2026-12-23",
-      "titre": "D'où vient chaque verdict de matchup",
-      "texte": "Mesuré, plusieurs avis ou un seul : chaque duel des guides dit sur quoi il repose, avec le chiffre et sa date quand il existe.",
-      "lien": "antiseche.html"
-    },
-    {
-      "date": "2026-12-23",
-      "titre": "Princesses aggro, le deck finaliste de Tampa",
-      "texte": "Son guide, deux listes et ses matchups. « Quel deck jouer ? » le compte maintenant à part de Circle of Life.",
-      "lien": "guide-princesses.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Des matchups complétés",
-      "texte": "Sept duels sans avis en ont un, avec leurs sources, surtout pour Ambre/Acier et Ambre/Améthyste.",
-      "lien": "quel-deck.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Espace compétition",
-      "texte": "Le chemin de la boutique aux Mondiaux, les dates en Europe et les outils pour avant, pendant et après le tournoi.",
-      "lien": "competition.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Mon tournoi : ai-je encore ma chance ?",
-      "texte": "Note tes résultats : la page calcule ce que vaut une victoire, un nul ou une défaite pour ton top 8.",
-      "lien": "mon-tournoi.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Quel deck jouer ?",
-      "texte": "Règle le terrain que tu attends. Le site classe les decks contre lui, puis joue 1 500 tournois.",
-      "lien": "quel-deck.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Arbitre de poche",
-      "texte": "28 situations de tournoi avec la règle et la sanction, et 25 phrases à montrer en anglais, allemand ou italien. Avec un petit jeu : as-tu le droit ?",
-      "lien": "arbitre.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Vidéo : la main cachée",
-      "texte": "Mirage jure qu'elle n'a pas de chanson en main. Sa main n'est pas d'accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.",
-      "lien": "strips.html#la-main-cachee"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Compteur : les dernières rondes",
-      "texte": "Le compteur garde les 10 dernières rondes avec le détail de chaque partie, et la feuille de score s'ouvre en plein écran.",
-      "lien": "compteur.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Guides : les erreurs fréquentes",
-      "texte": "Chaque guide de deck a une nouvelle section : six erreurs courantes, pourquoi elles coûtent cher et quoi faire à la place.",
-      "lien": "decks.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Épisode animé : la course au 20ᵉ point",
-      "texte": "Flammèche défie tout ce qui bouge pendant qu'Ondin part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
-      "lien": "strips.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Collection : trier par numéro",
-      "texte": "La page Ma collection se trie par chapitre puis numéro de carte, comme un classeur, ou par nom, prix ou quantité possédée.",
-      "lien": "collection.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Épisode animé : Le Léviathan",
-      "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des esprits d'encre explique Le Léviathan.",
-      "lien": "strips.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Les esprits d'encre en mouvement",
-      "texte": "Six esprits, un par encre, dessinés à la plume et à l'aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
-      "lien": "strips.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Le championnat de set de chaque boutique",
-      "texte": "La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d'inscription sur Play Hub.",
-      "lien": "boutiques.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "Les boutiques des Local Qualifiers",
-      "texte": "Les 107 boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, avec une recherche.",
-      "lien": "boutiques.html"
-    },
-    {
-      "date": "2026-12-22",
-      "titre": "« Quoi encrer en premier » dans chaque guide",
-      "texte": "Les sept guides disent quelles cartes encrer d'abord et lesquelles garder, avec le nombre de cartes encrables de la liste de référence.",
-      "lien": "guide.html#encrer"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "L'Atelier d'encre, les strips",
-      "texte": "Léo, Margaux et Goutte, la goutte d'encre, racontent les petites misères des joueurs en trois cases, avec la leçon qui va avec.",
-      "lien": "strips.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "L'École de stratégie",
-      "texte": "Huit leçons pour mieux jouer, quel que soit ton deck : l'encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi.",
-      "lien": "ecole.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "La tier list du chapitre 14",
-      "texte": "Les decks du méta classés de S à C, avec la raison de chaque rang, leur part à Tampa et leurs matchups.",
-      "lien": "tier-list.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "Le défi du jour",
-      "texte": "Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.",
-      "lien": "puzzles.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "23 puzzles « gagne ce tour »",
-      "texte": "Trois puzzles par deck des guides, et deux sur les règles, avec une correction chiffrée.",
-      "lien": "puzzles.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "L'antisèche de tournoi",
-      "texte": "Une fiche par deck à imprimer : la main de départ et le plan contre chaque adversaire.",
-      "lien": "antiseche.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "L'entraîneur de mulligan",
-      "texte": "Garde ou renvoie des mains tirées au hasard, et compare avec les conseils des guides.",
-      "lien": "mulligan.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "Le podcast « L'Encre du lundi »",
-      "texte": "Les vidéos Lorcana de la semaine résumées en français, à écouter en voiture.",
-      "lien": "podcast.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "Le schéma « qui bat qui »",
-      "texte": "Les decks du méta et leurs matchups, d'un coup d'œil.",
-      "lien": "meta.html"
-    },
-    {
-      "date": "2026-12-21",
-      "titre": "Des replays de parties par deck",
-      "texte": "Des matchs de tournoi et des parties de test, en vidéo.",
-      "lien": "replays.html"
-    },
-    {
-      "date": "2026-12-20",
-      "titre": "Quatre nouveaux guides de deck",
-      "texte": "Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste et Rétro, avec leurs listes de Tampa.",
-      "lien": "decks.html"
-    },
-    {
-      "date": "2026-12-20",
-      "titre": "Le DLC de Tampa",
-      "texte": "Le top 8 et la finale dans le méta et les actualités.",
-      "lien": "meta.html"
-    },
-    {
-      "date": "2026-12-20",
-      "titre": "Comparer deux listes",
-      "texte": "Deux decks au choix, côte à côte, carte par carte.",
-      "lien": "comparer.html"
-    },
-    {
-      "date": "2026-12-20",
-      "titre": "L'encyclopédie des termes",
-      "texte": "Le jargon des cartes à collectionner et de Lorcana, expliqué.",
-      "lien": "encyclopedie.html"
-    },
-    {
-      "date": "2026-12-20",
-      "titre": "Guides Detectives et Circle of Life",
-      "texte": "Le plan de jeu, la main de départ et les matchups de deux decks du méta.",
-      "lien": "decks.html"
-    }
-  ]
+ "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
+ "entrees": [
+  {
+   "date": "2026-12-23",
+   "titre": "28 fiches de duel",
+   "texte": "Chaque duel du méta vu des deux côtés : qui gagne, quelle main garder, quel plan suivre.",
+   "lien": "duels.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "Les Illumineurs à suivre",
+   "texte": "Seize chaînes YouTube qui parlent de Lorcana en français, avec leur dernière vidéo.",
+   "lien": "illumineurs.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "Ambre/Améthyste : deux versions à ne pas confondre",
+   "texte": "Le deck vainqueur de Tampa et la version Merida n'ont pas les mêmes matchups : le guide les sépare.",
+   "lien": "guide-ambre-amethyste.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "Des matchups recalés sur les parties de décembre",
+   "texte": "Trente-trois verdicts changent, d'après trois semaines de parties en ligne et les matchs de Tampa. Le classement de « Quel deck jouer ? » bouge avec eux.",
+   "lien": "quel-deck.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "D'où vient chaque verdict de matchup",
+   "texte": "Mesuré, plusieurs avis ou un seul : chaque duel des guides dit sur quoi il repose, avec le chiffre et sa date quand il existe.",
+   "lien": "antiseche.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "Princesses aggro, le deck finaliste de Tampa",
+   "texte": "Son guide, deux listes et ses matchups. « Quel deck jouer ? » le compte maintenant à part de Circle of Life.",
+   "lien": "guide-princesses.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Des matchups complétés",
+   "texte": "Sept duels sans avis en ont un, avec leurs sources, surtout pour Ambre/Acier et Ambre/Améthyste.",
+   "lien": "quel-deck.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Espace compétition",
+   "texte": "Le chemin de la boutique aux Mondiaux, les dates en Europe et les outils pour avant, pendant et après le tournoi.",
+   "lien": "competition.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Mon tournoi : ai-je encore ma chance ?",
+   "texte": "Note tes résultats : la page calcule ce que vaut une victoire, un nul ou une défaite pour ton top 8.",
+   "lien": "mon-tournoi.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Quel deck jouer ?",
+   "texte": "Règle le terrain que tu attends. Le site classe les decks contre lui, puis joue 1 500 tournois.",
+   "lien": "quel-deck.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Arbitre de poche",
+   "texte": "28 situations de tournoi avec la règle et la sanction, et 25 phrases à montrer en anglais, allemand ou italien. Avec un petit jeu : as-tu le droit ?",
+   "lien": "arbitre.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Vidéo : la main cachée",
+   "texte": "Mirage jure qu'elle n'a pas de chanson en main. Sa main n'est pas d'accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.",
+   "lien": "strips.html#la-main-cachee"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Compteur : les dernières rondes",
+   "texte": "Le compteur garde les 10 dernières rondes avec le détail de chaque partie, et la feuille de score s'ouvre en plein écran.",
+   "lien": "compteur.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Guides : les erreurs fréquentes",
+   "texte": "Chaque guide de deck a une nouvelle section : six erreurs courantes, pourquoi elles coûtent cher et quoi faire à la place.",
+   "lien": "decks.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Épisode animé : la course au 20ᵉ point",
+   "texte": "Flammèche défie tout ce qui bouge pendant qu'Ondin part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
+   "lien": "strips.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Collection : trier par numéro",
+   "texte": "La page Ma collection se trie par chapitre puis numéro de carte, comme un classeur, ou par nom, prix ou quantité possédée.",
+   "lien": "collection.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Épisode animé : Le Léviathan",
+   "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des esprits d'encre explique Le Léviathan.",
+   "lien": "strips.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Les esprits d'encre en mouvement",
+   "texte": "Six esprits, un par encre, dessinés à la plume et à l'aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
+   "lien": "strips.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Le championnat de set de chaque boutique",
+   "texte": "La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d'inscription sur Play Hub.",
+   "lien": "boutiques.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "Les boutiques des Local Qualifiers",
+   "texte": "Les 107 boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, avec une recherche.",
+   "lien": "boutiques.html"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "« Quoi encrer en premier » dans chaque guide",
+   "texte": "Les sept guides disent quelles cartes encrer d'abord et lesquelles garder, avec le nombre de cartes encrables de la liste de référence.",
+   "lien": "guide.html#encrer"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "L'Atelier d'encre, les strips",
+   "texte": "Léo, Margaux et Goutte, la goutte d'encre, racontent les petites misères des joueurs en trois cases, avec la leçon qui va avec.",
+   "lien": "strips.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "L'École de stratégie",
+   "texte": "Huit leçons pour mieux jouer, quel que soit ton deck : l'encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi.",
+   "lien": "ecole.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "La tier list du chapitre 14",
+   "texte": "Les decks du méta classés de S à C, avec la raison de chaque rang, leur part à Tampa et leurs matchups.",
+   "lien": "tier-list.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "Le défi du jour",
+   "texte": "Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.",
+   "lien": "puzzles.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "23 puzzles « gagne ce tour »",
+   "texte": "Trois puzzles par deck des guides, et deux sur les règles, avec une correction chiffrée.",
+   "lien": "puzzles.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "L'antisèche de tournoi",
+   "texte": "Une fiche par deck à imprimer : la main de départ et le plan contre chaque adversaire.",
+   "lien": "antiseche.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "L'entraîneur de mulligan",
+   "texte": "Garde ou renvoie des mains tirées au hasard, et compare avec les conseils des guides.",
+   "lien": "mulligan.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "Le podcast « L'Encre du lundi »",
+   "texte": "Les vidéos Lorcana de la semaine résumées en français, à écouter en voiture.",
+   "lien": "podcast.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "Le schéma « qui bat qui »",
+   "texte": "Les decks du méta et leurs matchups, d'un coup d'œil.",
+   "lien": "meta.html"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "Des replays de parties par deck",
+   "texte": "Des matchs de tournoi et des parties de test, en vidéo.",
+   "lien": "replays.html"
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "Quatre nouveaux guides de deck",
+   "texte": "Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste et Rétro, avec leurs listes de Tampa.",
+   "lien": "decks.html"
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "Le DLC de Tampa",
+   "texte": "Le top 8 et la finale dans le méta et les actualités.",
+   "lien": "meta.html"
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "Comparer deux listes",
+   "texte": "Deux decks au choix, côte à côte, carte par carte.",
+   "lien": "comparer.html"
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "L'encyclopédie des termes",
+   "texte": "Le jargon des cartes à collectionner et de Lorcana, expliqué.",
+   "lien": "encyclopedie.html"
+  },
+  {
+   "date": "2026-12-20",
+   "titre": "Guides Detectives et Circle of Life",
+   "texte": "Le plan de jeu, la main de départ et les matchups de deux decks du méta.",
+   "lien": "decks.html"
+  }
+ ]
 }

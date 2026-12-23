@@ -1,0 +1,101 @@
+{
+ "_note": "Chaînes YouTube françaises de la page illumineurs.html, choisies par Alexandre (23/12/2026). dediee : false si la chaîne parle aussi d'autres jeux. La dernière vidéo vient de chaines.py → chaines-videos.json.",
+ "chaines": [
+  {
+   "nom": "Baguich",
+   "id": "UC0OIOUqZ4wgJZyZOCURtGSg",
+   "dediee": true,
+   "quoi": "Les decks du moment, un par un, et les listes des grands tournois."
+  },
+  {
+   "nom": "X Tintin",
+   "id": "UCFr6-qoDn0BWkq2YS3ee2fA",
+   "dediee": true,
+   "quoi": "Les grands tournois commentés en français, et des analyses du méta."
+  },
+  {
+   "nom": "Boba Fett Lorcana",
+   "id": "UCBgEcfmkoY4jr9qLi9hmCeA",
+   "dediee": true,
+   "quoi": "Tournois commentés, podcast et masterclass de decks."
+  },
+  {
+   "nom": "Nosjeuxdesociete - Lorcana",
+   "id": "UCOZxGK7puDR3IjFYt5i4LhQ",
+   "dediee": true,
+   "quoi": "L'actualité du jeu et les nouvelles cartes."
+  },
+  {
+   "nom": "Dodane",
+   "id": "UCRD3ygGxnudXkhuz5bsdpQg",
+   "dediee": false,
+   "quoi": "Des parties commentées avec des decks variés. Parle aussi d'autres jeux de cartes."
+  },
+  {
+   "nom": "Disney Lorcana FR",
+   "id": "UC7pqqBQAgPSeccdiHWMrnnw",
+   "dediee": true,
+   "quoi": "La chaîne officielle : annonces et retransmissions des championnats."
+  },
+  {
+   "nom": "Val'",
+   "id": "UC0CMYIOFF2uBqV_EXqAHfxw",
+   "dediee": false,
+   "quoi": "Des émissions autour des grands tournois. Parle aussi d'autres jeux de cartes."
+  },
+  {
+   "nom": "Cramist_KemaProd",
+   "id": "UCCQ7PITV-ES9vzap16aq50A",
+   "dediee": true,
+   "quoi": "Quel deck choisir avant un grand tournoi, avec les raisons."
+  },
+  {
+   "nom": "LylS",
+   "id": "UC2PruKYZL-WVw0X-JYFMDxw",
+   "dediee": true,
+   "quoi": "Des retours de tournois : le bon et le moins bon."
+  },
+  {
+   "nom": "CanaLore Café",
+   "id": "UCjWwggV4l_uhXdd03gVJojQ",
+   "dediee": true,
+   "quoi": "Des entretiens avec les joueurs, et les coulisses des grands tournois."
+  },
+  {
+   "nom": "Tchitcha",
+   "id": "UC9U1PzJXo_XlDB5QkAccr0w",
+   "dediee": false,
+   "quoi": "De longues parties commentées, souvent avec des decks peu joués."
+  },
+  {
+   "nom": "fablor",
+   "id": "UCyc5rofa7oOS246JIk4_o4g",
+   "dediee": false,
+   "quoi": "Ouvertures de boîtes et tournois locaux. Parle aussi d'autres jeux de cartes."
+  },
+  {
+   "nom": "Lorcana Queen",
+   "id": "UCaNbb6mxojC1hfwraUksUmg",
+   "dediee": true,
+   "quoi": "Collection, coffrets et tutoriels."
+  },
+  {
+   "nom": "Val & PL Lorcana FR",
+   "id": "UCKjWqx4US7f_8Wj9pwuLVjQ",
+   "dediee": true,
+   "quoi": "Présentation des nouveaux chapitres, ouvertures de boîtes et parties."
+  },
+  {
+   "nom": "Rubz",
+   "id": "UCltqYlfs9ysdfrxTf-Zt8tA",
+   "dediee": true,
+   "quoi": "Des decks originaux, en parties commentées."
+  },
+  {
+   "nom": "MulliganTV",
+   "id": "UC_Sa7evxHDDsICbLPVYiqCg",
+   "dediee": true,
+   "quoi": "Des analyses de decks pour les tournois, et la présentation des chapitres."
+  }
+ ]
+}
