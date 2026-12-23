@@ -97,7 +97,11 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [ ] Essayer « Mon tournoi » pendant un vrai tournoi, sur téléphone, et comparer avec le classement de Play Hub
 - [x] Matchups inconnus : 7 des 13 complétés le 22/12 (données de Tintin du 17/12, Dan Arnold, Dragonjonz, Baguich)
 - [ ] Ligne à haute tension : 7 matchups sans avis (tous sauf Detectives). Ne pas y reporter les avis sur les autres decks Ambre/Rubis
-- [ ] Deux avis de guides contredits par les données de Tintin : Circle contre Detectives (guide « Favorable », données proches de 50/50) et Rétro contre Ambre/Améthyste (guide « Plutôt défavorable », données favorables aux gros contrôles) : à trancher
+- [ ] Quatre duels où le chiffre contredit l'avis (mention « Mesuré, contre l'avis »), à trancher :
+  - Circle contre Detectives : guides « Favorable » et « Plutôt défavorable » (vu de Detectives), données 48 / 52 % fin octobre, proches de 50/50 en décembre
+  - Rétro contre Ambre/Améthyste : guides « Plutôt défavorable » et « Plutôt favorable » (vu d'Ambre/Améthyste), données environ 60 % pour les gros contrôles (famille)
+  - Améthyste/Acier contre Detectives : guides « Plutôt favorable » et « Légèrement défavorable », données 38 / 62 % début octobre (anciennes)
+  - Émeraude/Acier contre Detectives : guide Detectives « Équilibré à légèrement favorable », données 43 à 47 % fin octobre et 46 à 53 à Londres
 - [ ] Page « À revoir » : grands moments en français, avec un lien à la bonne seconde. Il faut les avoir vus : les extraits de la chaîne Twitch officielle n'ont que des titres vagues. Attend deux ou trois moments choisis par Alexandre
 - [x] Mini-jeu « As-tu le droit ? » (12 gestes, `droit` dans `arbitre.json`)
 - [ ] Idée : bilan partagé, chacun envoie son tournoi anonyme par le formulaire, et les avis deviennent des mesures

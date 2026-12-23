@@ -216,6 +216,36 @@ def verdict(v: str) -> str:
     return f'<span class="verdict {classe}"><b aria-hidden="true">{signe}</b> {e(v)}</span>'
 
 
+PREUVES = {  # niveau -> (points, libellé) ; écrit dans chaque ligne #matchups des guides : <!--preuve:niveau|chiffre et date-->
+    "mesure": ("●●●", "Mesuré"), "contredit": ("●●●", "Mesuré, contre l'avis"), "avis": ("●●○", "Plusieurs avis"),
+    "seul": ("●○○", "Un seul avis"), "aucun": ("○○○", "Pas encore d'avis"), "miroir": ("", ""),
+}
+PREUVE = re.compile(r"<!--preuve:([a-z]+)(?:\|(.*?))?-->")
+LEGENDE_PREUVE = (
+    '<p class="note legende-preuve">D\'où vient chaque verdict : <strong>Mesuré</strong>, un chiffre tiré de nombreux matchs, en ligne ou en tournoi '
+    '(la part de matchs gagnés par le deck de cette page, sauf précision) ; <strong>Mesuré, contre l\'avis</strong>, le chiffre est de l\'autre côté de 50 % : '
+    'le verdict est à revoir ; <strong>Plusieurs avis</strong>, au moins deux joueurs ; <strong>Un seul avis</strong>, à prendre avec prudence. '
+    '« Gros contrôles » regroupe Leviathan et Rétro ; « decks Améthyste », ceux de milieu de gamme avec Acier, Ambre ou Rubis.</p>')
+
+
+def preuve(niveau: str, detail: str = "", ou: str = "matchups.json", court: bool = False) -> str:
+    """Niveau de preuve d'un verdict : des points et des mots, jamais la couleur seule. Un « mesuré » doit donner son chiffre.
+    court : le libellé seul, pour un tableau dont le détail est plus bas."""
+    if niveau not in PREUVES:
+        sys.exit(f"{ou} : niveau de preuve inconnu : {niveau}")
+    if bool(detail) != (niveau in ("mesure", "contredit")):
+        sys.exit(f"{ou} : un chiffre va avec « mesure » ou « contredit », et seulement avec eux : {niveau} | {detail}")
+    points, nom = PREUVES[niveau]
+    suite = f" : {e(detail)}" if detail and not court else ""
+    return f'<span class="preuve {niveau}"><b aria-hidden="true">{points}</b> <span><strong>{e(nom)}</strong>{suite}</span></span>' if nom else ""
+
+
+def preuve_ligne(plan: str, ou: str) -> str:
+    """Le niveau de preuve d'une ligne de tableau #matchups, obligatoire."""
+    x = PREUVE.search(plan) or sys.exit(f"{ou} : ligne de matchup sans <!--preuve:…--> : {plan[:80]}")
+    return preuve(x[1], x[2] or "", ou)
+
+
 def jargon(*mots: str) -> str:
     """Petit lexique repliable des mots de tournoi employés sur la page."""
     defs = lexique()
@@ -571,6 +601,13 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
     archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
     texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), (ASSETS / source).read_text(encoding="utf-8"))
+    if 'id="matchups"' in texte:
+        i = texte.index('id="matchups"')
+        j = texte.index("</table>", i)
+        for plan in re.findall(r'<tr><th scope="row">.*?</th><td>.*?</td><td>(.*?)</td></tr>', texte[i:j], re.S):
+            preuve_ligne(plan, source)
+        k = texte.index("</p>", j) + 4                          # la légende suit la note du tableau
+        texte = texte[:i] + PREUVE.sub(lambda x: preuve(x[1], x[2] or "", source), texte[i:j]) + texte[j:k] + "\n" + LEGENDE_PREUVE + texte[k:]
     corps, citees = rendre(base, source, texte)
     if archetype:
         siens = [x for x in lire_replays() if archetype in x["decks"]]
@@ -761,7 +798,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
         p = paire(x["encres"])
         meme = '<span class="meme">même paire</span>' if combien[p] > 1 else ""
         return f'<td class="nombre">{nombre(meta["paires"][p])} %{meme}</td>'
-    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}</td>{mien(x["id"])}</tr>' for x in liste)
+    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}{preuve(*x["preuve"], court=True)}</td>{mien(x["id"])}</tr>' for x in liste)
     def famille(x):
         a = archetypes.get(x.get("archetype"))
         if not a:
@@ -775,6 +812,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
         vecu = f'<p>Mon bilan : {bilan(perso[x["id"]])} en parties (<a href="journal.html">journal</a>).</p>' if perso[x["id"]] else ""
         fiches += f"""<section class="matchup" id="{x["id"]}"><h2>{e(x["nom"])}</h2>
 <p class="situation">{pastilles(x["encres"])} {verdict(x["verdict"])}{famille(x)}</p>
+<p>{preuve(*x["preuve"])}</p>
 <p class="chapo">{texte(x["resume"])}</p>
 <div class="duo"><div>{bloc("Plan de jeu", x["plan"])}</div><div>{bloc("Ce qui te menace", x["menaces"])}{bloc("À éviter", x["pieges"])}</div></div>
 {vecu}<p class="note">{e(x["observe"])} Sources : {sources}.</p><p class="retour"><a href="#tableau-matchups">Retour au tableau des matchups</a></p></section>
@@ -785,6 +823,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
 <div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part du méta <span class="meme">par paire</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
 <p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
+{LEGENDE_PREUVE}
 {fiches}{donnees_page(citees, base)}"""
 
 
@@ -1457,7 +1496,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         if f == "guide.html":
             for x in sorted(matchups["matchups"], key=lambda x: -parts.get(x.get("archetype"), 0)):
                 conseils = [x["resume"]] + x["plan"][:2]
-                lignes.append((x["nom"], x["verdict"], part(x.get("archetype")), conseils))
+                lignes.append((x["nom"], x["verdict"], part(x.get("archetype")), conseils, preuve(*x["preuve"])))
         else:
             i = corps.index('id="matchups"')
             table = corps[i:corps.index("</table>", i)]
@@ -1465,10 +1504,10 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
             for th, td, plan in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', table, re.S):
                 cible = re.search(r'href="(guide[^"#]*\.html)"', th)
                 aid = par_guide[cible[1]]["id"] if cible and cible[1] in par_guide else (a["id"] if en_texte(th, base) == "Miroir" else None)
-                rangs.append((-parts.get(aid, 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(aid), [en_texte(plan, base)])))
+                rangs.append((-parts.get(aid, 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(aid), [en_texte(plan, base)], preuve_ligne(plan, source))))
             lignes = [r[2] for r in sorted(rangs)]
-        adv = "".join(f'<li><p class="adversaire"><strong>{e(n)}</strong> {verdict(v)} {p}</p>{"".join(f"<p>{e(en_texte(c, base))}</p>" for c in cs)}</li>'
-                      for n, v, p, cs in lignes)
+        adv = "".join(f'<li><p class="adversaire"><strong>{e(n)}</strong> {verdict(v)} {p}</p>{pr}{"".join(f"<p>{e(en_texte(c, base))}</p>" for c in cs)}</li>'
+                      for n, v, p, cs, pr in lignes)
         nom = a["nom"]
         choix += f'<button type="button" data-deck="{e(a["id"])}" aria-pressed="false">{e(nom)}</button>'
         fiches += (f'<section class="antiseche" id="as-{e(a["id"])}" data-deck="{e(a["id"])}"><h2>{e(nom)} {pastilles(a["encres"])}</h2>'
@@ -1480,7 +1519,8 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
 <p class="chapo">Le guide d'un deck en une page : la main à garder et le plan contre chaque adversaire, à relire entre deux rondes.</p>
 <div class="choix-antiseche" role="group" aria-label="Choisir le deck">{choix}</div>
 <p class="actions"><button type="button" class="second" id="imprimer" hidden>Imprimer cette fiche</button></p>
-{fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(matchups["meta"]["source"])}, relevée le {date_fr(matchups["meta"]["releve"])}.</p>"""
+{fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(matchups["meta"]["source"])}, relevée le {date_fr(matchups["meta"]["releve"])}.</p>
+{LEGENDE_PREUVE}"""
 
 
 def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:

@@ -14,7 +14,10 @@
     "h2": ["HarlanSweete : l'aggro Ambre/Acier revient (09/10/2026)", "https://youtu.be/IWoeeXmRKK0"],
     "y1": ["Stygiian : l'Ambre/Acier aggro 3e du DLC (18/11/2026)", "https://youtu.be/eiSMuTBJkVI"],
     "b1": ["Baguich : Ambre/Rubis « Ligne à haute tension », live du 30/11/2026", "https://youtu.be/WzLfmIg1e60"],
-    "y2": ["Stygiian : le deck Powerline du tournoi (30/11/2026)", "https://youtu.be/C-U8GJrMvkM"]
+    "y2": ["Stygiian : le deck Powerline du tournoi (30/11/2026)", "https://youtu.be/C-U8GJrMvkM"],
+    "d1": ["Dan Arnold : les duels en ligne de fin octobre (25/10/2026)", "https://youtu.be/8J9_BQ1-XoQ"],
+    "q1": ["Quest For Two et Jordan Lim : que vaut Rétro vert-violet ?", "https://youtu.be/6f0UpnTRGWs"],
+    "h3": ["HarlanSweete : pourquoi Améthyste/Acier est bon", "https://youtu.be/kt-2i0siraw"]
   },
   "meta": {
     "source": "InkDecks, DLC de Tampa",
@@ -31,6 +34,7 @@
   "matchups": [
     {
       "id": "detectives", "nom": "Detectives", "archetype": "detectives", "encres": ["Ambre", "Saphir"], "verdict": "Défavorable",
+      "preuve": ["mesure", "28 % en ligne fin octobre, 36 % pour les gros contrôles selon Tintin en décembre"],
       "observe": "1 partie gagnée sur 6 aux Worlds (0-3 pour SKY, 1-2 pour Cavalli).",
       "resume": "Un seul balayage ne suffit pas : il en faut deux en trois tours, sinon leur moteur repart.",
       "menaces": [
@@ -48,10 +52,11 @@
         "Poser {Olaf - Snowman of Action|Olaf} seul quand ils ont un personnage avec Soutien : Soutien puis Gaston le bannissent.",
         "Prendre un tour de mise en place au mauvais moment. Dans la ronde 7, il a coûté la dernière partie."
       ],
-      "sources": ["w1", "w1b", "w5", "s3", "s4"]
+      "sources": ["w1", "w1b", "w5", "s3", "s4", "d1", "x1"]
     },
     {
       "id": "reanimator", "nom": "Circle of Life, version Reanimator avec Milo", "archetype": "circle", "encres": ["Ambre", "Émeraude"], "verdict": "Incertain",
+      "preuve": ["mesure", "entre 50 et 57 % contre Circle of Life, toutes versions confondues, en ligne fin octobre"],
       "observe": "Match de Bangkok incomplet. Tuaphyx l'estimait à 60/40 pour nous fin octobre ; d'autres joueurs le jugent très mauvais quand la liste a aussi Aladdin. Le champion du monde Core joue Reanimator.",
       "resume": "Milo a Hors d'atteinte : le Léviathan ne peut pas le choisir. La réponse est Malin, méchant, vilain puis Prince Philippe.",
       "menaces": [
@@ -68,10 +73,11 @@
         "Meuler avec {Rivera Family Photo|Photo de la famille Rivera} : tu peux perdre Olaf ou Malin, méchant, vilain.",
         "Paniquer parce que l'adversaire est haut en Lore. Calcule chaque tour s'il peut vraiment atteindre 20."
       ],
-      "sources": ["w7", "w1b", "s3", "s4"]
+      "sources": ["w7", "w1b", "s3", "s4", "d1"]
     },
     {
       "id": "chansons-aggro", "nom": "Circle of Life, version chansons aggro", "archetype": "circle", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt favorable",
+      "preuve": ["seul", ""],
       "observe": "2 parties gagnées sur 3 aux Worlds : les deux en jouant premier, la défaite en jouant second.",
       "resume": "Pas de casse-objet dans la liste vue : Retro en jeu tôt permet d'enchaîner les balayages.",
       "menaces": [
@@ -89,6 +95,7 @@
     },
     {
       "id": "emeraude-acier", "nom": "Émeraude/Acier évasif", "archetype": "green-steel", "encres": ["Émeraude", "Acier"], "verdict": "Plutôt favorable",
+      "preuve": ["mesure", "environ 50 % en ligne fin octobre, un peu moins bien que l'avis"],
       "observe": "2-0 dans un test filmé, en jouant second. Fin octobre, Tuaphyx l'estimait à 70/30 en jouant premier, et au mieux égal en jouant second.",
       "resume": "Deux balayages rapprochés. Après un seul, ils ont le temps de se stabiliser.",
       "menaces": [
@@ -104,10 +111,11 @@
         "Garde l'encre donnée par {Another Tale to Spin|Voilà super Baloo} pour le tour du combo."
       ],
       "pieges": ["Dépenser ton dernier Olaf sans nécessité. En garder un en main permet de relancer après leur réponse."],
-      "sources": ["w6", "s3", "s4"]
+      "sources": ["w6", "s3", "s4", "d1"]
     },
     {
       "id": "princesses", "nom": "Princesses aggro", "archetype": "princesses", "encres": ["Ambre", "Émeraude"], "verdict": "Plutôt défavorable",
+      "preuve": ["avis", ""],
       "observe": "Aucune partie analysée. Tuaphyx l'estimait à 55/45 pour Princesses fin octobre ; Tintin les place aussi devant dans ses données du 22 novembre au 12 décembre.",
       "resume": "L'ordre de jeu décide souvent : gagnable en premier, difficile en second.",
       "menaces": ["{Rapunzel - Tower Defender|Raiponce} renvoie le Léviathan en main contre une carte défaussée."],
@@ -120,6 +128,7 @@
     },
     {
       "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Plutôt favorable",
+      "preuve": ["mesure", "environ 60 % pour les gros contrôles contre les decks Améthyste, selon Tintin en décembre"],
       "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans. Selon Tintin (données du 22 novembre au 12 décembre), Léviathan et Rétro battent ensemble les decks Améthyste milieu de gamme dans environ 60 % des matchs.",
       "resume": "Ils répondent mal aux objets. Photo de la famille Rivera donne du Lore chaque tour et finit par gagner.",
       "menaces": [
@@ -137,6 +146,7 @@
     },
     {
       "id": "ambre-rubis", "nom": "Contrôle Ambre/Rubis", "encres": ["Ambre", "Rubis"], "verdict": "Équilibré",
+      "preuve": ["seul", ""],
       "observe": "Aucune partie analysée. Décrit comme ni gagnant ni perdant, avec des parties très longues.",
       "resume": "Une guerre d'usure, où la boucle de Roller Bob te donne l'avantage.",
       "menaces": [
@@ -153,15 +163,17 @@
     },
     {
       "id": "amethyste-emeraude", "nom": "Rétro vert-violet", "archetype": "retro", "encres": ["Améthyste", "Émeraude"], "verdict": "Défavorable",
+      "preuve": ["avis", ""],
       "observe": "Aucune partie Core analysée. Tuaphyx le compare à Detectives pour la version à quatre Aladdin.",
       "resume": "Trop de casse-objets pour que Retro survive longtemps en jeu.",
       "menaces": ["{Aladdin - Doing His Part|Aladdin}, en quatre exemplaires dans les versions lourdes, et d'autres effets du même type."],
       "plan": ["Garde Retro en main et pose-le le tour même du combo, quand tu peux l'activer aussitôt."],
       "pieges": ["Compter sur Le coin déchiré pour tenir une partie longue."],
-      "sources": ["s3"]
+      "sources": ["s3", "q1"]
     },
     {
       "id": "amethyste-acier", "nom": "Améthyste/Acier, version lieux", "archetype": "purple-steel", "encres": ["Améthyste", "Acier"], "verdict": "Favorable",
+      "preuve": ["mesure", "62 % selon Tintin en décembre"],
       "observe": "Aucune partie analysée. Jugé très favorable par Tuaphyx fin octobre.",
       "resume": "Balaye d'abord les personnages, occupe-toi des lieux ensuite.",
       "menaces": ["{Merlin's Shop and Smithy - Magical Market|Chez Merlin} en plusieurs exemplaires."],
@@ -170,10 +182,11 @@
         "Après le balayage, nettoie les lieux, ou pose deux Max Dingo et termine en deux tours."
       ],
       "pieges": ["Dépenser Roller Bob et Improviser pour détruire un lieu avant le premier balayage."],
-      "sources": ["s3"]
+      "sources": ["s3", "x1", "h3"]
     },
     {
       "id": "saphir-acier", "nom": "Saphir/Acier avec Goliath", "encres": ["Saphir", "Acier"], "verdict": "Incertain",
+      "preuve": ["seul", ""],
       "observe": "Aucune partie analysée.",
       "resume": "Tout tourne autour de Goliath, qui vide ta main s'il reste en jeu.",
       "menaces": ["{Goliath - Clan Leader|Goliath} te fait défausser jusqu'à deux cartes en main à la fin de chaque tour."],
@@ -186,15 +199,17 @@
     },
     {
       "id": "rubis-amethyste", "nom": "Midrange Rubis/Améthyste", "encres": ["Rubis", "Améthyste"], "verdict": "Favorable",
+      "preuve": ["mesure", "environ 60 % pour les gros contrôles contre les decks Améthyste, selon Tintin en décembre"],
       "observe": "Aucune partie analysée. Sans doute le meilleur matchup selon Tuaphyx.",
       "resume": "Un adversaire lisible, sans défausse ni casse-objet : tu as le temps de dérouler ton plan.",
       "menaces": [],
       "plan": ["Privilégie une main qui pioche beaucoup. Les pièces du combo viendront ensuite."],
       "pieges": ["Garder un Léviathan en main de départ : il n'y a aucune urgence."],
-      "sources": ["s3"]
+      "sources": ["s3", "x1"]
     },
     {
       "id": "ambre-acier", "nom": "Ambre/Acier aggro (Rockstar)", "archetype": "amber-steel", "encres": ["Ambre", "Acier"], "verdict": "Défavorable",
+      "preuve": ["mesure", "37 % selon Tintin en décembre"],
       "observe": "Aucune partie relevée. Selon Tintin, qui a croisé les parties en deux manches gagnantes de Duels.ink avec cinq tournois papier, l'aggro Ambre/Acier « Rockstar » gagne environ 63 % de ses matchs contre Rubis/Émeraude Léviathan.",
       "resume": "Une course : il faut balayer avant que son plateau large ait fait le Lore, et le Léviathan est ta meilleure réponse.",
       "menaces": [
@@ -215,6 +230,7 @@
     },
     {
       "id": "powerline", "nom": "Ambre/Rubis « Ligne à haute tension »", "archetype": "powerline", "encres": ["Ambre", "Rubis"], "verdict": "Incertain",
+      "preuve": ["aucun", ""],
       "observe": "Aucune partie relevée contre Rubis/Émeraude. Deck récent : vainqueur d'un tournoi de 39 joueurs aux Pays-Bas fin novembre, 6 victoires et 4 défaites dans le live de Baguich.",
       "resume": "Un deck de chansons qui rejoue ses personnages : la partie sera longue, et un seul balayage ne suffira pas.",
       "menaces": [

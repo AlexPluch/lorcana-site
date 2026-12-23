@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-23",
+      "titre": "D'où vient chaque verdict de matchup",
+      "texte": "Mesuré, plusieurs avis ou un seul : chaque duel des guides dit sur quoi il repose, avec le chiffre et sa date quand il existe.",
+      "lien": "antiseche.html"
+    },
+    {
+      "date": "2026-12-23",
       "titre": "Princesses aggro, le deck finaliste de Tampa",
       "texte": "Son guide, deux listes et ses matchups. « Quel deck jouer ? » le compte maintenant à part de Circle of Life.",
       "lien": "guide-princesses.html"

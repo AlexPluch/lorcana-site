@@ -538,6 +538,9 @@ footer::after { content: ""; position: absolute; top: 0; left: 20px; right: 20px
 /* ---------- Verdicts des matchups : un signe et le mot, la couleur ne fait que souligner ---------- */
 .verdict { --v: var(--doux); display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px 1px 8px; border: 1px solid color-mix(in srgb, var(--v) 55%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--v) 12%, var(--surface)); color: var(--texte); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .verdict b { min-width: 2ch; color: var(--v); font-size: 15px; text-align: center; }
+.preuve { display: flex; gap: 6px; margin-top: 6px; color: var(--doux); font-size: 14px; line-height: 1.4; white-space: normal; }
+.preuve b { flex: none; font-size: 10px; line-height: 20px; letter-spacing: 1px; } .preuve strong { font-weight: 600; }
+.preuve.contredit strong { color: var(--texte); text-decoration: underline; text-underline-offset: 3px; }
 .verdict.pour { --v: #1d6b3a; } .verdict.contre { --v: #a81a35; }
 @media (prefers-color-scheme: dark) { .verdict.pour { --v: #8fd8a2; } .verdict.contre { --v: #ff9fae; } }
 .situation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
