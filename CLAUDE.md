@@ -78,4 +78,5 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 
 ## Suivi
 - Suivi : `About.md` (état, décisions et leur raison) ; tâches : `Roadmap.md`.
-- « À revoir » : `assets/moments.json` (seconde de début, situation, coup, leçon). Un moment n'entre que s'il a été vu à l'image.
+- Icônes : `picto("nom")` dans `site.py`, tracés Phosphor dans `assets/icones/phosphor.json`. Sons : `assets/sons.js`, demandés par l'événement `son` (carte, lore, moins, victoire, cloche).
+- « À revoir » : `assets/moments.json` (secondes `debut` et `fin`, situation, coup, leçon) ; le best of enchaîne ces extraits dans le lecteur YouTube (`assets/a-revoir.js`), sans rien télécharger ni héberger. Un moment n'entre que s'il a été vu à l'image.

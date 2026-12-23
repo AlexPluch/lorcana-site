@@ -40,7 +40,7 @@ STRIPS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(STRIPS)
 sys.modules["strips"] = STRIPS                                 # les épisodes l'importent par son nom
 VIDEOS = []                                                    # titre, durée et texte des épisodes vidéo, le plus récent en tête
-for _nom in ("video_main_cachee", "video_pioche_parfaite"):
+for _nom in ("video_main_cachee", "video_pioche_parfaite", "video_hors_d_atteinte"):
     _spec = importlib.util.spec_from_file_location(_nom, RACINE / f"{_nom}.py")
     sys.modules[_nom] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(sys.modules[_nom])
@@ -112,7 +112,8 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js"]           # écrits à la main dans assets/, copiés dans docs/
+PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -748,27 +749,41 @@ def horodatage(s: int) -> str:
     return (f"{h} h {m:02d} min" if h else f"{m} min") + f" {s % 60:02d} s"
 
 
+def picto(nom: str) -> str:
+    """Icône Phosphor posée dans la page ; décorative, le texte à côté dit la même chose."""
+    return f'<svg class="picto" viewBox="0 0 256 256" aria-hidden="true">{PICTOS[nom]}</svg>'
+
+
 def page_a_revoir(base: dict) -> str:
     """Les grands moments (assets/moments.json) : situation, coup, leçon, et un lien YouTube à la seconde exacte. Aucune image de la diffusion, sauf la vignette YouTube."""
     doc = json.loads((ASSETS / "moments.json").read_text(encoding="utf-8"))
     blocs = []
     for x in doc["moments"]:
-        if not re.fullmatch(r"[\w-]{11}", x["video"]) or not isinstance(x["debut"], int):
-            raise SystemExit(f"moments.json : vidéo ou seconde inattendue ({x['id']})")
+        if not re.fullmatch(r"[\w-]{11}", x["video"]) or not all(isinstance(x[k], int) for k in ("debut", "fin")) or not 0 < x["fin"] - x["debut"] <= 120:
+            raise SystemExit(f"moments.json : vidéo, début ou fin inattendus ({x['id']})")
         langue = "en français" if x["langue"] == "fr" else "en anglais"
-        blocs.append(f'''<article class="moment" id="{e(x["id"])}">
+        blocs.append(f'''<article class="moment" id="{e(x["id"])}" data-video="{x["video"]}" data-debut="{x["debut"]}" data-fin="{x["fin"]}" data-chaine="{e(x["chaine"])}">
 <a class="vignette-moment" href="https://www.youtube.com/watch?v={x["video"]}&amp;t={x["debut"]}s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{x["video"]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span>Voir à {horodatage(x["debut"])}</span></a>
 <div><h2>{e(x["titre"])}</h2>
 <p class="info">{e(x["tournoi"])}, {date_fr(x["date"])}<br>{e(x["affiche"])}</p>
-<p>{x["situation"]}</p>
+<p class="situation">{x["situation"]}</p>
 <p>{x["coup"]}</p>
 <p><strong>À retenir :</strong> {x["retenir"]}</p>
 <p class="info">Vidéo de {e(x["chaine"])}, commentée {langue}.</p></div></article>''')
     corps, citees = rendre(base, "moments.json", "\n".join(blocs))
+    moments, duree = doc["moments"], sum(x["fin"] - x["debut"] for x in doc["moments"])
+    chapitres = "".join(f'<li><button type="button" data-moment="{e(x["id"])}"><strong>{e(x["titre"])}</strong><span>{e(x["tournoi"])}</span></button></li>' for x in moments)
+    best_of = f"""<section class="best-of" id="best-of" aria-labelledby="best-of-titre" hidden>
+<div class="ecran" id="ecran"><img src="https://i.ytimg.com/vi/{moments[0]["video"]}/hqdefault.jpg" alt="" width="480" height="360"><button type="button" id="lancer">{picto("play-circle")}<span>Lancer le best of</span></button></div>
+<div class="regie"><h2 id="best-of-titre">Le best of</h2>
+<p id="best-of-texte">{len(moments)} moments à la suite, {round(duree / 60)} minutes. Le lecteur YouTube se charge quand tu appuies.</p>
+<ol>{chapitres}</ol>
+<p class="telecommande"><button type="button" class="second" id="avant" disabled>{picto("skip-back")}Précédent</button><button type="button" class="second" id="apres" disabled>Suivant{picto("skip-forward")}</button></p></div></section>"""
     return f"""<h1>À revoir</h1>
 <p class="chapo">Les coups qui ont fait basculer de grands matchs, expliqués en français, avec la vidéo ouverte à la bonne seconde.</p>
+{best_of}
 {corps}
-<p class="note">Moments choisis et vérifiés sur les vidéos le {date_fr(doc["releve"])}. Elles appartiennent à leurs chaînes et s'ouvrent sur YouTube. Pour les matchs entiers : <a href="replays.html">les replays de parties</a>.</p>
+<p class="note">Moments choisis et vérifiés sur les vidéos le {date_fr(doc["releve"])}. Elles appartiennent à leurs chaînes et restent sur YouTube : rien n'est copié ici. Pour les matchs entiers : <a href="replays.html">les replays de parties</a>.</p>
 <!--proposer:Tu as vu un coup qui mérite sa place ici ?-->
 {donnees_page(citees, base)}"""
 
@@ -1082,8 +1097,8 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     puzzles = [[p["id"], p["titre"]] for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]]
     defi = f"""<section class="defi" aria-labelledby="defi-titre"><h2 id="defi-titre">Le défi du jour</h2>
 <div class="defis" id="defis" data-puzzles="{e(json.dumps(puzzles, ensure_ascii=False))}">
-<a class="defi-carte" id="defi-puzzle" href="puzzles.html"><strong>Puzzle du jour</strong><span id="defi-puzzle-titre">Trouve la ligne qui gagne le tour.</span><span class="etat" id="defi-puzzle-etat"></span></a>
-<a class="defi-carte" href="jeu.html"><strong>Carte mystère</strong><span>Retrouve la carte cachée dans l'encre, avec le moins d'indices possible.</span><span class="etat" id="defi-carte-etat"></span></a>
+<a class="defi-carte" id="defi-puzzle" href="puzzles.html">{picto("puzzle-piece")}<strong>Puzzle du jour</strong><span id="defi-puzzle-titre">Trouve la ligne qui gagne le tour.</span><span class="etat" id="defi-puzzle-etat"></span></a>
+<a class="defi-carte" href="jeu.html">{picto("mask-happy")}<strong>Carte mystère</strong><span>Retrouve la carte cachée dans l'encre, avec le moins d'indices possible.</span><span class="etat" id="defi-carte-etat"></span></a>
 </div><p class="note">Les mêmes défis pour tout le monde, renouvelés chaque jour. Ta série reste dans ce navigateur.</p></section>"""
     tous = lire_nouveautes()
     ligne = lambda x: f'<li data-date="{x["date"]}"><a href="{e(x["lien"])}">{e(x["titre"])}</a><span>{e(x["texte"])} <span class="info">{date_fr(x["date"])}</span></span></li>'
@@ -1103,37 +1118,41 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
         return f'<a class="tuile {encre}{" large" if image else ""}" href="{f}"><span><strong>{e(nom)}</strong><span>{e(phrase)}</span></span>{img}</a>'
 
     def liens(*paires):
-        return '<ul class="raccourcis">' + "".join(f'<li><a href="{f}">{e(n)}</a></li>' for f, n in paires) + "</ul>"
+        return '<ul class="raccourcis">' + "".join(f'<li><a href="{f}">{picto(i)}<span>{e(n)}</span></a></li>' for f, n, i in paires) + "</ul>"
 
     # Trois chemins plutôt que douze tuiles égales : le jour de tournoi d'abord, puis débuter, puis les cartes
-    journal = [("journal.html", "Mon journal de parties")] if prive else []
+    journal = [("journal.html", "Mon journal de parties", "notebook")] if prive else []
     chemins = f"""<div class="chemins">
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("competition.html", "Espace compétition"), ("quel-deck.html", "Quel deck jouer ?"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?"), ("arbitre.html", "Arbitre de poche"), ("tier-list.html", "La tier list"), ("meta.html", "Le méta du chapitre"), ("tournois.html", "Calendrier et rondes"), *journal)}</section>
-<section class="chemin"><h2>Je débute</h2>
-{tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir")}
-{liens(("ecole.html", "École de stratégie"), ("regles.html", "Toutes les règles"), ("encyclopedie.html", "Encyclopédie des termes"), ("quiz.html", "Quiz des mots-clés"), ("chroniques.html", "L'histoire de Lorcana"))}</section>
-<section class="chemin"><h2>Les cartes</h2>
+{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
+<section class="chemin debut"><h2>Je débute</h2>
+{tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
+{liens(("ecole.html", "École de stratégie", "graduation-cap"), ("regles.html", "Toutes les règles", "scroll"), ("encyclopedie.html", "Encyclopédie des termes", "book-open-text"), ("quiz.html", "Quiz des mots-clés", "brain"), ("chroniques.html", "L'histoire de Lorcana", "castle-turret"))}</section>
+<section class="chemin cartes-chemin"><h2>Les cartes</h2>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
-{liens(("collection.html", "Ma collection"), ("tresors.html", "Trésors"), ("jeu.html", "La carte mystère"), ("testeur.html", "Testeur de deck"))}</section>
+{liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("jeu.html", "La carte mystère", "mask-happy"), ("testeur.html", "Testeur de deck", "flask"))}</section>
 </div>"""
+    moments = json.loads((ASSETS / "moments.json").read_text(encoding="utf-8"))["moments"]
+    vedette = moments[0]
     return f"""<h1>Bienvenue chez les Illumineurs</h1>
 <p class="chapo">Les Illumineurs, ce sont les joueurs de Disney Lorcana. Ici : les cartes, les règles et les decks, en français.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 {defi}
 {chemins}
+<div class="une">
 {neuf}
-<div class="duo">
+<div class="cote">
+<section class="vedette"><a href="a-revoir.html#best-of"><span class="affiche"><img src="https://i.ytimg.com/vi/{vedette["video"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">{picto("play-circle")}</span><strong>Le best of des tournois</strong><span>Les coups qui ont fait basculer un match, à la suite et expliqués.</span></a></section>
 <section><h2>Actualités du {date_fr(edition["date"])}</h2>
 <ul class="texte">{nouvelles}</ul>
 <p><a href="actus.html">Lire les actualités et les chiffres du méta</a></p></section>
 <section><h2>Dernier chapitre</h2>
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
 <p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
-</div>
+</div></div>
 <h2>Decks</h2>
 {blocs_decks(decks, base)}
 <p><a href="decks.html">Guide, matchups et outils du deck</a></p>"""
@@ -1222,11 +1241,11 @@ def page_mentions() -> str:
 <ul class="texte">
 <li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>, en anglais.</li>
 <li><strong>Ravensburger</strong> fournit les images des cartes.</li>
-<li><strong>YouTube</strong> (Google) fournit les vignettes des replays. Les vidéos ne se lancent pas ici : elles s'ouvrent chez YouTube ou Twitch, si tu touches le lien.</li>
+<li><strong>YouTube</strong> (Google) fournit les vignettes des replays. Les vidéos s'ouvrent chez YouTube ou Twitch, si tu touches le lien. Seule exception : le best of de la page <a href="a-revoir.html">À revoir</a> charge le lecteur YouTube dans la page, en mode de confidentialité avancée, et seulement quand tu appuies sur « Lancer ». YouTube peut alors enregistrer des données dans ton navigateur.</li>
 {tally}</ul>
-<p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise aucun cookie.</p>
+<p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise lui-même aucun cookie.</p>
 <h2 id="droits">Droits et marques</h2>
-<p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif.</p>"""
+<p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>"""
 
 
 def page_actus(actus: dict) -> str:
@@ -2597,7 +2616,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n, _ in freres)
     sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>' if dossier else ""
     nom_script = fichier.replace(".html", ".js")
-    scripts = ["site.js", "magie.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
+    scripts = ["site.js", "magie.js", "sons.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
@@ -2645,7 +2664,8 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="mentions.html">Mentions légales et vie privée</a></p></footer>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="mentions.html">Mentions légales et vie privée</a></p>
+<p><button type="button" class="second sons" id="sons" aria-pressed="false" hidden>{picto("speaker-slash")}{picto("speaker-high")}<span>Activer les sons</span></button></p></footer>
 </body></html>
 """
 
@@ -2918,6 +2938,7 @@ def main() -> None:
         if a.dry_run:
             continue
         dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
         for f in ICONES:

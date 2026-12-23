@@ -109,7 +109,7 @@
 
   function temps() {
     if (e.fin !== null && restant() === 0) {                 // fin du temps : début des 5 derniers tours
-      e.fin = null; e.reste = 0; e.tour = 0; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([400, 200, 400]); garder(); veiller(); }
+      e.fin = null; e.reste = 0; e.tour = 0; document.dispatchEvent(new CustomEvent('son', { detail: 'cloche' })); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([400, 200, 400]); garder(); veiller(); }
     const s = Math.ceil(restant() / 1000);
     $('temps').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     $('marche').textContent = e.fin !== null ? 'Pause' : e.reste < e.minutes * 60e3 ? 'Reprendre' : 'Démarrer';
@@ -179,7 +179,7 @@
       if (b.dataset.pas) {
         const avant = e.lore[i];
         e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
-        if (e.lore[i] !== avant) inscrire(i, e.lore[i] - avant);
+        if (e.lore[i] !== avant) { inscrire(i, e.lore[i] - avant); document.dispatchEvent(new CustomEvent('son', { detail: e.lore[i] >= e.but && avant < e.but ? 'victoire' : e.lore[i] > avant ? 'lore' : 'moins' })); }
       }
       else { e.parties[i]++; e.manches.push({ g: i, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
     } else if (b.id === 'marche') {

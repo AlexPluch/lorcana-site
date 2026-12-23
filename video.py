@@ -5,10 +5,10 @@ Dessins, minutage et partition : un module video_*.py par √©pisode, photographi√
 """
 import argparse, array, math, random, subprocess, tempfile, wave
 from pathlib import Path
-import video_main_cachee, video_pioche_parfaite
+import video_hors_d_atteinte, video_main_cachee, video_pioche_parfaite
 
 ICI = Path(__file__).resolve().parent
-EPISODES = {m.ID: m for m in (video_main_cachee, video_pioche_parfaite)}
+EPISODES = {m.ID: m for m in (video_main_cachee, video_pioche_parfaite, video_hors_d_atteinte)}
 F, IPS = 44100, 12
 hz = lambda midi: 440 * 2 ** ((midi - 69) / 12)
 

@@ -44,6 +44,7 @@
     $('detail').append(`${bon.nom} se dit « ${bon.en} » en anglais. ${bon.detail} `,
       Lorcana.creer('a', { href: `regles.html#${bon.ancre}`, textContent: 'Voir la règle' }));
     afficherScore();
+    if (juste) document.dispatchEvent(new CustomEvent('son', { detail: 'lore' }));
     if (juste && typeof Magie !== 'undefined') {
       const r = bouton.getBoundingClientRect();
       Magie.gerbe(r.left + r.width / 2, r.top + r.height / 2, { n: 24, force: 220 });

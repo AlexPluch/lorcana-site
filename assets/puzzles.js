@@ -70,6 +70,7 @@
           resolus[article.id] = true;
           try { localStorage.setItem(CLE, JSON.stringify(resolus)); } catch { /* navigation privée */ }
           afficherScore();
+          document.dispatchEvent(new CustomEvent('son', { detail: 'victoire' }));
           if (typeof Magie !== 'undefined') {                    // gerbe de victoire (rien si la magie est coupée)
             const r = b.getBoundingClientRect();
             Magie.gerbe(r.left + r.width / 2, r.top + r.height / 2, { n: 36, force: 260, grand: 1.3 });

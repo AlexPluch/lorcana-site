@@ -86,6 +86,7 @@
     if (duJour) Object.assign(maj, { jour: aujourdhui(), partage, resultat: gagne ? `trouvée, ${score} sur ${ETAPES}` : 'pas trouvée',
                                      serie: gagne ? (s.dernier === hier() ? (s.serie ?? 0) + 1 : 1) : 0, dernier: gagne ? aujourdhui() : s.dernier });
     garder(maj);
+    if (gagne) document.dispatchEvent(new CustomEvent('son', { detail: 'victoire' }));
     if (gagne && typeof Magie !== 'undefined') {
       const r = $('cadre').getBoundingClientRect();
       for (const k of [0, 1, 2]) setTimeout(() => Magie.gerbe(r.left + r.width / 2, r.top + r.height * (0.3 + 0.2 * k), { n: 36, force: 300, grand: 1.4 }), k * 160);

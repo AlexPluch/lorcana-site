@@ -265,12 +265,14 @@ const Lorcana = (() => {
     choix = 0;
     dessiner();
     fenetre.scrollTop = 0;
+    document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
   function ouvrir(cartes, i, version = 0) {
     liste = cartes; position = i; choix = version;
     dessiner();
     repos = null; pencher(0.5, 0.5);
     fenetre.showModal();
+    document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
   fenetre.addEventListener('click', ev => { if (ev.target === fenetre) fenetre.close(); });   // clic hors de la fenêtre
   fenetre.addEventListener('keydown', ev => {
