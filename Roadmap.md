@@ -7,7 +7,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 3. Tournois : résultats et méta des derniers grands tournois sur Lorcanahunter (`event-group`, onglets classement, bracket, méta) → `meta.json` (palmarès, résultats des archétypes, `releve`), part du méta par paire dans `matchups.json` et par archétype dans `meta.json` (`part`, `parts` ; page du tournoi sur Lorcanahunter, « Par archétype »), sections de tournoi des guides, et `tierlist.json` (rangs, raisons, `date`) si un grand tournoi change la hiérarchie. Jamais un résultat non publié.
 4. Listes : si une liste du top change un deck du site, l'ajouter (`assets/deck-*.json`, `DECKS`, `DOSSIERS`) ; Lorcanahunter, jamais InkDecks (Cloudflare).
 5. Officiel : actualités et calendrier de disneylorcana.com → nouvelle édition en tête de `actus.json`, dates de `calendrier.json` (champ `verifie`).
-6. Duels.ink : chiffres relevés à la main dans `actus.json` → `meta` (pas de script).
+6. Duels.ink (à la main dans le navigateur, jamais de script) : `actus.json` → `meta`, puis la matrice « Archétypes » de la dernière semaine finie (`/stats/core-bo3/<dimanche>`) → `assets/duels.json` : ajouter la semaine à chaque duel, enlever la plus ancienne (en garder trois), changer `debut` et `releve`. Après un grand tournoi : remplacer `tampa` et `tournoi`. `site.py` liste les verdicts « à revoir » : changer le mot dans les deux guides, et la phrase du plan si elle dit l'inverse.
 7. Replays : rediffusions de la chaîne Twitch officielle (twitch.tv/disneylorcana/videos) et vidéos de parties récentes (notes YouTube d'Obsidian, chaînes des sources) → `assets/replays.json` (`releve`, archétypes de `meta.json`) ; retirer les liens morts.
 8. Podcast : les vidéos de la semaine de la playlist « Lorcana set 14 » (flux `https://www.youtube.com/feeds/videos.xml?playlist_id=PLFnwjxSFfVAs`, sous-titres avec `yt-dlp --skip-download --write-auto-subs` dans un dossier temporaire) → un épisode de 7 à 12 minutes en tête de `assets/podcast.json`, puis `python3 -I podcast.py`.
 9. Nouveautés : une entrée par changement visible du public (nouvelle page, guide, liste, résultat de grand tournoi, épisode du podcast) en tête de `assets/nouveautes.json` (date, titre, une phrase, lien vers une page du site). Elles s'affichent sur l'accueil (« Quoi de neuf », pastille « nouveau » depuis la dernière visite) et dans `nouveautes.xml`. Pas d'entrée pour une simple correction.
@@ -97,11 +97,8 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [ ] Essayer « Mon tournoi » pendant un vrai tournoi, sur téléphone, et comparer avec le classement de Play Hub
 - [x] Matchups inconnus : 7 des 13 complétés le 22/12 (données de Tintin du 17/12, Dan Arnold, Dragonjonz, Baguich)
 - [ ] Ligne à haute tension : 7 matchups sans avis (tous sauf Detectives). Ne pas y reporter les avis sur les autres decks Ambre/Rubis
-- [ ] Quatre duels où le chiffre contredit l'avis (mention « Mesuré, contre l'avis »), à trancher :
-  - Circle contre Detectives : guides « Favorable » et « Plutôt défavorable » (vu de Detectives), données 48 / 52 % fin octobre, proches de 50/50 en décembre
-  - Rétro contre Ambre/Améthyste : guides « Plutôt défavorable » et « Plutôt favorable » (vu d'Ambre/Améthyste), données environ 60 % pour les gros contrôles (famille)
-  - Améthyste/Acier contre Detectives : guides « Plutôt favorable » et « Légèrement défavorable », données 38 / 62 % début octobre (anciennes)
-  - Émeraude/Acier contre Detectives : guide Detectives « Équilibré à légèrement favorable », données 43 à 47 % fin octobre et 46 à 53 à Londres
+- [x] Quatre duels où le chiffre contredisait l'avis : tranchés le 23/12 avec les données de décembre, et 33 verdicts recalés
+- [ ] Relire les 33 verdicts changés (surtout Leviathan) : est-ce que ça colle à tes parties ?
 - [ ] Page « À revoir » : grands moments en français, avec un lien à la bonne seconde. Il faut les avoir vus : les extraits de la chaîne Twitch officielle n'ont que des titres vagues. Attend deux ou trois moments choisis par Alexandre
 - [x] Mini-jeu « As-tu le droit ? » (12 gestes, `droit` dans `arbitre.json`)
 - [ ] Idée : bilan partagé, chacun envoie son tournoi anonyme par le formulaire, et les avis deviennent des mesures

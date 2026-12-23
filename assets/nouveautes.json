@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-23",
+      "titre": "Des matchups recalés sur les parties de décembre",
+      "texte": "Trente-trois verdicts changent, d'après trois semaines de parties en ligne et les matchs de Tampa. Le classement de « Quel deck jouer ? » bouge avec eux.",
+      "lien": "quel-deck.html"
+    },
+    {
+      "date": "2026-12-23",
       "titre": "D'où vient chaque verdict de matchup",
       "texte": "Mesuré, plusieurs avis ou un seul : chaque duel des guides dit sur quoi il repose, avec le chiffre et sa date quand il existe.",
       "lien": "antiseche.html"

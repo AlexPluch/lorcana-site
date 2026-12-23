@@ -221,11 +221,55 @@ PREUVES = {  # niveau -> (points, libellé) ; écrit dans chaque ligne #matchups
     "seul": ("●○○", "Un seul avis"), "aucun": ("○○○", "Pas encore d'avis"), "miroir": ("", ""),
 }
 PREUVE = re.compile(r"<!--preuve:([a-z]+)(?:\|(.*?))?-->")
+
+
+def lire_duels() -> dict:
+    """assets/duels.json : {(a, b): (% de a en ligne, parties, victoires et défaites de a à Tampa)}, dans les deux sens, et les noms."""
+    doc = json.loads((ASSETS / "duels.json").read_text(encoding="utf-8"))
+    duels = {}
+    for x in doc["duels"]:
+        n = sum(p for _, p in x["semaines"])
+        pc = sum(v * p for v, p in x["semaines"]) / n
+        g, d = x.get("tampa", (0, 0))
+        duels[x["a"], x["b"]], duels[x["b"], x["a"]] = (pc, n, g, d), (100 - pc, n, d, g)
+    return doc | {"mesures": duels}
+
+
+DUELS = lire_duels()
 LEGENDE_PREUVE = (
-    '<p class="note legende-preuve">D\'où vient chaque verdict : <strong>Mesuré</strong>, un chiffre tiré de nombreux matchs, en ligne ou en tournoi '
-    '(la part de matchs gagnés par le deck de cette page, sauf précision) ; <strong>Mesuré, contre l\'avis</strong>, le chiffre est de l\'autre côté de 50 % : '
-    'le verdict est à revoir ; <strong>Plusieurs avis</strong>, au moins deux joueurs ; <strong>Un seul avis</strong>, à prendre avec prudence. '
-    '« Gros contrôles » regroupe Leviathan et Rétro ; « decks Améthyste », ceux de milieu de gamme avec Acier, Ambre ou Rubis.</p>')
+    f'<p class="note legende-preuve">D\'où vient chaque verdict : <strong>Mesuré</strong>, la part des parties gagnées par le deck de cette page, '
+    f'en ligne sur <a href="{e(DUELS["en_ligne"][1])}" target="_blank" rel="noopener">{e(DUELS["en_ligne"][0])}</a> du {date_fr(DUELS["debut"])} au {date_fr(DUELS["releve"])}, '
+    f'et ses matchs au <a href="{e(DUELS["tournoi"][1])}" target="_blank" rel="noopener">{e(DUELS["tournoi"][0])}</a> (par paire d\'encres, à partir de 50 matchs). '
+    f'De 48 à 52 %, le duel est équilibré ; à partir de 58 %, il est favorable. Quand la ligne et le tournoi se contredisent, il est noté équilibré. '
+    f'<strong>Mesuré, contre l\'avis</strong> : le verdict est à revoir. <strong>Plusieurs avis</strong> ou <strong>Un seul avis</strong> : pas assez de parties pour mesurer.</p>')
+
+
+def verdict_mesure(a: str, adversaires: list) -> str:
+    """Le verdict que donnent les chiffres, sur les pourcentages arrondis : 48 à 52 équilibré, 53 à 57 plutôt favorable, 58 et plus favorable."""
+    m = [DUELS["mesures"][a, b] for b in adversaires]
+    pc = round(sum(x[0] * x[1] for x in m) / sum(x[1] for x in m))
+    g, d = sum(x[2] for x in m), sum(x[3] for x in m)
+    if g + d >= 50 and ((pc >= 53 and 100 * g / (g + d) <= 47) or (pc <= 47 and 100 * g / (g + d) >= 53)):
+        return "Équilibré"
+    return "Favorable" if pc >= 58 else "Plutôt favorable" if pc >= 53 else "Équilibré" if pc >= 48 else "Plutôt défavorable" if pc >= 43 else "Défavorable"
+
+
+def preuve_duels(a: str, liste: str, ecrit: str, ou: str) -> tuple:
+    """(niveau, détail) d'une ligne mesurée ; signale le verdict écrit qui ne suit plus les chiffres."""
+    adversaires = liste.split(",")
+    for b in adversaires:
+        if (a, b) not in DUELS["mesures"]:
+            sys.exit(f"{ou} : duel absent de duels.json : {a} contre {b}")
+    bouts = []
+    for b in adversaires:
+        pc, n, g, d = DUELS["mesures"][a, b]
+        nom = f"contre {DUELS['noms'][b]}, " if len(adversaires) > 1 else ""
+        tampa = f", {round(100 * g / (g + d))} % à Tampa ({g + d} matchs)" if g + d >= 50 else ""
+        bouts.append(f"{nom}{round(pc)} % en ligne ({milliers(n)} parties){tampa}")
+    calcule, ecrit = verdict_mesure(a, adversaires), NUANCES.get(ecrit, ecrit)
+    if calcule != ecrit:
+        print(f"à revoir : {ou}, {a} contre {liste} : écrit « {ecrit} », mesuré « {calcule} »", file=sys.stderr)
+    return "contredit" if POIDS[calcule] * POIDS.get(ecrit, 0) < 0 else "mesure", " ; ".join(bouts)
 
 
 def preuve(niveau: str, detail: str = "", ou: str = "matchups.json", court: bool = False) -> str:
@@ -240,10 +284,20 @@ def preuve(niveau: str, detail: str = "", ou: str = "matchups.json", court: bool
     return f'<span class="preuve {niveau}"><b aria-hidden="true">{points}</b> <span><strong>{e(nom)}</strong>{suite}</span></span>' if nom else ""
 
 
-def preuve_ligne(plan: str, ou: str) -> str:
-    """Le niveau de preuve d'une ligne de tableau #matchups, obligatoire."""
+def preuve_ligne(plan: str, ou: str, deck: str, ecrit: str) -> str:
+    """Le niveau de preuve d'une ligne de tableau #matchups, obligatoire. « duels|a,b » : chiffres de duels.json contre ces decks."""
     x = PREUVE.search(plan) or sys.exit(f"{ou} : ligne de matchup sans <!--preuve:…--> : {plan[:80]}")
+    if x[1] == "duels":
+        return preuve(*preuve_duels(deck, x[2], ecrit, ou), ou)
     return preuve(x[1], x[2] or "", ou)
+
+
+def preuve_leviathan(x: dict, court: bool = False) -> str:
+    """Le niveau de preuve d'une entrée de matchups.json."""
+    niveau, detail = x["preuve"]
+    if niveau == "duels":
+        niveau, detail = preuve_duels("leviathan", detail, x["verdict"], "matchups.json")
+    return preuve(niveau, detail, court=court)
 
 
 def jargon(*mots: str) -> str:
@@ -604,10 +658,8 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
         j = texte.index("</table>", i)
-        for plan in re.findall(r'<tr><th scope="row">.*?</th><td>.*?</td><td>(.*?)</td></tr>', texte[i:j], re.S):
-            preuve_ligne(plan, source)
         k = texte.index("</p>", j) + 4                          # la légende suit la note du tableau
-        texte = texte[:i] + PREUVE.sub(lambda x: preuve(x[1], x[2] or "", source), texte[i:j]) + texte[j:k] + "\n" + LEGENDE_PREUVE + texte[k:]
+        texte = texte[:i] + re.sub(r'(<tr><th scope="row">.*?</th><td>(.*?)</td><td>)(.*?)(?=</td></tr>)', lambda x: x[1] + PREUVE.sub("", x[3]) + preuve_ligne(x[3], source, archetype, x[2]), texte[i:j], flags=re.S) + texte[j:k] + "\n" + LEGENDE_PREUVE + texte[k:]
     corps, citees = rendre(base, source, texte)
     if archetype:
         siens = [x for x in lire_replays() if archetype in x["decks"]]
@@ -798,7 +850,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
         p = paire(x["encres"])
         meme = '<span class="meme">même paire</span>' if combien[p] > 1 else ""
         return f'<td class="nombre">{nombre(meta["paires"][p])} %{meme}</td>'
-    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}{preuve(*x["preuve"], court=True)}</td>{mien(x["id"])}</tr>' for x in liste)
+    sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}{preuve_leviathan(x, court=True)}</td>{mien(x["id"])}</tr>' for x in liste)
     def famille(x):
         a = archetypes.get(x.get("archetype"))
         if not a:
@@ -812,7 +864,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
         vecu = f'<p>Mon bilan : {bilan(perso[x["id"]])} en parties (<a href="journal.html">journal</a>).</p>' if perso[x["id"]] else ""
         fiches += f"""<section class="matchup" id="{x["id"]}"><h2>{e(x["nom"])}</h2>
 <p class="situation">{pastilles(x["encres"])} {verdict(x["verdict"])}{famille(x)}</p>
-<p>{preuve(*x["preuve"])}</p>
+<p>{preuve_leviathan(x)}</p>
 <p class="chapo">{texte(x["resume"])}</p>
 <div class="duo"><div>{bloc("Plan de jeu", x["plan"])}</div><div>{bloc("Ce qui te menace", x["menaces"])}{bloc("À éviter", x["pieges"])}</div></div>
 {vecu}<p class="note">{e(x["observe"])} Sources : {sources}.</p><p class="retour"><a href="#tableau-matchups">Retour au tableau des matchups</a></p></section>
@@ -1496,7 +1548,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         if f == "guide.html":
             for x in sorted(matchups["matchups"], key=lambda x: -parts.get(x.get("archetype"), 0)):
                 conseils = [x["resume"]] + x["plan"][:2]
-                lignes.append((x["nom"], x["verdict"], part(x.get("archetype")), conseils, preuve(*x["preuve"])))
+                lignes.append((x["nom"], x["verdict"], part(x.get("archetype")), conseils, preuve_leviathan(x)))
         else:
             i = corps.index('id="matchups"')
             table = corps[i:corps.index("</table>", i)]
@@ -1504,7 +1556,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
             for th, td, plan in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>', table, re.S):
                 cible = re.search(r'href="(guide[^"#]*\.html)"', th)
                 aid = par_guide[cible[1]]["id"] if cible and cible[1] in par_guide else (a["id"] if en_texte(th, base) == "Miroir" else None)
-                rangs.append((-parts.get(aid, 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(aid), [en_texte(plan, base)], preuve_ligne(plan, source))))
+                rangs.append((-parts.get(aid, 0), len(rangs), (en_texte(th, base), NUANCES.get(td, td), part(aid), [en_texte(plan, base)], preuve_ligne(plan, source, a["id"], td))))
             lignes = [r[2] for r in sorted(rangs)]
         adv = "".join(f'<li><p class="adversaire"><strong>{e(n)}</strong> {verdict(v)} {p}</p>{pr}{"".join(f"<p>{e(en_texte(c, base))}</p>" for c in cs)}</li>'
                       for n, v, p, cs, pr in lignes)
@@ -1667,7 +1719,7 @@ def schema_matchups(m: dict, matchups: dict) -> str:
 <figure class="schema-meta"><svg viewBox="0 0 900 600" role="img" aria-labelledby="schema-titre"><title id="schema-titre">Qui bat qui entre les {n} decks qui ont un guide</title>
 <defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <g class="fleches">{fleches}</g><g class="noeuds">{noeuds}</g></svg>
-<figcaption class="info">D'après les tableaux de matchups des guides du site, qui reprennent les avis de joueurs cités en sources : des tendances, pas des statistiques.</figcaption></figure>
+<figcaption class="info">D'après les tableaux de matchups des guides du site, tirés des parties récentes en ligne et à Tampa, ou d'avis de joueurs quand les chiffres manquent : des tendances.</figcaption></figure>
 <h4 class="sous-titre-schema">Le classement, deck par deck</h4>
 <p class="info">Le chiffre compte les matchups favorables moins les défavorables ; « net » marque un avantage sur lequel les deux guides sont d'accord.</p>
 <ul class="schema-texte">{texte}</ul>
@@ -2084,7 +2136,7 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p class="texte-libre">Ce bouton suppose qu'un tiers des joueurs passe aux decks qui viennent de réussir. Appuie plusieurs fois : le méta tourne, et le bon choix aussi.</p>
 <h2 id="methode">D'où viennent ces chiffres</h2>
 <ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque deck dans le classement par archétype de <a href="{e(m["parts"]["url"])}" target="_blank" rel="noopener">{e(m["parts"]["source"])}</a> ({milliers(m["parts"]["decks"])} decks, relevé du {date_fr(m["parts"]["releve"])}). Les versions Merida et milieu de gamme d'Ambre/Améthyste comptent avec le contrôle.</li>
-<li><strong>Les matchups</strong> : les avis des <a href="meta.html">guides du site</a>, traduits en chances de gagner. Ce sont des opinions de joueurs, pas des mesures. « Plutôt favorable » compte pour moitié.</li>
+<li><strong>Les matchups</strong> : les avis des <a href="meta.html">guides du site</a>, traduits en chances de gagner. Ils suivent les parties en ligne des dernières semaines et les matchs de Tampa quand il y en a assez, sinon l'avis de joueurs. « Plutôt favorable » compte pour moitié.</li>
 <li><strong>Sans avis</strong>, un matchup compte 50/50. Quand deux guides se contredisent, la page prend le milieu.</li></ul>
 <script type="application/json" id="donnees-terrain">{json_page({"decks": donnees, "avis": avis})}</script>
 <noscript><p>Le calcul a besoin de JavaScript.</p></noscript>"""
