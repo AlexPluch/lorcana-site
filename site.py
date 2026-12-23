@@ -2583,7 +2583,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
     raretes = "".join(f'<option value="{n}">{"Promo" if n == "Spécial" else n}</option>' for n in noms)
     return f"""<h1>Cartes</h1>
 <form id="filtres" role="search" data-source="cartes.json?v={version}">
-<div class="champ large"><label for="q">Nom, texte, univers, sous-type ou numéro de promo</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, 12/P3…" aria-keyshortcuts="/"></div>
+<div class="champ large"><label for="q">Nom, texte, univers, sous-type ou numéro</label><input type="search" id="q" name="q" autocomplete="off" placeholder="Olaf, piochez, 82/204…" aria-keyshortcuts="/"></div>
 <fieldset class="champ large"><legend>Encres (cartes jouables dans ces couleurs)</legend>{encres}</fieldset>
 <details class="large plus-filtres" id="plus-filtres"><summary>Plus de filtres<span id="nb-filtres"></span></summary><div class="sous-filtres">
 <div class="champ"><label for="type">Type</label><select id="type" name="type"><option value="">Tous</option>{types}</select></div>
@@ -2592,7 +2592,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 <div class="champ"><label for="max">Coût max.</label><select id="max" name="max"><option value="">–</option>{couts}</select></div>
 <div class="champ"><label for="set">Chapitre</label><select id="set" name="set"><option value="">Tous</option>{sets}</select></div>
 <div class="champ"><label for="rarete">Rareté</label><select id="rarete" name="rarete"><option value="">Toutes</option>{raretes}</select></div>
-<div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option><option value="rare">Plus rares d'abord</option><option value="commune">Plus communes d'abord</option><option value="jouees">Plus jouées dans les decks du site</option></select></div>
+<div class="champ"><label for="tri">Trier par</label><select id="tri" name="tri"><option value="">Coût</option><option value="numero">Numéro</option><option value="nom">Nom</option><option value="cher">Prix décroissant</option><option value="prix">Prix croissant</option><option value="rare">Plus rares d'abord</option><option value="commune">Plus communes d'abord</option><option value="jouees">Plus jouées dans les decks du site</option></select></div>
 <div class="champ large cases"><label><input type="checkbox" name="core" value="1"> Légales en Core</label><label><input type="checkbox" name="encrable" value="1"> Encrables</label><label><input type="checkbox" name="jouee" value="1"> Jouées dans les decks du site</label><label><input type="checkbox" name="possede" value="1"> Dans ma collection</label><label><input type="checkbox" name="deck" value="1"> Construire un deck</label></div>
 </div></details>
 </form>

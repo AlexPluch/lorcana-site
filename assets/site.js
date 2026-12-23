@@ -11,6 +11,8 @@ const Lorcana = (() => {
 
   // « Émeraude » et « emeraude », « cœur » et « coeur » doivent se trouver pareil
   const plat = t => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').replaceAll('’', "'").normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
+  // Numéro comme sur la carte, en bas à gauche : 82/204, ou 12/P3 pour une promo. Les versions spéciales continuent après le total (209/204).
+  const numero = i => { const t = i.promo ?? base.totaux?.[i.set]; return i.num == null ? '' : t ? `${i.num}/${t}` : `N° ${i.num}`; };
   async function charger(source) {
     const r = await fetch(source);
     if (!r.ok) throw new Error(r.status);
@@ -298,7 +300,7 @@ const Lorcana = (() => {
     setTimeout(() => { bouton.textContent = libelle; }, 2500);
   }
 
-  return { creer, euros, plat, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
+  return { creer, euros, plat, numero, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger

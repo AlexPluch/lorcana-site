@@ -3,6 +3,12 @@
  "entrees": [
   {
    "date": "2026-12-23",
+   "titre": "Trier les cartes par numéro",
+   "texte": "Le numéro en bas à gauche de la carte, comme 82/204 : il se trie et se cherche.",
+   "lien": "cartes.html?tri=numero"
+  },
+  {
+   "date": "2026-12-23",
    "titre": "Le best of des tournois",
    "texte": "Six coups qui ont tout changé, joués à la suite dans le lecteur YouTube.",
    "lien": "a-revoir.html#best-of"

@@ -41,7 +41,7 @@
 
   function dessiner() {
     const tout = collection.lire(), veux = souhaits.lire(), set = $('set').value, voir = $('voir').value, q = plat($('q').value.trim());
-    montrees = versions.filter(v => (!set || v.groupe === set) && (!q || (/^\d+$/.test(q) ? numero(v.i) === Number(q) : q.split(' ').every(m => v.noms.includes(m)))) &&
+    montrees = versions.filter(v => (!set || v.groupe === set) && (!q || (/^\d+$/.test(q) ? numero(v.i) === Number(q) : q.includes('/') ? plat(Lorcana.numero(v.i)) === q : q.split(' ').every(m => v.noms.includes(m)))) &&
       (voir === 'cherche' ? v.cle in veux : !voir || (voir === 'oui') === (tout[v.cle] > 0)));
     // Tri : par défaut, ordre des chapitres du menu puis numéro de la carte (comme dans un classeur)
     const rang = new Map([...$('set').options].map((o, k) => [o.value, k])), prix = v => v.i.prix || v.i.foil || 0;
@@ -57,7 +57,7 @@
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + v.i.mini })),
         creer('span', { className: 'nom', textContent: v.c.nom }),
-        creer('span', { className: 'info', textContent: `${v.i.promo ? `${v.i.num}/${v.i.promo}${v.i.vo ? ' en anglais' : ''}` : `${v.i.num == null ? '' : `N° ${v.i.num}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
+        creer('span', { className: 'info', textContent: `${v.i.promo ? `${Lorcana.numero(v.i)}${v.i.vo ? ' en anglais' : ''}` : `${v.i.num == null ? '' : `${Lorcana.numero(v.i)}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
       b.addEventListener('click', () => Lorcana.ouvrir(montrees.map(x => x.c), montrees.indexOf(v), v.n));
       const nom = `${v.c.nom}, n° ${v.i.num ?? ''}`;
       return creer('li', {}, b, creer('span', { className: 'outils-carte' }, Lorcana.quantite(v.i, nom), Lorcana.souhait(v.i, nom)));

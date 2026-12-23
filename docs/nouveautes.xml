@@ -6,6 +6,13 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Trier les cartes par numéro</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-trierlescartesparnumero</guid>
+   <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/cartes.html?tri=numero</link>
+   <description>Le numéro en bas à gauche de la carte, comme 82/204 : il se trie et se cherche.</description>
+  </item>
+  <item>
    <title>Le best of des tournois</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lebestofdestournois</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>

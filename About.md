@@ -152,6 +152,8 @@
 
 ## Décisions
 
+- **Numéro de carte affiché comme sur la carte, total lu dans les données** (23/12) : `82/204`, tri et recherche sur `cartes.html` et `collection.html` ; `donnees.py` écrit `totaux` dans `cartes.json`. Rejeté : 204 en dur (le chapitre 13 a 207 cartes, les quêtes 31 à 37).
+- **`.ligne` positionné seulement dans `#tirage`** (23/12) : sans cette limite, la règle de la roulette faisait flotter les compteurs de « Ma collection » sur les filtres.
 - **Part d'un deck = part de son archétype, pas de sa paire d'encres** (23/12) : la paire Ambre/Émeraude réunit Circle of Life et Princesses, dont les matchups sont opposés. La page Matchups garde la part par paire, annoncée comme telle. Ambre/Améthyste compte toutes ses versions, Merida comprise (106 listes), pas l'aggro (14).
 - **Sanctions : la version anglaise du 21/05/2024, pas le PDF français** (2026-12-22) : le français encore en ligne date d'octobre 2023 et diffère (deck non conforme, effet oublié). La page officielle des ressources ne lie que l'anglaise.
 - **Niveau de preuve à côté du verdict, le verdict reste un avis** (2026-12-23) : « mesuré » exige un chiffre et une date ; « contre l'avis » = le chiffre est de l'autre côté de 50 %. Quelques parties filmées ne sont pas une mesure ; un chiffre qui porte sur une famille de decks le dit. Rejeté : corriger les verdicts automatiquement d'après les chiffres (dates et familles différentes, listes qui changent), et une couleur seule comme signal.

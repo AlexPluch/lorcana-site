@@ -156,6 +156,15 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
     return sorted(cartes, key=lambda c: (c["cout"], cle(c["nom"])))
 
 
+def totaux(cartes: list) -> dict:
+    """Le « 204 » de « 82/204 », tel qu'il est imprimé sur les cartes de chaque chapitre ou quête (promos à part)."""
+    vus = {}
+    for c in cartes:
+        if m := re.match(r"\d+[a-z]?/(\d+)\b", c.get("fullIdentifier", "")):
+            vus.setdefault(c["setCode"], collections.Counter())[int(m[1])] += 1
+    return {k: v.most_common(1)[0][0] for k, v in vus.items()}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dry-run", action="store_true")
@@ -178,6 +187,7 @@ def main() -> None:
         "cartes_du": fr["metadata"]["generatedOn"][:10], "prix_du": guide["createdAt"][:10],
         "fait_le": datetime.date.today().isoformat(), "images": IMAGES,
         "sets": {k: v["name"] for k, v in fr["sets"].items() if any(c["setCode"] == k for c in fr["cards"])},
+        "totaux": totaux(fr["cards"]),
         "chapitres": [{"code": k, "nom": v["name"], "avant": v.get("prereleaseDate"), "sortie": v["releaseDate"], "core": v["allowedInFormats"]["Core"]["allowed"]}
                       for k, v in fr["sets"].items() if k.isdigit() and v.get("releaseDate")],
         "cartes": cartes,

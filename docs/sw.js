@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-54b281a029';
+const CACHE = 'lorcana-6fd3cab523';
 const FICHIERS = [
  "./",
  "404.html",
@@ -103,20 +103,20 @@ const FICHIERS = [
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=acc896be",
- "site.js?v=d3dd41d3",
+ "style.css?v=a5a16bee",
+ "site.js?v=bb7ce7ae",
  "magie.js?v=5f15d721",
  "chroniques.js?v=d36c1933",
  "jeu.js?v=4a5a4a1b",
  "quiz.js?v=ed57574f",
- "cartes.js?v=dc24a694",
+ "cartes.js?v=764f9419",
  "pioche.js?v=580bd0ff",
  "guide.js?v=d5721be2",
  "tournois.js?v=6722ac67",
  "tirage.js?v=7a40bbc4",
  "compteur.js?v=62913e48",
  "testeur.js?v=b5fdb962",
- "collection.js?v=80c5bb92",
+ "collection.js?v=ecda0091",
  "encyclopedie.js?v=4377bcb4",
  "comparer.js?v=7fd42b81",
  "essai.js?v=7fa64cf1",
@@ -136,7 +136,7 @@ const FICHIERS = [
  "mon-tournoi.js?v=2ca13453",
  "sons.js?v=2de45a93",
  "a-revoir.js?v=cbe15bc9",
- "cartes.json?v=7391c5f0",
+ "cartes.json?v=8d5320f7",
  "jouees.json?v=e0c6cd84",
  "manjari-bold.woff2",
  "manifest.webmanifest",
