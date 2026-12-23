@@ -82,7 +82,7 @@
     const s = lire(), maj = { record: Math.max(s.record ?? 0, score) };
     const carres = gagne ? '🟨'.repeat(etape) + '🟩' : '🟥'.repeat(ETAPES);
     const adresse = document.querySelector('link[rel=canonical]')?.href ?? location.href.split(/[?#]/)[0];
-    const partage = `Carte mystère Lorcana du ${Lorcana.jourCourt()} : ${gagne ? (etape ? `trouvée avec ${etape} indice${etape > 1 ? 's' : ''}` : 'trouvée sans indice') : 'pas trouvée'} ${carres}\n${adresse}`;
+    const partage = `19 Lore, carte mystère du ${Lorcana.jourCourt()} : ${gagne ? (etape ? `trouvée avec ${etape} indice${etape > 1 ? 's' : ''}` : 'trouvée sans indice') : 'pas trouvée'} ${carres}\n${adresse}`;
     if (duJour) Object.assign(maj, { jour: aujourdhui(), partage, resultat: gagne ? `trouvée, ${score} sur ${ETAPES}` : 'pas trouvée',
                                      serie: gagne ? (s.dernier === hier() ? (s.serie ?? 0) + 1 : 1) : 0, dernier: gagne ? aujourdhui() : s.dernier });
     garder(maj);

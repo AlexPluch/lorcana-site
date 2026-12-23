@@ -31,7 +31,7 @@
   function texteDuPartage(d) {
     const adresse = (document.querySelector('link[rel=canonical]')?.href ?? location.href.split(/[?#]/)[0]) + '#' + duJour.id;
     const comment = d.essais === 1 ? 'trouvé du premier coup' : `trouvé en ${d.essais} essais`;
-    return `Puzzle Lorcana du ${Lorcana.jourCourt()} : ${comment} ${'🟥'.repeat(d.essais - 1)}🟩\n${adresse}`;
+    return `19 Lore, puzzle du ${Lorcana.jourCourt()} : ${comment} ${'🟥'.repeat(d.essais - 1)}🟩\n${adresse}`;
   }
   function afficherBandeau() {
     const d = lireDefi(), fait = d.jour === auj;

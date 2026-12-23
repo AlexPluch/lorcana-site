@@ -115,6 +115,7 @@ BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-
 STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
+PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
 # Formulaire « Proposer du contenu » : lien public Tally (https://tally.so/r/…). Vide : la page et ses liens n'existent que dans la version locale.
@@ -165,7 +166,6 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
 }
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
-LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
 PROMOS = {"P4": "Promos, année 4", "P3": "Promos, année 3", "P2": "Promos, année 2", "P1": "Promos, année 1", "PD1": "Promos de produits", "RPH": "Ravensburger Play Hub",
           "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
@@ -1131,7 +1131,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "chart-line-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
+{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "trend-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("ecole.html", "École de stratégie", "graduation-cap"), ("regles.html", "Toutes les règles", "scroll"), ("encyclopedie.html", "Encyclopédie des termes", "book-open-text"), ("quiz.html", "Quiz des mots-clés", "brain"), ("chroniques.html", "L'histoire de Lorcana", "castle-turret"))}</section>
@@ -1968,7 +1968,7 @@ def page_tendances(meta: dict) -> str:
     for jour, nom in doc["tournois"]:
         k = gauche + pas * ((datetime.date.fromisoformat(jour) - debut).days + .5) / 7
         if gauche < k < large - droite:
-            fond += f'<line class="tend-tournoi" x1="{k:.1f}" x2="{k:.1f}" y1="{haut - 4}" y2="{bas}"/><text x="{min(k, large - droite - 16):.1f}" y="{haut - 7}" text-anchor="middle">{e(nom)}</text>'
+            fond += f'<line class="tend-tournoi" x1="{k:.1f}" x2="{k:.1f}" y1="{haut}" y2="{bas + 4}"/><text x="{min(k, large - droite - 16):.1f}" y="{bas + 15}" text-anchor="middle">{e(nom)}</text>'
     colonnes = "".join(f'<rect class="tend-colonne" data-i="{i}" x="{gauche + pas * i:.1f}" y="{haut}" width="{pas:.1f}" height="{bas - haut}"/>' for i in range(n))
 
     def courbe(valeurs, y):
@@ -1976,10 +1976,10 @@ def page_tendances(meta: dict) -> str:
         return f'<polyline class="tend-trait" points="{points}"/>'
 
     def sens(ecart):
-        return ("▲", "hausse", "en hausse") if ecart >= 1 else ("▼", "baisse", "en baisse") if ecart <= -1 else ("=", "stable", "stable")
+        return ("trend-up", "hausse", "en hausse") if ecart >= 1 else ("trend-down", "baisse", "en baisse") if ecart <= -1 else ("equals", "stable", "stable")
 
     def lecture(d, i):
-        return f'<strong>{nombre(d["parts"][i])} %</strong> des decks joués, <strong>{nombre(d["gagnes"][i])} %</strong> de matchs gagnés'
+        return f'<span><strong>{nombre(d["parts"][i])} %</strong> des decks</span> <span><strong>{nombre(d["gagnes"][i])} %</strong> gagnés</span>'
 
     cartes = donnees = ""
     for d in decks:
@@ -1990,16 +1990,17 @@ def page_tendances(meta: dict) -> str:
         resume = f"{d['nom']} : de {nombre(d['parts'][0])} % à {nombre(d['parts'][-1])} % des decks joués, de {nombre(d['gagnes'][0])} % à {nombre(d['gagnes'][-1])} % de matchs gagnés"
         cartes += f"""<section class="tend-carte" id="{d["id"]}" data-parts="{json_attr([round(v, 1) for v in d["parts"]])}" data-gagnes="{json_attr([round(v, 1) for v in d["gagnes"]])}">
 <h3>{nom}</h3><p class="encres">{pastilles(d["encres"])}</p>
-<p class="tend-sens {cle}"><b aria-hidden="true">{signe}</b> Part {mot}{variation}</p>
-<svg viewBox="0 0 {large} {bas + 8}" role="img" aria-label="{e(resume)}"><g class="tend-fond">{fond}<text x="{gauche}" y="{milieu + 17}">Matchs gagnés, en %</text></g>
+<p class="tend-sens {cle}">{picto(signe)}Part {mot}{variation}</p>
+<svg viewBox="0 0 {large} {bas + 20}" role="img" aria-label="{e(resume)}"><g class="tend-fond">{fond}<text class="tend-titre" x="{gauche}" y="{haut - 6}">Part des decks joués, en %</text><text class="tend-titre" x="{gauche}" y="{milieu + 17}">Matchs gagnés, en %</text></g>
 <line class="tend-curseur" x1="{x(n - 1):.1f}" x2="{x(n - 1):.1f}" y1="{haut}" y2="{bas}"/>{courbe(d["parts"], y_part)}{courbe(d["gagnes"], y_gagne)}{points}{colonnes}</svg>
 <p class="tend-lecture">{lecture(d, n - 1)}</p></section>
 """
         donnees += f'<tr><th scope="row">{e(d["nom"])}</th>' + "".join(f'<td>{nombre(p)} %<span>{nombre(g)} %</span></td>' for p, g in zip(d["parts"], d["gagnes"])) + "</tr>"
 
-    def enumeration(liste, vide):
-        return ", ".join(f'<a href="#{d["id"]}">{e(d["nom"])}</a> ({"+" if d["ecart"] > 0 else "−"}{nombre(abs(d["ecart"]))})' for d in liste) or vide
+    def enumeration(liste, valeur, vide="Aucun deck"):
+        return "".join(f'<li><a href="#{d["id"]}">{e(d["nom"])}</a><span>{valeur(d)}</span></li>' for d in liste) or f"<li>{vide}</li>"
 
+    ecart = lambda d: ("+" if d["ecart"] > 0 else "−") + nombre(abs(d["ecart"])) + "\u202fpt"
     hausse = [d for d in sorted(decks, key=lambda d: -d["ecart"]) if d["ecart"] >= 1]
     baisse = [d for d in sorted(decks, key=lambda d: d["ecart"]) if d["ecart"] <= -1]
     forts = sorted(decks, key=lambda d: -d["gagne"])[:3]
@@ -2009,12 +2010,13 @@ def page_tendances(meta: dict) -> str:
     parts = meta["parts"]
     return f"""<h1>Les decks qui montent</h1>
 <p class="chapo">Le méta du chapitre {e(doc["chapitre"])}, semaine par semaine : qui est joué, et qui gagne.</p>
-<dl class="tend-bilan"><div><dt>En hausse</dt><dd>{enumeration(hausse, "Aucun deck")}</dd></div><div><dt>En baisse</dt><dd>{enumeration(baisse, "Aucun deck")}</dd></div>
-<div><dt>Gagnent le plus</dt><dd>{", ".join(f'<a href="#{d["id"]}">{e(d["nom"])}</a> ({nombre(d["gagne"])} %)' for d in forts)}</dd></div></dl>
+<div class="tend-bilan"><section><h2>{picto("trend-up")}En hausse</h2><ul>{enumeration(hausse, ecart)}</ul></section>
+<section><h2>{picto("trend-down")}En baisse</h2><ul>{enumeration(baisse, ecart)}</ul></section>
+<section><h2>{picto("trophy")}Gagnent le plus</h2><ul>{enumeration(forts, lambda d: nombre(d["gagne"]) + " %")}</ul></section></div>
 <p class="note">Trois dernières semaines complètes ({noms[-3]} au {noms[-1]}) comparées aux trois d'avant, en points de part. Moins d'un point d'écart : le deck est noté stable. Relevé du {date_age(doc["releve"], 10)} sur {src}, {milliers(sum(totaux))} matchs en ligne en deux manches gagnantes.</p>
 <h2>Chaque deck, semaine par semaine</h2>
 <div class="tend-zone"><div class="tend-semaine" hidden><label for="semaine">Semaine du <output id="nom-semaine">{noms[-1]}</output></label><input type="range" id="semaine" min="0" max="{n - 1}" value="{n - 1}" data-noms="{json_attr(noms)}"></div>
-<p class="note">En haut, la part des decks joués, en %. En bas, les matchs gagnés : au-dessus de la ligne des 50 %, le deck gagne plus qu'il ne perd. Traits verticaux : les grands tournois.</p>
+<p class="note">Déplace la réglette, ou touche une courbe, pour changer de semaine sur tous les decks. Au-dessus de la ligne des 50 %, un deck gagne plus qu'il ne perd. Traits verticaux : les grands tournois.</p>
 <div class="tend-grille-decks">
 {cartes}</div></div>
 <details class="tend-chiffres"><summary>Tous les chiffres en tableau</summary><p class="note">Part des decks joués, puis matchs gagnés.</p><div class="tableau"><table><thead><tr><th>Deck</th>{"".join(f"<th>{x}</th>" for x in noms)}</tr></thead><tbody>{donnees}</tbody></table></div></details>
@@ -2748,7 +2750,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
     eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512">' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
-    icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{LOGO}</svg>')
+    icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{STRIPS.LOGO}</svg>')
     titre_onglet = titre_google or f"{titre} – Disney Lorcana"
     adresse = ADRESSE + ("" if fichier == "index.html" else fichier)
     indexer = not prive and fichier != "404.html"
@@ -2768,9 +2770,12 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
-<meta property="og:image" content="{ADRESSE}{ICONES[-1]}">
+<meta property="og:image" content="{ADRESSE}{PARTAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(NOM_SITE)}, {e(SOUS_TITRE)}">
 <meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{icone}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
@@ -2781,7 +2786,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
 </head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
-<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{LOGO}</svg><span class="enseigne">{e(NOM_SITE)}<small>{e(SOUS_TITRE)}</small></span></a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{STRIPS.LOGO}</svg><span class="enseigne">{e(NOM_SITE)}<small>{e(SOUS_TITRE)}</small></span></a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
 <div class="bandeau"><div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
@@ -3069,7 +3074,7 @@ def main() -> None:
         (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
-        for f in ICONES:
+        for f in ICONES + [PARTAGE]:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():
             (dossier / f).write_text(t, encoding="utf-8")

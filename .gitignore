@@ -16,6 +16,7 @@
 !/video_main_cachee.py
 !/video_pioche_parfaite.py
 !/video_hors_d_atteinte.py
+!/visuel_partage.py
 !/rendu.mjs
 !/veille_videos.py
 !/chaines.py
@@ -30,5 +31,8 @@
 # Exception : icônes de l'appli, dessinées depuis le logo du site (aucun visuel Disney)
 !/assets/icones/icone-*.png
 !/docs/icone-*.png
+# Aperçu des liens partagés, dessiné par visuel_partage.py
+!/assets/icones/partage.jpg
+!/docs/partage.jpg
 # Images d'attente des vidéos, dessinées par video.py
 !/docs/videos/*.jpg

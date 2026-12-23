@@ -6,6 +6,19 @@ Une case = 400 × 300 : bulles en haut, personnages au milieu, table en bas.
 """
 from html import escape as e
 
+LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'   # goutte du site, 32 × 32
+
+
+def signature(x: float, y: float, taille: float, couleur: str, sur_clair: bool = False) -> str:
+    """Logo et nom du site, centrés sur x ; y = ligne de base du nom. Sert aux strips, aux vidéos et à l'image de partage.
+    sur_clair : la goutte prend la couleur du nom, car le jaune du logo se perd sur un fond clair."""
+    logo = LOGO.replace("#ffc24a", couleur).replace("#4a1a3c", "#fffaf0") if sur_clair else LOGO
+    goutte, blanc, nom = taille * 1.15, taille * .22, taille * 3.25
+    g = x - (goutte * 1.16 + blanc + nom) / 2                 # 16 % de vide à gauche de la goutte
+    return (f'<g><g transform="translate({g:.1f} {y - taille * .98:.1f}) scale({goutte / 32:.4f})">{logo}</g>'
+            f'<text x="{g + goutte + blanc:.1f}" y="{y}" font-size="{taille}" font-weight="700" fill="{couleur}">19 Lore</text></g>')
+
+
 L, H = 400, 300
 TETE_Y = 150                                                   # centre de la tête des joueurs
 PEAU = {"leo": "#f2c7a0", "margaux": "#c98e64"}
@@ -210,7 +223,7 @@ def case(c: dict, n: int, total: int, ep: str) -> str:
     if bas_max > 126:                                           # bas des bulles : au-dessus des têtes
         raise SystemExit(f"strips.json, {ep}, case {n} : trop de texte, les bulles descendent sur les visages")
     alt = f"Case {n} sur {total}. " + " ".join(texte_alt)
-    svg = f'<svg viewBox="0 0 {L} {H}" role="img" aria-label="{e(alt)}" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS, system-ui, sans-serif">{DEFS}{"".join(corps)}</svg>'
+    svg = f'<svg viewBox="0 0 {L} {H}" role="img" aria-label="{e(alt)}" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS, system-ui, sans-serif">{DEFS}{"".join(corps)}{signature(178, H - 14, 13, "#fffaf0") if n == total else ""}</svg>'
     return svg.replace('id="encre"', f'id="encre-{ep}-{n}"').replace("url(#encre)", f"url(#encre-{ep}-{n})").replace('id="irise"', f'id="irise-{ep}-{n}"').replace("url(#irise)", f"url(#irise-{ep}-{n})")
 
 
@@ -459,7 +472,7 @@ def legende(l1: str, l2: str) -> str:
 
 
 def scene(texte: list, contenu: str) -> str:
-    return f'<svg viewBox="0 0 640 360" role="img" aria-label="{e(" ".join(texte))}" class="scene"><defs>{FILTRES}</defs>{decor()}{contenu}</svg>'
+    return f'<svg viewBox="0 0 640 360" role="img" aria-label="{e(" ".join(texte))}" class="scene"><defs>{FILTRES}</defs>{decor()}{contenu}{signature(588, 348, 15, T, sur_clair=True)}</svg>'
 
 
 def anime_insaisissable() -> tuple:

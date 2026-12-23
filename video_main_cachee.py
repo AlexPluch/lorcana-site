@@ -127,12 +127,12 @@ def page(police):
 {bulle("b8", 385, 440, 340, ["Elle est timide…"])}
 </g>
 <g id="coucou" opacity="0">{bulle("b7", 0, 0, -20, ["Coucou !"], 36, True, True)}</g>
-<g id="bandeau">{texte(270, 128, "La main cachée", 34, "#5a2c91")}</g>
+<g id="bandeau">{texte(270, 128, "La main cachée", 34, "#5a2c91")}{S.signature(270, 170, 25, "#5a2c91", sur_clair=True)}</g>
 <g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#2b1a45"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
-<g id="titre-t">{texte(270, 400, "La main", 86, "#ffe9a8")}{texte(270, 490, "cachée", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des esprits d'encre", 25, "#fffaf0")}</g></g>
+<g id="titre-t">{texte(270, 400, "La main", 86, "#ffe9a8")}{texte(270, 490, "cachée", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des esprits d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
 <g id="conseil" opacity="0"><rect x="34" y="112" width="472" height="232" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 168, "Le bon réflexe", 30, "#1f6e45")}{texte(270, 222, "Demande à voir la main", 34)}{texte(270, 264, "posée sur la table,", 34)}{texte(270, 306, "carte par carte.", 34)}</g>
-<g id="marque" opacity="0">{texte(270, 392, "19 Lore", 30, "#3b2416")}</g>
+<g id="marque" opacity="0">{S.signature(270, 394, 40, "#3b2416", sur_clair=True)}</g>
 </svg>'''
     js = OUTILS_JS + r'''
 const CHANT=9.0, FIN_CHANT=15.75, TEMPS=.45;
