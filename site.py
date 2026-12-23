@@ -2548,17 +2548,31 @@ def page_collection(base: dict, version: str) -> str:
     return f"""<h1>Ma collection</h1>
 <p class="chapo">Compte tes cartes, marque celles que tu cherches, et vois ce que vaut ton classeur.</p>
 <div id="resume" class="chiffres ligne"></div>
+<div class="vues" role="group" aria-label="Présentation"><button type="button" data-vue="grille" aria-pressed="true">Grille</button><button type="button" data-vue="classeur" aria-pressed="false">Classeur</button></div>
 <form id="classeur" data-source="cartes.json?v={version}">
 <div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
-<div class="champ"><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option><option value="cherche">Celles que je cherche</option></select></div>
-<div class="champ"><label for="tri">Trier par</label><select id="tri"><option value="numero">Numéro (chapitre puis n°)</option><option value="nom">Nom</option><option value="prix">Prix, du plus cher</option><option value="quantite">Quantité possédée</option></select></div>
+<div class="champ" data-grille><label for="voir">Afficher</label><select id="voir"><option value="">Toutes</option><option value="oui">Celles que j'ai</option><option value="non">Celles qui me manquent</option><option value="cherche">Celles que je cherche</option></select></div>
+<div class="champ" data-grille><label for="tri">Trier par</label><select id="tri"><option value="numero">Numéro (chapitre puis n°)</option><option value="nom">Nom</option><option value="prix">Prix, du plus cher</option><option value="quantite">Quantité possédée</option></select></div>
 <div class="champ"><label for="q">Nom ou numéro</label><input type="search" id="q" autocomplete="off"></div>
 </form>
 <p class="bilan"><span id="compte" role="status">Chargement des cartes…</span></p>
 <ul class="grille" id="cartes"></ul>
 <p class="centre"><button type="button" id="plus" hidden>Afficher plus de cartes</button></p>
+<section id="livre" aria-label="Classeur" hidden>
+<div class="tourner"><button type="button" class="second" id="avant" aria-label="Pages précédentes">←</button><label><span id="ou">Page</span> <select id="choix-page"></select></label><button type="button" class="second" id="apres" aria-label="Pages suivantes">→</button><button type="button" id="trou">Prochain trou</button></div>
+<div class="pages" id="pages"></div>
+</section>
 <h2>Avancement par chapitre</h2>
 <div id="chapitres"></div>
+<h2 id="echange">Échanger mes cartes</h2>
+<p class="texte-libre">Tes doubles et les cartes marquées d'un cœur, prêts à coller dans Discord.</p>
+<form id="troc">
+<div class="champ"><label for="garder">Je garde de chaque version</label><select id="garder"><option value="4">4 exemplaires, pour jouer</option><option value="3">3 exemplaires</option><option value="2">2 exemplaires</option><option value="1">1 exemplaire, pour collectionner</option></select></div>
+<div class="champ"><label for="mini">Mes doubles à partir de</label><select id="mini"><option value="0">Tous les prix</option><option value="0.5">0,50 €</option><option value="1">1 €</option><option value="5">5 €</option></select></div>
+<div class="champ cases"><label><input type="checkbox" id="prix" checked> Écrire les prix</label></div>
+</form>
+<p id="bilan-troc" role="status"></p>
+<div id="messages"></div>
 <h2>Sauvegarder ou importer</h2>
 <p class="texte-libre">Ta collection est enregistrée dans ce navigateur, sur cet appareil. Si tu effaces ses données, elle disparaît : télécharge une copie de temps en temps.</p>
 <p class="actions"><button type="button" class="second" id="copier" hidden>Copier ma liste de souhaits</button><button type="button" id="exporter">Télécharger ma collection</button><label class="fichier"><input type="file" id="importer" accept=".csv,text/csv"><span>Importer un fichier CSV</span></label></p>

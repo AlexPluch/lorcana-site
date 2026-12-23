@@ -3,6 +3,12 @@
  "entrees": [
   {
    "date": "2026-12-23",
+   "titre": "Ton classeur, page par page",
+   "texte": "Des pages de 9 cartes avec les trous bien visibles, et une liste d'échange prête pour Discord.",
+   "lien": "collection.html"
+  },
+  {
+   "date": "2026-12-23",
    "titre": "Trier les cartes par numéro",
    "texte": "Le numéro en bas à gauche de la carte, comme 82/204 : il se trie et se cherche.",
    "lien": "cartes.html?tri=numero"

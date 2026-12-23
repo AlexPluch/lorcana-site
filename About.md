@@ -152,6 +152,7 @@
 
 ## Décisions
 
+- **Classeur et liste d'échange dans « Ma collection »** (23/12) : pages de 9 pochettes par numéro (deux côte à côte sur grand écran), « Prochain trou », recherche qui ouvre la bonne page ; liste Discord découpée en messages de 2 000 caractères au plus. Doubles comptés par version, au-delà du nombre gardé (4 par défaut). Limite : normales et brillantes ne sont pas distinguées. Rejeté : un partage en ligne des listes (il faudrait un serveur et des comptes).
 - **Numéro de carte affiché comme sur la carte, total lu dans les données** (23/12) : `82/204`, tri et recherche sur `cartes.html` et `collection.html` ; `donnees.py` écrit `totaux` dans `cartes.json`. Rejeté : 204 en dur (le chapitre 13 a 207 cartes, les quêtes 31 à 37).
 - **`.ligne` positionné seulement dans `#tirage`** (23/12) : sans cette limite, la règle de la roulette faisait flotter les compteurs de « Ma collection » sur les filtres.
 - **Part d'un deck = part de son archétype, pas de sa paire d'encres** (23/12) : la paire Ambre/Émeraude réunit Circle of Life et Princesses, dont les matchups sont opposés. La page Matchups garde la part par paire, annoncée comme telle. Ambre/Améthyste compte toutes ses versions, Merida comprise (106 listes), pas l'aggro (14).
