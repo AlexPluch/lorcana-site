@@ -4,6 +4,8 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 
 ## Commandes
 - Données (cartes et prix) : `python3 -I donnees.py --dry-run`, puis sans `--dry-run`. `--forcer` ignore le cache de 20 h. Écrit `docs/cartes.json`.
+- Chaînes YouTube françaises : `python3 -I chaines.py --dry-run`, puis sans l'option (`assets/chaines.json` → `chaines-videos.json`).
+- Contrôle avant publication automatique : `python3 -I controle_publication.py` (`--commit` crée le commit, ne pousse jamais).
 - Pages : `python3 -I site.py --dry-run`, puis sans `--dry-run`. À relancer après `donnees.py`.
 - Aperçu local complet, avec le journal : `python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site`, puis http://127.0.0.1:8767/ (ouvrir le fichier directement ne marche pas : la recherche charge `cartes.json`).
 
@@ -44,7 +46,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Niveau de preuve : chaque ligne `#matchups` d'un guide finit par `<!--preuve:duels|adversaire-->` (ids de `duels.json`, plusieurs séparés par une virgule) ou `<!--preuve:niveau|chiffre et date-->`, et chaque entrée de `matchups.json` a `"preuve": [niveau, détail]` (mêmes valeurs). Autres niveaux : `mesure` et `contredit` (chiffre obligatoire), `avis`, `seul`, `aucun`, `miroir` (sans chiffre). `site.py` s'arrête s'il en manque un.
 - Grille « qui bat qui » de Méta : lue dans les tableaux `#matchups` des guides (lien vers le guide adverse) ; un verdict libre inconnu arrête `site.py` : l'ajouter à `NUANCES`.
 - Replays : `assets/replays.json` (YouTube ou Twitch, `decks` = archétypes de `meta.json`, `type` tournoi ou test) → `replays.html` (filtre `assets/replays.js`) et section « Le voir jouer » de chaque guide (`page_guide(base, source, archetype)`). Un archétype inconnu arrête `site.py`.
-- Mise à jour récurrente du site (actualité, méta, listes, replays) : procédure en tête de `Roadmap.md`, lancée chaque mercredi par la tâche planifiée `lorcana-site-maj-hebdo` (commit local, jamais de push).
+- Mise à jour récurrente du site (actualité, méta, listes, replays) : procédure en tête de `Roadmap.md`, lancée chaque mercredi par la tâche planifiée `lorcana-site-maj-hebdo` (relevés publiés si `controle_publication.py` passe, le reste sur `a-valider` ; avant le 23/12 : commit local, jamais de push).
 - Schéma « qui bat qui » de Méta : `schema_matchups` (même source que la grille : `avis_guides`), interaction dans `assets/meta.js`.
 - Podcast : épisode dans `assets/podcast.json` (texte pour l'oreille : nombres en lettres, pas de « / »), puis `python3 -I podcast.py --dry-run`, sans l'option (MP3 Piper dans `docs/podcast/`, 4 derniers gardés, les autres vers `~/projets/archives/lorcana-podcast/`), puis `site.py` (page `podcast.html`, flux `podcast.xml`). Texte corrigé : `--refaire <id>`. Prononciation : `RETOUCHES` dans `podcast.py`. Réglages de la voix (`BRUIT`, `BRUIT_RYTHME`, `VITESSE`), carillon (`CARILLON`) et mixage (`MIXAGE`) en tête de `podcast.py`. Ton : on parle à un Illumineur, en duo Jessica et Pierre (Pocket TTS de Kyutai, voix `estelle` et `jean` : `VOIX_POCKET` ; `podcast_pocket.py` tourne dans `~/.local/share/lorcana-podcast/pocket-venv`, garder `tokenizers<1` ; `PODCAST_MOTEUR=piper` pour revenir à Piper) : chaque paragraphe commence par « Jessica : » ou « Pierre : » (`ANIMATEURS` de `podcast.py`, voir la note de `podcast.json`). Rien des guides Metafy.
 - Veille du podcast : `python3 -I veille_videos.py` (lecture seule) liste les vidéos des chaînes Lorcana suivies (`prive/chaines.tsv`, hors de Git, flux RSS publics) depuis le dernier épisode ; « EPISODE: oui » à partir de 4 vidéos utiles. Sous-titres avec `yt-dlp` dans un dossier temporaire. Jamais de fuite (cartes non annoncées officiellement) ni d'accusation contre un joueur nommé dans un épisode.
@@ -71,6 +73,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Ne pas copier de code de LorcaHub (licence AGPL) : reprendre l'idée et réécrire.
 - Aucun visuel Disney dans git : les images s'affichent depuis le serveur de Ravensburger.
 - Ne pas pousser sans l'accord d'Alexandre : chaque push met le site en ligne.
+- Seule exception (23/12/2026) : la tâche du mercredi pousse les relevés quand `controle_publication.py` finit par « PUBLIER: oui ». Verdicts, guides et textes vont sur la branche locale `a-valider`, jamais sur `main`. Ne pas élargir `AUTORISES` sans son accord.
 - Commits avec l'adresse « noreply » de GitHub (réglée dans `.git/config`), jamais une adresse personnelle.
 
 ## Suivi

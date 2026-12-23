@@ -16,6 +16,8 @@
 !/video_main_cachee.py
 !/rendu.mjs
 !/veille_videos.py
+!/chaines.py
+!/controle_publication.py
 !/assets/
 !/docs/
 # Téléchargements bruts (30 Mo) et visuels Disney : jamais dans le dépôt
