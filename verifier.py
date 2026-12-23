@@ -51,6 +51,7 @@ def liens() -> list:
     for g in lire("ressources.json"):
         trouves += [(f"ressources.json, {g['titre']}", x["url"]) for x in g["liens"]]
     trouves += [(f"replays.json, {x['titre']}", x["url"]) for x in lire("replays.json")["replays"]]
+    trouves += [(f"moments.json, {x['titre']}", f"https://www.youtube.com/watch?v={x['video']}") for x in lire("moments.json")["moments"]]
     trouves += [(f"podcast.json, {v['titre']}", f"https://www.youtube.com/watch?v={v['id']}") for x in lire("podcast.json")["episodes"] for v in x["sources"]]
     chro = lire("chroniques.json")
     trouves += [("chroniques.json", x["url"]) for x in list(chro["chapitres"].values()) + chro["a_venir"]]

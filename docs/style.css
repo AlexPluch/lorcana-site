@@ -1003,3 +1003,8 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 /* Les Illumineurs à suivre */
 .illumineurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px 36px; margin: 16px 0 36px; padding: 0; list-style: none; }
 .illumineurs li { border-top: 1px solid var(--trait); padding-top: 14px; min-width: 0; } .illumineurs h3 { margin: 0 0 4px; } .illumineurs p { margin: 0; } .illumineurs .derniere { margin-top: 8px; font-size: 15px; overflow-wrap: anywhere; }
+/* ---------- À revoir : les grands moments ---------- */
+.moment { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 28px; align-items: start; border-top: 1px solid var(--trait); padding: 24px 0 12px; }
+.moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; }
+.vignette-moment { display: block; font-weight: 700; } .vignette-moment img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
+@media (max-width: 700px) { .moment { grid-template-columns: minmax(0, 1fr); } }

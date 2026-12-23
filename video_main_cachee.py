@@ -4,6 +4,8 @@ Chargé par video.py. Personnages de strips.py, aucun visuel Disney, aucune pers
 """
 import strips as S
 
+ID = "la-main-cachee"
+SUITE = ""   # HTML ajouté sous la vidéo dans strips.html
 DUREE = 26.0
 ATTENTE = 10.4   # seconde de l'image affichée avant la lecture
 TITRE = "La main cachée"
@@ -13,6 +15,18 @@ TEXTE = ["Zéphyrine joue une carte : « Montre ta main ! Une chanson dedans ? T
          "Zéphyrine écarte la fiole. La carte chanson était cachée derrière : « Coucou ! » Mirage : « Elle est timide… » La chanson part à la défausse en chantant.",
          "Le bon réflexe : demande à voir la main posée sur la table, carte par carte."]
 T = S.T
+OUTILS_JS = r'''
+const $=i=>document.getElementById(i), DEG=Math.PI/180;
+const doux=x=>x*x*(3-2*x);
+function K(t,pts,f=doux){ if(t<=pts[0][0])return pts[0][1]; for(let i=1;i<pts.length;i++) if(t<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*f((t-a)/(b-a));} return pts.at(-1)[1]; }
+const op=(i,v)=>$(i).setAttribute('opacity',v), tr=(i,s)=>$(i).setAttribute('transform',s);
+const entre=(t,a,b)=>t>=a&&t<b;
+// apparition élastique : 0 → 1,15 → 1, puis disparition rapide
+function pop(i,t,a,b){ const v=entre(t,a,b+.17); op(i,v?1:0); if(v) tr(i,`scale(${t<b?K(t,[[a,.2],[a+.17,1.15],[a+.33,1]]):K(t,[[b,1],[b+.17,.1]])})`); }
+function visage(p,h){ document.querySelectorAll(`[class^="v-${p}-"]`).forEach(g=>g.setAttribute('opacity',g.getAttribute('class')===`v-${p}-${h}`?1:0)); }
+function pose(p,q){ for(const x of ['bas','haut']) $(`${p}-${x}`).setAttribute('visibility',x===q?'visible':'hidden'); }
+const choix=(t,l)=>l.filter(x=>t>=x[0]).at(-1)[1];
+'''   # communs aux épisodes : interpolation, apparition des bulles, visages, poses
 
 
 def texte(x, y, t, taille, couleur=T, ancre="middle", graisse=700):
@@ -120,17 +134,7 @@ def page(police):
 {texte(270, 168, "Le bon réflexe", 30, "#1f6e45")}{texte(270, 222, "Demande à voir la main", 34)}{texte(270, 264, "posée sur la table,", 34)}{texte(270, 306, "carte par carte.", 34)}</g>
 <g id="marque" opacity="0">{texte(270, 392, "En quête de Lore", 30, "#3b2416")}</g>
 </svg>'''
-    js = r'''
-const $=i=>document.getElementById(i), DEG=Math.PI/180;
-const doux=x=>x*x*(3-2*x);
-function K(t,pts,f=doux){ if(t<=pts[0][0])return pts[0][1]; for(let i=1;i<pts.length;i++) if(t<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*f((t-a)/(b-a));} return pts.at(-1)[1]; }
-const op=(i,v)=>$(i).setAttribute('opacity',v), tr=(i,s)=>$(i).setAttribute('transform',s);
-const entre=(t,a,b)=>t>=a&&t<b;
-// apparition élastique : 0 → 1,15 → 1, puis disparition rapide
-function pop(i,t,a,b){ const v=entre(t,a,b+.17); op(i,v?1:0); if(v) tr(i,`scale(${t<b?K(t,[[a,.2],[a+.17,1.15],[a+.33,1]]):K(t,[[b,1],[b+.17,.1]])})`); }
-function visage(p,h){ document.querySelectorAll(`[class^="v-${p}-"]`).forEach(g=>g.setAttribute('opacity',g.getAttribute('class')===`v-${p}-${h}`?1:0)); }
-function pose(p,q){ for(const x of ['bas','haut']) $(`${p}-${x}`).setAttribute('visibility',x===q?'visible':'hidden'); }
-const choix=(t,l)=>l.filter(x=>t>=x[0]).at(-1)[1];
+    js = OUTILS_JS + r'''
 const CHANT=9.0, FIN_CHANT=15.75, TEMPS=.45;
 window.rendu=t=>{
   const im=Math.round(t*12);
@@ -196,3 +200,40 @@ window.rendu=t=>{
 rendu(0);'''
     return (f'<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:Manjari;src:url({police}) format("woff2");font-weight:700}}'
             f'body{{margin:0;background:#000}}svg{{display:block}}text{{font-family:Manjari,sans-serif}}</style>{svg}<script>{js}</script>')
+
+
+def bande_son(p):
+    # ouverture
+    for i, m in enumerate((60, 64, 67, 72)):
+        p.pizz(.15 + i * .16, m, .26)
+    # petite musique de table (motif original), coupée net quand la chanson se met à chanter fort, puis à la révélation
+    basse, chant = (48, 55, 45, 52, 53, 48, 50, 55), (64, None, 67, 64, None, 69, 67, None, 62, None, 65, 64, None, 60, 62, None)
+    t, i = 2.0, 0
+    while t < 9.0:
+        if i % 2 == 0: p.pizz(t, basse[i // 2 % 8], .2)
+        if chant[i % 16]: p.pizz(t, chant[i % 16], .11)
+        t += .225; i += 1
+    while t < 14.9:                                             # il ne reste qu'une basse discrète, de plus en plus pressée
+        p.pizz(t, 43 + (i % 2), .15); t += .3 if t < 13 else .19; i += 1
+    p.souffle(2.55, .45, .8); p.choc(2.98)                      # la carte claque sur la table
+    for b, v in ((3.1, 420), (4.7, 430), (6.8, 560), (9.75, 420), (11.8, 560), (14.15, 380), (19.0, 540)):
+        p.plop(b, .3, v)
+    p.souffle(5.7, .4, .7); p.souffle(6.1, .3, .6, .3)          # la main se lève, s'ouvre en éventail
+    # la chanson fredonne (mélodie originale), de plus en plus fort
+    melodie = (72, 76, 79, 76, 74, 77, 81, 79, 76, 72, 74, 79, 84, 83, 84)
+    for n, m in enumerate(melodie):
+        p.voix(9.0 + n * .45, .33, m, .05 + .33 * (n / 14) ** 1.3)
+    for k in (11.0, 11.4): p.toux(k, .5)
+    for k in (13.1, 13.45, 13.8): p.toux(k, .8)
+    p.souffle(15.1, .55, .9, .25)                               # la fiole se soulève ; puis silence
+    p.plop(15.72, .22, 900)
+    p.voix(16.15, .17, 79, .34, (420, 900, 2500)); p.voix(16.4, .42, 76, .34, (380, 800, 2500), -.12)      # « coucou »
+    p.plop(16.12, .25, 620)
+    for k, m in enumerate((55, 54, 53)): p.pizz(17.25 + k * .24, m, .24)                                      # malaise
+    for n, m in enumerate((76, 79, 81, 84)): p.voix(19.7 + n * .24, .21, m, .3)                              # elle part à la défausse en chantant
+    p.souffle(18.35, .4, .5); p.choc(18.8, .28); p.souffle(19.7, .7, .6); p.choc(20.42, .35); p.souffle(20.5, .4, .6)
+    for k in range(5): p.souffle(21.3 + k * .22, .18, .5, .3); p.choc(21.5 + k * .22, .34)
+    p.plop(21.2, .3, 500)
+    for k, m in enumerate((60, 64, 67, 72, 76)): p.pizz(22.75 + k * .13, m, .24)
+    for m in (60, 67, 72, 76): p.pizz(23.55, m, .15)
+    p.voix(24.1, .2, 79, .2); p.voix(24.35, .6, 84, .22)

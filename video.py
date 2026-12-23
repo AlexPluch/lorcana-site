@@ -1,14 +1,14 @@
 """Fabrique une vidéo verticale (MP4 1080 × 1920, 12 dessins par seconde) à partir d'un épisode dessiné par du code.
 
-python3 video.py [--dry-run] [--images 1,2.5,7]   → prive/videos/la-main-cachee.mp4 (hors Git)
-Dessins : video_main_cachee.py, photographiés par Chrome (rendu.mjs, Node). Sons : synthétisés ici, aucun échantillon extérieur. Assemblage : ffmpeg.
+python3 video.py <épisode> [--dry-run] [--images 1,2.5,7]   → prive/videos/<épisode>.mp4 (hors Git)
+Dessins, minutage et partition : un module video_*.py par épisode, photographiés par Chrome (rendu.mjs, Node). Sons : synthétisés ici, aucun échantillon extérieur. Assemblage : ffmpeg.
 """
 import argparse, array, math, random, subprocess, tempfile, wave
 from pathlib import Path
-import video_main_cachee as episode
+import video_main_cachee, video_pioche_parfaite
 
 ICI = Path(__file__).resolve().parent
-SORTIE = ICI / "prive" / "videos" / "la-main-cachee.mp4"
+EPISODES = {m.ID: m for m in (video_main_cachee, video_pioche_parfaite)}
 F, IPS = 44100, 12
 hz = lambda midi: 440 * 2 ** ((midi - 69) / 12)
 
@@ -70,69 +70,33 @@ class Piste:
             w.writeframes(array.array("h", (int(32767 * math.tanh(1.15 * x * k) / math.tanh(1.15) * .92) for x in self.s)).tobytes())
 
 
-def bande_son(chemin):
-    p = Piste(episode.DUREE)
-    # ouverture
-    for i, m in enumerate((60, 64, 67, 72)):
-        p.pizz(.15 + i * .16, m, .26)
-    # petite musique de table (motif original), coupée net quand la chanson se met à chanter fort, puis à la révélation
-    basse, chant = (48, 55, 45, 52, 53, 48, 50, 55), (64, None, 67, 64, None, 69, 67, None, 62, None, 65, 64, None, 60, 62, None)
-    t, i = 2.0, 0
-    while t < 9.0:
-        if i % 2 == 0: p.pizz(t, basse[i // 2 % 8], .2)
-        if chant[i % 16]: p.pizz(t, chant[i % 16], .11)
-        t += .225; i += 1
-    while t < 14.9:                                             # il ne reste qu'une basse discrète, de plus en plus pressée
-        p.pizz(t, 43 + (i % 2), .15); t += .3 if t < 13 else .19; i += 1
-    p.souffle(2.55, .45, .8); p.choc(2.98)                      # la carte claque sur la table
-    for b, v in ((3.1, 420), (4.7, 430), (6.8, 560), (9.75, 420), (11.8, 560), (14.15, 380), (19.0, 540)):
-        p.plop(b, .3, v)
-    p.souffle(5.7, .4, .7); p.souffle(6.1, .3, .6, .3)          # la main se lève, s'ouvre en éventail
-    # la chanson fredonne (mélodie originale), de plus en plus fort
-    melodie = (72, 76, 79, 76, 74, 77, 81, 79, 76, 72, 74, 79, 84, 83, 84)
-    for n, m in enumerate(melodie):
-        p.voix(9.0 + n * .45, .33, m, .05 + .33 * (n / 14) ** 1.3)
-    for k in (11.0, 11.4): p.toux(k, .5)
-    for k in (13.1, 13.45, 13.8): p.toux(k, .8)
-    p.souffle(15.1, .55, .9, .25)                               # la fiole se soulève ; puis silence
-    p.plop(15.72, .22, 900)
-    p.voix(16.15, .17, 79, .34, (420, 900, 2500)); p.voix(16.4, .42, 76, .34, (380, 800, 2500), -.12)      # « coucou »
-    p.plop(16.12, .25, 620)
-    for k, m in enumerate((55, 54, 53)): p.pizz(17.25 + k * .24, m, .24)                                      # malaise
-    for n, m in enumerate((76, 79, 81, 84)): p.voix(19.7 + n * .24, .21, m, .3)                              # elle part à la défausse en chantant
-    p.souffle(18.35, .4, .5); p.choc(18.8, .28); p.souffle(19.7, .7, .6); p.choc(20.42, .35); p.souffle(20.5, .4, .6)
-    for k in range(5): p.souffle(21.3 + k * .22, .18, .5, .3); p.choc(21.5 + k * .22, .34)
-    p.plop(21.2, .3, 500)
-    for k, m in enumerate((60, 64, 67, 72, 76)): p.pizz(22.75 + k * .13, m, .24)
-    for m in (60, 67, 72, 76): p.pizz(23.55, m, .15)
-    p.voix(24.1, .2, 79, .2); p.voix(24.35, .6, 84, .22)
-    p.ecrire(chemin)
-
-
-def pour_le_site(simulation):
+def pour_le_site(episode, sortie, simulation):
     dossier = ICI / "docs" / "videos"
-    film, attente = dossier / SORTIE.name, dossier / (SORTIE.stem + ".jpg")
+    film, attente = dossier / sortie.name, dossier / (sortie.stem + ".jpg")
     print(f"{film.relative_to(ICI)} (720 × 1280) et {attente.name}")
     if simulation:
         return
-    if not SORTIE.exists():
-        raise SystemExit("lancer d'abord python3 video.py")
+    if not sortie.exists():
+        raise SystemExit(f"lancer d'abord python3 video.py {episode.ID}")
     dossier.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", SORTIE, "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p",
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", sortie, "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", film], check=True)
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(episode.ATTENTE), "-i", SORTIE, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "5", attente], check=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(episode.ATTENTE), "-i", sortie, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "5", attente], check=True)
     print(f"ok : {film.stat().st_size / 1e6:.1f} Mo, image {attente.stat().st_size / 1e3:.0f} ko")
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("episode", choices=EPISODES, help="épisode à fabriquer")
     a.add_argument("--dry-run", action="store_true", help="dit ce qui serait fabriqué, n'écrit rien")
     a.add_argument("--site", action="store_true", help="prépare la version du site (MP4 allégé et image d'attente dans docs/videos/) à partir de la vidéo déjà fabriquée")
     a.add_argument("--images", help="planche de contrôle à ces secondes (1,2.5,7) au lieu de la vidéo")
     o = a.parse_args()
-    cible = SORTIE.with_name("planche.jpg") if o.images else SORTIE
+    episode = EPISODES[o.episode]
+    sortie = ICI / "prive" / "videos" / f"{episode.ID}.mp4"
+    cible = sortie.with_name("planche.jpg") if o.images else sortie
     if o.site:
-        return pour_le_site(o.dry_run)
+        return pour_le_site(episode, sortie, o.dry_run)
     print(f"{cible.relative_to(ICI)} : {episode.DUREE:g} s, {round(episode.DUREE * IPS)} dessins")
     if o.dry_run:
         return
@@ -142,7 +106,9 @@ def main():
         (d / "page.html").write_text(episode.page((ICI / "assets/polices/manjari-bold.woff2").as_uri()), encoding="utf-8")
         rendu = subprocess.Popen(["node", ICI / "rendu.mjs", d / "page.html", d / "i", "1080", "1920", str(IPS), o.images or str(episode.DUREE)])
         if not o.images:
-            bande_son(d / "son.wav")
+            piste = Piste(episode.DUREE)
+            episode.bande_son(piste)
+            piste.ecrire(d / "son.wav")
         if rendu.wait():
             raise SystemExit("le rendu des images a échoué")
         if o.images:

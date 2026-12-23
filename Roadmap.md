@@ -84,8 +84,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, achat du domaine (détail dans les cases plus haut), puis :
 - [ ] Annoncer le site : Discord de l'équipe, puis communautés francophones (une fois le domaine et le formulaire prêts ; Claude peut préparer le texte)
 
-## Vidéos (idées du 22/12, rien de commencé)
-- [ ] Meilleurs moments : page avec lien vers l'instant exact. Départ : extraits publics de twitch.tv/disneylorcana triés par vues, vidéos commentées sous-titrées. Les rediffusions Twitch des Mondiaux (4 au 6/12) finiront par expirer
+## Vidéos (deux faites : « La main cachée », « La pioche parfaite »)
+- [ ] Idées suivantes : « Hors d'atteinte » (un archer vise un personnage qu'il ne peut pas choisir), « Une storm pour 4 » (une petite carte fait le ménage)
 - [ ] Vidéos dans un style propre : à définir avec Alexandre (références, format, voix, lieu de publication)
 - [x] Épisode animé « La main cachée » : première version (22/12), `prive/videos/la-main-cachee.mp4`
 - [x] « La main cachée » sur la page des strips (22/12)
@@ -103,6 +103,6 @@ Dans l'ordre : identité du compte GitHub, formulaire Tally, recherche INPI, ach
 - [x] Rubrique « Les Illumineurs à suivre » (23/12)
 - [ ] Publication automatique limitée : tâches à créer sous le compte principal (choix du 23/12), puis désactiver celles de l'autre compte
 - [ ] Relire les 33 verdicts changés (surtout Leviathan) : est-ce que ça colle à tes parties ?
-- [ ] Page « À revoir » : grands moments en français, avec un lien à la bonne seconde. Il faut les avoir vus : les extraits de la chaîne Twitch officielle n'ont que des titres vagues. Attend deux ou trois moments choisis par Alexandre
+- [ ] Page « À revoir » : en place avec quatre moments (Tampa, Bangkok). Suite : Londres, demi-finales de Bangkok, Mondiaux du 4 au 6/12 (rediffusions Twitch qui expirent). Toujours vérifier à l'image
 - [x] Mini-jeu « As-tu le droit ? » (12 gestes, `droit` dans `arbitre.json`)
 - [ ] Idée : bilan partagé, chacun envoie son tournoi anonyme par le formulaire, et les avis deviennent des mesures

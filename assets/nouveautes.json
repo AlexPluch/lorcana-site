@@ -3,6 +3,18 @@
  "entrees": [
   {
    "date": "2026-12-23",
+   "titre": "À revoir : les coups qui font basculer un match",
+   "texte": "Quatre grands moments de Tampa et de Bangkok, expliqués, avec la vidéo à la bonne seconde.",
+   "lien": "a-revoir.html"
+  },
+  {
+   "date": "2026-12-23",
+   "titre": "Nouvelle vidéo : La pioche parfaite",
+   "texte": "Flammèche n'a plus qu'une chance sur dix. Il va falloir être poli avec sa pioche.",
+   "lien": "strips.html#la-pioche-parfaite"
+  },
+  {
+   "date": "2026-12-23",
    "titre": "28 fiches de duel",
    "texte": "Chaque duel du méta vu des deux côtés : qui gagne, quelle main garder, quel plan suivre.",
    "lien": "duels.html"

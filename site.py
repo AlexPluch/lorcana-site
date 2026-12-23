@@ -38,10 +38,13 @@ MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
 STRIPS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(STRIPS)
-sys.modules["strips"] = STRIPS                                 # video_main_cachee.py l'importe par son nom
-_spec = importlib.util.spec_from_file_location("video_main_cachee", RACINE / "video_main_cachee.py")   # titre et texte de la vidéo
-VIDEO = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(VIDEO)
+sys.modules["strips"] = STRIPS                                 # les épisodes l'importent par son nom
+VIDEOS = []                                                    # titre, durée et texte des épisodes vidéo, le plus récent en tête
+for _nom in ("video_main_cachee", "video_pioche_parfaite"):
+    _spec = importlib.util.spec_from_file_location(_nom, RACINE / f"{_nom}.py")
+    sys.modules[_nom] = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(sys.modules[_nom])
+    VIDEOS.insert(0, sys.modules[_nom])
 ECOLE = json.loads((ASSETS / "ecole.json").read_text(encoding="utf-8"))["lecons"]   # École de stratégie : textes dans assets/ecole/<id>.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
@@ -100,7 +103,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("ecole.html", "École de stratégie", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("duels.html", "Fiches de duel", ""), ("replays.html", "Replays de parties", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("duels.html", "Fiches de duel", ""), ("replays.html", "Replays de parties", ""), ("a-revoir.html", "À revoir", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("competition.html", "Espace compétition", ""), ("tournois.html", "Calendrier et rondes", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("arbitre.html", "Arbitre de poche", ""), ("antiseche.html", "Antisèche", ""), ("compteur.html", "Compteur de partie", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("illumineurs.html", "Les Illumineurs à suivre", ""), ("strips.html", "Les strips", ""), ("proposer.html", "Proposer du contenu", ""), ("mentions.html", "Mentions légales", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -149,6 +152,7 @@ RUBRIQUES = {
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
+    "a-revoir.html": ("amethyste", ["Goliath - Transformed Warrior", "Demona - Scourge of the Wyvern Clan", "Gaston - Superior Archer"]),
     "ecole.html": ("saphir", ["Belle - Snowfield Strategist", "Grandmother Willow - Ancient Advisor", "Judy Hopps - Lead Detective"]),
     "tier-list.html": ("rubis", ["Prince Phillip - Vanquisher of Foes", "Judy Hopps - Lead Detective", "Demona - Scourge of the Wyvern Clan"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
@@ -732,11 +736,41 @@ def page_replays(meta: dict) -> str:
     releve = json.loads((ASSETS / "replays.json").read_text(encoding="utf-8"))["releve"]
     return f"""<h1>Replays de parties</h1>
 <p class="chapo">Voir jouer les decks du méta : finales de tournoi, matchs commentés et parties de test, sur YouTube et Twitch.</p>
-<p class="texte-libre">{len(liste)} vidéos publiques, relevées le {date_fr(releve)}. Choisis un deck pour ne garder que ses parties ; chaque guide montre aussi les siennes. Les vidéos s'ouvrent sur YouTube ou Twitch.</p>
+<p class="texte-libre">{len(liste)} vidéos publiques, relevées le {date_fr(releve)}. Choisis un deck pour ne garder que ses parties ; chaque guide montre aussi les siennes. Les vidéos s'ouvrent sur YouTube ou Twitch. Peu de temps ? Va droit aux <a href="a-revoir.html">coups à revoir</a>.</p>
 <div class="filtre-replays" role="group" aria-label="Filtrer par deck"><button type="button" data-deck="" aria-pressed="true">Tous ({len(liste)})</button>{filtres}</div>
 <p class="etat-replays" role="status"></p>
 {groupes}<p class="note">Les rediffusions Twitch disparaissent au bout de quelques semaines ; les vidéos YouTube restent en ligne tant que leur chaîne les garde.</p>
 <!--proposer:Tu as filmé une partie, ou repéré un bon replay ?-->"""
+
+
+def horodatage(s: int) -> str:
+    h, m = s // 3600, s % 3600 // 60
+    return (f"{h} h {m:02d} min" if h else f"{m} min") + f" {s % 60:02d} s"
+
+
+def page_a_revoir(base: dict) -> str:
+    """Les grands moments (assets/moments.json) : situation, coup, leçon, et un lien YouTube à la seconde exacte. Aucune image de la diffusion, sauf la vignette YouTube."""
+    doc = json.loads((ASSETS / "moments.json").read_text(encoding="utf-8"))
+    blocs = []
+    for x in doc["moments"]:
+        if not re.fullmatch(r"[\w-]{11}", x["video"]) or not isinstance(x["debut"], int):
+            raise SystemExit(f"moments.json : vidéo ou seconde inattendue ({x['id']})")
+        langue = "en français" if x["langue"] == "fr" else "en anglais"
+        blocs.append(f'''<article class="moment" id="{e(x["id"])}">
+<a class="vignette-moment" href="https://www.youtube.com/watch?v={x["video"]}&amp;t={x["debut"]}s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{x["video"]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180"><span>Voir à {horodatage(x["debut"])}</span></a>
+<div><h2>{e(x["titre"])}</h2>
+<p class="info">{e(x["tournoi"])}, {date_fr(x["date"])}<br>{e(x["affiche"])}</p>
+<p>{x["situation"]}</p>
+<p>{x["coup"]}</p>
+<p><strong>À retenir :</strong> {x["retenir"]}</p>
+<p class="info">Vidéo de {e(x["chaine"])}, commentée {langue}.</p></div></article>''')
+    corps, citees = rendre(base, "moments.json", "\n".join(blocs))
+    return f"""<h1>À revoir</h1>
+<p class="chapo">Les coups qui ont fait basculer de grands matchs, expliqués en français, avec la vidéo ouverte à la bonne seconde.</p>
+{corps}
+<p class="note">Moments choisis et vérifiés sur les vidéos le {date_fr(doc["releve"])}. Elles appartiennent à leurs chaînes et s'ouvrent sur YouTube. Pour les matchs entiers : <a href="replays.html">les replays de parties</a>.</p>
+<!--proposer:Tu as vu un coup qui mérite sa place ici ?-->
+{donnees_page(citees, base)}"""
 
 
 def episodes_podcast() -> list:
@@ -1515,9 +1549,7 @@ def page_strips() -> str:
         degrade = '<defs><linearGradient id="encre-portrait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset="1" stop-color="#3b1c5e"/></linearGradient></defs>' if qui == "goutte" else ""
         return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
                 f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
-    episodes_animes = []
-    if bloc_video():
-        episodes_animes.append(bloc_video())
+    episodes_animes = blocs_video()
     for fabrique in STRIPS.ANIMES:
         titre, svg, css, texte = fabrique()
         ident = fabrique.__name__.removeprefix("anime_")
@@ -1527,7 +1559,7 @@ def page_strips() -> str:
     galerie = "".join(f'<li><figure>{STRIPS.portrait_esprit(q)}<figcaption><strong>{e(v[0])}</strong> <span class="info">{e(v[1])}</span><span>{e(v[6])}</span></figcaption></figure></li>'
                       for q, v in STRIPS.ESPRITS.items())
     anime = (f'<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les esprits d’encre</h2>'
-             f'<p class="texte-libre">Six esprits, un par encre, nés dans l’encrier des Illumineurs. Dans leurs épisodes animés, ils jouent les règles du jeu en quinze secondes.</p>'
+             f'<p class="texte-libre">Six esprits, un par encre, nés dans l’encrier des Illumineurs. Dans leurs épisodes animés, ils jouent les règles du jeu en moins de trente secondes.</p>'
              f'<ul class="esprits">{galerie}</ul>{"".join(episodes_animes)}</section>')
     persos = (portrait("leo", "Léo", "Débute à Lorcana, adore les cartes brillantes, oublie souvent de compter.")
               + portrait("margaux", "Margaux", "Joue des tournois depuis le premier chapitre. A déjà tout vu, et ça se voit.")
@@ -1540,13 +1572,12 @@ def page_strips() -> str:
 <p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
 
 
-def bloc_video() -> str:
-    """« La main cachée » en tête des épisodes ; rien si video.py --site n'a pas encore écrit docs/videos/. Rien ne se charge avant la lecture, sauf l'image."""
-    if not (DOCS / "videos" / "la-main-cachee.mp4").exists():
-        return ""
-    return (f'<article class="episode-anime episode-video" id="la-main-cachee"><h3>{e(VIDEO.TITRE)}</h3><p class="info">Vidéo avec le son, {VIDEO.DUREE:.0f} secondes</p>'
-            f'<video controls playsinline preload="none" width="720" height="1280" poster="videos/la-main-cachee.jpg" src="videos/la-main-cachee.mp4" aria-label="{e(VIDEO.TITRE)}, épisode animé"></video>'
-            f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in VIDEO.TEXTE)}</ol></details></article>')
+def blocs_video() -> list:
+    """Les épisodes vidéo en tête des épisodes animés ; seulement ceux que video.py --site a écrits dans docs/videos/. Rien ne se charge avant la lecture, sauf l'image."""
+    return [f'<article class="episode-anime episode-video" id="{v.ID}"><h3>{e(v.TITRE)}</h3><p class="info">Vidéo avec le son, {v.DUREE:.0f} secondes</p>'
+            f'<video controls playsinline preload="none" width="720" height="1280" poster="videos/{v.ID}.jpg" src="videos/{v.ID}.mp4" aria-label="{e(v.TITRE)}, épisode animé"></video>'
+            f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in v.TEXTE)}</ol></details>{v.SUITE}</article>'
+            for v in VIDEOS if (DOCS / "videos" / f"{v.ID}.mp4").exists()]
 
 
 def titres_puzzles() -> dict:
@@ -2662,6 +2693,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
         "strips.html": "L'Atelier d'encre : les strips des joueurs de Disney Lorcana",
         "duels.html": "Matchups Disney Lorcana : 28 duels, main de départ et plan",
+        "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
         "illumineurs.html": "Chaînes YouTube Disney Lorcana en français à suivre",
         "podcast.html": "L'Encre du lundi : le podcast Disney Lorcana en français",
         "chroniques.html": "L'histoire de Disney Lorcana : Illuminarium et chapitres",
@@ -2699,6 +2731,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         ajouter("proposer.html", "Proposer du contenu", page_proposer(), "Proposer un replay, une liste, une correction ou un puzzle Disney Lorcana. Chaque proposition est relue avant publication.")
     ajouter("mentions.html", "Mentions légales et vie privée", page_mentions(), "Éditeur, hébergeur, données gardées dans le navigateur et serveurs contactés par ce site de fan Disney Lorcana.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
+    ajouter("a-revoir.html", "À revoir", page_a_revoir(base), "Les plus beaux coups des grands tournois Disney Lorcana, expliqués en français, avec le lien vidéo à la seconde exacte.")
     ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
     ajouter("ecole.html", "École de stratégie", page_ecole(), "Huit leçons de stratégie Disney Lorcana en français : l'encre, la course au Lore, les défis, le tempo, le mulligan, la construction et le tournoi.")
     for i, l in enumerate(ECOLE):

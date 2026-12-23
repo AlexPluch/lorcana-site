@@ -1,0 +1,50 @@
+{
+ "_note": "Les grands moments de la page a-revoir.html, le plus récent en tête. Chaque coup a été vérifié à l'image, pas seulement dans les commentaires. debut = seconde exacte de la vidéo. {Nom anglais|libellé} = carte, [[terme]] = encyclopédie. Jamais d'image de la diffusion, jamais d'accusation.",
+ "releve": "2026-12-23",
+ "moments": [
+  {
+   "id": "demona-finale",
+   "titre": "Le tour qui décide du tournoi",
+   "date": "2026-12-20",
+   "tournoi": "Tampa, finale, cinquième manche",
+   "affiche": "Justin (Princesses aggro) contre Jared (Ambre/Améthyste)",
+   "video": "j7IcccdRzsM", "debut": 31755, "chaine": "X Tintin", "langue": "fr",
+   "situation": "Deux manches partout, et 0 Lore des deux côtés. Les princesses ont six personnages en jeu : au prochain tour, elles peuvent partir à l'aventure en nombre.",
+   "coup": "Jared pose sa sixième encre et joue {Demona - Scourge of the Wyvern Clan|Démona, fléau du clan de Wyvern}. Tous les personnages adverses s'[[Épuiser|épuisent]] d'un coup. Justin range ses cartes : la finale est jouée.",
+   "retenir": "Contre un deck de rampe, compte ses encres. À cinq encres, le tour de Démona est le suivant : garde des personnages en main pour repartir après elle."
+  },
+  {
+   "id": "gaston-demi-finale",
+   "titre": "Une pioche partout",
+   "date": "2026-12-20",
+   "tournoi": "Tampa, demi-finale, cinquième manche",
+   "affiche": "Matthew (Circle of Life) contre Jared (Ambre/Améthyste)",
+   "video": "j7IcccdRzsM", "debut": 23225, "chaine": "X Tintin", "langue": "fr",
+   "situation": "Deux manches partout, 8 Lore à 13. Matthew vient d'ajouter {Prince Phillip - Vanquisher of Foes|Prince Philippe, pourfendeur d'ennemis} et tient trois personnages contre deux.",
+   "coup": "Jared répond aussitôt par {Gaston - Superior Archer|Gaston, archer supérieur}, qui [[Bannir|bannit]] un personnage de 5 force ou plus : un Prince Philippe tombe. Un [[Défier|défi]] en fait tomber un deuxième. En quelques secondes, la table a changé de camp.",
+   "retenir": "Gaston punit les gros personnages qu'on peut choisir. Avant de poser ta meilleure carte, demande-toi quelle réponse le deck d'en face joue à ce coût."
+  },
+  {
+   "id": "goliath-quart",
+   "titre": "Goliath tient la porte",
+   "date": "2026-12-20",
+   "tournoi": "Tampa, quart de finale, quatrième manche",
+   "affiche": "Anatidae (Émeraude/Acier évasif) contre Jared (Ambre/Améthyste)",
+   "video": "j7IcccdRzsM", "debut": 8396, "chaine": "X Tintin", "langue": "fr",
+   "situation": "Anatidae mène 11 Lore à 1 dans cette manche, avec quatre personnages en jeu. En face, {Goliath - Transformed Warrior|Goliath, guerrier transformé} est déjà blessé.",
+   "coup": "Impossible de l'ignorer : à chaque tour, Goliath peut défausser une carte pour déplacer jusqu'à 2 dommages de lui vers un adversaire. Anatidae décide de l'abattre. Quand il tombe enfin, trois de ses quatre personnages ont quitté la table.",
+   "retenir": "Un personnage qui renvoie ses dommages se bat deux fois. Blesse-le seulement si tu peux finir le travail dans le même tour."
+  },
+  {
+   "id": "milo-bangkok",
+   "titre": "Un deuxième Milo sorti de la défausse",
+   "date": "2026-11-01",
+   "tournoi": "Bangkok, finale, deuxième manche",
+   "affiche": "Avery contre Futo, deux decks Circle of Life",
+   "video": "OkSh3t4yNpQ", "debut": 1666, "chaine": "Bao Plays Lorcana", "langue": "en",
+   "situation": "Avery a gagné la première manche. Dans celle-ci, personne n'a encore marqué, et un {Milo Thatch - Getting His Hands Dirty|Milo} est déjà en jeu.",
+   "coup": "Ses personnages chantent {Circle of Life|L'histoire de la vie} à l'unisson : la chanson fait revenir gratuitement un deuxième Milo de la défausse. En fin de tour, chaque Milo fait piocher si deux cartes ont rejoint la défausse. La chanson en est déjà une.",
+   "retenir": "Dans ce deck, la défausse est une deuxième main. Une carte jetée tôt n'est pas perdue : c'est la cible de la chanson."
+  }
+ ]
+}
