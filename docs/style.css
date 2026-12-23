@@ -44,6 +44,12 @@ nav a[aria-current] { background: #0003; font-weight: 650; }
 .sous { margin: 18px 0 0 -4px; font-size: 15px; }
 .sous a { border: 1px solid color-mix(in srgb, var(--sb) 40%, transparent); } .sous a[aria-current] { background: var(--sb); border-color: var(--sb); color: var(--b); }
 .ambre .sous a[aria-current] { color: #ffd98c; }
+/* Onglets d'une entrée regroupée : posés au bas du bandeau, l'onglet ouvert a la couleur de la page */
+.onglets { position: relative; z-index: 1; max-width: 1200px; margin-inline: auto; padding: 0 20px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.onglets::-webkit-scrollbar { display: none; }
+.onglets a { flex: none; min-height: 44px; padding: 11px 18px; border-radius: 12px 12px 0 0; white-space: nowrap; }
+.onglets a[aria-current] { background: var(--fond); color: var(--texte); }
+@media (max-width: 600px) { .onglets { padding: 0 14px; gap: 2px; } .onglets a { padding: 11px 10px; font-size: 15px; } }
 .tete :focus-visible { outline-color: var(--sb); }
 .cartes { display: flex; align-self: end; padding: 18px 26px 0 10px; height: 216px; }
 .cartes img { width: 148px; height: auto; aspect-ratio: 367 / 512; border-radius: 7px; box-shadow: 0 6px 18px #0006; transform-origin: 50% 130%; transform: rotate(0deg); background: #0003; }
@@ -786,7 +792,7 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .adversaires .adversaire { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: 0; }
 .adversaires .part { font-size: .9rem; color: var(--doux); font-variant-numeric: tabular-nums; }
 @media print {
-  header, footer, .bandeau, nav.sous, .choix-antiseche, #imprimer, .antiseche[hidden], body > .note { display: none !important; }
+  header, footer, .bandeau, nav.sous, nav.onglets, .choix-antiseche, #imprimer, .antiseche[hidden], body > .note { display: none !important; }
   body, .adversaires li { background: #fff !important; color: #000 !important; }
   .adversaires li { break-inside: avoid; padding: .3rem .5rem; border-color: #999; }
   .adversaires { gap: 4px; }

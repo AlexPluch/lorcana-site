@@ -3,6 +3,12 @@
  "entrees": [
   {
    "date": "2026-12-23",
+   "titre": "Un menu plus court",
+   "texte": "Cinq rubriques, et des onglets pour les pages qui vont ensemble : méta, entraînement, atelier, calendrier et vidéos. Aucune adresse ne change.",
+   "lien": "index.html"
+  },
+  {
+   "date": "2026-12-23",
    "titre": "Le site s'appelle 19 Lore",
    "texte": "« En quête de Lore » change de nom : à 19 Lore, il ne manque qu'un point pour gagner. L'adresse ne bouge pas.",
    "lien": "index.html"

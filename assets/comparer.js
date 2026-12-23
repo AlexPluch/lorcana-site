@@ -108,14 +108,16 @@
   }, true);
   for (const b of $('comparaison').querySelectorAll('[data-i]')) b.dataset.relie = '1';   // ceux de la page d'origine ont déjà leur écouteur
 
-  // Le sous-menu du bandeau suit le deck de la première liste (on arrive souvent ici depuis le dossier d'un autre deck)
+  // Arrivé depuis le dossier d'un deck (adresse avec ?a=) : le sous-menu reste celui du deck, sans les onglets de l'atelier
+  const depuisDeck = new URLSearchParams(location.search).has('a');
   function sousMenu(a, b) {
     const nav = document.querySelector('nav.sous'), nom = listes[a].dossier;
-    if (!nav || !menus[nom]) return;
+    if (!depuisDeck || !nav || !menus[nom]) return;
+    document.querySelector('nav.onglets')?.remove();
     nav.setAttribute('aria-label', nom);
     nav.replaceChildren(...menus[nom].map(([f, n]) => {
       const lien = creer('a', { href: f, textContent: n });
-      if (f.startsWith('comparer.html')) { lien.href = a === defaut[0] && b === defaut[1] ? 'comparer.html' : `comparer.html?a=${a}&b=${b}`; lien.setAttribute('aria-current', 'page'); }
+      if (f.startsWith('comparer.html')) { lien.href = `comparer.html?a=${a}&b=${b}`; lien.setAttribute('aria-current', 'page'); }
       return lien;
     }));
   }
@@ -125,7 +127,7 @@
     dessiner(a, b);
     sousMenu(a, b);
     const url = new URL(location.href);
-    if (a === defaut[0] && b === defaut[1]) url.search = ''; else { url.searchParams.set('a', a); url.searchParams.set('b', b); }
+    url.searchParams.set('a', a); url.searchParams.set('b', b);
     history.replaceState(null, '', url);
   }
   form.addEventListener('change', choisir);

@@ -350,6 +350,10 @@ if (donnees && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   for (const ev of ['click', 'scroll', 'keydown']) addEventListener(ev, cacher, { passive: true, capture: true });
 }
 
+// Onglets sur petit écran : l'onglet ouvert est amené dans la vue s'il dépasse
+const onglet = document.querySelector('.onglets [aria-current]');
+if (onglet) onglet.parentElement.scrollLeft = Math.max(0, onglet.offsetLeft + onglet.offsetWidth + 14 - onglet.parentElement.clientWidth);
+
 // Sous-menu sur téléphone : il défile sur une ligne, la page en cours y reste visible
 const ici = document.querySelector('.sous [aria-current]');
 if (ici && ici.parentElement.scrollWidth > ici.parentElement.clientWidth) {

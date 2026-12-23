@@ -33,7 +33,7 @@ NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoi
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
-MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
+MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("tournois.html", "Tournois"), ("a-revoir.html", "À voir"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
 STRIPS = importlib.util.module_from_spec(_spec)
@@ -53,7 +53,7 @@ DOSSIERS = {"Leviathan Retro": [
     ("leviathan-standard.html", "Liste standard", ""),
     ("leviathan-sky.html", "Liste de SKY", ""),
     ("leviathan-tampa.html", "Liste de Tampa", ""),
-    ("comparer.html", "Comparer", "Deux listes côte à côte : la standard ou celle de SKY, ou toute autre paire du site."),
+    ("comparer.html?a=leviathan-standard&b=leviathan-sky", "Comparer", "Deux listes côte à côte : la standard ou celle de SKY, ou toute autre paire du site."),
 ], "Detectives": [
     ("guide-detectives.html", "Jouer le deck", "Le plan, la main de départ, les cibles à bannir et les matchups."),
     ("guide-detectives.html#matchups", "Matchups", ""),
@@ -100,12 +100,19 @@ DOSSIERS = {"Leviathan Retro": [
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
-    ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("ecole.html", "École de stratégie", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
-    ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
-    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tendances.html", "Tendances", ""), ("tier-list.html", "Tier list", ""), ("duels.html", "Fiches de duel", ""), ("replays.html", "Replays de parties", ""), ("a-revoir.html", "À revoir", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
-    ("tournois.html", "Tournois", [("competition.html", "Espace compétition", ""), ("tournois.html", "Calendrier et rondes", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("arbitre.html", "Arbitre de poche", ""), ("antiseche.html", "Antisèche", ""), ("compteur.html", "Compteur de partie", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
-    ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("illumineurs.html", "Les Illumineurs à suivre", ""), ("strips.html", "Les strips", ""), ("proposer.html", "Proposer du contenu", ""), ("mentions.html", "Mentions légales", "")])]
+    ("apprendre.html", "Apprendre", [("apprendre.html", "Débuter", ""), ("regles.html", "Règles", ""), ("ecole.html", "École", ""), ("encyclopedie.html", "Encyclopédie", ""), ("puzzles.html", "S'entraîner", "")]),
+    ("apprendre.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
+    ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
+    ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
+    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Strips", ""), ("ressources.html", "Sites utiles", "")])]
+# Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
+ONGLETS = [("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
+           ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
+           ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
+           ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
+           ("Calendrier", [("tournois.html", "Dates"), ("boutiques.html", "Boutiques"), ("competition.html", "Vers les Mondiaux")]),
+           ("Vidéos", [("a-revoir.html", "Best of"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_Guidelines_052124update.pdf"   # la version française (2023) est périmée
@@ -154,7 +161,7 @@ RUBRIQUES = {
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
-    "a-revoir.html": ("amethyste", ["Goliath - Transformed Warrior", "Demona - Scourge of the Wyvern Clan", "Gaston - Superior Archer"]),
+    "a-revoir.html": ("emeraude", ["Goliath - Transformed Warrior", "Demona - Scourge of the Wyvern Clan", "Gaston - Superior Archer"]),
     "ecole.html": ("saphir", ["Belle - Snowfield Strategist", "Grandmother Willow - Ancient Advisor", "Judy Hopps - Lead Detective"]),
     "tier-list.html": ("rubis", ["Prince Phillip - Vanquisher of Foes", "Judy Hopps - Lead Detective", "Demona - Scourge of the Wyvern Clan"]),
     "journal.html": ("acier", ["Marie - Caught in the Act", "Raya - Determined Explorer", "Scar - Created by the Vine"]),
@@ -164,6 +171,8 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
     **{i: RUBRIQUES[f"guide-{g}.html"] for i, g in (("detectives", "detectives"), ("circle", "circle"), ("green-steel", "evasif"), ("purple-steel", "amethyste-acier"),
                                                   ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
 }
+RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "illumineurs.html", "proposer.html", "mentions.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -2733,16 +2742,17 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
-    parent, dossier, freres = next((s for s in SOUS_MENUS if fichier in {f for f, _, _ in s[2]}), (None, "", []))
-    if fichier.startswith("duel-"):
-        parent, dossier, freres = next(s for s in SOUS_MENUS if s[1] == "Decks")
+    groupe, onglets = next((o for o in ONGLETS if fichier in {f for f, _ in o[1]}), ("", []))
+    entree = "duels.html" if fichier.startswith("duel-") else onglets[0][0] if onglets else fichier      # l'entrée du sous-menu qui mène à cette page
+    parent, dossier, freres = next((s for s in SOUS_MENUS if entree in {f for f, _, _ in s[2]}), (None, "", []))
     proposer = bool(FORMULAIRE) or prive
-    freres = [x for x in freres if proposer or x[0] != "proposer.html"]
     corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
-    sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n, _ in freres)
+    sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else " aria-current=true" if f == entree else ""}>{e(n)}</a>' for f, n, _ in freres)
     sous = f'<nav class="sous" aria-label="{e(dossier)}">{sous}</nav>' if dossier else ""
+    onglets = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n in onglets)
+    onglets = f'<nav class="onglets" aria-label="{e(groupe)}">{onglets}</nav>\n' if onglets else ""
     nom_script = fichier.replace(".html", ".js")
     scripts = ["site.js", "magie.js", "sons.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
@@ -2790,7 +2800,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <div class="bandeau"><div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
-</div>
+{onglets}</div>
 <main id="contenu" tabindex="-1">
 {corps}
 </main>
