@@ -1,0 +1,20 @@
+{
+ "_note": "Duels.ink, Core du chapitre en cours, en deux manches gagnantes, relevé à la main (jamais par script) sur /stats/core-bo3/<dimanche>, section « Archétypes de Decks ». Une semaine finie : ajouter sa date (dimanche) et son total de matchs à semaines, puis une entrée à chaque deck. Une entrée = une liste de [matchs, % de matchs gagnés], une paire par version additionnée (Midrange a parfois deux versions en Ambre/Améthyste, Améthyste/Rubis et Améthyste/Acier). Part = matchs du deck / (2 x total), car chaque match oppose deux decks. Garder toutes les semaines du chapitre ; repartir de zéro au chapitre suivant.",
+ "chapitre": "14",
+ "releve": "2026-12-23",
+ "source": ["Duels.ink", "https://duels.ink/stats/core-bo3"],
+ "semaines": [["2026-10-11", 31858], ["2026-10-18", 40163], ["2026-10-25", 40614], ["2026-11-01", 40167], ["2026-11-08", 36175], ["2026-11-15", 28983], ["2026-11-22", 28921], ["2026-11-29", 28059], ["2026-12-06", 29288], ["2026-12-13", 27503]],
+ "tournois": [["2026-10-31", "Bangkok"], ["2026-11-13", "Londres"], ["2026-12-18", "Tampa"]],
+ "decks": [
+  {"id": "circle", "nom": "Circle of Life", "encres": ["Ambre", "Émeraude"], "guide": "guide-circle.html", "semaines": [[[8138, 55.9]], [[8459, 54.8]], [[8889, 53.0]], [[10142, 49.9]], [[7091, 51.1]], [[4629, 51.7]], [[4146, 51.5]], [[3900, 53.0]], [[5519, 51.2]], [[4726, 50.8]]]},
+  {"id": "detectives", "nom": "Detectives", "encres": ["Ambre", "Saphir"], "guide": "guide-detectives.html", "semaines": [[[4063, 54.4]], [[4328, 57.3]], [[7500, 55.0]], [[9134, 55.3]], [[8990, 55.5]], [[8411, 53.0]], [[6700, 52.8]], [[5466, 53.5]], [[6962, 53.1]], [[6405, 52.3]]]},
+  {"id": "green-steel", "nom": "Émeraude/Acier évasif", "encres": ["Émeraude", "Acier"], "guide": "guide-evasif.html", "semaines": [[[10250, 58.2]], [[12856, 55.0]], [[10981, 54.2]], [[12313, 55.0]], [[9308, 52.9]], [[5012, 55.4]], [[5575, 52.5]], [[4436, 52.2]], [[4242, 53.0]], [[4234, 53.8]]]},
+  {"id": "purple-steel", "nom": "Améthyste/Acier", "encres": ["Améthyste", "Acier"], "guide": "guide-amethyste-acier.html", "semaines": [[[3222, 51.2], [238, 35.7]], [[4136, 50.0]], [[3517, 50.6]], [[2271, 51.0]], [[3105, 53.9]], [[3181, 55.1]], [[5482, 54.8]], [[5360, 53.5]], [[5098, 53.3]], [[5029, 53.1]]]},
+  {"id": "princesses", "nom": "Princesses aggro", "encres": ["Ambre", "Émeraude"], "guide": "guide-princesses.html", "semaines": [[[2668, 54.7]], [[2332, 51.5]], [[2168, 54.9]], [[1927, 55.5]], [[2238, 55.5]], [[2124, 55.7]], [[2619, 52.7]], [[2210, 53.7]], [[3400, 52.8]], [[3276, 52.9]]]},
+  {"id": "yurple", "nom": "Ambre/Améthyste", "encres": ["Ambre", "Améthyste"], "guide": "guide-ambre-amethyste.html", "semaines": [[[1709, 51.4], [157, 49.7]], [[208, 54.3], [2353, 52.9]], [[2395, 50.9]], [[1953, 51.8]], [[1773, 53.8], [1431, 52.2]], [[869, 54.2], [1321, 51.4]], [[855, 53.8], [1207, 53.5]], [[1729, 54.8], [668, 52.5]], [[2325, 52.3]], [[2588, 53.2], [193, 49.7]]]},
+  {"id": "leviathan", "nom": "Rubis/Émeraude (Leviathan)", "encres": ["Rubis", "Émeraude"], "guide": "guide.html", "semaines": [[[639, 41.5]], [[2948, 48.6]], [[3180, 48.9]], [[3453, 45.9]], [[2706, 46.4]], [[2053, 43.9]], [[2367, 50.4]], [[2476, 50.9]], [[3319, 50.7]], [[2755, 48.1]]]},
+  {"id": "amber-steel", "nom": "Ambre/Acier aggro", "encres": ["Ambre", "Acier"], "guide": "", "semaines": [[[916, 49.8]], [[1632, 52.6]], [[1675, 55.6]], [[1626, 53.4]], [[1758, 56.7]], [[3432, 55.8]], [[2759, 54.1]], [[2971, 53.7]], [[3012, 54.0]], [[2373, 52.4]]]},
+  {"id": "retro", "nom": "Rétro vert-violet", "encres": ["Émeraude", "Améthyste"], "guide": "guide-retro.html", "semaines": [[[1478, 48.3]], [[1950, 51.2]], [[2262, 49.3]], [[3394, 49.2]], [[3276, 49.0]], [[3626, 47.9]], [[3039, 48.5]], [[2444, 50.1]], [[2164, 52.8]], [[2252, 51.8]]]},
+  {"id": "amethyste-rubis", "nom": "Améthyste/Rubis", "encres": ["Améthyste", "Rubis"], "guide": "", "semaines": [[[652, 49.7], [164, 56.1]], [[1643, 51.5], [128, 53.1]], [[1628, 48.7]], [[3008, 50.3]], [[2441, 51.1]], [[1632, 50.9]], [[1749, 51.6]], [[2084, 51.6]], [[2011, 50.2]], [[2244, 52.4]]]}
+ ]
+}

@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-ca106b2a01';
+const CACHE = 'lorcana-20abfa5c3a';
 const FICHIERS = [
  "./",
  "404.html",
@@ -99,11 +99,12 @@ const FICHIERS = [
  "retro-blazinazn.html",
  "retro-jordenjorden.html",
  "strips.html",
+ "tendances.html",
  "testeur.html",
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=f96b0efb",
+ "style.css?v=34517555",
  "site.js?v=bb7ce7ae",
  "magie.js?v=5f15d721",
  "chroniques.js?v=d36c1933",
@@ -136,6 +137,7 @@ const FICHIERS = [
  "mon-tournoi.js?v=2ca13453",
  "sons.js?v=2de45a93",
  "a-revoir.js?v=cbe15bc9",
+ "tendances.js?v=78bc3402",
  "cartes.json?v=8d5320f7",
  "jouees.json?v=e0c6cd84",
  "manjari-bold.woff2",

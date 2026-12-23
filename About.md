@@ -152,6 +152,7 @@
 
 ## Décisions
 
+- **Page « Tendances » : part et matchs gagnés de dix decks, par semaine** (23/12) : `assets/tendances.json`, dix semaines complètes de Duels.ink (11/10 au 19/12) lues à la main, 100 valeurs recroisées avec le texte des pages. Part = matchs du deck / (2 x total). Tendance = trois dernières semaines contre les trois d'avant, seuil un point. Petites courbes à la même échelle plutôt qu'un seul graphique à dix lignes, illisible. Écartées : la semaine du 4/10 et celle en cours, partielles. Relevé admis dans la publication automatique, comme `duels.json`. Part de tournoi affichée pour Tampa seulement : pas de relevé par deck pour Bangkok et Londres.
 - **Classeur et liste d'échange dans « Ma collection »** (23/12) : pages de 9 pochettes par numéro (deux côte à côte sur grand écran), « Prochain trou », recherche qui ouvre la bonne page ; liste Discord découpée en messages de 2 000 caractères au plus. Doubles comptés par version, au-delà du nombre gardé (4 par défaut). Limite : normales et brillantes ne sont pas distinguées. Rejeté : un partage en ligne des listes (il faudrait un serveur et des comptes).
 - **Numéro de carte affiché comme sur la carte, total lu dans les données** (23/12) : `82/204`, tri et recherche sur `cartes.html` et `collection.html` ; `donnees.py` écrit `totaux` dans `cartes.json`. Rejeté : 204 en dur (le chapitre 13 a 207 cartes, les quêtes 31 à 37).
 - **`.ligne` positionné seulement dans `#tirage`** (23/12) : sans cette limite, la règle de la roulette faisait flotter les compteurs de « Ma collection » sur les filtres.

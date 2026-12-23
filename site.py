@@ -103,7 +103,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("regles.html", "Règles", [("regles.html", "Toutes les règles", ""), ("apprendre.html", "Apprendre à jouer", ""), ("ecole.html", "École de stratégie", ""), ("encyclopedie.html", "Encyclopédie", ""), ("chroniques.html", "Histoire de Lorcana", ""), ("quiz.html", "Quiz des mots-clés", "")]),
     ("regles.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", ""), ("jeu.html", "Carte mystère", "")]),
-    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tier-list.html", "Tier list", ""), ("duels.html", "Fiches de duel", ""), ("replays.html", "Replays de parties", ""), ("a-revoir.html", "À revoir", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
+    ("decks.html", "Decks", [("decks.html", "Decks du site", ""), ("meta.html", "Méta du chapitre", ""), ("tendances.html", "Tendances", ""), ("tier-list.html", "Tier list", ""), ("duels.html", "Fiches de duel", ""), ("replays.html", "Replays de parties", ""), ("a-revoir.html", "À revoir", ""), ("testeur.html", "Testeur de deck", ""), ("pioche.html", "Chances de pioche", "")]),
     ("tournois.html", "Tournois", [("competition.html", "Espace compétition", ""), ("tournois.html", "Calendrier et rondes", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("arbitre.html", "Arbitre de poche", ""), ("antiseche.html", "Antisèche", ""), ("compteur.html", "Compteur de partie", ""), ("mulligan.html", "Entraîneur de mulligan", ""), ("puzzles.html", "Puzzles", ""), ("boutiques.html", "Boutiques des qualifiers", "")]),
     ("ressources.html", "Ressources", [("ressources.html", "Sites utiles", ""), ("actus.html", "Actualités et méta", ""), ("podcast.html", "Le podcast", ""), ("illumineurs.html", "Les Illumineurs à suivre", ""), ("strips.html", "Les strips", ""), ("proposer.html", "Proposer du contenu", ""), ("mentions.html", "Mentions légales", "")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -112,7 +112,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
@@ -326,6 +326,11 @@ def jargon(*mots: str) -> str:
 
 def pastilles(encres: list) -> str:
     return " ".join(f'<span class="encre {classe(x)}">{e(x)}</span>' for x in encres)
+
+
+def json_attr(objet) -> str:
+    """JSON placé dans un attribut data-…"""
+    return e(json.dumps(objet, ensure_ascii=False, separators=(",", ":")))
 
 
 def json_page(objet) -> str:
@@ -1126,7 +1131,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
+{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "chart-line-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("ecole.html", "École de stratégie", "graduation-cap"), ("regles.html", "Toutes les règles", "scroll"), ("encyclopedie.html", "Encyclopédie des termes", "book-open-text"), ("quiz.html", "Quiz des mots-clés", "brain"), ("chroniques.html", "L'histoire de Lorcana", "castle-turret"))}</section>
@@ -1918,6 +1923,112 @@ def grille_matchups(m: dict, matchups: dict) -> str:
 """
 
 
+MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def semaine_fr(iso: str) -> str:
+    """« 13-19 déc. » : la semaine de sept jours qui commence à cette date (un dimanche, chez Duels.ink)."""
+    a = datetime.date.fromisoformat(iso)
+    b = a + datetime.timedelta(6)
+    return f"{a.day}{'' if a.month == b.month else ' ' + MOIS_COURTS[a.month - 1]}-{b.day} {MOIS_COURTS[b.month - 1]}"
+
+
+def page_tendances(meta: dict) -> str:
+    """Part et réussite de chaque deck, semaine par semaine (assets/tendances.json, relevé à la main sur Duels.ink)."""
+    doc = json.loads((ASSETS / "tendances.json").read_text(encoding="utf-8"))
+    dates, totaux = zip(*doc["semaines"])
+    n = len(dates)
+    if n < 6 or any(datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a) != datetime.timedelta(7) for a, b in zip(dates, dates[1:])):
+        sys.exit("tendances.json : il faut au moins six semaines, sans trou")
+    noms = [semaine_fr(d) for d in dates]
+    decks = []
+    for d in doc["decks"]:
+        if len(d["semaines"]) != n:
+            sys.exit(f"tendances.json : {d['id']} a {len(d['semaines'])} semaines au lieu de {n}")
+        matchs = [sum(m for m, _ in x) for x in d["semaines"]]
+        gagnes = [sum(m * v for m, v in x) / sum(m for m, _ in x) for x in d["semaines"]]
+        periode = lambda a, b: (100 * sum(matchs[a:b]) / (2 * sum(totaux[a:b])), sum(m * v for m, v in zip(matchs[a:b], gagnes[a:b])) / sum(matchs[a:b]))
+        (part, gagne), (avant, _) = periode(n - 3, n), periode(n - 6, n - 3)
+        decks.append(d | {"matchs": matchs, "gagnes": gagnes, "parts": [100 * m / (2 * t) for m, t in zip(matchs, totaux)], "part": part, "gagne": gagne, "ecart": part - avant})
+    if max(sum(d["parts"][i] for d in decks) for i in range(n)) > 100:
+        sys.exit("tendances.json : les parts dépassent 100 %")
+    decks.sort(key=lambda d: -d["part"])
+
+    # Même échelle pour tous les decks : les courbes se comparent d'un coup d'œil
+    large, gauche, droite, haut, milieu, bas = 340, 30, 8, 18, 118, 206
+    plafond = 5 * math.ceil(max(max(d["parts"]) for d in decks) / 5)
+    marge = 2 * math.ceil(max(abs(v - 50) for d in decks for v in d["gagnes"]) / 2)
+    pas = (large - gauche - droite) / n
+    x = lambda i: gauche + pas * (i + .5)
+    y_part = lambda v: milieu - (milieu - haut) * v / plafond
+    y_gagne = lambda v: (milieu + 24 + bas) / 2 - (bas - milieu - 24) / 2 * (v - 50) / marge
+    debut = datetime.date.fromisoformat(dates[0])
+    fond = "".join(f'<line class="tend-grille" x1="{gauche}" x2="{large - droite}" y1="{y_part(v):.1f}" y2="{y_part(v):.1f}"/><text x="{gauche - 5}" y="{y_part(v) + 4:.1f}" text-anchor="end">{v}</text>' for v in range(0, plafond + 1, 5))
+    fond += "".join(f'<line class="tend-grille{" tend-moitie" if v == 50 else ""}" x1="{gauche}" x2="{large - droite}" y1="{y_gagne(v):.1f}" y2="{y_gagne(v):.1f}"/><text x="{gauche - 5}" y="{y_gagne(v) + 4:.1f}" text-anchor="end">{v}</text>' for v in (50 - marge, 50, 50 + marge))
+    for jour, nom in doc["tournois"]:
+        k = gauche + pas * ((datetime.date.fromisoformat(jour) - debut).days + .5) / 7
+        if gauche < k < large - droite:
+            fond += f'<line class="tend-tournoi" x1="{k:.1f}" x2="{k:.1f}" y1="{haut - 4}" y2="{bas}"/><text x="{min(k, large - droite - 16):.1f}" y="{haut - 7}" text-anchor="middle">{e(nom)}</text>'
+    colonnes = "".join(f'<rect class="tend-colonne" data-i="{i}" x="{gauche + pas * i:.1f}" y="{haut}" width="{pas:.1f}" height="{bas - haut}"/>' for i in range(n))
+
+    def courbe(valeurs, y):
+        points = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(valeurs))
+        return f'<polyline class="tend-trait" points="{points}"/>'
+
+    def sens(ecart):
+        return ("▲", "hausse", "en hausse") if ecart >= 1 else ("▼", "baisse", "en baisse") if ecart <= -1 else ("=", "stable", "stable")
+
+    def lecture(d, i):
+        return f'<strong>{nombre(d["parts"][i])} %</strong> des decks joués, <strong>{nombre(d["gagnes"][i])} %</strong> de matchs gagnés'
+
+    cartes = donnees = ""
+    for d in decks:
+        signe, cle, mot = sens(d["ecart"])
+        nom = f'<a href="{e(d["guide"])}">{e(d["nom"])}</a>' if d["guide"] else e(d["nom"])
+        variation = "" if cle == "stable" else f" de {nombre(abs(d['ecart']))} point{'s' if abs(d['ecart']) >= 2 else ''}"
+        points = f'<g class="tend-points"><circle r="4" cx="{x(n - 1):.1f}" cy="{y_part(d["parts"][-1]):.1f}"/><circle r="4" cx="{x(n - 1):.1f}" cy="{y_gagne(d["gagnes"][-1]):.1f}"/></g>'
+        resume = f"{d['nom']} : de {nombre(d['parts'][0])} % à {nombre(d['parts'][-1])} % des decks joués, de {nombre(d['gagnes'][0])} % à {nombre(d['gagnes'][-1])} % de matchs gagnés"
+        cartes += f"""<section class="tend-carte" id="{d["id"]}" data-parts="{json_attr([round(v, 1) for v in d["parts"]])}" data-gagnes="{json_attr([round(v, 1) for v in d["gagnes"]])}">
+<h3>{nom}</h3><p class="encres">{pastilles(d["encres"])}</p>
+<p class="tend-sens {cle}"><b aria-hidden="true">{signe}</b> Part {mot}{variation}</p>
+<svg viewBox="0 0 {large} {bas + 8}" role="img" aria-label="{e(resume)}"><g class="tend-fond">{fond}<text x="{gauche}" y="{milieu + 17}">Matchs gagnés, en %</text></g>
+<line class="tend-curseur" x1="{x(n - 1):.1f}" x2="{x(n - 1):.1f}" y1="{haut}" y2="{bas}"/>{courbe(d["parts"], y_part)}{courbe(d["gagnes"], y_gagne)}{points}{colonnes}</svg>
+<p class="tend-lecture">{lecture(d, n - 1)}</p></section>
+"""
+        donnees += f'<tr><th scope="row">{e(d["nom"])}</th>' + "".join(f'<td>{nombre(p)} %<span>{nombre(g)} %</span></td>' for p, g in zip(d["parts"], d["gagnes"])) + "</tr>"
+
+    def enumeration(liste, vide):
+        return ", ".join(f'<a href="#{d["id"]}">{e(d["nom"])}</a> ({"+" if d["ecart"] > 0 else "−"}{nombre(abs(d["ecart"]))})' for d in liste) or vide
+
+    hausse = [d for d in sorted(decks, key=lambda d: -d["ecart"]) if d["ecart"] >= 1]
+    baisse = [d for d in sorted(decks, key=lambda d: d["ecart"]) if d["ecart"] <= -1]
+    forts = sorted(decks, key=lambda d: -d["gagne"])[:3]
+    tampa = {a["id"]: a["part"] for a in meta["archetypes"] if a.get("part") is not None}
+    compare = "".join(f'<tr><th scope="row">{e(d["nom"])}</th><td>{nombre(d["part"])} %</td><td>{nombre(tampa[d["id"]]) + " %" if d["id"] in tampa else "–"}</td><td>{nombre(d["gagne"])} %</td></tr>' for d in decks)
+    src = f'<a href="{e(doc["source"][1])}" target="_blank" rel="noopener">{e(doc["source"][0])}</a>'
+    parts = meta["parts"]
+    return f"""<h1>Les decks qui montent</h1>
+<p class="chapo">Le méta du chapitre {e(doc["chapitre"])}, semaine par semaine : qui est joué, et qui gagne.</p>
+<dl class="tend-bilan"><div><dt>En hausse</dt><dd>{enumeration(hausse, "Aucun deck")}</dd></div><div><dt>En baisse</dt><dd>{enumeration(baisse, "Aucun deck")}</dd></div>
+<div><dt>Gagnent le plus</dt><dd>{", ".join(f'<a href="#{d["id"]}">{e(d["nom"])}</a> ({nombre(d["gagne"])} %)' for d in forts)}</dd></div></dl>
+<p class="note">Trois dernières semaines complètes ({noms[-3]} au {noms[-1]}) comparées aux trois d'avant, en points de part. Moins d'un point d'écart : le deck est noté stable. Relevé du {date_age(doc["releve"], 10)} sur {src}, {milliers(sum(totaux))} matchs en ligne en deux manches gagnantes.</p>
+<h2>Chaque deck, semaine par semaine</h2>
+<div class="tend-zone"><div class="tend-semaine" hidden><label for="semaine">Semaine du <output id="nom-semaine">{noms[-1]}</output></label><input type="range" id="semaine" min="0" max="{n - 1}" value="{n - 1}" data-noms="{json_attr(noms)}"></div>
+<p class="note">En haut, la part des decks joués, en %. En bas, les matchs gagnés : au-dessus de la ligne des 50 %, le deck gagne plus qu'il ne perd. Traits verticaux : les grands tournois.</p>
+<div class="tend-grille-decks">
+{cartes}</div></div>
+<details class="tend-chiffres"><summary>Tous les chiffres en tableau</summary><p class="note">Part des decks joués, puis matchs gagnés.</p><div class="tableau"><table><thead><tr><th>Deck</th>{"".join(f"<th>{x}</th>" for x in noms)}</tr></thead><tbody>{donnees}</tbody></table></div></details>
+<h2>En ligne et en tournoi</h2>
+<p class="texte-libre">Les joueurs en ligne ne choisissent pas toujours les mêmes decks qu'en tournoi. Voici les trois dernières semaines en ligne, face au <a href="{e(parts["url"])}" target="_blank" rel="noopener">DLC de Tampa</a> ({milliers(parts["decks"])} decks, 18 décembre).</p>
+<div class="tableau"><table class="comparatif"><thead><tr><th>Deck</th><th>Part en ligne</th><th>Part à Tampa</th><th>Gagnés en ligne</th></tr></thead><tbody>{compare}</tbody></table></div>
+<p class="note">À Tampa, les versions proches sont comptées ensemble, par exemple les listes de chansons Ambre/Émeraude avec Circle of Life. Tiret : part non relevée.</p>
+<h2>Lire ces chiffres sans se tromper</h2>
+<ul class="texte"><li><strong>Un deck très joué attire ses contres.</strong> Une part qui monte peut donc aller avec moins de victoires, sans que le deck soit devenu mauvais.</li>
+<li><strong>Un point d'écart ne veut pas dire grand-chose.</strong> Regarde la pente sur plusieurs semaines, pas une seule.</li>
+<li><strong>Ces decks ne sont pas tout le méta.</strong> Ces dix decks font {round(sum(d["part"] for d in decks))} % des decks joués ces trois dernières semaines. Duels.ink regroupe les listes par ressemblance, et ce classement est encore en test.</li>
+<li><strong>Pour choisir ton deck</strong>, croise avec les <a href="duels.html">fiches de duel</a> et <a href="quel-deck.html">« Quel deck jouer ? »</a>.</li></ul>"""
+
+
 def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
     """Méta du chapitre en cours (assets/meta.json) : palmarès, archétypes, qui bat qui, leçons. Sources : vidéos publiques."""
     lien, citees = liens_cartes(base, "meta.json")
@@ -1973,6 +2084,7 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
 <p class="chapo">Ce qui gagne en Core depuis Hyperia City : les tournois, les decks et les avis des joueurs.</p>
 <p class="texte-libre">{e(m["intro"])} Relevé du {date_age(m["releve"], 21)}.</p>
 {jargon("Méta", "Core", "DLC", "Main Event", "Top cut", "Bilan")}
+<p class="actions"><a href="tendances.html">Semaine par semaine : les decks qui montent</a></p>
 <h2>Les grands tournois</h2>
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <h2 id="cartes-du-moment">Les cartes du moment</h2>
@@ -2707,6 +2819,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "apprendre.html": "Apprendre à jouer à Disney Lorcana : la règle en six étapes",
         "encyclopedie.html": "Lexique Disney Lorcana et TCG : le vocabulaire expliqué",
         "meta.html": f"Méta Disney Lorcana, chapitre {n} : tournois et archétypes",
+        "tendances.html": f"Tendances du méta Disney Lorcana, chapitre {n}, par semaine",
         "tier-list.html": f"Tier list Disney Lorcana, chapitre {n} : les meilleurs decks",
         "ecole.html": "École de stratégie Disney Lorcana : apprendre à mieux jouer",
         "decks.html": f"Decks Disney Lorcana du chapitre {n} : listes et guides",
@@ -2748,6 +2861,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
     ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
+    ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
     ajouter("duels.html", "Les fiches de duel", page_duels(meta), "Les 28 duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
     ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube françaises de Disney Lorcana, et leur dernière vidéo.")
     for f in lire_fiches():
