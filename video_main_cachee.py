@@ -132,7 +132,7 @@ def page(police):
 <g id="titre-t">{texte(270, 400, "La main", 86, "#ffe9a8")}{texte(270, 490, "cachée", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des esprits d'encre", 25, "#fffaf0")}</g></g>
 <g id="conseil" opacity="0"><rect x="34" y="112" width="472" height="232" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 168, "Le bon réflexe", 30, "#1f6e45")}{texte(270, 222, "Demande à voir la main", 34)}{texte(270, 264, "posée sur la table,", 34)}{texte(270, 306, "carte par carte.", 34)}</g>
-<g id="marque" opacity="0">{texte(270, 392, "En quête de Lore", 30, "#3b2416")}</g>
+<g id="marque" opacity="0">{texte(270, 392, "19 Lore", 30, "#3b2416")}</g>
 </svg>'''
     js = OUTILS_JS + r'''
 const CHANT=9.0, FIN_CHANT=15.75, TEMPS=.45;

@@ -3,6 +3,12 @@
  "entrees": [
   {
    "date": "2026-12-23",
+   "titre": "Le site s'appelle 19 Lore",
+   "texte": "« En quête de Lore » change de nom : à 19 Lore, il ne manque qu'un point pour gagner. L'adresse ne bouge pas.",
+   "lien": "index.html"
+  },
+  {
+   "date": "2026-12-23",
    "titre": "Les decks qui montent",
    "texte": "Dix semaines de méta en courbes : qui est joué, qui gagne, et ce que les tournois ont changé.",
    "lien": "tendances.html"

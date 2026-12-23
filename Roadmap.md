@@ -36,8 +36,8 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
 - [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
 - [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
-- [x] Nom du site : « En quête de Lore » (22/12)
-- [ ] Décider de l'achat d'`enquetedelore.fr` (≈ 10 €/an, libre le 22/12), après une recherche à l'INPI
+- [x] Nom du site : « 19 Lore » (23/12, remplace « En quête de Lore »)
+- [ ] Décider de l'achat de `19lore.fr` (libre le 23/12), après une recherche à l'INPI
 - [ ] Boutiques des Local Qualifiers : relever de nouveau la feuille communautaire quand elle change (`assets/boutiques.json`, `releve`)
 - [ ] Boutiques pas encore reliées à Play Hub (19) : chercher leur fiche quand elles créent leur championnat (`playhub` et `ville` dans `boutiques.json`)
 - [x] Page « Meilleurs decks du chapitre » (tier list expliquée et datée) : `tier-list.html` (21/12)

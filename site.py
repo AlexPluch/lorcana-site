@@ -29,8 +29,8 @@ RACINE = Path(__file__).resolve().parent
 ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
-NOM_SITE = "En quête de Lore"   # choisi par Alexandre le 22/12
-NOM_COURT = "Quête de Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
+NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoire
+NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("cartes.html", "Cartes"), ("regles.html", "Règles"), ("ressources.html", "Ressources"), ("decks.html", "Decks"), ("tournois.html", "Tournois"),
@@ -1142,7 +1142,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     moments = json.loads((ASSETS / "moments.json").read_text(encoding="utf-8"))["moments"]
     vedette = moments[0]
     return f"""<h1>Bienvenue chez les Illumineurs</h1>
-<p class="chapo">Les Illumineurs, ce sont les joueurs de Disney Lorcana. Ici : les cartes, les règles et les decks, en français.</p>
+<p class="chapo">À 19 Lore, il ne manque qu'un point pour gagner. Ici, les decks, les règles et les cartes de Disney Lorcana, en français, pour aller le chercher.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 {defi}
@@ -2814,7 +2814,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     n = meta["chapitre"]
     # Titres pour Google (onglet et résultats de recherche) : le sujet et « Disney Lorcana », 65 caractères au plus
     google = {
-        "index.html": "Disney Lorcana en français : decks, méta, guides et règles",
+        "index.html": "19 Lore : decks, méta et guides Disney Lorcana en français",
         "regles.html": "Règles et mots-clés de Disney Lorcana expliqués en français",
         "apprendre.html": "Apprendre à jouer à Disney Lorcana : la règle en six étapes",
         "encyclopedie.html": "Lexique Disney Lorcana et TCG : le vocabulaire expliqué",

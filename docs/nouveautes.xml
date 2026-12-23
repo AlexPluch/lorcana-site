@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
  <channel>
-  <title>En quête de Lore : les nouveautés</title>
+  <title>19 Lore : les nouveautés</title>
   <link>https://alexpluch.github.io/lorcana-site/</link>
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
+  <item>
+   <title>Le site s&#x27;appelle 19 Lore</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lesitesappelle19lore</guid>
+   <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://alexpluch.github.io/lorcana-site/index.html</link>
+   <description>« En quête de Lore » change de nom : à 19 Lore, il ne manque qu&#x27;un point pour gagner. L&#x27;adresse ne bouge pas.</description>
+  </item>
   <item>
    <title>Les decks qui montent</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lesdecksquimontent</guid>

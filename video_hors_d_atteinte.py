@@ -90,7 +90,7 @@ def page(police):
 <g id="vraie"><image href="{vraie_carte()}" x="-165" y="-230" width="330" height="460"/></g>
 <rect x="34" y="640" width="472" height="192" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 692, "Hors d'atteinte", 34, "#1f6e45")}{texte(270, 742, "On ne peut pas le choisir,", 31)}{texte(270, 792, "sauf pour le défier.", 36, "#8a2b17")}</g>
-<g id="marque" opacity="0">{texte(270, 884, "En quête de Lore", 30, "#ffe9a8")}{texte(270, 922, "Site de fan, non affilié à Disney ni à Ravensburger", 17, "#fffaf0", graisse=400)}</g>
+<g id="marque" opacity="0">{texte(270, 884, "19 Lore", 30, "#ffe9a8")}{texte(270, 922, "Site de fan, non affilié à Disney ni à Ravensburger", 17, "#fffaf0", graisse=400)}</g>
 </svg>'''
     js = OUTILS_JS + r'''
 const DEFI=19.7, FIN=22.0, TIRS=[[3.9,0],[7.0,1],[7.45,2],[7.9,3]];
