@@ -26,6 +26,7 @@ from html import escape as e
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
+DEPLACEES = {"competition.html": ("tournois.html#chemin", "Le chemin jusqu'aux Mondiaux")}   # ancienne adresse : (nouvelle, titre)
 ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
@@ -111,7 +112,7 @@ ONGLETS = [("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mul
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
-           ("Calendrier", [("tournois.html", "Dates"), ("boutiques.html", "Boutiques"), ("competition.html", "Vers les Mondiaux")]),
+           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
@@ -1140,7 +1141,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("competition.html", "Espace compétition", "trophy"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "trend-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
+{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "trend-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("ecole.html", "École de stratégie", "graduation-cap"), ("regles.html", "Toutes les règles", "scroll"), ("encyclopedie.html", "Encyclopédie des termes", "book-open-text"), ("quiz.html", "Quiz des mots-clés", "brain"), ("chroniques.html", "L'histoire de Lorcana", "castle-turret"))}</section>
@@ -1162,7 +1163,7 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <section class="vedette"><a href="a-revoir.html#best-of"><span class="affiche"><img src="https://i.ytimg.com/vi/{vedette["video"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">{picto("play-circle")}</span><strong>Le best of des tournois</strong><span>Les coups qui ont fait basculer un match, à la suite et expliqués.</span></a></section>
 <section><h2>Actualités du {date_fr(edition["date"])}</h2>
 <ul class="texte">{nouvelles}</ul>
-<p><a href="actus.html">Lire les actualités et les chiffres du méta</a></p></section>
+<p><a href="actus.html">Lire toutes les actualités</a></p></section>
 <section><h2>Dernier chapitre</h2>
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
 <p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
@@ -1274,19 +1275,12 @@ def page_actus(actus: dict) -> str:
 
     derniere, *avant = actus["editions"]
     archives = "".join(f'<details><summary>Semaine du {date_fr(x["date"])}</summary>{edition(x)}</details>' for x in avant)
-    m = actus["meta"]
-    lignes = "".join(f"""<tr><th scope="row">{f'<a href="{x["ici"]}">{e(x["nom"])}</a>' if "ici" in x else e(x["nom"])} <span class="encres">{pastilles(x["encres"])}</span></th>
-<td>{nombre(x["victoires"])} %</td><td>{milliers(x["matchs"])}</td></tr>""" for x in m["archetypes"])
-    return f"""<h1>Actualités et méta</h1>
-<p class="chapo">Ce qu'il faut retenir de la semaine du {date_age(derniere["date"], 10)}, et l'état du méta Core.</p>
+    return f"""<h1>Actualités</h1>
+<p class="chapo">Ce qu'il faut retenir de la semaine du {date_age(derniere["date"], 10)}.</p>
 <h2>À retenir</h2>
 {edition(derniere)}
 {archives}
-<h2 id="meta">Le méta en chiffres</h2>
-<p class="texte-libre">Sur {e(m["source"])}, celui qui commence la première partie gagne {nombre(m["premier"])} % des matchs. Voici les quatre decks les plus joués, et Action Retro, l'archétype le plus proche de <a href="decks.html">Leviathan Retro</a>.</p>
-<div class="tableau"><table class="comparatif"><thead><tr><th>Deck</th><th>Victoires</th><th>Matchs</th></tr></thead><tbody>{lignes}</tbody></table></div>
-<p class="note">Source : <a href="{e(m["url"])}" target="_blank" rel="noopener">{e(m["source"])}</a>, format Core en deux manches gagnantes, {milliers(m["matchs"])} matchs, relevé du {date_age(m["releve"], 10)}. Ce sont des parties en ligne : le méta en boutique peut être différent.</p>
-<p class="actions"><a href="meta.html">Le méta du chapitre, deck par deck</a><a href="https://lorcanahunter.com/meta-hub" target="_blank" rel="noopener">Tier list des tournois</a><a href="{e(m["url"])}" target="_blank" rel="noopener">Matrice des matchups</a></p>"""
+<p class="actions"><a href="tendances.html">Les chiffres du méta, semaine par semaine</a><a href="meta.html">Le méta du chapitre, deck par deck</a></p>"""
 
 
 def page_regles(mots: list, base: dict) -> str:
@@ -2266,8 +2260,8 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
     rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
     tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
     return f"""<h1>Tournois Lorcana</h1>
-<p class="chapo">Les prochaines dates, et le score à viser pour passer en top cut.</p>
-<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
+<p class="chapo">Les prochaines dates, le chemin jusqu'aux Mondiaux et le score à viser pour passer en top cut.</p>
+<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
 <h2 id="region">{e(region["nom"])}</h2>
 <ul class="agenda">{proches}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>
 <p class="note">Relevé du {date_age(region["releve"], 30)} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
@@ -2276,6 +2270,17 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
 <details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
 <p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
 Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
+
+<h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
+<p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
+<ol class="etapes-circuit">
+<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Il sert aussi à se qualifier pour le tournoi suivant. <a href="#region">Les dates près des Alpes</a>.</p></li>
+<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>.</p></li>
+<li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
+<li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
+<li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
+<p class="note">Vérifié le {date_age("2026-12-22", 60)} sur la <a href="{CIRCUIT_FR}" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="{CCQ_FR}" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
+<p class="actions"><a href="meta.html">Les résultats des grands tournois</a><a href="ecole-tournoi.html">La leçon pour préparer un tournoi</a></p>
 
 <h2 id="rondes">Quel score viser ?</h2>
 <form id="suisse">
@@ -2296,7 +2301,8 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <li>Il reste ensuite 5 tours en tout, les deux joueurs compris.</li>
 <li>Si la partie n'est pas finie, elle compte comme nulle. Celui qui a gagné le plus de parties gagne le match.</li>
 <li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, on joue cinq tours de plus, puis celui qui a le plus de Lore gagne.</li></ol>
-<p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>"""
+<p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>
+{jargon("Core", "DLC", "Top cut", "Bilan")}"""
 
 
 def page_arbitre() -> str:
@@ -2461,36 +2467,14 @@ def page_mon_tournoi(m: dict) -> str:
 <noscript><p>Le suivi a besoin de JavaScript.</p></noscript>"""
 
 
-def page_competition(agenda: dict, m: dict) -> str:
-    """Porte d'entrée de la compétition : le chemin jusqu'aux Mondiaux, les outils avant, pendant et après le tournoi, le prochain grand rendez-vous."""
-    europe = [x for x in agenda["evenements"] if x.get("europe")]
-    dates = "".join(f'<li data-debut="{x["debut"]}" data-fin="{x["fin"]}"><span class="info">{date_fr(x["debut"])} au {date_fr(x["fin"])}</span><span><strong>{e(x["nom"])}</strong><span class="info">{e(x["lieu"])}</span></span></li>' for x in sorted(europe, key=lambda x: x["debut"]))
-
-    def outils(titre, *liens):
-        return f'<section class="chemin"><h3>{titre}</h3><ul class="raccourcis">' + "".join(f'<li><a href="{f}"><span>{e(n)}<small>{e(t)}</small></span></a></li>' for f, n, t in liens) + "</ul></section>"
-
-    return f"""<h1>Espace compétition</h1>
-<p class="chapo">De la boutique du coin aux Mondiaux : le chemin, les règles et les outils, en français.</p>
-<h2 id="outils">Les outils, dans l'ordre de ta journée</h2>
-<div class="chemins egaux">
-{outils("Avant", ("quel-deck.html", "Quel deck jouer ?", "Le meilleur choix contre le terrain que tu attends"), ("tier-list.html", "Tier list", "Les decks classés, avec les raisons"), ("mulligan.html", "Entraîneur de mulligan", "Garder ou renvoyer, avec corrigé"), ("testeur.html", "Testeur de deck", "Ta liste est-elle légale et régulière ?"))}
-{outils("Sur place", ("mon-tournoi.html", "Mon tournoi", "Ce que vaut une victoire, un nul ou une défaite"), ("arbitre.html", "Arbitre de poche", "Une erreur, un doute, un adversaire étranger"), ("compteur.html", "Compteur de partie", "Le Lore, le temps et les cinq derniers tours"), ("antiseche.html", "Antisèche", "Un plan par adversaire, entre deux rondes"))}
-{outils("Après", ("mon-tournoi.html#historique-tournois", "Mes tournois", "Tes bilans, et contre qui tu gagnes"), ("replays.html", "Replays", "Tes matchups joués par les meilleurs"), ("puzzles.html", "Puzzles", "Trouver la ligne qui gagne le tour"), ("ecole-tournoi.html", "La leçon du tournoi", "Se préparer, puis apprendre de ses rondes"))}
-</div>
-<h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
-<p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
-<ol class="etapes-circuit">
-<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Il sert aussi à se qualifier pour le tournoi suivant. <a href="tournois.html#region">Les dates près des Alpes</a>.</p></li>
-<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>.</p></li>
-<li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
-<li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
-<li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
-<p class="note">Vérifié le {date_age("2026-12-22", 60)} sur la <a href="{CIRCUIT_FR}" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="{CCQ_FR}" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
-<h2 id="rendez-vous">Les prochains rendez-vous en Europe</h2>
-<ul class="agenda" id="dates-europe">{dates}</ul>
-<p><a href="tournois.html#calendrier">Tout le calendrier</a> · <a href="meta.html">Les résultats des derniers grands tournois</a></p>
-{jargon("Core", "DLC", "Main Event", "Top cut", "Bilan")}
-<script>for (const li of document.querySelectorAll('#dates-europe li')) li.hidden = li.dataset.fin < new Date().toISOString().slice(0, 10);</script>"""
+def page_deplacee(vers: str, titre: str) -> str:
+    """Ancienne adresse d'une page fondue dans une autre : GitHub Pages ne sait pas rediriger, la page s'en charge."""
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titre)}</title><meta name="robots" content="noindex"><link rel="canonical" href="{ADRESSE}{vers.partition("#")[0]}">
+<meta http-equiv="refresh" content="0; url={vers}"></head>
+<body><p>Cette page a changé d'adresse : <a href="{vers}">{e(titre)}</a>.</p></body></html>
+"""
 
 
 def page_quiz(mots: list) -> str:
@@ -2845,8 +2829,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "antiseche.html": "Antisèche de tournoi Disney Lorcana : mulligan et matchups",
         "puzzles.html": "Puzzles Disney Lorcana : trouve la ligne qui gagne le tour",
         "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
-        "tournois.html": "Tournois Disney Lorcana : calendrier et score à viser",
-        "competition.html": "Compétition Disney Lorcana en français : circuit et outils",
+        "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
@@ -2908,10 +2891,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
-    ajouter("actus.html", "Actualités et méta", page_actus(actus), "Les nouvelles de la semaine, les vidéos, les guides gratuits et le méta Disney Lorcana.")
+    ajouter("actus.html", "Actualités", page_actus(actus), "Les nouvelles de la semaine, les vidéos et les guides gratuits Disney Lorcana.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Decks Disney Lorcana : listes, guide, matchups et prix.")
-    ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana et calcul du score à viser en rondes suisses.")
-    ajouter("competition.html", "Espace compétition", page_competition(agenda, meta), "La compétition Disney Lorcana en français : le chemin jusqu'aux Mondiaux, les dates en Europe et les outils pour chaque moment du tournoi.")
+    ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
     ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Choisir son deck Disney Lorcana selon le terrain attendu : matchups des guides et tournois simulés.")
     ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
@@ -2949,6 +2931,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : texte, légalité, prix.")
+    for f, (vers, titre) in DEPLACEES.items():
+        sorties[f] = page_deplacee(vers, titre)
     sorties["recherche.json"] = index_recherche(sorties, mots)
     if not prive:
         sorties["sitemap.xml"] = plan_du_site(sorties)
@@ -2990,7 +2974,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
 
 def plan_du_site(sorties: dict) -> str:
     """sitemap.xml : toutes les pages publiques, pour la Search Console de Google (pas la 404 ni le journal)."""
-    pages = sorted(f for f in sorties if f.endswith(".html") and f not in ("404.html", "journal.html"))
+    pages = sorted(f for f in sorties if f.endswith(".html") and f not in ("404.html", "journal.html", *DEPLACEES))
     pages.remove("index.html")
     lignes = "".join(f"  <url><loc>{ADRESSE}{f}</loc></url>\n" for f in ["", *pages])
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}</urlset>\n'
@@ -3010,7 +2994,7 @@ def index_recherche(sorties: dict, mots: list) -> str:
         return " ".join(dict.fromkeys(m for m in re.findall(r"[a-z0-9]+", t) if len(m) > 2 or m.isdigit()))
     entrees = []
     for f, t in sorted(sorties.items()):
-        if not f.endswith(".html") or f == "404.html":
+        if not f.endswith(".html") or f == "404.html" or f in DEPLACEES:
             continue
         h1 = re.search(r"<h1>(.*?)</h1>", t, re.S)
         titre = texte(h1[1]) if h1 else f

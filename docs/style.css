@@ -410,6 +410,7 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 /* ---------- Méta du chapitre (meta.html) ---------- */
 .palmares tr.detail td { border-bottom: 1px solid var(--trait); padding-top: 0; color: var(--doux); font-size: 14px; } .palmares tbody tr:not(.detail) :is(td, th) { border-bottom: 0; }
 .palmares .encres, .archetype .encres { white-space: nowrap; }
+@media (max-width: 340px) { .archetype h3 .encres { white-space: normal; } .reglage-joueur { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; } }
 @media (max-width: 600px) {   /* palmarès en fiches empilées sur téléphone : plus de défilement horizontal */
   .palmares thead, .palmares tr.detail td:first-child { display: none; }
   .palmares, .palmares tbody, .palmares tr, .palmares :is(td, th) { display: block; width: auto; }
@@ -752,7 +753,7 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .legende-schema line { stroke: currentColor; } .legende-schema path { fill: currentColor; }
 .legende-schema .fleche.leger { stroke-width: 1.6; stroke-dasharray: 5 5; } .legende-schema .fleche.net { stroke-width: 2.6; } .legende-schema .fleche.fort { stroke-width: 4; }
 .etat-schema { min-height: 1.5em; font-weight: 600; margin: 4px 0; }
-.schema-texte { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.schema-texte { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .schema-texte li { padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); display: flex; flex-direction: column; gap: 4px; }
 .schema-texte li.choisi { border-color: currentColor; }
 .schema-texte .solde { font-weight: 700; margin-left: 4px; }
@@ -981,7 +982,7 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .liste-rondes { list-style: none; margin: 14px 0; padding: 0; } .liste-rondes li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--trait); } .liste-rondes li > span:not(.numero-ronde) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .numero-ronde { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--doux); font-weight: 700; } .gagne > .numero-ronde { border-color: var(--gagne); } .perte > .numero-ronde { border-color: var(--perd); }
 #contre-qui th { text-align: left; }
-.chemins.egaux { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); } .chemin h3 { margin: 0 0 4px; } .raccourcis small { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
+.chemin h3 { margin: 0 0 4px; } .raccourcis small { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
 .etapes-circuit { list-style: none; counter-reset: etape; margin: 0 0 16px; padding: 0; max-width: 760px; } .etapes-circuit li { counter-increment: etape; position: relative; padding: 0 0 20px 56px; }
 .etapes-circuit li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--b); color: var(--sb); font: 700 18px/1 var(--titre); }
 .etapes-circuit li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 4px; width: 2px; background: var(--trait); } .etapes-circuit h3 { margin: 0 0 4px; padding-top: 6px; } .etapes-circuit p { margin: 0; }

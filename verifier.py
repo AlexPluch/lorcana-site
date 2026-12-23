@@ -35,7 +35,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Prix Cardmarket", base["prix_du"], 7, "python3 -I donnees.py, puis site.py"),
         ("Données des cartes (LorcanaJSON)", base["cartes_du"], 60, "python3 -I donnees.py --forcer"),
         ("Actualités", actus["editions"][0]["date"], 9, "nouvelle édition en tête de assets/actus.json"),
-        ("Chiffres Duels.ink", actus["meta"]["releve"], 9, "relevé à la main dans assets/actus.json → meta"),
+        ("Chiffres Duels.ink", lire("tendances.json")["releve"], 9, "relevé à la main dans assets/tendances.json (voir sa _note)"),
         ("Part du méta des matchups", matchups["meta"]["releve"], 30, "assets/matchups.json → meta, après un grand tournoi"),
         ("Méta du chapitre", meta["releve"], 21, "assets/meta.json (palmarès, archétypes)"),
         ("Tournois de la région", lire("region.json")["releve"], 9, "python3 -I tournois.py"),

@@ -40,14 +40,5 @@
     {"titre": "Ambre/Émeraude Circle of Life", "auteur": "MateusMs", "langue": "anglais", "url": "https://metafy.gg/guides/view/circle-of-life-amber-emerald-set-14-free-c-PJG1i6ysMIP"},
     {"titre": "Circle of Life", "auteur": "G_able", "langue": "allemand", "url": "https://metafy.gg/guides/view/set-14-circle-of-life-meta-deck-guide-PbgVhCN8EGe"}
    ]}
- ],
- "meta": {
-  "releve": "2026-12-17", "source": "Duels.ink", "url": "https://duels.ink/stats/core-bo3", "matchs": 331649, "premier": 53.3,
-  "archetypes": [
-   {"nom": "Midrange", "encres": ["Émeraude", "Acier"], "victoires": 54.8, "matchs": 79695},
-   {"nom": "Detectives", "encres": ["Ambre", "Saphir"], "victoires": 54.3, "matchs": 67081},
-   {"nom": "Circle of Life", "encres": ["Ambre", "Émeraude"], "victoires": 52.6, "matchs": 66237},
-   {"nom": "Midrange", "encres": ["Améthyste", "Acier"], "victoires": 52.6, "matchs": 43833},
-   {"nom": "Action Retro", "encres": ["Émeraude", "Rubis"], "victoires": 48.2, "matchs": 25576, "ici": "decks.html"}
-  ]}
+ ]
 }
