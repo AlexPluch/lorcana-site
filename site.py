@@ -75,7 +75,7 @@ DOSSIERS = {"Leviathan Retro": [
     ("amethyste-acier-moxjeremy.html", "Liste de Moxjeremy", ""),
     ("amethyste-acier-lovetrain.html", "Liste de Lovetrain", ""),
     ("comparer.html?a=amethyste-acier-moxjeremy&b=amethyste-acier-lovetrain", "Comparer", ""),
-], "Ambre/Améthyste contrôle": [
+], "Ambre/Améthyste": [
     ("guide-ambre-amethyste.html", "Jouer le deck", "La rampe jusqu'à Démona, les réponses et les matchups."),
     ("guide-ambre-amethyste.html#matchups", "Matchups", ""),
     ("ambre-amethyste-doutor.html", "Liste de doutor", ""),
@@ -252,6 +252,13 @@ def verdict_mesure(a: str, adversaires: list) -> str:
     if g + d >= 50 and ((pc >= 53 and 100 * g / (g + d) <= 47) or (pc <= 47 and 100 * g / (g + d) >= 53)):
         return "Équilibré"
     return "Favorable" if pc >= 58 else "Plutôt favorable" if pc >= 53 else "Équilibré" if pc >= 48 else "Plutôt défavorable" if pc >= 43 else "Défavorable"
+
+
+def resume_duels(a: str) -> str:
+    """Marqueur <!--duels:id--> : les chiffres en ligne d'une version sans guide, du meilleur au pire."""
+    x = sorted(((round(v[0]), v[1], b) for (d, b), v in DUELS["mesures"].items() if d == a), reverse=True)
+    detail = ", ".join(f"{pc} % contre {DUELS['noms'][b]}" for pc, _, b in x)
+    return f"En ligne, du {date_fr(DUELS['debut'])} au {date_fr(DUELS['releve'])} ({milliers(sum(n for _, n, _ in x))} parties) : {e(detail)}."
 
 
 def preuve_duels(a: str, liste: str, ecrit: str, ou: str) -> tuple:
@@ -655,6 +662,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
     archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
     texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), (ASSETS / source).read_text(encoding="utf-8"))
+    texte = re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte)
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
         j = texte.index("</table>", i)
@@ -1645,7 +1653,7 @@ def schema_matchups(m: dict, matchups: dict) -> str:
     """Schéma « qui bat qui » : une flèche va du deck favori vers le deck défavorisé.
     Pour chaque paire, l'avis des deux guides est combiné : poids du premier moins poids du second (POIDS)."""
     decks, avis = avis_guides(m, matchups)
-    court = {"Circle of Life et chansons": "Circle of Life", "Émeraude/Acier évasif": "Émeraude/Acier", "Ambre/Améthyste contrôle": "Ambre/Améthyste",
+    court = {"Circle of Life et chansons": "Circle of Life", "Émeraude/Acier évasif": "Émeraude/Acier",
              "Rétro vert-violet": "Rétro"}
 
     def poids(f, g):
@@ -1730,7 +1738,7 @@ def grille_matchups(m: dict, matchups: dict) -> str:
     """Qui bat qui entre les decks qui ont un guide : chaque ligne donne l'avis du guide de ce deck sur chaque adversaire."""
     decks, avis = avis_guides(m, matchups)
     court = {"Circle of Life et chansons": "Circle", "Émeraude/Acier évasif": "Ém./Acier", "Améthyste/Acier": "Am./Acier",
-             "Ambre/Améthyste contrôle": "Ambre/Am.", "Rétro vert-violet": "Rétro", "Leviathan Retro": "Leviathan"}
+             "Ambre/Améthyste": "Ambre/Am.", "Rétro vert-violet": "Rétro", "Leviathan Retro": "Leviathan"}
     nom = {f: a["nom"] for f, a in decks}
     tete = "".join(f'<th scope="col"><abbr title="{e(a["nom"])}">{e(court.get(a["nom"], a["nom"]))}</abbr></th>' for _, a in decks)
     lignes = ""
@@ -2135,7 +2143,7 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p class="actions"><button type="button" id="avancer" disabled>Voir la semaine d'après</button></p>
 <p class="texte-libre">Ce bouton suppose qu'un tiers des joueurs passe aux decks qui viennent de réussir. Appuie plusieurs fois : le méta tourne, et le bon choix aussi.</p>
 <h2 id="methode">D'où viennent ces chiffres</h2>
-<ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque deck dans le classement par archétype de <a href="{e(m["parts"]["url"])}" target="_blank" rel="noopener">{e(m["parts"]["source"])}</a> ({milliers(m["parts"]["decks"])} decks, relevé du {date_fr(m["parts"]["releve"])}). Les versions Merida et milieu de gamme d'Ambre/Améthyste comptent avec le contrôle.</li>
+<ul class="texte"><li><strong>Le terrain de départ</strong> : la part de chaque deck dans le classement par archétype de <a href="{e(m["parts"]["url"])}" target="_blank" rel="noopener">{e(m["parts"]["source"])}</a> ({milliers(m["parts"]["decks"])} decks, relevé du {date_fr(m["parts"]["releve"])}). Les versions d'Ambre/Améthyste comptent ensemble, Merida comprise.</li>
 <li><strong>Les matchups</strong> : les avis des <a href="meta.html">guides du site</a>, traduits en chances de gagner. Ils suivent les parties en ligne des dernières semaines et les matchs de Tampa quand il y en a assez, sinon l'avis de joueurs. « Plutôt favorable » compte pour moitié.</li>
 <li><strong>Sans avis</strong>, un matchup compte 50/50. Quand deux guides se contredisent, la page prend le milieu.</li></ul>
 <script type="application/json" id="donnees-terrain">{json_page({"decks": donnees, "avis": avis})}</script>
@@ -2615,8 +2623,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Émeraude/Acier évasif : la courbe 1-2-3-4, Elinor, le retrait avec Plus ardent que le feu des volcans et les matchups.")
     ajouter("guide-amethyste-acier.html", "Jouer Améthyste/Acier", page_guide(base, "guide-amethyste-acier-corps.html", "purple-steel"),
             "Améthyste/Acier : les défis avec Offensif, Shere Khan, Démona, la main de départ et les matchups.")
-    ajouter("guide-ambre-amethyste.html", "Jouer Ambre/Améthyste contrôle", page_guide(base, "guide-ambre-amethyste-corps.html", "yurple"),
-            "Ambre/Améthyste contrôle : la rampe jusqu'à Démona, les réponses, la main de départ et les matchups.")
+    ajouter("guide-ambre-amethyste.html", "Jouer Ambre/Améthyste", page_guide(base, "guide-ambre-amethyste-corps.html", "yurple"),
+            "Ambre/Améthyste : la rampe jusqu'à Démona, les réponses, la main de départ et les matchups.")
     ajouter("guide-retro.html", "Jouer Rétro vert-violet", page_guide(base, "guide-retro-corps.html", "retro"),
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     ajouter("guide-princesses.html", "Jouer Princesses aggro", page_guide(base, "guide-princesses-corps.html", "princesses"),

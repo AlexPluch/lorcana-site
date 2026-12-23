@@ -128,12 +128,12 @@
       "sources": ["s3", "x1", "m1", "m2"]
     },
     {
-      "id": "ambre-amethyste", "nom": "Ambre/Améthyste contrôle", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Plutôt favorable",
+      "id": "ambre-amethyste", "nom": "Ambre/Améthyste", "archetype": "yurple", "encres": ["Ambre", "Améthyste"], "verdict": "Plutôt favorable",
       "preuve": ["duels", "yurple"],
       "observe": "Aucune partie de tournoi analysée. Les deux vidéos de Tuaphyx vont dans le même sens : très favorable avec Photo, perdu sans. Selon Tintin (données du 22 novembre au 12 décembre), Léviathan et Rétro battent ensemble les decks Améthyste milieu de gamme dans environ 60 % des matchs.",
       "resume": "Ils répondent mal aux objets. Photo de la famille Rivera donne du Lore chaque tour et finit par gagner.",
       "menaces": [
-        "{Raging Storm|Tempête violente} bannit tous les personnages à partir de 8 encres.",
+        "Dans certaines versions, {Raging Storm|Tempête violente} bannit tous les personnages à partir de 8 encres.",
         "{The Horseman Strikes!|Le Cavalier attaque !} bannit Prince Philippe, qui a Insaisissable.",
         "{Merlin's Shop and Smithy - Magical Market|Chez Merlin} donne du Lore et des cartes quand on y déplace un personnage."
       ],

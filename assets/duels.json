@@ -5,6 +5,7 @@
   "tournoi": ["DLC de Tampa", "https://lorcanahunter.com/event-group/1/dlc-tampa?event=19987&tab=matchups"],
   "noms": {"circle": "Circle of Life", "detectives": "Detectives", "green-steel": "Émeraude/Acier", "retro": "Rétro", "leviathan": "Leviathan", "purple-steel": "Améthyste/Acier", "amber-steel": "Ambre/Acier", "princesses": "Princesses", "yurple": "Ambre/Améthyste", "amethyste-rubis": "Améthyste/Rubis", "remember": "la version Merida", "candle": "Ambre/Rubis contrôle", "aggro-songs": "la version chansons aggro"},
   "duels": [
+    {"a": "amber-steel", "b": "remember", "semaines": [[56, 108], [63, 123]]},
     {"a": "detectives", "b": "green-steel", "semaines": [[45, 1250], [47, 1289], [48, 421]], "tampa": [95, 92]},
     {"a": "detectives", "b": "circle", "semaines": [[53, 1646], [51, 1533], [53, 430]]},
     {"a": "detectives", "b": "purple-steel", "semaines": [[51, 1457], [52, 1371], [51, 451]], "tampa": [144, 103]},

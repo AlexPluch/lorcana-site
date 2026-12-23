@@ -3,6 +3,12 @@
   "entrees": [
     {
       "date": "2026-12-23",
+      "titre": "Ambre/Améthyste : deux versions à ne pas confondre",
+      "texte": "Le deck vainqueur de Tampa et la version Merida n'ont pas les mêmes matchups : le guide les sépare.",
+      "lien": "guide-ambre-amethyste.html"
+    },
+    {
+      "date": "2026-12-23",
       "titre": "Des matchups recalés sur les parties de décembre",
       "texte": "Trente-trois verdicts changent, d'après trois semaines de parties en ligne et les matchs de Tampa. Le classement de « Quel deck jouer ? » bouge avec eux.",
       "lien": "quel-deck.html"
