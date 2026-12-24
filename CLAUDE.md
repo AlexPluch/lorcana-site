@@ -13,6 +13,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 
 ## Règles
 - Deux versions générées : `docs/` (publique, sans journal) et `prive/site/` (locale, avec le journal). `prive/` ne va jamais dans Git.
+- Domaine : `DOMAINE` dans `site.py` (écrit `docs/CNAME`). Ne jamais supprimer `docs/CNAME` : le site perdrait `19lore.fr`. DNS chez OVH, géré par Alexandre.
 - `docs/` est généré : modifier `assets/` (style.css, site.js, cartes.js, deck-*.json) ou `site.py`, puis relancer `site.py`.
 - Un deck = `assets/deck-<nom>.json` (quantité + nom anglais complet), ajouté dans `DECKS` et `DOSSIERS` de `site.py`. `site.py` s'arrête si le deck est invalide.
 - Règles : `assets/mots-cles.json` ; `site.py` s'arrête si un mot-clé des cartes y manque. Liens officiels : constantes `REGLES_FR`, `TOURNOI_FR`, `BANS_FR`.
