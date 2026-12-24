@@ -36,8 +36,9 @@
     const nouveaux = [...neuf.querySelectorAll('li[data-date]')].filter(li => li.dataset.date > vu);
     for (const li of nouveaux) li.querySelector('a').append(' ', Lorcana.creer('span', { className: 'nouveau', textContent: 'nouveau' }));
     const date = new Date(vu + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const tous = nouveaux.length === neuf.querySelectorAll('li[data-date]').length;   // la page n'en garde qu'une partie : il peut y en avoir plus
     document.getElementById('depuis').textContent = nouveaux.length
-      ? `${nouveaux.length} nouveauté${nouveaux.length > 1 ? 's' : ''} depuis ta dernière visite, le ${date}.`
+      ? `${tous ? 'Au moins ' : ''}${nouveaux.length} nouveauté${nouveaux.length > 1 ? 's' : ''} depuis ta dernière visite, le ${date}.`
       : `Rien de neuf depuis ta dernière visite, le ${date}.`;
   }
 })();

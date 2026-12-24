@@ -1119,9 +1119,9 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     ligne = lambda x: f'<li data-date="{x["date"]}"><a href="{e(x["lien"])}">{e(x["titre"])}</a><span>{e(x["texte"])} <span class="info">{date_fr(x["date"])}</span></span></li>'
     neuf = f"""<section class="quoi-de-neuf" id="quoi-de-neuf"><h2>Quoi de neuf</h2>
 <p class="note" id="depuis" aria-live="polite"></p>
-<ul class="liens texte">{"".join(ligne(x) for x in tous[:5])}</ul>
-{f'<details><summary>Les nouveautés précédentes</summary><ul class="liens texte">{"".join(ligne(x) for x in tous[5:])}</ul></details>' if tous[5:] else ""}
-<p class="note">Pour suivre sans passer par le site : le flux <a href="nouveautes.xml">nouveautes.xml</a>.</p></section>"""
+<ul class="liens texte">{"".join(ligne(x) for x in tous[:3])}</ul>
+<details><summary>Les dix précédentes</summary><ul class="liens texte">{"".join(ligne(x) for x in tous[3:13])}</ul></details>
+<p class="note">Toutes les nouveautés, à suivre dans un lecteur de flux : <a href="nouveautes.xml">nouveautes.xml</a>.</p></section>"""
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
     dernier = [c for c in base["chapitres"] if c["sortie"] <= base["fait_le"]][-1]
     suivant = next((c for c in base["chapitres"] if c["sortie"] > base["fait_le"]), None)
@@ -1135,19 +1135,19 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
     def liens(*paires):
         return '<ul class="raccourcis">' + "".join(f'<li><a href="{f}">{picto(i)}<span>{e(n)}</span></a></li>' for f, n, i in paires) + "</ul>"
 
-    # Trois chemins plutôt que douze tuiles égales : le jour de tournoi d'abord, puis débuter, puis les cartes
-    journal = [("journal.html", "Mon journal de parties", "notebook")] if prive else []
+    # Trois chemins plutôt que douze tuiles égales : le jour de tournoi d'abord, puis débuter, puis les cartes. Les liens portent le nom du menu.
+    journal = [("journal.html", "Journal", "notebook")] if prive else []
     chemins = f"""<div class="chemins">
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi : ai-je encore ma chance ?", "path"), ("arbitre.html", "Arbitre de poche", "gavel"), ("tier-list.html", "La tier list", "ranking"), ("meta.html", "Le méta du chapitre", "chart-line-up"), ("tendances.html", "Les decks qui montent", "trend-up"), ("tournois.html", "Calendrier et rondes", "calendar-dots"), *journal)}</section>
+{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
-{liens(("ecole.html", "École de stratégie", "graduation-cap"), ("regles.html", "Toutes les règles", "scroll"), ("encyclopedie.html", "Encyclopédie des termes", "book-open-text"), ("quiz.html", "Quiz des mots-clés", "brain"), ("chroniques.html", "L'histoire de Lorcana", "castle-turret"))}</section>
+{liens(("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
 <section class="chemin cartes-chemin"><h2>Les cartes</h2>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
-{liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("jeu.html", "La carte mystère", "mask-happy"), ("testeur.html", "Testeur de deck", "flask"))}</section>
+{liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("testeur.html", "Testeur de deck", "flask"))}</section>
 </div>"""
     moments = json.loads((ASSETS / "moments.json").read_text(encoding="utf-8"))["moments"]
     vedette = moments[0]

@@ -1039,7 +1039,6 @@ main h2::after { width: min(190px, 60%); height: 11px; margin-top: 6px; border-r
 .accueil .chemins { grid-template-columns: 1fr 1fr; gap: 44px 32px; }
 .accueil .chemin.tournoi { grid-column: 1 / -1; } .accueil .chemin.tournoi .paire { grid-template-columns: 1fr 1fr; }
 .accueil .raccourcis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); column-gap: 28px; }
-.accueil .chemin.tournoi .raccourcis { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .une { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 48px; align-items: start; margin-top: 52px; }
 .une .quoi-de-neuf { margin: 0; } .une h2 { margin-top: 0; } .cote { display: grid; gap: 34px; } .cote ul { padding-left: 20px; margin: 0; } .cote li { margin-bottom: 6px; }
 .vedette a { display: grid; gap: 4px; color: var(--texte); text-decoration: none; } .vedette strong { font: 700 23px/1.2 var(--titre); margin-top: 10px; } .vedette a:hover strong { text-decoration: underline; }
