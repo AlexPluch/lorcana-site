@@ -152,6 +152,8 @@
 
 - 2026-12-22 (soir) : **espace compétition**. Quatre pages : `competition.html` (chemin jusqu'aux Mondiaux, dates en Europe, outils par moment), `quel-deck.html` (terrain attendu × avis des guides, matchups à travailler, 1 500 tournois simulés), `mon-tournoi.html` (chances après chaque ronde, historique local), `arbitre.html` (28 situations, sanctions, mini-jeu « As-tu le droit ? », 25 phrases en trois langues). Corrigé : la leçon « Jouer en tournoi » conseillait de noter les cartes adverses, ce qui est sanctionné ; « le Lore » partout. Testé à 375 et 1280 px, clair et sombre ; pas sur un vrai téléphone.
 
+- **2026-12-24 (fin de session) :** vidéos publiées chaque jour par `maj_videos.py`, sans compte YouTube ; première publication automatique réelle encore à constater. Suite des travaux et points en attente : `prive/reprise.md` (hors Git).
+
 ## Décisions
 
 - **Page « Tendances » : part et matchs gagnés de dix decks, par semaine** (23/12) : `assets/tendances.json`, dix semaines complètes de Duels.ink (11/10 au 19/12) lues à la main, 100 valeurs recroisées avec le texte des pages. Part = matchs du deck / (2 x total). Tendance = trois dernières semaines contre les trois d'avant, seuil un point. Petites courbes à la même échelle plutôt qu'un seul graphique à dix lignes, illisible. Écartées : la semaine du 4/10 et celle en cours, partielles. Relevé admis dans la publication automatique, comme `duels.json`. Part de tournoi affichée pour Tampa seulement : pas de relevé par deck pour Bangkok et Londres.
