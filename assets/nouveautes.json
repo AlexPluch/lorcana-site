@@ -2,6 +2,12 @@
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
   {
+   "date": "2026-12-24",
+   "titre": "Leviathan Retro après Tampa",
+   "texte": "Quatre listes comparées carte par carte, les résultats de Tampa, et la date de mise à jour en haut de chaque guide.",
+   "lien": "guide.html"
+  },
+  {
    "date": "2026-12-23",
    "titre": "Un menu plus court",
    "texte": "Cinq rubriques, et des onglets pour les pages qui vont ensemble : méta, entraînement, atelier, calendrier et vidéos. Aucune adresse ne change.",

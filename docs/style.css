@@ -303,6 +303,7 @@ h2[id] { scroll-margin-top: 12px; }
   .sous::-webkit-scrollbar { display: none; } .sous a { flex: none; white-space: nowrap; }
   main > p.actions:first-child { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 16px; margin: 0 -20px; padding: 10px 20px; background: var(--fond); border-bottom: 1px solid var(--trait); }
   main > p.actions:first-child a { flex: none; white-space: nowrap; }
+  main:has(> p.actions:first-child) h2[id] { scroll-margin-top: 60px; }
 }
 
 /* Carte en grand : elle penche, et son reflet suit la souris, le doigt ou le téléphone */
