@@ -1,6 +1,6 @@
 {
  "nom": "Alpes et Suisse romande",
- "releve": "2026-12-22",
+ "releve": "2026-12-24",
  "evenements": [
   {
    "id": "1327232",
@@ -35,6 +35,14 @@
    "championnat": true
   },
   {
+   "id": "1074657",
+   "debut": "2027-01-09",
+   "nom": "Championnat de set",
+   "boutique": "Mighty Games",
+   "ville": "Lausanne",
+   "championnat": true
+  },
+  {
    "id": "1269724",
    "debut": "2027-01-09",
    "nom": "Championnat de set",
@@ -51,12 +59,28 @@
    "championnat": true
   },
   {
+   "id": "1287200",
+   "debut": "2027-01-10",
+   "nom": "Championnat de set",
+   "boutique": "Draft Arena",
+   "ville": "Yverdon",
+   "championnat": true
+  },
+  {
    "id": "1327235",
    "debut": "2027-01-15",
    "nom": "Ligue Lorcana 15/01/27",
    "boutique": "Mondes Fantastiques",
    "ville": "Annecy",
    "format": "Core"
+  },
+  {
+   "id": "1296224",
+   "debut": "2027-01-16",
+   "nom": "Championnat de set",
+   "boutique": "L'épée à 2 Nains",
+   "ville": "Genève",
+   "championnat": true
   },
   {
    "id": "1287193",
@@ -72,6 +96,14 @@
    "nom": "Championnat de set",
    "boutique": "TERRE _DE_JEUX",
    "ville": "Sallanches",
+   "championnat": true
+  },
+  {
+   "id": "1287035",
+   "debut": "2027-01-17",
+   "nom": "Championnat de set",
+   "boutique": "Birchler Cards and Collectibles (TCG League Valaisanne)",
+   "ville": "Fully",
    "championnat": true
   },
   {
@@ -100,11 +132,27 @@
    "format": "Core"
   },
   {
+   "id": "1310903",
+   "debut": "2027-01-23",
+   "nom": "Championnat de set",
+   "boutique": "Leloupbar (Time Clutch Game)",
+   "ville": "Carrouge",
+   "championnat": true
+  },
+  {
    "id": "1317165",
    "debut": "2027-01-23",
    "nom": "Championnat de set",
    "boutique": "LUDI TOY'Z",
    "ville": "Doubs",
+   "championnat": true
+  },
+  {
+   "id": "1315763",
+   "debut": "2027-01-23",
+   "nom": "Championnat de set",
+   "boutique": "Tanigami Geneve",
+   "ville": "Genève",
    "championnat": true
   },
   {
@@ -116,14 +164,6 @@
    "championnat": true
   },
   {
-   "id": "1125697",
-   "debut": "2027-01-23",
-   "nom": "Championnat de set",
-   "boutique": "SoukoGames",
-   "ville": "Thonon-les-Bains",
-   "championnat": true
-  },
-  {
    "id": "1044586",
    "debut": "2027-01-23",
    "nom": "Championnat de set qualificatif",
@@ -131,6 +171,14 @@
    "ville": "Sion",
    "championnat": true,
    "manuel": true
+  },
+  {
+   "id": "1125697",
+   "debut": "2027-01-23",
+   "nom": "Championnat de set",
+   "boutique": "SoukoGames",
+   "ville": "Thonon-les-Bains",
+   "championnat": true
   },
   {
    "id": "1241203",

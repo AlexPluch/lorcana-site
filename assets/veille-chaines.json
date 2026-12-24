@@ -1,0 +1,1188 @@
+{
+ "_note": "Chaînes YouTube Lorcana lues par nouvelles_videos.py (flux publics, sans compte). Statuts : voir ce script. « manuel » : décision d'Alexandre, jamais changée par la découverte.",
+ "requetes": [
+  "disney lorcana",
+  "lorcana deck",
+  "lorcana tournoi",
+  "lorcana deck guide",
+  "lorcana meta",
+  "lorcana tournament",
+  "lorcana CCQ",
+  "lorcana set championship",
+  "lorcana restream",
+  "lorcana français deck",
+  "lorcana debrief"
+ ],
+ "chaines": [
+  {
+   "id": "UCBgEcfmkoY4jr9qLi9hmCeA",
+   "nom": "Boba Fett Lorcana",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCR6yGDVaMNNNCRb6qUFUZbA",
+   "nom": "Rarehunters",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCU_QCY4c_k9WEw-uA6kw35g",
+   "nom": "Lorcana Villain",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UChdIs1fGi3VYeVUBv_wdb-Q",
+   "nom": "The Illumiteers",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCjAF1UIKJ6ByXi4OkXXzibg",
+   "nom": "KoBaC",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCligg55cUjMGPSSrFXTK0UQ",
+   "nom": "Quest For Two",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC4BjrV318h0d7pELBpN07eA",
+   "nom": "Dan Arnold Lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCqVv7rq9PGTJC5GbEbtgodA",
+   "nom": "Lorcana Goons",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCJn_U--DC40EkOuiYAFcUWw",
+   "nom": "Knight in Training",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCL6iljGfp0B1TVWkB_NUEWg",
+   "nom": "JBaum",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCltCUdM0DfWDkKOIrmBcFVQ",
+   "nom": "Stygiian",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCVtvjey_E1GXEpJSjuKk3Bw",
+   "nom": "Flokki's InkQuest",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCP0_tHvAZzOjoXIgnmhqelw",
+   "nom": "HarlanSweete",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCOZxGK7puDR3IjFYt5i4LhQ",
+   "nom": "Nosjeuxdesociete - Lorcana",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC5SwpqcXxYSrqnm7o3xxwZA",
+   "nom": "Nora | Disney Lorcana Content Creator",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCiNBhm518Y0tg8qrVnrF6QQ",
+   "nom": "Bao Plays Lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCRhNRLGYdHpcpr22TI4-K-A",
+   "nom": "BentoTCG",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCIdyPeCzsVZm-wgA1FySrEQ",
+   "nom": "Inkwell Gaming",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCzHVeHRM5mG8Mw6tExTUoFg",
+   "nom": "The Mad Drafter",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCixME3fElc8D28MZmTQuDMQ",
+   "nom": "JDZ Quest",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCKifIt4XmQz_2i7e9iv2pvw",
+   "nom": "DanielTLorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCRoI4RclKLrBz8YlVL47vtA",
+   "nom": "Team World Class Cards",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC9U1PzJXo_XlDB5QkAccr0w",
+   "nom": "Tchitcha",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC0CMYIOFF2uBqV_EXqAHfxw",
+   "nom": "Val'",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCQGr9nMLOzE8dBzxXphzdNw",
+   "nom": "lorcanatheo",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCd97aAuGK6105LAOtTCyr-Q",
+   "nom": "Tai's inkwell",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCsCMNbY5siSz3DvehVXud6Q",
+   "nom": "ThatMoKid",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCCQ7PITV-ES9vzap16aq50A",
+   "nom": "Cramist_KemaProd",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCrHlKLpTNaJ5WzOvLZA-evg",
+   "nom": "Podcana Podcast",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC0OIOUqZ4wgJZyZOCURtGSg",
+   "nom": "Baguich",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCRD3ygGxnudXkhuz5bsdpQg",
+   "nom": "Dodane",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCzBbhYrk9quifEsIQbDj-xA",
+   "nom": "Zan Syed",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC7NPBERT1Q0Kg6s0VLVC2_Q",
+   "nom": "Sharks After Dark Podcast",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC_T0wv6ubYiAtOe-jHEyv9g",
+   "nom": "Prashaun Plays Lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCY3lW8wYIQ6fd7RCQHk31_Q",
+   "nom": "Rules of Villainy Podcast",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCwGXJ8hxD8chaJI9PmcNcQg",
+   "nom": "24k Lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC2PruKYZL-WVw0X-JYFMDxw",
+   "nom": "LylS",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCsb_tjKSSQY3zq99md_m62g",
+   "nom": "Inkkery",
+   "dediee": true,
+   "langue": "en",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCCxG4RxuWbr0HLPO_H91_EA",
+   "nom": "Maelstrom",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC4r1kQdvdP10InbXepaiB0g",
+   "nom": "JDRR",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCsM5WzzyDi9lJBuC9t4vDSA",
+   "nom": "CrawfordCana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCFr6-qoDn0BWkq2YS3ee2fA",
+   "nom": "X Tintin",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC1FY4xA8fewtVBqySE9-hHg",
+   "nom": "Inkwell Avenue",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC-HP1PcXAqfiNYABjzukD1Q",
+   "nom": "Jordan Selesnick",
+   "dediee": false,
+   "langue": "en",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCc-tBMA0IGECob2Sjo2SwqQ",
+   "nom": "TheLorcanaCookout",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC2_f7lxjvi2GJBrQij22T4w",
+   "nom": "The Lore College",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCjVbOxo9Mmr7saXhREfkMmw",
+   "nom": "The Quest For Lore",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCnmYVg_fnxldxAnr0NC9xVw",
+   "nom": "Lorcana Justice",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UClW6lifurQHcDiZwx9ReoQA",
+   "nom": "Manifest TCG",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC7pqqBQAgPSeccdiHWMrnnw",
+   "nom": "Disney Lorcana FR",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCjWwggV4l_uhXdd03gVJojQ",
+   "nom": "CanaLore Café",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCyc5rofa7oOS246JIk4_o4g",
+   "nom": "fablor",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCaNbb6mxojC1hfwraUksUmg",
+   "nom": "Lorcana Queen",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCKjWqx4US7f_8Wj9pwuLVjQ",
+   "nom": "Val & PL Lorcana FR",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCltqYlfs9ysdfrxTf-Zt8tA",
+   "nom": "Rubz",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UC_Sa7evxHDDsICbLPVYiqCg",
+   "nom": "MulliganTV",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "sommeil",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCKz5DT4isAb5wmcqKAQD_Vg",
+   "nom": "Luxcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCDfBY6o7UxY5NXw_6VVwVgQ",
+   "nom": "Gaetan Call",
+   "dediee": false,
+   "langue": "fr",
+   "statut": "suivie",
+   "depuis": "2026-12-24",
+   "origine": "liste de départ"
+  },
+  {
+   "id": "UCWvoR9fgznijek7uCTRoMEg",
+   "nom": "Joey McScrooge",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCbdbxYhAMYe-fRxzgo1pbEg",
+   "nom": "Digital Ink",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCtKAJqgvAvlr9kDSSQgKSUA",
+   "nom": "Meyer_Madness",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCKtFigtuUhLpwKMRIN50vjQ",
+   "nom": "unCAGED TCG",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCOz6URk9kVsagjN-yYt9Opw",
+   "nom": "Biocollects",
+   "origine": "disney lorcana",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC8D9aY-_Y0M04NjIVHWb5Qg",
+   "nom": "ICE_DLSD",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCNno4tIWhQQrt6Yf7IYrmQA",
+   "nom": "HunnyTCG (formerly Lorcana - Ray)",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC4HkrPSsWktEn2HdMJAlwbg",
+   "nom": "Inkvestments",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCbmqSHtK3ZczXlpSjqz2HPw",
+   "nom": "Cardboard Kingdom",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC_HGol7ebJI54Ubq_4OYp4g",
+   "nom": "ThisIsBeat",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCZMRGHP2nsj0X4n9PcizQ7Q",
+   "nom": "Living Lorcana",
+   "origine": "disney lorcana",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCrgCwvNpi2J_b1p7cCrHUMQ",
+   "nom": "D20 Woodworking",
+   "origine": "disney lorcana",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCv4T57SsilGN-dJ4QYp2wAw",
+   "nom": "Chaos Cards",
+   "origine": "disney lorcana",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCPcBjV3gwJGT7jSxMjbCyyA",
+   "nom": "L'illumineur",
+   "origine": "lorcana deck",
+   "dediee": true,
+   "langue": "fr",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCEIlC81uRDkwc9TEPIX_y-Q",
+   "nom": "Uninkable Dads",
+   "origine": "lorcana deck",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCZuL9rV3Q7Tzt9t6PJGuB2g",
+   "nom": "Les Joueurs Du Dimanche",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCqWBmIWJHCuuZMr4kZaAmqw",
+   "nom": "The Upside",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCtNDxUpExHjOFkO9i4nmhKg",
+   "nom": "LorcanTito",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC89UOoyTgouG1N5NlzKjA7Q",
+   "nom": "delayedDEATH",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC7Vt8bc-swJGiTFo9mf68fw",
+   "nom": "The LuchaLores",
+   "origine": "lorcana deck",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCAT7BqWEZWFcCjD741pnOFA",
+   "nom": "TOBICUTGAMES",
+   "origine": "lorcana tournoi",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC3ItFzDBt0w3aruXYGeV2QQ",
+   "nom": "Toptcgfrancophone",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCf216UabtUNpTp-p7CR7lcw",
+   "nom": "DanielQ",
+   "origine": "lorcana tournoi",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCyNYfAJ6BpLhgRGBpRUQ0zQ",
+   "nom": "LorcanaPolska",
+   "origine": "lorcana tournoi",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC7Xzt60K-MTYMO-5ZkHCCsg",
+   "nom": "Vox Lorcana",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCXSrjZQODj--uAkGuusbYEQ",
+   "nom": "DuckTale Dads",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UClhZ_LHtsNhsRWxYZY3vRDA",
+   "nom": "The Nerd Hutch",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCD-9jiB4LyxCHKWJ6bjADMQ",
+   "nom": "GG Gaming MY",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC8hMy1NFuXJfxC7zY18XJSA",
+   "nom": "TcgTakes 🇩🇪",
+   "origine": "lorcana tournoi",
+   "dediee": true,
+   "langue": "de",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCEpbmgGojQh-BWtOv_X4UeA",
+   "nom": "A_Quirky_Meta_TCG",
+   "origine": "lorcana tournoi",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCmMVitgOxRF23wr9DeUqKTQ",
+   "nom": "Hideout",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCjVgOx7kDp8gqzHgh63H1qg",
+   "nom": "Yuudachi TCG Arena",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCElKAt7MLpOTDdgoC3uOjiA",
+   "nom": "Your Local Perfect",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC31KXUezzBf65Xm5AscqKiw",
+   "nom": "Camp Quest",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCO8l-l3xSBbep94KSbIsdzA",
+   "nom": "Malferon",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCazuZBWsQPF1b2XTxqkjjNA",
+   "nom": "Danny Baker",
+   "origine": "lorcana deck guide",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCLU-KnNOJj58UU_2uqSjNTg",
+   "nom": "Austin Colehamer",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCzNoK5LGkYshpyImtuvxYMQ",
+   "nom": "LorcanaDickie",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCm55FkE-lLxTVNVxewP4lLg",
+   "nom": "CardCrows",
+   "origine": "lorcana deck guide",
+   "dediee": true,
+   "langue": "de",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC4avG99F2mROLtu0Z0OSQVQ",
+   "nom": "GranolaTCG",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCMsl0FJ1-NKQhKZqqwTaT2w",
+   "nom": "We Geek Together",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCFkpP6mxunxD4unmS3_64aQ",
+   "nom": "3 Minute Board Games",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC1boQ4jzrWnixfrUCsoxiWw",
+   "nom": "Lore Chronicles",
+   "origine": "lorcana meta",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCxBoRJ2GWXDT9Z2MKh9U4JQ",
+   "nom": "Messyquesting",
+   "origine": "lorcana meta",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC0cJSmcsgBoLlmkgB1j7Oqw",
+   "nom": "Still Drying: A Lorcana Podcast",
+   "origine": "lorcana meta",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UChQUbevFy4AUAswV39OEuRw",
+   "nom": "JustineTCG",
+   "origine": "lorcana tournament",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC9cvGJ0vu497KQL54RkI6ig",
+   "nom": "Sor Alan",
+   "origine": "lorcana tournament",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC5t3wV5txVsiLJiOZTut9OA",
+   "nom": "Alvin ‘LoreGainz’ Hernandez",
+   "origine": "lorcana CCQ",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCpUwwshYcPr1zjnDwXF6DpQ",
+   "nom": "G_able",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "de",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC7GIvjpoMCO2sKt7EQwYBVw",
+   "nom": "Uninkable Jim",
+   "origine": "lorcana CCQ",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCFNciNFvU1-3HNE3STtsJzQ",
+   "nom": "xDerDobbyx",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "de",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCQhhPSgoTv-abIgl3zKEuNg",
+   "nom": "Se Liga!",
+   "origine": "lorcana CCQ",
+   "dediee": false,
+   "langue": "pt",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCp7asJyns8LFjP5RTsbl0LQ",
+   "nom": "SorcerInk",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCfNz5f-Qp5qDkPaoVdlRbCw",
+   "nom": "Meta & Madness",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCgT_DG4YsWVg99xKGw1NcBg",
+   "nom": "The Common Lore Podcast",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCr8uHbzhzFS3zdYOtqKzt3Q",
+   "nom": "Leyendas de Lorcana",
+   "origine": "lorcana CCQ",
+   "dediee": true,
+   "langue": "es",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCfFPIbqgaJqHv2-INvqjF9A",
+   "nom": "Team Misplay",
+   "origine": "lorcana CCQ",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCuOEyYUZubOdaliDSGhLaNA",
+   "nom": "Inkwell Misfits",
+   "origine": "lorcana set championship",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCMC-vbCXVnT5zaZTo3zzTKQ",
+   "nom": "Falha Crítica",
+   "origine": "lorcana set championship",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCTa5ml7clNVxgkc9TPex_Yg",
+   "nom": "XGames BR",
+   "origine": "lorcana set championship",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCifRyoj3RU0HbaetRhnIYsg",
+   "nom": "Mr. Mom | TCGs, Tabletop, and Hobbies",
+   "origine": "lorcana set championship",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCXvqLJYxEAQCIsQJdFa2i9Q",
+   "nom": "Gem Mint Luke",
+   "origine": "lorcana restream",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCGWeis_pvHnDnQBRg19kDig",
+   "nom": "ZBexx",
+   "origine": "lorcana restream",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCXjblHCq-6Kp7j3KumYMihg",
+   "nom": "Ptikouik Replay",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCQJQLJFuAj0Q8LPgqdzTbag",
+   "nom": "Val & PL - Magic Arena FR",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCn3y1i49ysZyMItB2C21oDg",
+   "nom": "Les Cartes sur Table",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCXBRccmqA7r9kz7zzusUHMA",
+   "nom": "Full Moon Games",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC16tzceVmdvZz2OikFOqP3w",
+   "nom": "Ricky Baba",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCnpR-RIgw2dNCyCm8V0Yztw",
+   "nom": "Val & PL Multi TCG",
+   "origine": "lorcana debrief",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCqR0_tDFtbUwmvshFpxZ58Q",
+   "nom": "Solomon's Unboxing Corner",
+   "origine": "lorcana Tampa",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-24"
+  },
+  {
+   "id": "UC_4MdGYcdEoAXXgwQANbPyw",
+   "nom": "Roxora",
+   "origine": "lorcana Tampa",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-24"
+  }
+ ]
+}

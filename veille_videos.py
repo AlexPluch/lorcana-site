@@ -4,7 +4,7 @@
     python3 -I veille_videos.py            # depuis la date du dernier épisode de assets/podcast.json
     python3 -I veille_videos.py --depuis 2026-12-20
 
-Lit prive/chaines.tsv (nom<TAB>channel_id, hors de Git) et le flux RSS public de chaque chaîne
+Lit assets/veille-chaines.json (chaînes « suivie » et « essai », tenues par nouvelles_videos.py) et le flux RSS public de chaque chaîne
 (15 dernières vidéos, sans compte ni clé). Écarte les vidéos sans rapport avec le jeu compétitif
 (ouvertures de boosters, calendriers de l'Avent, shorts). N'écrit rien.
 Dernière ligne : « EPISODE: oui » si au moins SEUIL vidéos utiles, sinon « EPISODE: non ».
@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
-CHAINES = RACINE / "prive" / "chaines.tsv"
+CHAINES = RACINE / "assets" / "veille-chaines.json"
 SEUIL = 4
 ECARTER = re.compile(r"#shorts|advent|avent|pack ?opening|unboxing|giveaway|rip ?'?n'? ?ship|pok[eé]mon|calendrier", re.I)
 
@@ -38,15 +38,15 @@ def main() -> None:
     a = p.parse_args()
     depuis = a.depuis or json.loads((RACINE / "assets" / "podcast.json").read_text(encoding="utf-8"))["episodes"][0]["date"]
     utiles, ecartees, erreurs = [], 0, []
-    for ligne in CHAINES.read_text(encoding="utf-8").splitlines():
-        if not ligne.strip() or ligne.startswith("#"):
+    for c in json.loads(CHAINES.read_text(encoding="utf-8"))["chaines"]:
+        if c["statut"] not in ("suivie", "essai"):
             continue
-        nom, cid = ligne.split("\t")[:2]
+        nom, cid = c["nom"], c["id"]
         try:
             for date, vid, titre in videos(cid):
                 if date <= depuis:
                     continue
-                if ECARTER.search(titre):
+                if ECARTER.search(titre) or not (c["dediee"] or "lorcana" in titre.lower()):
                     ecartees += 1
                 else:
                     utiles.append((date, nom, vid, titre))

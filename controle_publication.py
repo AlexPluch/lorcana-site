@@ -90,7 +90,7 @@ def controler() -> tuple:
     r = subprocess.run([sys.executable, "-I", str(RACINE / "site.py")], cwd=RACINE, capture_output=True, text=True)
     if r.returncode:
         non.append("site.py a échoué : " + (r.stderr.strip().splitlines() or ["?"])[-1])
-    if "revoir" in r.stderr + r.stdout:
+    if "à revoir :" in r.stderr:      # message exact de site.py ; « revoir » seul trouvait a-revoir.html
         non.append("site.py signale des verdicts à revoir")
     changes = [(x[:2], x[3:].strip('"')) for x in git("-c", "core.quotePath=false", "status", "--porcelain", "-uall").splitlines()]
     for etat, f in changes:

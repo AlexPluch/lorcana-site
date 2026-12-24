@@ -1,6 +1,6 @@
 {
  "source": "Ravensburger Play Hub",
- "releve": "2026-12-22",
+ "releve": "2026-12-24",
  "evenements": [
   {
    "id": 1269736,
@@ -26,17 +26,8 @@
    "heure": "10:30",
    "nom": "Championnat de set : HYPERIA CITY",
    "boutique": 2938,
-   "inscrits": 16,
+   "inscrits": 18,
    "places": 24
-  },
-  {
-   "id": 1315350,
-   "debut": "2027-01-02",
-   "heure": "11:00",
-   "nom": "Championnat de Set Hyperia City - PARKAGE Vitrolles",
-   "boutique": 3797,
-   "inscrits": 6,
-   "places": 16
   },
   {
    "id": 1259330,
@@ -48,6 +39,15 @@
    "places": 16
   },
   {
+   "id": 1315350,
+   "debut": "2027-01-02",
+   "heure": "11:00",
+   "nom": "Championnat de Set Hyperia City - PARKAGE Vitrolles",
+   "boutique": 3797,
+   "inscrits": 5,
+   "places": 16
+  },
+  {
    "id": 1310976,
    "debut": "2027-01-02",
    "heure": "11:00",
@@ -55,6 +55,15 @@
    "boutique": 124,
    "inscrits": 4,
    "places": 32
+  },
+  {
+   "id": 1337412,
+   "debut": "2027-01-02",
+   "heure": "13:00",
+   "nom": "Championnat de set 14 : Hyperia City",
+   "boutique": 2898,
+   "inscrits": 2,
+   "places": 16
   },
   {
    "id": 1007307,
@@ -89,7 +98,7 @@
    "heure": "09:00",
    "nom": "Lorcana - Championnat de Set [Qualifier] : Hyperia City",
    "boutique": 3048,
-   "inscrits": 12,
+   "inscrits": 15,
    "places": 32
   },
   {
@@ -98,7 +107,7 @@
    "heure": "10:00",
    "nom": "Hyperia City - Set Championship - La Caverne D'Asgard",
    "boutique": 30266,
-   "inscrits": 24,
+   "inscrits": 25,
    "places": 38
   },
   {
@@ -111,12 +120,21 @@
    "places": 40
   },
   {
+   "id": 1337771,
+   "debut": "2027-01-03",
+   "heure": "10:00",
+   "nom": "L'Interlude : Championnat de set 14 : Hyperia City",
+   "boutique": 3117,
+   "inscrits": 6,
+   "places": 18
+  },
+  {
    "id": 1270011,
    "debut": "2027-01-03",
    "heure": "10:00",
    "nom": "Tournoi de Set 14 : Hyperia City",
    "boutique": 54452,
-   "inscrits": 1,
+   "inscrits": 2,
    "places": 64
   },
   {
@@ -125,8 +143,17 @@
    "heure": "10:15",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 521,
-   "inscrits": 8,
+   "inscrits": 11,
    "places": 16
+  },
+  {
+   "id": 1284794,
+   "debut": "2027-01-03",
+   "heure": "10:30",
+   "nom": "[Qualifier] Championnat de Set - Hyperia City - As2Pik",
+   "boutique": 247,
+   "inscrits": 19,
+   "places": 32
   },
   {
    "id": 1188076,
@@ -138,21 +165,12 @@
    "places": 16
   },
   {
-   "id": 1284794,
-   "debut": "2027-01-03",
-   "heure": "10:30",
-   "nom": "[Qualifier] Championnat de Set - Hyperia City - As2Pik",
-   "boutique": 247,
-   "inscrits": 15,
-   "places": 32
-  },
-  {
    "id": 1295929,
    "debut": "2027-01-03",
    "heure": "10:30",
    "nom": "Hyperia City Set Championship",
    "boutique": 18404,
-   "inscrits": 18,
+   "inscrits": 20,
    "places": 24
   },
   {
@@ -161,7 +179,7 @@
    "heure": "11:00",
    "nom": "Championnat de Set - Esport Nimes Arena",
    "boutique": 1490,
-   "inscrits": 21,
+   "inscrits": 22,
    "places": 32
   },
   {
@@ -188,7 +206,7 @@
    "heure": "14:00",
    "nom": "Hyperia City Set Championship - Ludotrotter Tours",
    "boutique": 3197,
-   "inscrits": 12,
+   "inscrits": 13,
    "places": 32
   },
   {
@@ -201,21 +219,21 @@
    "places": 16
   },
   {
+   "id": 1336235,
+   "debut": "2027-01-08",
+   "heure": "17:00",
+   "nom": "🏆 Lorcana – Championnat de Set 14 : Hyperia City 🏆",
+   "boutique": 50590,
+   "inscrits": 0,
+   "places": 10
+  },
+  {
    "id": 1306871,
    "debut": "2027-01-08",
    "heure": "20:00",
    "nom": "Friday Evening Hyperia City Set Championship",
    "boutique": 199,
    "inscrits": 1,
-   "places": 20
-  },
-  {
-   "id": 1304722,
-   "debut": "2027-01-09",
-   "heure": "09:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 3030,
-   "inscrits": 10,
    "places": 20
   },
   {
@@ -228,12 +246,21 @@
    "places": 16
   },
   {
+   "id": 1304722,
+   "debut": "2027-01-09",
+   "heure": "09:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 3030,
+   "inscrits": 11,
+   "places": 20
+  },
+  {
    "id": 1158117,
    "debut": "2027-01-09",
    "heure": "09:00",
    "nom": "NANCY - Lorcana - Championnat de Set Hyperia City",
    "boutique": 2864,
-   "inscrits": 3,
+   "inscrits": 4,
    "places": 16
   },
   {
@@ -242,7 +269,7 @@
    "heure": "09:15",
    "nom": "Hyperia City Set Championship",
    "boutique": 4344,
-   "inscrits": 23,
+   "inscrits": 24,
    "places": 24
   },
   {
@@ -255,22 +282,13 @@
    "places": 20
   },
   {
-   "id": 1245905,
+   "id": 1319115,
    "debut": "2027-01-09",
    "heure": "09:30",
-   "nom": "[LQ] Championnat de set Hyperia City",
-   "boutique": 292,
-   "inscrits": 21,
-   "places": 32
-  },
-  {
-   "id": 1136768,
-   "debut": "2027-01-09",
-   "heure": "09:30",
-   "nom": "09-01-27-Hyperia City Set Championship - Mangatec - Orleans",
-   "boutique": 3296,
-   "inscrits": 0,
-   "places": 32
+   "nom": "Championnat de set chapitre 14 Maxi Rêves (Qualifier)",
+   "boutique": 3325,
+   "inscrits": 24,
+   "places": 24
   },
   {
    "id": 1269741,
@@ -282,67 +300,31 @@
    "places": 30
   },
   {
-   "id": 1319115,
+   "id": 1136768,
    "debut": "2027-01-09",
    "heure": "09:30",
-   "nom": "Championnat de set chapitre 14 Maxi Rêves (Qualifier)",
-   "boutique": 3325,
-   "inscrits": 24,
-   "places": 24
+   "nom": "09-01-27-Hyperia City Set Championship - Mangatec - Orleans",
+   "boutique": 3296,
+   "inscrits": 0,
+   "places": 32
+  },
+  {
+   "id": 1245905,
+   "debut": "2027-01-09",
+   "heure": "09:30",
+   "nom": "[LQ] Championnat de set Hyperia City",
+   "boutique": 292,
+   "inscrits": 25,
+   "places": 32
   },
   {
    "id": 1269841,
    "debut": "2027-01-09",
    "heure": "09:45",
-   "nom": "[LORCANA] Disney Lorcana TCG ; Championnat de Set : Hyperia City chez WILBOX (Hyperia City Set Championship)",
+   "nom": "[Qualifier] [COMPLET] [LORCANA] Disney Lorcana TCG ; Championnat de Set : Hyperia City chez WILBOX (Hyperia City Set Championship)",
    "boutique": 5356,
-   "inscrits": 19,
+   "inscrits": 20,
    "places": 20
-  },
-  {
-   "id": 1300653,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Tournoi Lorcana Championnat de set 14 : Hyperia City - Pigalle - Samedi 9 Janvier à 10h",
-   "boutique": 49270,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
-   "id": 1232615,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 181,
-   "inscrits": 7,
-   "places": 24
-  },
-  {
-   "id": 1269610,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Dice & Drink - Championnat de Set - Hyperia City",
-   "boutique": 1181,
-   "inscrits": 3,
-   "places": 40
-  },
-  {
-   "id": 1269713,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 1251,
-   "inscrits": 6,
-   "places": 16
-  },
-  {
-   "id": 1260564,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "[Qualifier] Hyperia City - Championnat de Set",
-   "boutique": 5255,
-   "inscrits": 11,
-   "places": 32
   },
   {
    "id": 1269735,
@@ -354,31 +336,22 @@
    "places": 21
   },
   {
-   "id": 1313475,
+   "id": 1300653,
    "debut": "2027-01-09",
    "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 4605,
-   "inscrits": 2,
-   "places": 24
+   "nom": "Tournoi Lorcana Championnat de set 14 : Hyperia City - Pigalle - Samedi 9 Janvier à 10h",
+   "boutique": 49270,
+   "inscrits": 0,
+   "places": 16
   },
   {
-   "id": 1280522,
+   "id": 1269713,
    "debut": "2027-01-09",
    "heure": "10:00",
-   "nom": "[QUALIFIER] [Chez Donovan] Championnat de Set",
-   "boutique": 807,
-   "inscrits": 17,
-   "places": 32
-  },
-  {
-   "id": 1269724,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "🔥 Championnat de Set 14 : Hyperia City Chez Oupi",
-   "boutique": 3731,
-   "inscrits": 5,
-   "places": 12
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 1251,
+   "inscrits": 6,
+   "places": 16
   },
   {
    "id": 1275222,
@@ -390,22 +363,49 @@
    "places": 64
   },
   {
-   "id": 1254007,
+   "id": 1232615,
    "debut": "2027-01-09",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 2853,
-   "inscrits": 12,
+   "boutique": 181,
+   "inscrits": 7,
    "places": 24
   },
   {
-   "id": 1274628,
+   "id": 1260564,
    "debut": "2027-01-09",
    "heure": "10:00",
-   "nom": "Championnat de set \" Hyperia City\" set 14",
-   "boutique": 5297,
+   "nom": "[Qualifier] Hyperia City - Championnat de Set",
+   "boutique": 5255,
    "inscrits": 14,
-   "places": 24
+   "places": 32
+  },
+  {
+   "id": 1269610,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Dice & Drink - Championnat de Set - Hyperia City",
+   "boutique": 1181,
+   "inscrits": 3,
+   "places": 40
+  },
+  {
+   "id": 1269724,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "🔥 Championnat de Set 14 : Hyperia City Chez Oupi",
+   "boutique": 3731,
+   "inscrits": 5,
+   "places": 12
+  },
+  {
+   "id": 1300772,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de set N°14 Hyperia City CJM",
+   "boutique": 610,
+   "inscrits": 6,
+   "places": 12
   },
   {
    "id": 1269722,
@@ -426,13 +426,31 @@
    "places": 24
   },
   {
-   "id": 1300772,
+   "id": 1274628,
    "debut": "2027-01-09",
    "heure": "10:00",
-   "nom": "Championnat de set N°14 Hyperia City CJM",
-   "boutique": 610,
-   "inscrits": 6,
-   "places": 12
+   "nom": "Championnat de set \" Hyperia City\" set 14",
+   "boutique": 5297,
+   "inscrits": 14,
+   "places": 24
+  },
+  {
+   "id": 1313475,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 4605,
+   "inscrits": 2,
+   "places": 24
+  },
+  {
+   "id": 1337564,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de Set Hyperia City - Cartapapa",
+   "boutique": 737,
+   "inscrits": 0,
+   "places": 24
   },
   {
    "id": 1268036,
@@ -458,7 +476,7 @@
    "heure": "10:15",
    "nom": "Saturday Morning Hyperia City Set Championship",
    "boutique": 285,
-   "inscrits": 1,
+   "inscrits": 2,
    "places": 32
   },
   {
@@ -480,31 +498,13 @@
    "places": 16
   },
   {
-   "id": 1284789,
+   "id": 1269917,
    "debut": "2027-01-09",
    "heure": "10:30",
-   "nom": "Rocambole - Hyperia City - Championnat de Set",
-   "boutique": 4130,
-   "inscrits": 4,
-   "places": 16
-  },
-  {
-   "id": 1207396,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "Championnat de Set 14 Hyperia City",
-   "boutique": 4349,
-   "inscrits": 3,
-   "places": 12
-  },
-  {
-   "id": 1310997,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "Championnat de set 14 ; Hyperia City",
-   "boutique": 4096,
-   "inscrits": 6,
-   "places": 24
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 56732,
+   "inscrits": 10,
+   "places": 20
   },
   {
    "id": 1296102,
@@ -516,21 +516,12 @@
    "places": 24
   },
   {
-   "id": 1277468,
+   "id": 1310997,
    "debut": "2027-01-09",
    "heure": "10:30",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 3196,
-   "inscrits": 2,
-   "places": 24
-  },
-  {
-   "id": 1319414,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 592,
-   "inscrits": 1,
+   "nom": "Championnat de set 14 ; Hyperia City",
+   "boutique": 4096,
+   "inscrits": 6,
    "places": 24
   },
   {
@@ -543,6 +534,15 @@
    "places": 8
   },
   {
+   "id": 1284789,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "Rocambole - Hyperia City - Championnat de Set",
+   "boutique": 4130,
+   "inscrits": 4,
+   "places": 16
+  },
+  {
    "id": 1244422,
    "debut": "2027-01-09",
    "heure": "10:30",
@@ -552,13 +552,31 @@
    "places": 14
   },
   {
-   "id": 1269917,
+   "id": 1277468,
    "debut": "2027-01-09",
    "heure": "10:30",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 56732,
-   "inscrits": 8,
-   "places": 20
+   "boutique": 3196,
+   "inscrits": 2,
+   "places": 24
+  },
+  {
+   "id": 1207396,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "Championnat de Set 14 Hyperia City",
+   "boutique": 4349,
+   "inscrits": 4,
+   "places": 12
+  },
+  {
+   "id": 1319414,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 592,
+   "inscrits": 2,
+   "places": 24
   },
   {
    "id": 1270041,
@@ -624,15 +642,6 @@
    "places": 16
   },
   {
-   "id": 1300765,
-   "debut": "2027-01-09",
-   "heure": "13:00",
-   "nom": "[Le Cercle du Jeu] Championnat de Set Hyperia City S14",
-   "boutique": 2982,
-   "inscrits": 0,
-   "places": 32
-  },
-  {
    "id": 1325511,
    "debut": "2027-01-09",
    "heure": "13:00",
@@ -642,12 +651,30 @@
    "places": 16
   },
   {
+   "id": 1300765,
+   "debut": "2027-01-09",
+   "heure": "13:00",
+   "nom": "[Le Cercle du Jeu] Championnat de Set Hyperia City S14",
+   "boutique": 2982,
+   "inscrits": 0,
+   "places": 32
+  },
+  {
    "id": 1226598,
    "debut": "2027-01-09",
    "heure": "13:00",
    "nom": "Championnat de Set Lorcana Hyperia City",
    "boutique": 18578,
    "inscrits": 2,
+   "places": 16
+  },
+  {
+   "id": 1286684,
+   "debut": "2027-01-09",
+   "heure": "13:30",
+   "nom": "Hyperia City Set Championship Caverne des Trolls",
+   "boutique": 759,
+   "inscrits": 12,
    "places": 16
   },
   {
@@ -669,24 +696,6 @@
    "places": 24
   },
   {
-   "id": 1242710,
-   "debut": "2027-01-09",
-   "heure": "13:30",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 2927,
-   "inscrits": 14,
-   "places": 28
-  },
-  {
-   "id": 1286684,
-   "debut": "2027-01-09",
-   "heure": "13:30",
-   "nom": "Hyperia City Set Championship Caverne des Trolls",
-   "boutique": 759,
-   "inscrits": 12,
-   "places": 16
-  },
-  {
    "id": 1241424,
    "debut": "2027-01-09",
    "heure": "14:00",
@@ -705,15 +714,6 @@
    "places": 16
   },
   {
-   "id": 1282000,
-   "debut": "2027-01-09",
-   "heure": "14:00",
-   "nom": "Lorcana - Championnat de set - Hyperia City",
-   "boutique": 2878,
-   "inscrits": 4,
-   "places": 24
-  },
-  {
    "id": 1289676,
    "debut": "2027-01-09",
    "heure": "14:00",
@@ -721,6 +721,15 @@
    "boutique": 17287,
    "inscrits": 0,
    "places": 16
+  },
+  {
+   "id": 1282000,
+   "debut": "2027-01-09",
+   "heure": "14:00",
+   "nom": "Lorcana - Championnat de set - Hyperia City",
+   "boutique": 2878,
+   "inscrits": 4,
+   "places": 24
   },
   {
    "id": 1007309,
@@ -732,15 +741,6 @@
    "places": 16
   },
   {
-   "id": 1232290,
-   "debut": "2027-01-09",
-   "heure": "14:30",
-   "nom": "- Lorcana - Championnat de set 14 09/01/2027",
-   "boutique": 5420,
-   "inscrits": 0,
-   "places": 32
-  },
-  {
    "id": 1282188,
    "debut": "2027-01-09",
    "heure": "14:30",
@@ -748,6 +748,15 @@
    "boutique": 17314,
    "inscrits": 5,
    "places": 16
+  },
+  {
+   "id": 1232290,
+   "debut": "2027-01-09",
+   "heure": "14:30",
+   "nom": "- Lorcana - Championnat de set 14 09/01/2027",
+   "boutique": 5420,
+   "inscrits": 0,
+   "places": 32
   },
   {
    "id": 1055194,
@@ -764,8 +773,17 @@
    "heure": "19:00",
    "nom": "Saturday Evening Hyperia City Set Championship",
    "boutique": 2973,
-   "inscrits": 7,
+   "inscrits": 8,
    "places": 20
+  },
+  {
+   "id": 1335928,
+   "debut": "2027-01-09",
+   "heure": "20:00",
+   "nom": "Saturday Evening Hyperia City Set Championship",
+   "boutique": 287,
+   "inscrits": 4,
+   "places": 16
   },
   {
    "id": 1325694,
@@ -800,7 +818,7 @@
    "heure": "09:00",
    "nom": "Disney Lorcana Hyperia City Qualifier Set Championship",
    "boutique": 4201,
-   "inscrits": 27,
+   "inscrits": 28,
    "places": 28
   },
   {
@@ -822,40 +840,13 @@
    "places": 24
   },
   {
-   "id": 1313401,
+   "id": 1233932,
    "debut": "2027-01-10",
    "heure": "10:00",
-   "nom": "✨Championnat Disney Lorcana: HYPERIA CITY",
-   "boutique": 3175,
-   "inscrits": 20,
-   "places": 20
-  },
-  {
-   "id": 1167305,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 3938,
-   "inscrits": 9,
-   "places": 12
-  },
-  {
-   "id": 1329497,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 19329,
-   "inscrits": 1,
-   "places": 16
-  },
-  {
-   "id": 1293518,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 19517,
-   "inscrits": 5,
-   "places": 16
+   "nom": "GGCG Hyperia City Set Championship Qualificatif du 10/01 à 10h00",
+   "boutique": 24244,
+   "inscrits": 31,
+   "places": 40
   },
   {
    "id": 1235965,
@@ -867,6 +858,42 @@
    "places": 24
   },
   {
+   "id": 1298456,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship ( liste d'attente qualificatif)",
+   "boutique": 2850,
+   "inscrits": 9,
+   "places": 20
+  },
+  {
+   "id": 1329497,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 19329,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
+   "id": 1167305,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 3938,
+   "inscrits": 9,
+   "places": 12
+  },
+  {
+   "id": 1293518,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 19517,
+   "inscrits": 5,
+   "places": 16
+  },
+  {
    "id": 1327149,
    "debut": "2027-01-10",
    "heure": "10:00",
@@ -876,21 +903,12 @@
    "places": 24
   },
   {
-   "id": 1298456,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 2850,
-   "inscrits": 9,
-   "places": 14
-  },
-  {
    "id": 1166790,
    "debut": "2027-01-10",
    "heure": "10:00",
    "nom": "LORCANA : Hyperia City Set Championship Tofopolis Qualificatif",
    "boutique": 5019,
-   "inscrits": 28,
+   "inscrits": 31,
    "places": 32
   },
   {
@@ -903,21 +921,21 @@
    "places": 24
   },
   {
+   "id": 1313401,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "✨Championnat Disney Lorcana: HYPERIA CITY",
+   "boutique": 3175,
+   "inscrits": 20,
+   "places": 20
+  },
+  {
    "id": 1269723,
    "debut": "2027-01-10",
    "heure": "10:00",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 17084,
-   "inscrits": 27,
-   "places": 32
-  },
-  {
-   "id": 1272756,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Championnat De Set Lorcana Hyperia City - GoRetroGaming",
-   "boutique": 2258,
-   "inscrits": 8,
+   "inscrits": 28,
    "places": 32
   },
   {
@@ -930,6 +948,15 @@
    "places": 20
   },
   {
+   "id": 1272756,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Championnat De Set Lorcana Hyperia City - GoRetroGaming",
+   "boutique": 2258,
+   "inscrits": 8,
+   "places": 32
+  },
+  {
    "id": 1264258,
    "debut": "2027-01-10",
    "heure": "10:00",
@@ -937,15 +964,6 @@
    "boutique": 5024,
    "inscrits": 20,
    "places": 32
-  },
-  {
-   "id": 1233932,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "GGCG Hyperia City Set Championship Qualificatif du 10/01 à 10h00",
-   "boutique": 24244,
-   "inscrits": 28,
-   "places": 40
   },
   {
    "id": 1242652,
@@ -971,25 +989,7 @@
    "heure": "10:30",
    "nom": "[Qualifier] Championnat de set hyperia city",
    "boutique": 32440,
-   "inscrits": 4,
-   "places": 24
-  },
-  {
-   "id": 1254442,
-   "debut": "2027-01-10",
-   "heure": "10:30",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 19516,
-   "inscrits": 0,
-   "places": 32
-  },
-  {
-   "id": 1329208,
-   "debut": "2027-01-10",
-   "heure": "11:00",
-   "nom": "Hyperia City Championnat de Set",
-   "boutique": 43106,
-   "inscrits": 0,
+   "inscrits": 5,
    "places": 24
   },
   {
@@ -1011,12 +1011,21 @@
    "places": 10
   },
   {
+   "id": 1329208,
+   "debut": "2027-01-10",
+   "heure": "11:00",
+   "nom": "Hyperia City Championnat de Set",
+   "boutique": 43106,
+   "inscrits": 0,
+   "places": 24
+  },
+  {
    "id": 1321590,
    "debut": "2027-01-10",
    "heure": "11:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
+   "nom": "[Qualifier] Championat de Set Hyperia City",
    "boutique": 3193,
-   "inscrits": 15,
+   "inscrits": 16,
    "places": 56
   },
   {
@@ -1038,15 +1047,6 @@
    "places": 24
   },
   {
-   "id": 1275299,
-   "debut": "2027-01-10",
-   "heure": "13:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 2996,
-   "inscrits": 24,
-   "places": 48
-  },
-  {
    "id": 1260575,
    "debut": "2027-01-10",
    "heure": "13:00",
@@ -1054,6 +1054,15 @@
    "boutique": 4197,
    "inscrits": 0,
    "places": 16
+  },
+  {
+   "id": 1275299,
+   "debut": "2027-01-10",
+   "heure": "13:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 2996,
+   "inscrits": 24,
+   "places": 48
   },
   {
    "id": 1265674,
@@ -1065,40 +1074,22 @@
    "places": 16
   },
   {
-   "id": 1234043,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "QUALIFIER Hyperia City Set Championship",
-   "boutique": 4606,
-   "inscrits": 29,
-   "places": 30
-  },
-  {
    "id": 1261572,
    "debut": "2027-01-10",
    "heure": "14:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
    "boutique": 1758,
-   "inscrits": 24,
+   "inscrits": 23,
    "places": 24
   },
   {
-   "id": 1257869,
+   "id": 1325697,
    "debut": "2027-01-10",
    "heure": "14:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 2351,
-   "inscrits": 5,
+   "boutique": 66177,
+   "inscrits": 0,
    "places": 32
-  },
-  {
-   "id": 1296163,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 27986,
-   "inscrits": 7,
-   "places": 16
   },
   {
    "id": 1008158,
@@ -1119,13 +1110,31 @@
    "places": 16
   },
   {
-   "id": 1325697,
+   "id": 1296163,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 27986,
+   "inscrits": 9,
+   "places": 16
+  },
+  {
+   "id": 1257869,
    "debut": "2027-01-10",
    "heure": "14:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 66177,
-   "inscrits": 0,
+   "boutique": 2351,
+   "inscrits": 5,
    "places": 32
+  },
+  {
+   "id": 1234043,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "QUALIFIER Hyperia City Set Championship",
+   "boutique": 4606,
+   "inscrits": 29,
+   "places": 30
   },
   {
    "id": 1197194,
@@ -1133,7 +1142,7 @@
    "heure": "14:30",
    "nom": "La Table des Jeux - Lorcana - Store Championship",
    "boutique": 2958,
-   "inscrits": 3,
+   "inscrits": 1,
    "places": 80
   },
   {
@@ -1151,7 +1160,7 @@
    "heure": "21:30",
    "nom": "Championnat de Set Hyperia City \"Légendaire\" !",
    "boutique": 810,
-   "inscrits": 30,
+   "inscrits": 29,
    "places": 32
   },
   {
@@ -1169,17 +1178,71 @@
    "heure": "09:45",
    "nom": "Saturday Morning Hyperia City Set Championship",
    "boutique": 2644,
-   "inscrits": 4,
+   "inscrits": 3,
    "places": 16
   },
   {
-   "id": 1252313,
+   "id": 1317461,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championnat de set 14 (Qualifier), La Tanière du Jeu du 16 Janvier 2027 (au carré des associations)",
+   "boutique": 2963,
+   "inscrits": 14,
+   "places": 20
+  },
+  {
+   "id": 1272614,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Set Championship \"Hyperia City\" et Local Qualifier - Autour des Jeux",
+   "boutique": 301,
+   "inscrits": 29,
+   "places": 32
+  },
+  {
+   "id": 1296190,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championnat de set Hyperia City LTDJ 16 Janvier 2027",
+   "boutique": 3074,
+   "inscrits": 11,
+   "places": 32
+  },
+  {
+   "id": 1300209,
    "debut": "2027-01-16",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 65372,
-   "inscrits": 8,
-   "places": 8
+   "boutique": 17050,
+   "inscrits": 7,
+   "places": 20
+  },
+  {
+   "id": 1300664,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "[Qualifier] Hyperia City Set Championship",
+   "boutique": 638,
+   "inscrits": 12,
+   "places": 32
+  },
+  {
+   "id": 1270088,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championat de set Hyperia City aux Contrées du Jeu",
+   "boutique": 3052,
+   "inscrits": 9,
+   "places": 20
+  },
+  {
+   "id": 1269730,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "LOR 16.01.2027 - ChampionShip \"Chapitre 14 : Hyperia City Set Championship\" - JOURNÉE",
+   "boutique": 5277,
+   "inscrits": 0,
+   "places": 16
   },
   {
    "id": 1296099,
@@ -1200,58 +1263,22 @@
    "places": 24
   },
   {
-   "id": 1270088,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Championat de set Hyperia City aux Contrées du Jeu",
-   "boutique": 3052,
-   "inscrits": 8,
-   "places": 20
-  },
-  {
-   "id": 1272614,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Set Championship \"Hyperia City\" et Local Qualifier - Autour des Jeux",
-   "boutique": 301,
-   "inscrits": 26,
-   "places": 32
-  },
-  {
-   "id": 1300664,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "[Qualifier] Hyperia City Set Championship",
-   "boutique": 638,
-   "inscrits": 12,
-   "places": 32
-  },
-  {
-   "id": 1300209,
+   "id": 1252313,
    "debut": "2027-01-16",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 17050,
-   "inscrits": 7,
-   "places": 20
+   "boutique": 65372,
+   "inscrits": 8,
+   "places": 8
   },
   {
-   "id": 1296190,
+   "id": 1337562,
    "debut": "2027-01-16",
    "heure": "10:00",
-   "nom": "Championnat de set Hyperia City LTDJ 16 Janvier 2027",
-   "boutique": 3074,
-   "inscrits": 11,
+   "nom": "Championnat de set - Hyperia City",
+   "boutique": 24663,
+   "inscrits": 0,
    "places": 32
-  },
-  {
-   "id": 1317461,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Championnat de set 14 (Qualifier), La Tanière du Jeu du 16 Janvier 2027 (au carré des associations)",
-   "boutique": 2963,
-   "inscrits": 13,
-   "places": 20
   },
   {
    "id": 1329410,
@@ -1263,21 +1290,12 @@
    "places": 14
   },
   {
-   "id": 1269730,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "LOR 16.01.2027 - ChampionShip \"Chapitre 14 : Hyperia City Set Championship\" - JOURNÉE",
-   "boutique": 5277,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
    "id": 1295945,
    "debut": "2027-01-16",
    "heure": "10:05",
    "nom": "Saturday Morning Hyperia City Set Championship",
    "boutique": 4343,
-   "inscrits": 7,
+   "inscrits": 8,
    "places": 16
   },
   {
@@ -1299,13 +1317,13 @@
    "places": 24
   },
   {
-   "id": 1225060,
+   "id": 1321578,
    "debut": "2027-01-16",
    "heure": "10:30",
-   "nom": "Qualifier Saturday Morning Hyperia City Set Championship",
-   "boutique": 2885,
-   "inscrits": 27,
-   "places": 32
+   "nom": "Championnat de Set - Hyperia City",
+   "boutique": 3045,
+   "inscrits": 16,
+   "places": 24
   },
   {
    "id": 1272580,
@@ -1317,31 +1335,13 @@
    "places": 16
   },
   {
-   "id": 1264317,
+   "id": 1225060,
    "debut": "2027-01-16",
    "heure": "10:30",
-   "nom": "Championnat de Set - Hyperia City [Qualifier]",
-   "boutique": 412,
-   "inscrits": 14,
-   "places": 28
-  },
-  {
-   "id": 1319316,
-   "debut": "2027-01-16",
-   "heure": "10:30",
-   "nom": "Championnat de set 14 Hyperia City - PopCorp",
-   "boutique": 3939,
-   "inscrits": 4,
-   "places": 16
-  },
-  {
-   "id": 1321578,
-   "debut": "2027-01-16",
-   "heure": "10:30",
-   "nom": "Championnat de Set - Hyperia City",
-   "boutique": 3045,
-   "inscrits": 15,
-   "places": 24
+   "nom": "Qualifier Saturday Morning Hyperia City Set Championship",
+   "boutique": 2885,
+   "inscrits": 28,
+   "places": 48
   },
   {
    "id": 1167140,
@@ -1353,6 +1353,15 @@
    "places": 12
   },
   {
+   "id": 1264317,
+   "debut": "2027-01-16",
+   "heure": "10:30",
+   "nom": "Championnat de Set - Hyperia City [Qualifier]",
+   "boutique": 412,
+   "inscrits": 15,
+   "places": 28
+  },
+  {
    "id": 1302885,
    "debut": "2027-01-16",
    "heure": "13:00",
@@ -1360,15 +1369,6 @@
    "boutique": 2085,
    "inscrits": 7,
    "places": 22
-  },
-  {
-   "id": 1296192,
-   "debut": "2027-01-16",
-   "heure": "13:30",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 289,
-   "inscrits": 2,
-   "places": 16
   },
   {
    "id": 1332156,
@@ -1389,6 +1389,51 @@
    "places": 16
   },
   {
+   "id": 1319316,
+   "debut": "2027-01-16",
+   "heure": "13:30",
+   "nom": "Championnat de set 14 Hyperia City - PopCorp",
+   "boutique": 3939,
+   "inscrits": 4,
+   "places": 16
+  },
+  {
+   "id": 1296192,
+   "debut": "2027-01-16",
+   "heure": "13:30",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 289,
+   "inscrits": 2,
+   "places": 16
+  },
+  {
+   "id": 1269777,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "Disney Lorcana Hyperia City Qualifier Set Championship - Championnat set 14",
+   "boutique": 3131,
+   "inscrits": 14,
+   "places": 44
+  },
+  {
+   "id": 1309045,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 3116,
+   "inscrits": 9,
+   "places": 22
+  },
+  {
+   "id": 1337409,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 2073,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
    "id": 1284493,
    "debut": "2027-01-16",
    "heure": "14:00",
@@ -1398,31 +1443,13 @@
    "places": 16
   },
   {
-   "id": 1309045,
-   "debut": "2027-01-16",
-   "heure": "14:00",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 3116,
-   "inscrits": 8,
-   "places": 22
-  },
-  {
    "id": 1325492,
    "debut": "2027-01-16",
    "heure": "14:00",
    "nom": "Saturday Afternoon Hyperia City Set Championship",
    "boutique": 2932,
-   "inscrits": 7,
+   "inscrits": 8,
    "places": 24
-  },
-  {
-   "id": 1269777,
-   "debut": "2027-01-16",
-   "heure": "14:00",
-   "nom": "Disney Lorcana Hyperia City Qualifier Set Championship - Championnat set 14",
-   "boutique": 3131,
-   "inscrits": 12,
-   "places": 44
   },
   {
    "id": 1295890,
@@ -1439,7 +1466,7 @@
    "heure": "22:00",
    "nom": "non qualifier Hyperia City Set Championship",
    "boutique": 2092,
-   "inscrits": 30,
+   "inscrits": 29,
    "places": 30
   },
   {
@@ -1448,7 +1475,7 @@
    "heure": "22:30",
    "nom": "Sunday Night Hyperia City Set Championship",
    "boutique": 244,
-   "inscrits": 10,
+   "inscrits": 13,
    "places": 32
   },
   {
@@ -1464,10 +1491,10 @@
    "id": 1327171,
    "debut": "2027-01-17",
    "heure": "09:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
+   "nom": "[Qualifier] Hyperia City Set Championship",
    "boutique": 3103,
-   "inscrits": 8,
-   "places": 24
+   "inscrits": 19,
+   "places": 32
   },
   {
    "id": 1258252,
@@ -1488,49 +1515,13 @@
    "places": 24
   },
   {
-   "id": 1302352,
+   "id": 1285024,
    "debut": "2027-01-17",
    "heure": "10:00",
-   "nom": "Hyperia City set Championship",
-   "boutique": 2945,
-   "inscrits": 5,
-   "places": 50
-  },
-  {
-   "id": 1281853,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set Hypéria city",
-   "boutique": 65639,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
-   "id": 1300204,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "🏆✨ CHAMPIONNAT DE SET – HYPERIA CITY ✨🏆",
-   "boutique": 17000,
+   "nom": "Championnat de set Hyperia city",
+   "boutique": 1438,
    "inscrits": 9,
-   "places": 32
-  },
-  {
-   "id": 1293833,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Disney Lorcana - Championnat de set Chapitre 14",
-   "boutique": 2669,
-   "inscrits": 19,
-   "places": 20
-  },
-  {
-   "id": 1313760,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Lorcana · Gambetta Tournoi Lorcana Championnat de set 14 : Hyperia City - Gambetta",
-   "boutique": 3058,
-   "inscrits": 0,
-   "places": 30
+   "places": 17
   },
   {
    "id": 1315126,
@@ -1542,40 +1533,31 @@
    "places": 16
   },
   {
+   "id": 1277982,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "[QUALIFIER] Hyperia City Set Championship ODYSSEO",
+   "boutique": 3662,
+   "inscrits": 14,
+   "places": 32
+  },
+  {
    "id": 1333227,
    "debut": "2027-01-17",
    "heure": "10:00",
    "nom": "(Qualifier) Sunday Morning Hyperia City Set Championship",
    "boutique": 5031,
-   "inscrits": 21,
+   "inscrits": 25,
    "places": 32
   },
   {
-   "id": 1327100,
+   "id": 1300204,
    "debut": "2027-01-17",
    "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 740,
-   "inscrits": 12,
+   "nom": "🏆✨ [QUALIFIER] CHAMPIONNAT DE SET – HYPERIA CITY ✨🏆",
+   "boutique": 17000,
+   "inscrits": 17,
    "places": 32
-  },
-  {
-   "id": 1235646,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de Set : Hyperia City- Geek Factory Touques",
-   "boutique": 2086,
-   "inscrits": 3,
-   "places": 24
-  },
-  {
-   "id": 1300401,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set Hyperia City",
-   "boutique": 50890,
-   "inscrits": 7,
-   "places": 24
   },
   {
    "id": 1330835,
@@ -1587,6 +1569,42 @@
    "places": 48
   },
   {
+   "id": 1325221,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat : Hyperia City de la Taverne du Gobelin Farci",
+   "boutique": 2966,
+   "inscrits": 25,
+   "places": 64
+  },
+  {
+   "id": 1235646,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat de Set : Hyperia City- Geek Factory Touques",
+   "boutique": 2086,
+   "inscrits": 3,
+   "places": 24
+  },
+  {
+   "id": 1281853,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat de set Hypéria city",
+   "boutique": 65639,
+   "inscrits": 0,
+   "places": 16
+  },
+  {
+   "id": 1313760,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Lorcana · Gambetta Tournoi Lorcana Championnat de set 14 : Hyperia City - Gambetta",
+   "boutique": 3058,
+   "inscrits": 0,
+   "places": 30
+  },
+  {
    "id": 1270164,
    "debut": "2027-01-17",
    "heure": "10:00",
@@ -1596,48 +1614,39 @@
    "places": 24
   },
   {
-   "id": 1277982,
+   "id": 1293833,
    "debut": "2027-01-17",
    "heure": "10:00",
-   "nom": "[QUALIFIER] Hyperia City Set Championship ODYSSEO",
-   "boutique": 3662,
+   "nom": "Disney Lorcana - Championnat de set Chapitre 14",
+   "boutique": 2669,
+   "inscrits": 20,
+   "places": 20
+  },
+  {
+   "id": 1302352,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Hyperia City set Championship",
+   "boutique": 2945,
+   "inscrits": 5,
+   "places": 50
+  },
+  {
+   "id": 1327100,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "ELDAR - QUALIFIER Hyperia City Set Championship",
+   "boutique": 740,
    "inscrits": 14,
    "places": 32
   },
   {
-   "id": 1325221,
+   "id": 1300401,
    "debut": "2027-01-17",
    "heure": "10:00",
-   "nom": "Championnat : Hyperia City de la Taverne du Gobelin Farci",
-   "boutique": 2966,
-   "inscrits": 24,
-   "places": 64
-  },
-  {
-   "id": 1285024,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set Hyperia city",
-   "boutique": 1438,
+   "nom": "Championnat de set Hyperia City",
+   "boutique": 50890,
    "inscrits": 7,
-   "places": 17
-  },
-  {
-   "id": 1254202,
-   "debut": "2027-01-17",
-   "heure": "10:30",
-   "nom": "Championnat de Set RuniK",
-   "boutique": 4162,
-   "inscrits": 22,
-   "places": 32
-  },
-  {
-   "id": 1228289,
-   "debut": "2027-01-17",
-   "heure": "10:30",
-   "nom": "Championnet de set - Hyperia City",
-   "boutique": 3178,
-   "inscrits": 6,
    "places": 24
   },
   {
@@ -1647,6 +1656,24 @@
    "nom": "[Qualifer] Hyperia City Set Championship",
    "boutique": 3195,
    "inscrits": 0,
+   "places": 24
+  },
+  {
+   "id": 1254202,
+   "debut": "2027-01-17",
+   "heure": "10:30",
+   "nom": "Championnat de Set RuniK",
+   "boutique": 4162,
+   "inscrits": 31,
+   "places": 32
+  },
+  {
+   "id": 1228289,
+   "debut": "2027-01-17",
+   "heure": "10:30",
+   "nom": "Championnet de set - Hyperia City",
+   "boutique": 3178,
+   "inscrits": 6,
    "places": 24
   },
   {
@@ -1700,7 +1727,7 @@
    "heure": "14:00",
    "nom": "[Qualifier] Hyperia City : Championnat de set",
    "boutique": 4557,
-   "inscrits": 12,
+   "inscrits": 13,
    "places": 32
   },
   {
@@ -1709,7 +1736,7 @@
    "heure": "14:00",
    "nom": "Championnat de set 14",
    "boutique": 3079,
-   "inscrits": 2,
+   "inscrits": 4,
    "places": 16
   },
   {
@@ -1727,7 +1754,7 @@
    "heure": "22:00",
    "nom": "Dimanche 17/01/2027 Hyperia City Set Championship",
    "boutique": 5419,
-   "inscrits": 10,
+   "inscrits": 13,
    "places": 24
   },
   {
@@ -1749,19 +1776,19 @@
    "places": 24
   },
   {
-   "id": 1270107,
+   "id": 1270108,
    "debut": "2027-01-22",
    "heure": "11:15",
-   "nom": "Friday Morning Hyperia City Set Championship",
+   "nom": "Hyperia City Set Championship",
    "boutique": 3885,
    "inscrits": 0,
    "places": 32
   },
   {
-   "id": 1270108,
+   "id": 1270107,
    "debut": "2027-01-22",
    "heure": "11:15",
-   "nom": "Hyperia City Set Championship",
+   "nom": "Friday Morning Hyperia City Set Championship",
    "boutique": 3885,
    "inscrits": 0,
    "places": 32
@@ -1794,13 +1821,13 @@
    "places": 12
   },
   {
-   "id": 1256367,
+   "id": 1336188,
    "debut": "2027-01-23",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 4351,
-   "inscrits": 8,
-   "places": 8
+   "boutique": 1488,
+   "inscrits": 1,
+   "places": 32
   },
   {
    "id": 1321735,
@@ -1810,6 +1837,24 @@
    "boutique": 3167,
    "inscrits": 1,
    "places": 16
+  },
+  {
+   "id": 1337399,
+   "debut": "2027-01-23",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 1477,
+   "inscrits": 8,
+   "places": 16
+  },
+  {
+   "id": 1256367,
+   "debut": "2027-01-23",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 4351,
+   "inscrits": 8,
+   "places": 8
   },
   {
    "id": 1247465,
@@ -1844,7 +1889,7 @@
    "heure": "11:00",
    "nom": "CHAMPIONNAT DE SET 14 JOKER",
    "boutique": 3023,
-   "inscrits": 26,
+   "inscrits": 29,
    "places": 40
   },
   {
@@ -1871,8 +1916,17 @@
    "heure": "13:30",
    "nom": "[Qualifier] Saturday Afternoon Hyperia City Set Championship",
    "boutique": 745,
-   "inscrits": 25,
-   "places": 28
+   "inscrits": 30,
+   "places": 34
+  },
+  {
+   "id": 1136988,
+   "debut": "2027-01-23",
+   "heure": "14:00",
+   "nom": "Championnat de set - Hyperia City",
+   "boutique": 14582,
+   "inscrits": 2,
+   "places": 12
   },
   {
    "id": 1280283,
@@ -1889,17 +1943,8 @@
    "heure": "14:00",
    "nom": "Qualifier Saturday Afternoon Hyperia City Set Championship",
    "boutique": 43629,
-   "inscrits": 27,
+   "inscrits": 29,
    "places": 32
-  },
-  {
-   "id": 1136988,
-   "debut": "2027-01-23",
-   "heure": "14:00",
-   "nom": "Championnat de set - Hyperia City",
-   "boutique": 14582,
-   "inscrits": 2,
-   "places": 12
   },
   {
    "id": 1289706,
@@ -1943,7 +1988,7 @@
    "heure": "09:00",
    "nom": "[Qualifier] Set championship Fungames",
    "boutique": 1715,
-   "inscrits": 18,
+   "inscrits": 20,
    "places": 32
   },
   {
@@ -1965,33 +2010,6 @@
    "places": 30
   },
   {
-   "id": 1330815,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 3719,
-   "inscrits": 1,
-   "places": 28
-  },
-  {
-   "id": 1330818,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 3800,
-   "inscrits": 2,
-   "places": 16
-  },
-  {
-   "id": 1313071,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Champion set chap 14",
-   "boutique": 1402,
-   "inscrits": 5,
-   "places": 16
-  },
-  {
    "id": 1267380,
    "debut": "2027-01-24",
    "heure": "10:00",
@@ -2006,7 +2024,7 @@
    "heure": "10:00",
    "nom": "[Qualifier] Championnat de Set - Hyperia City",
    "boutique": 3047,
-   "inscrits": 27,
+   "inscrits": 32,
    "places": 32
   },
   {
@@ -2019,6 +2037,24 @@
    "places": 32
   },
   {
+   "id": 1330818,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 3800,
+   "inscrits": 2,
+   "places": 16
+  },
+  {
+   "id": 1330815,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 3719,
+   "inscrits": 1,
+   "places": 28
+  },
+  {
    "id": 1315128,
    "debut": "2027-01-24",
    "heure": "10:00",
@@ -2028,12 +2064,21 @@
    "places": 12
   },
   {
+   "id": 1313071,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Champion set chap 14",
+   "boutique": 1402,
+   "inscrits": 5,
+   "places": 16
+  },
+  {
    "id": 1327031,
    "debut": "2027-01-24",
    "heure": "10:30",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 2984,
-   "inscrits": 11,
+   "inscrits": 12,
    "places": 24
   },
   {
@@ -2051,7 +2096,7 @@
    "heure": "11:30",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 25279,
-   "inscrits": 28,
+   "inscrits": 29,
    "places": 30
   },
   {
@@ -2069,7 +2114,7 @@
    "heure": "13:00",
    "nom": "Hyperia City Set Championship à Gorakou",
    "boutique": 16656,
-   "inscrits": 20,
+   "inscrits": 21,
    "places": 32
   },
   {
@@ -2087,7 +2132,7 @@
    "heure": "22:00",
    "nom": "Tournoi championnat de set Chapitre 14 -  Hyperia City",
    "boutique": 19467,
-   "inscrits": 21,
+   "inscrits": 23,
    "places": 28
   },
   {

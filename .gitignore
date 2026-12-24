@@ -20,6 +20,7 @@
 !/rendu.mjs
 !/veille_videos.py
 !/chaines.py
+!/nouvelles_videos.py
 !/controle_publication.py
 !/assets/
 !/docs/

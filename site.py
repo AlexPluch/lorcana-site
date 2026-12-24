@@ -15,6 +15,7 @@ import datetime
 import hashlib
 import html
 import importlib.util
+import itertools
 import json
 import math
 import re
@@ -112,14 +113,14 @@ ONGLETS = [("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mul
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
            ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
-           ("Vidéos", [("a-revoir.html", "Best of"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
+           ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
 SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_Guidelines_052124update.pdf"   # la version française (2023) est périmée
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -172,7 +173,7 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
                                                   ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
 }
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
-RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "illumineurs.html", "proposer.html", "mentions.html")}
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -1013,6 +1014,28 @@ def page_duels(m: dict) -> str:
 <!--proposer:Une erreur dans une fiche, ou un conseil à ajouter ?-->"""
 
 
+def page_nouvelles() -> str:
+    """Les vidéos des 14 derniers jours (nouvelles_videos.py), jour par jour ; filtres dans assets/nouvelles.js."""
+    d = json.loads((ASSETS / "nouvelles-videos.json").read_text(encoding="utf-8"))
+    types = {"tournoi": ("Tournois", "Tournoi"), "deck": ("Decks et parties", "Deck"), "parler": ("Podcasts et conseils", "Podcast ou conseil")}
+    compte = collections.Counter(x["type"] for x in d["videos"])
+    francais = sum(x["langue"] == "fr" for x in d["videos"])
+    noms_jours = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
+    corps = ""
+    for jour, liste in itertools.groupby(d["videos"], key=lambda x: x["date"]):
+        j = datetime.date.fromisoformat(jour)
+        lignes = "".join(f'<li data-id="{e(x["id"])}" data-type="{x["type"]}" data-langue="{x["langue"]}"><a href="https://www.youtube.com/watch?v={e(x["id"])}" target="_blank" rel="noopener" lang="{x["langue"]}">{e(x["titre"])}</a>'
+                         f'<span class="info">{e(x["nom"])} · {types[x["type"]][1]} · {"français" if x["langue"] == "fr" else "anglais"}</span></li>' for x in liste)
+        corps += f'<h2>{noms_jours[j.weekday()]} {j.strftime("%d/%m")}</h2>\n<ul class="nouvelles">{lignes}</ul>\n'
+    return f"""<h1>Nouvelles vidéos</h1>
+<p class="chapo">Tournois, decks et podcasts : ce que les chaînes Lorcana ont publié ces deux dernières semaines.</p>
+<div class="filtre-replays" role="group" aria-label="Filtrer les vidéos"><button type="button" data-type="" aria-pressed="true">Tout ({len(d["videos"])})</button>{"".join(f'<button type="button" data-type="{t}" aria-pressed="false">{n[0]} ({compte[t]})</button>' for t, n in types.items())}<button type="button" data-fr aria-pressed="false">En français ({francais})</button></div>
+<p class="etat-replays" role="status"></p>
+{corps}<p class="actions"><button type="button" class="plus-videos" hidden>Voir plus</button></p>
+<p class="note">Relevé du {date_fr(d["releve"])}, sur {d["chaines"]} chaînes. Le tri se fait sur les titres : une vidéo peut être mal rangée. Les ouvertures de boosters et la cote des cartes n'y sont pas. Ces chaînes sont indépendantes du site.</p>
+<!--proposer:Une chaîne ou une vidéo manque ?-->"""
+
+
 def page_illumineurs() -> str:
     """Les chaînes françaises (assets/chaines.json) et leur dernière vidéo (chaines.py). Plus de 90 jours sans vidéo : « À redécouvrir »."""
     chaines = json.loads((ASSETS / "chaines.json").read_text(encoding="utf-8"))["chaines"]
@@ -1280,7 +1303,7 @@ def page_mentions() -> str:
 <h2 id="contact">Nous écrire</h2>
 <p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
 <h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
-<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
+<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
 <h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
 <p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul class="texte">
@@ -2869,6 +2892,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "strips.html": "L'Atelier d'encre : les strips des joueurs de Disney Lorcana",
         "duels.html": "Matchups Disney Lorcana : 28 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
+        "nouvelles.html": "Nouvelles vidéos Disney Lorcana : tournois, decks, podcasts",
         "illumineurs.html": "Chaînes YouTube Disney Lorcana en français à suivre",
         "podcast.html": "L'Encre du lundi : le podcast Disney Lorcana en français",
         "chroniques.html": "L'histoire de Disney Lorcana : Illuminarium et chapitres",
@@ -2892,6 +2916,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
     ajouter("duels.html", "Les fiches de duel", page_duels(meta), "Les 28 duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
     ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube françaises de Disney Lorcana, et leur dernière vidéo.")
+    ajouter("nouvelles.html", "Nouvelles vidéos", page_nouvelles(), "Les dernières vidéos de tournoi, guides de decks et podcasts Disney Lorcana, en français et en anglais.")
     for f in lire_fiches():
         titre, corps = page_duel(f, base, meta)
         # Bandeau : l'encre du premier deck, deux de ses cartes et une de l'autre, prises dans les bandeaux des guides

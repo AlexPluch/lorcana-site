@@ -101,6 +101,26 @@ def championnats_france() -> list:
     return sorted(trouves.values(), key=lambda x: (x["debut"], x["heure"]))
 
 
+def championnats_suisse() -> list:
+    """Championnats de set suisses à moins de RAYON km, depuis Play Hub : Lorcanahunter en oublie."""
+    trouves = {}
+    for mot in ("Champ", "Set", "Qualif"):
+        time.sleep(PAUSE)
+        q = urllib.parse.urlencode({"game_slug": "disney-lorcana", "display_statuses": "upcoming", "latitude": CENTRE[0], "longitude": CENTRE[1],
+                                    "num_miles": math.ceil(RAYON / 1.609), "name": mot, "ordering": "start_datetime", "page_size": 100})
+        demande = urllib.request.Request(f"{PLAYHUB}?{q}", headers={"User-Agent": "lorcana-site/1.0 (site de fan)"})
+        with urllib.request.urlopen(demande, timeout=40) as r:
+            d = json.load(r)
+        for x in d["results"]:
+            if x["store"]["country"] == "CH" and any(p.get("phase_description", "").startswith(PHASE) for p in x.get("tournament_phases") or []):
+                debut = datetime.datetime.fromisoformat(x["start_datetime"]).astimezone(zoneinfo.ZoneInfo("Europe/Zurich"))
+                # Play Hub n'a pas de champ « qualificatif » : seul le texte de la boutique le dit
+                qualif = re.search(r"local qualifier|qualif\w* (pour|for) local|qualificatif", f'{x["name"]} {x.get("description") or ""}', re.I)
+                trouves[str(x["id"])] = {"id": str(x["id"]), "debut": debut.date().isoformat(), "nom": "Championnat de set" + (" qualificatif" if qualif else ""),
+                                         "boutique": propre(x["store"]["name"]), "ville": {"Geneva": "Genève"}.get(x["store"]["city"], x["store"]["city"]), "championnat": True}
+    return list(trouves.values())
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dry-run", action="store_true")
@@ -111,6 +131,7 @@ def main() -> None:
     for ville in VILLES:
         tous |= {x["id"]: x for x in en_boutique(ville)}
     tous |= {x["id"]: x for x in championnats()}               # en dernier : le nom « Championnat de set » l'emporte
+    tous |= {x["id"]: x for x in championnats_suisse() if not tous.get(x["id"], {}).get("manuel")}     # une entrée vérifiée à la main garde son nom
     evenements = sorted((x for x in tous.values() if x["debut"] >= aujourdhui), key=lambda x: (x["debut"], x["ville"]))
     for x in evenements:
         print(x["debut"], x["ville"], "|", x["boutique"], "|", x["nom"])
