@@ -1107,7 +1107,17 @@ def flux_nouveautes() -> str:
 """
 
 
-def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
+def tuiles_decks(base: dict, m: dict, matchups: dict) -> str:
+    """Accueil : une tuile par deck qui a un guide, du plus joué au moins joué, avec la première carte de son bandeau."""
+    par_cle, parts, blocs = {c["cle"]: c for c in base["cartes"]}, parts_decks(m, matchups), ""
+    for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
+        c = par_cle[cle(BANDEAU_DECK[a["id"]][1][0])]
+        blocs += (f'<a class="tuile-deck" href="{f}"><img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy" decoding="async">'
+                  f'<span><strong>{e(a["nom"])}</strong><span>{pastilles(a["encres"])}</span><span class="info">{nombre(parts[a["id"]])} % à Tampa</span></span></a>')
+    return f'<div class="tuiles-decks">{blocs}</div>'
+
+
+def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) -> str:
     edition = actus["editions"][0]
     puzzles = [[p["id"], p["titre"]] for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]]
     defi = f"""<section class="defi" aria-labelledby="defi-titre"><h2 id="defi-titre">Le défi du jour</h2>
@@ -1168,9 +1178,10 @@ def page_accueil(decks: list, base: dict, actus: dict, prive: bool) -> str:
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
 <p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
 </div></div>
-<h2>Decks</h2>
-{blocs_decks(decks, base)}
-<p><a href="decks.html">Guide, matchups et outils du deck</a></p>"""
+<h2>Les decks du moment</h2>
+<p class="texte-libre">Du plus joué au moins joué au Challenge de Tampa. Chaque tuile ouvre le guide du deck.</p>
+{tuiles_decks(base, m, matchups)}
+<p class="actions"><a href="decks.html">Toutes les listes et leur prix</a><a href="tier-list.html">Tier list</a></p>"""
 
 
 def page_decks(decks: list, base: dict) -> str:
@@ -2856,7 +2867,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         modifie = time.strftime("%Y-%m-%d", time.localtime(source.stat().st_mtime)) if fichier.startswith("guide") and source.exists() else None
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
-    ajouter("index.html", "Accueil", page_accueil(decks, base, actus, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
+    ajouter("index.html", "Accueil", page_accueil(base, actus, meta, matchups, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
     ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
     ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
