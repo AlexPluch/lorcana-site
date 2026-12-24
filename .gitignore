@@ -33,8 +33,10 @@
 # Exception : icônes de l'appli, dessinées depuis le logo du site (aucun visuel Disney)
 !/assets/icones/icone-*.png
 !/docs/icone-*.png
-# Aperçu des liens partagés, dessiné par visuel_partage.py
+# Aperçus des liens partagés (site, un par deck), dessiné par visuel_partage.py
 !/assets/icones/partage.jpg
+!/assets/icones/partage-*.jpg
 !/docs/partage.jpg
+!/docs/partage-*.jpg
 # Images d'attente des vidéos, dessinées par video.py
 !/docs/videos/*.jpg

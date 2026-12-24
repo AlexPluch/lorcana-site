@@ -11,6 +11,7 @@ from video_main_cachee import OUTILS_JS, bulle, personnage, texte
 
 ID = "hors-d-atteinte"
 DUREE = 27.0
+PUBLIEE = "2026-12-23T13:56:16+01:00"   # mise en ligne, pour les données lues par Google
 ATTENTE = 5.6   # seconde de l'image affichée avant la lecture
 TITRE = "Hors d'atteinte"
 CARTE = "Milo Thatch - Getting His Hands Dirty"

@@ -7,6 +7,7 @@ import strips as S
 ID = "la-main-cachee"
 SUITE = ""   # HTML ajouté sous la vidéo dans strips.html
 DUREE = 26.0
+PUBLIEE = "2026-12-22T21:01:30+01:00"   # mise en ligne, pour les données lues par Google
 ATTENTE = 10.4   # seconde de l'image affichée avant la lecture
 TITRE = "La main cachée"
 TEXTE = ["Zéphyrine joue une carte : « Montre ta main ! Une chanson dedans ? Tu la défausses. »",

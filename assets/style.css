@@ -497,6 +497,8 @@ body { background: transparent; }
 body.ambre .tete { background: radial-gradient(ellipse 50% 120% at 85% -15%, #fff6, transparent 60%), linear-gradient(105deg, var(--b) 30%, var(--b2)); }
 /* Grands titres : encre ivoire et or */
 .tete h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 70%, #fff3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Le dégradé ne peint que la boîte du titre : 0.2em de plus en bas, repris par la marge, pour ne pas rogner ç, g et p */
+.tete h1 { padding-bottom: .2em; margin-bottom: calc(12px - .2em); }
 body.ambre .tete h1 { background: none; color: var(--sb); }
 .tete::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--or-clair) 30%, #fff6d8 50%, var(--or-clair) 70%, transparent); opacity: .85; }

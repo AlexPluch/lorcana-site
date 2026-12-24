@@ -4,7 +4,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
-<title>Testeur de deck – Disney Lorcana</title>
+<title>Testeur de deck Disney Lorcana : légalité, courbe et prix</title>
 <meta name="description" content="Légalité, courbe, prix et probabilités de pioche de n&#x27;importe quel deck Disney Lorcana.">
 <link rel="canonical" href="https://19lore.fr/testeur.html">
 <meta name="jouees" content="jouees.json?v=e0c6cd84">
@@ -25,14 +25,14 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#43204f">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7bbe5e25">
+<link rel="stylesheet" href="style.css?v=69335a78">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://19lore.fr/"}, {"@type": "ListItem", "position": 2, "name": "Decks", "item": "https://19lore.fr/decks.html"}, {"@type": "ListItem", "position": 3, "name": "Testeur de deck", "item": "https://19lore.fr/testeur.html"}]}</script>
 <script src="site.js?v=9a108553" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="sons.js?v=2de45a93" defer></script><script src="recherche.js?v=9d42a166" defer></script><script src="pioche.js?v=580bd0ff" defer></script><script src="testeur.js?v=b5fdb962" defer></script>
 </head><body class="rubis"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg><span class="enseigne">19 Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="apprendre.html">Apprendre</a><a href="cartes.html">Cartes</a><a href="decks.html" aria-current=true>Decks</a><a href="tournois.html">Tournois</a><a href="a-revoir.html">À voir</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
 <div class="bandeau"><div class="intro">
-<h1>Testeur de deck</h1>
+<h1>Testeur de deck Disney Lorcana</h1>
 <p class="chapo">Colle une liste, en français ou en anglais. Le résultat se met à jour tout seul.</p>
 <nav class="sous" aria-label="Decks"><a href="decks.html">Les decks</a><a href="meta.html">Méta</a><a href="duels.html">Duels</a><a href="testeur.html" aria-current=page>Atelier</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/233_da9eeb81c1821cb999cd1ee885b8d3e66e32d916.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/234_43f224e6f09c524e094155a20e595abe70bc3a6f.jpg" alt="" width="367" height="512"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/232_38f583257d62f618b5f53186072a78ff35685d67.jpg" alt="" width="367" height="512"></div></div>
 <nav class="onglets" aria-label="Atelier"><a href="testeur.html" aria-current=page>Testeur</a><a href="pioche.html">Pioche</a><a href="comparer.html">Comparateur</a></nav>
@@ -351,6 +351,12 @@
 <div id="bilan"><p id="etat" role="status">Chargement des cartes…</p></div></div>
 <div id="suite" hidden></div>
 <noscript><p>Le testeur a besoin de JavaScript.</p></noscript>
+<h2 id="regles-deck">Ce qu'un deck Disney Lorcana doit respecter</h2>
+<ul class="texte"><li><strong>60 cartes au moins.</strong> Il n'y a pas de maximum, mais chaque carte en plus rend les meilleures plus rares.</li>
+<li><strong>Une ou deux encres.</strong> Une carte à deux encres compte pour les deux.</li>
+<li><strong>Quatre exemplaires au plus</strong> d'une carte de même nom complet, sauf si son texte dit autre chose.</li>
+<li><strong>Des cartes légales</strong> dans le format joué : en tournoi, c'est le plus souvent le Core.</li></ul>
+<p class="texte-libre">Le testeur vérifie ces points, puis montre la courbe d'encre, le prix et les chances de pioche. Pour choisir les cartes, lis la leçon <a href="ecole-construire.html">sur la construction</a> ou pars d'une <a href="decks.html">liste de tournoi</a>.</p>
 <p class="note">Ta liste reste dans ton navigateur. Les prix prennent la version la moins chère de chaque carte, hors frais de port.</p>
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>

@@ -7,6 +7,7 @@ from video_main_cachee import OUTILS_JS, bulle, carte, personnage, texte
 
 ID = "la-pioche-parfaite"
 DUREE = 26.0
+PUBLIEE = "2026-12-23T12:48:14+01:00"   # mise en ligne, pour les données lues par Google
 ATTENTE = 17.4   # seconde de l'image affichée avant la lecture
 TITRE = "La pioche parfaite"
 SUITE = '<p><a href="pioche.html">Calcule tes chances de pioche</a>, ou va voir <a href="a-revoir.html">de vrais retournements de tournoi</a>.</p>'
