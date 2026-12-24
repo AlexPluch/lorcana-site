@@ -31,7 +31,11 @@ def ages(aujourdhui: datetime.date) -> list:
     """(relevé, date, seuil en jours, comment le mettre à jour)"""
     base = json.loads((RACINE / "docs" / "cartes.json").read_text(encoding="utf-8"))
     actus, matchups, meta = lire("actus.json"), lire("matchups.json"), lire("meta.json")
-    return [
+    guides = [(f"Conseils de {f.name}", re.match(r"<!--maj:([\d-]+)", f.read_text(encoding="utf-8"))[1], 28,
+               f"relire assets/{f.name} avec les derniers tournois et duels.json, puis changer la date de sa première ligne")
+              for f in sorted((RACINE / "assets").glob("guide*-corps.html"))]
+    return guides + [
+        ("Conseils des matchups de Leviathan", matchups["maj"][0], 28, "relire assets/matchups.json, puis changer maj"),
         ("Prix Cardmarket", base["prix_du"], 7, "python3 -I donnees.py, puis site.py"),
         ("Données des cartes (LorcanaJSON)", base["cartes_du"], 60, "python3 -I donnees.py --forcer"),
         ("Actualités", actus["editions"][0]["date"], 9, "nouvelle édition en tête de assets/actus.json"),

@@ -19,7 +19,6 @@ import json
 import math
 import re
 import sys
-import time
 import unicodedata
 import urllib.parse
 from html import escape as e
@@ -683,10 +682,29 @@ def bloc_encrables(slug: str, base: dict) -> str:
             + (f'Ne peuvent jamais aller en encre : {noms}.' if jamais else 'Toutes peuvent aller en encre.'))
 
 
+MAJ = re.compile(r"\A<!--maj:(\d{4}-\d{2}-\d{2})\|([^>]+)-->\n")   # 1re ligne d'un guide : jour où ses conseils ont changé, dernier grand tournoi pris en compte
+
+
+def date_guide(source: str) -> tuple:
+    """(date, tournoi) écrits en tête du guide. À la main : la date du fichier change aussi pour une faute corrigée."""
+    x = MAJ.match((ASSETS / source).read_text(encoding="utf-8")) or sys.exit(f"{source} : première ligne attendue : <!--maj:AAAA-MM-JJ|le dernier grand tournoi-->")
+    datetime.date.fromisoformat(x[1])
+    return x[1], x[2]
+
+
+def ligne_maj(jour: str, tournoi: str, chiffres: bool) -> str:
+    """« Mis à jour le… » en haut d'un guide ; chiffres : la page affiche aussi des pourcentages de duels.json, qui ont leur propre date."""
+    doc = json.loads((ASSETS / "duels.json").read_text(encoding="utf-8"))
+    ligne = f" Les chiffres des matchups viennent des parties en ligne du {date_fr(doc['debut'])} au {date_fr(doc['releve'])}." if chiffres else ""
+    return f'<p class="note maj">Conseils mis à jour le <strong>{date_age(jour, 28)}</strong>, après {e(tournoi)}.{ligne}</p>'
+
+
 def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
     """assets/<source> est déjà du HTML : seuls les liens vers les cartes {…} et vers l'encyclopédie [[…]] sont remplacés.
     archetype : identifiant de meta.json ; ses replays (assets/replays.json) s'ajoutent avant les sources."""
-    texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), (ASSETS / source).read_text(encoding="utf-8"))
+    texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), MAJ.sub("", (ASSETS / source).read_text(encoding="utf-8")))
+    actions = re.search(r'<p class="actions">.*?</p>\n', texte, re.S) or sys.exit(f"{source} : barre d'ancres absente")
+    texte = texte[:actions.end()] + ligne_maj(*date_guide(source), 'id="matchups"' in texte) + "\n" + texte[actions.end():]
     texte = re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte)
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
@@ -951,6 +969,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
 """
     return f"""<h1>Matchups de Leviathan Retro</h1>
 <p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques. Les plus joués en premier.</p>
+{ligne_maj(*m["maj"], True)}
 {jargon("Matchup", "Méta", "Core", "DLC", "Mulligan", "Meuler")}
 <div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part du méta <span class="meme">par paire</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
 <p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
@@ -2864,7 +2883,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         if not titre_google and fichier.startswith("guide-"):
             titre_google = f"Guide du deck {titre.removeprefix('Jouer ')} – Disney Lorcana"
         source = ASSETS / ("guide-corps.html" if fichier == "guide.html" else fichier.replace(".html", "-corps.html"))
-        modifie = time.strftime("%Y-%m-%d", time.localtime(source.stat().st_mtime)) if fichier.startswith("guide") and source.exists() else None
+        modifie = date_guide(source.name)[0] if fichier.startswith("guide") else None
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
     ajouter("index.html", "Accueil", page_accueil(base, actus, meta, matchups, prive), "Cartes, mots-clés, formats, ressources et decks Disney Lorcana, en français.")
