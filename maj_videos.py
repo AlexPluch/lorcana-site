@@ -97,6 +97,9 @@ def main() -> int:
             git("restore", "--worktree", "--", *FICHIERS)
             print("Rien publié : le dossier a commencé à servir à autre chose. Nouvel essai au prochain passage.")
             return 0
+        if not git("status", "--porcelain").stdout.strip():
+            print("Rien de nouveau depuis le dernier relevé.")
+            return 0
         if script("controle_publication.py", "--commit").returncode:
             raise RuntimeError("le contrôle refuse la publication")
     except (RuntimeError, SystemExit, subprocess.TimeoutExpired) as ex:
