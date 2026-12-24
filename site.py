@@ -2304,8 +2304,8 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
 <p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
 <ol class="etapes-circuit">
-<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Il sert aussi à se qualifier pour le tournoi suivant. <a href="#region">Les dates près des Alpes</a>.</p></li>
-<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>.</p></li>
+<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Dans une boutique au statut « légendaire », il est qualificatif : les deux finalistes vont au tournoi suivant. <a href="#region">Les dates près des Alpes</a>.</p></li>
+<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>. Pour la Suisse romande, la chaîne <a href="https://youtu.be/J1wMfVq3bq8" target="_blank" rel="noopener">LylS</a> annonce Vienne, le 13 février 2027 ; nous n'avons pas trouvé de page officielle qui le confirme.</p></li>
 <li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
 <li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
 <li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>

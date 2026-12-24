@@ -22,7 +22,7 @@ from veille_videos import ECARTER, videos  # noqa: E402
 
 SORTIE = RACINE / "assets" / "chaines-videos.json"
 # Titres jamais repris sur le site : accusations, arnaques, fuites
-SENSIBLE = re.compile(r"trich|cheat|banni|\bban\b|scandale|arnaque|scam|fake|drama|leak|fuite|accus", re.I)
+SENSIBLE = re.compile(r"trich|cheat|banni|\bban\b|scandale|arnaque|scam|fake|drama|leak|fuite|accus|mise au point", re.I)
 
 
 def derniere(c: dict) -> tuple:

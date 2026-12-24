@@ -1,5 +1,30 @@
 {
  "editions": [
+  {
+   "date": "2026-12-24",
+   "retenir": [
+    {
+     "titre": "Trois championnats qualificatifs en Suisse romande",
+     "texte": "Genève le 17 janvier, Sion le 23 et Bulle le 24. Les deux premiers de chaque tournoi vont au tournoi de qualification, dont le vainqueur gagne sa place au Championnat européen.",
+     "source": "LylS",
+     "url": "https://youtu.be/J1wMfVq3bq8"
+    },
+    {
+     "titre": "Quel deck pour ton championnat de set ?",
+     "texte": "Le choix de HarlanSweete, dans l'ordre : Detectives, Ambre/Améthyste, puis Ambre/Émeraude aggro. Il déconseille Leviathan en boutique et réserve Circle of Life à ceux qui le connaissent déjà.",
+     "source": "HarlanSweete",
+     "url": "https://youtu.be/HbEcRdSmq0Y"
+    },
+    {
+     "titre": "Treize matchs de Tampa à revoir un par un",
+     "texte": "La finale, les deux demi-finales et dix rondes, classées par deck. Trois montrent Leviathan.",
+     "source": "Ce site",
+     "url": "replays.html"
+    }
+   ],
+   "videos": [],
+   "guides": []
+  },
   {"date": "2026-12-21",
    "retenir": [
     {"titre": "Des replays de parties pour chaque deck", "texte": "Une nouvelle page rassemble 24 vidéos de parties : la journée du top 8 de Tampa, les finales de Bangkok et de Londres, le QWIC et des parties commentées. Chaque guide montre aussi les siennes.", "source": "Ce site", "url": "replays.html"},
