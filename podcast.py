@@ -152,7 +152,7 @@ def fabriquer(ep: dict) -> None:
         mp3 = SORTIE / f"{ep['id']}.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(meta),
                         "-map_metadata", "1", "-map_chapters", "1", "-af", MIXAGE, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", DEBIT,
-                        "-id3v2_version", "3", "-metadata", f"title={ep['titre']}", "-metadata", "artist=Lorcana, le site",
+                        "-id3v2_version", "3", "-metadata", f"title={ep['titre']}", "-metadata", "artist=19 Lore (19lore.fr)",
                         "-metadata", "album=L'Encre du lundi", "-metadata", f"date={ep['date'][:4]}", "-metadata", "genre=Podcast",
                         str(mp3)], check=True)
     info = {"duree": round(duree(mp3)), "octets": mp3.stat().st_size, "debuts": debuts}

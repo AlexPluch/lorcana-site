@@ -25,10 +25,10 @@ def page() -> str:
 <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a45"/><stop offset="1" stop-color="#7a2a48"/></linearGradient>
 <linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#fond)"/><ellipse cx="600" cy="600" rx="720" ry="258" fill="#f3dcc0"/><rect y="566" width="1200" height="64" fill="url(#bois)"/>
-{S.signature(600, 160, 130, "#ffe9a8")}
+{S.signature(600, 160, 130, "#ffe9a8", nom_long=True)}
 <text x="600" y="232" text-anchor="middle" font-size="44" fill="#fffaf0">Disney Lorcana en français</text>
 <text x="600" y="284" text-anchor="middle" font-size="30" fill="#e9d9ef">Decks, méta, règles et cartes</text>
-{esprits}<text x="600" y="608" text-anchor="middle" font-size="22" fill="#fffaf0">Site de fan gratuit et non officiel</text></svg>
+{esprits}<text x="600" y="608" text-anchor="middle" font-size="22" fill="#fffaf0">19lore.fr · site de fan gratuit et non officiel</text></svg>
 <script>document.fonts.load("700 20px Manjari"); window.rendu = () => {{}};</script>'''
 
 
