@@ -41,6 +41,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Histoire : `assets/chroniques.json` (un résumé par chapitre, `site.py` s'arrête s'il en manque un). Méta du chapitre : `assets/meta.json` (palmarès, archétypes, vidéos sources, même syntaxe `{Nom anglais|libellé}`).
 - Guides : `[[terme]]` ou `[[terme|forme]]` relie un terme de l'encyclopédie (une fois par section) ; `site.py` s'arrête si le terme manque.
 - Encyclopédie : `assets/encyclopedie.json` (termes par famille, même syntaxe `{Nom anglais|libellé}`), seule source des définitions : les lexiques de Matchups et Méta (`jargon(...)`) y puisent ; les mots-clés viennent de `mots-cles.json`.
+- Un mot-clé, une page : `assets/mots.json` (liste, titres, cartes en image, date de relecture) et `assets/mots/<id>.html` (syntaxe des guides) → `mot-<id>.html`. À relire à chaque nouvelle version des règles complètes, puis changer `relu`.
 - Quiz : `assets/quiz.js`, données tirées de `mots-cles.json` (rien à faire pour un nouveau mot-clé). Lien direct vers une carte : `cartes.html?carte=<clé>`.
 - Effets : `assets/magie.js`, seulement si `<html data-magie="on">`. Toute nouvelle animation passe par `[data-magie="on"]` ou `Magie.active()`.
 - Comparer : `assets/comparer.js` refait la page pour toute paire de `DECKS` (`comparer.html?a=…&b=…`) ; le texte d'avis ne s'affiche que pour standard/SKY. Main d'essai des pages de liste : `assets/essai.js`.

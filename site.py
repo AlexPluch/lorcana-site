@@ -47,6 +47,7 @@ for _nom in ("video_main_cachee", "video_pioche_parfaite", "video_hors_d_atteint
     _spec.loader.exec_module(sys.modules[_nom])
     VIDEOS.insert(0, sys.modules[_nom])
 ECOLE = json.loads((ASSETS / "ecole.json").read_text(encoding="utf-8"))["lecons"]   # École de stratégie : textes dans assets/ecole/<id>.html
+MOTS = json.loads((ASSETS / "mots.json").read_text(encoding="utf-8"))["mots"]        # un mot-clé, une page : textes dans assets/mots/<id>.html
 # Un dossier par deck travaillé : (fichier, libellé du sous-menu, phrase pour la page Decks)
 DOSSIERS = {"Leviathan Retro": [
     ("guide.html", "Jouer le deck", "Le combo, la main de départ et les lignes de jeu."),
@@ -1359,13 +1360,13 @@ def page_regles(mots: list, base: dict) -> str:
     inconnus = {m for c in cartes for m in c["mots"]} ^ {m["nom"] for m in mots}
     if inconnus:
         raise SystemExit(f"mots-cles.json ne correspond pas aux cartes : {', '.join(sorted(inconnus))}")
-    lexique = ""
+    lexique, pages = "", {x["mot"]: f' · <a href="mot-{x["id"]}.html">{e(x["mot"])} en détail</a>' for x in MOTS}
     for m in mots:
         n = sum(m["nom"] in c["mots"] for c in cartes if c["core"])
         lien = f'cartes.html?{urllib.parse.urlencode({"mot": m["nom"], "core": 1})}'
         voir = f'<a href="{e(lien)}">{n} carte{"s" if n > 1 else ""} en Core</a>' if n else '<span class="info">aucune carte en Core</span>'
         lexique += (f'<section id="{cle(m["nom"])}"><h3>{e(m["nom"])}{" " + m["valeur"] if "valeur" in m else ""} <span class="compte" lang="en">{e(m["en"])}</span></h3>'
-                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}</p></section>')
+                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p></section>')
     bannies = "".join(f"<li>{bouton(c)} : bannie en {f} depuis le {date_fr(d)}.</li>" for c in cartes for f, d in c.get("ban", {}).items())
     aujourdhui = base["fait_le"]
     chapitres = "".join(f'<tr><th scope="row"><a href="cartes.html?set={c["code"]}">{c["code"]}. {e(c["nom"])}</a></th><td>{date_fr(c["sortie"])}</td><td>{"Oui" if c["core"] else "Non"}</td></tr>'
@@ -1704,6 +1705,37 @@ def page_lecon(base: dict, i: int) -> str:
     apres = f'<a href="ecole-{ECOLE[i + 1]["id"]}.html" rel="next"><span>Leçon suivante</span>{e(ECOLE[i + 1]["titre"])}</a>' if i + 1 < len(ECOLE) else '<a href="tier-list.html"><span>Pour finir</span>La tier list du chapitre</a>'
     corps += f'\n<nav class="suite-lecons" aria-label="Autres leçons">{avant}{apres}</nav>\n'
     return f"{corps}\n{donnees_page(citees, base)}"
+
+
+def page_mot(base: dict, mots: list, decks: list, i: int) -> str:
+    """Un mot-clé (assets/mots.json) : son texte, des cartes en image, les decks du site qui le jouent, puis les autres pages."""
+    m = MOTS[i]
+    regle = next((x for x in mots if x["nom"] == m["mot"]), None) or sys.exit(f"mots.json : mot-clé inconnu : {m['mot']}")
+    corps, citees = rendre(base, f"mots/{m['id']}.html")
+    par_cle = {c["cle"]: c for c in base["cartes"]}
+    figures = ""
+    for en in m["cartes"]:
+        c = par_cle.get(cle(en)) or sys.exit(f"mots.json : carte inconnue : {en}")
+        if m["mot"] not in c["mots"]:
+            sys.exit(f"mots.json : {en} n'a pas {m['mot']}")
+        if c not in citees:
+            citees.append(c)
+        figures += (f'<figure class="exemple-carte"><button type="button" class="carte" data-i="{citees.index(c)}" aria-label="Voir {e(c["nom"])} en grand">'
+                    f'<img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy"></button><figcaption>{e(c["nom"])}</figcaption></figure>')
+    n = sum(m["mot"] in c["mots"] for c in base["cartes"] if c["core"])
+    joues = "".join(f'<li><a href="{d["slug"]}.html">{e(d["titre"])}</a> : {q} cartes sur {d["total"]}</li>' for q, d in
+                    sorted(((sum(q for q, c in d["liste"] if m["mot"] in c["mots"]), d) for d in decks), key=lambda x: -x[0])[:5] if q > 1)
+    autres = "".join(f'<a href="mot-{x["id"]}.html">{e(x["mot"])}</a>' for x in MOTS if x is not m)
+    return f"""{corps}
+<h2 id="cartes">Des cartes avec {e(m["mot"])}</h2>
+<p class="texte-libre">En anglais, le mot-clé s'appelle <span lang="en">{e(regle["en"])}</span>. <a href="{e("cartes.html?" + urllib.parse.urlencode({"mot": m["mot"], "core": 1}))}">Voir les {n} cartes légales en Core</a>.</p>
+<div class="exemples">{figures}</div>
+<h2 id="decks">Les decks du site qui en jouent le plus</h2>
+<ul class="texte">{joues}</ul>
+<h2 id="autres">Les autres mots-clés expliqués</h2>
+<p class="actions">{autres}<a href="regles.html#mots">Les {len(mots)} mots-clés</a><a href="quiz.html">Le quiz</a></p>
+<p class="note">Texte comparé aux <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes</a> version 2.3.0 le {date_fr(m["relu"])}. En tournoi, c'est l'arbitre qui tranche.</p>
+{donnees_page(citees, base)}"""
 
 
 TIERS = {"S": "Les decks à battre", "A": "Solides, à prévoir dans ta préparation", "B": "Jouables, avec un plan précis", "C": "À surveiller"}
@@ -2808,7 +2840,7 @@ def page_cartes(base: dict, version: str, mots: list) -> str:
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
     groupe, onglets = next((o for o in ONGLETS if fichier in {f for f, _ in o[1]}), ("", []))
-    entree = "duels.html" if fichier.startswith("duel-") else onglets[0][0] if onglets else fichier      # l'entrée du sous-menu qui mène à cette page
+    entree = "duels.html" if fichier.startswith("duel-") else "regles.html" if fichier.startswith("mot-") else onglets[0][0] if onglets else fichier      # l'entrée du sous-menu qui mène à cette page
     parent, dossier, freres = next((s for s in SOUS_MENUS if entree in {f for f, _, _ in s[2]}), (None, "", []))
     proposer = bool(FORMULAIRE) or prive
     corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
@@ -2942,6 +2974,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             titre_google = f"{titre} : le matchup Disney Lorcana"
         if not titre_google and fichier.startswith("guide-"):
             titre_google = f"Guide {titre.removeprefix('Jouer ')}, chapitre {n} – Disney Lorcana"
+        if not titre_google and fichier.startswith("mot-"):
+            titre_google = next(m["google"] for m in MOTS if fichier == f"mot-{m['id']}.html")
         modifie = date_page(fichier)
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
@@ -2992,6 +3026,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
     ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
     ajouter("encyclopedie.html", "Encyclopédie", page_encyclopedie(base, mots), "Le vocabulaire de Disney Lorcana et des jeux de cartes : règles, construction de deck, tournois et collection, en français et en anglais.")
+    for i, m in enumerate(MOTS):
+        ajouter(f"mot-{m['id']}.html", m["mot"], page_mot(base, mots, decks, i), m["description"])
     ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Un quiz pour apprendre les mots-clés de Disney Lorcana : une définition, quatre réponses.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
     ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
@@ -3052,7 +3088,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith("guide") or fichier in ("tier-list.html", "meta.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
@@ -3079,6 +3115,8 @@ def date_page(fichier: str) -> str | None:
     ignore les dates fausses. Pas de date pour les pages mises à jour chaque matin (QUOTIDIENNES)."""
     if fichier.startswith("guide"):
         return date_guide("guide-corps.html" if fichier == "guide.html" else fichier.replace(".html", "-corps.html"))[0]
+    if fichier.startswith("mot-"):
+        return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     source = {"meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
