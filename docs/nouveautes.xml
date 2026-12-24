@@ -2,336 +2,343 @@
 <rss version="2.0">
  <channel>
   <title>19 Lore : les nouveautés</title>
-  <link>https://alexpluch.github.io/lorcana-site/</link>
+  <link>https://19lore.fr/</link>
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
+  <item>
+   <title>Nouvelle adresse : 19lore.fr</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-24-nouvelleadresse19lorefr</guid>
+   <pubDate>Thu, 24 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/collection.html</link>
+   <description>Les anciens liens mènent ici. Ta collection et tes scores étaient gardés dans le navigateur pour l&#x27;ancienne adresse : réimporte ton export CSV si tu en avais un.</description>
+  </item>
   <item>
    <title>Leviathan Retro après Tampa</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-24-leviathanretroaprestampa</guid>
    <pubDate>Thu, 24 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/guide.html</link>
+   <link>https://19lore.fr/guide.html</link>
    <description>Quatre listes comparées carte par carte, les résultats de Tampa, et la date de mise à jour en haut de chaque guide.</description>
   </item>
   <item>
    <title>Un menu plus court</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-unmenupluscourt</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/index.html</link>
+   <link>https://19lore.fr/index.html</link>
    <description>Cinq rubriques, et des onglets pour les pages qui vont ensemble : méta, entraînement, atelier, calendrier et vidéos. Aucune adresse ne change.</description>
   </item>
   <item>
    <title>Le site s&#x27;appelle 19 Lore</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lesitesappelle19lore</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/index.html</link>
+   <link>https://19lore.fr/index.html</link>
    <description>« En quête de Lore » change de nom : à 19 Lore, il ne manque qu&#x27;un point pour gagner. L&#x27;adresse ne bouge pas.</description>
   </item>
   <item>
    <title>Les decks qui montent</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lesdecksquimontent</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/tendances.html</link>
+   <link>https://19lore.fr/tendances.html</link>
    <description>Dix semaines de méta en courbes : qui est joué, qui gagne, et ce que les tournois ont changé.</description>
   </item>
   <item>
    <title>Ton classeur, page par page</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-tonclasseurpageparpage</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/collection.html</link>
+   <link>https://19lore.fr/collection.html</link>
    <description>Des pages de 9 cartes avec les trous bien visibles, et une liste d&#x27;échange prête pour Discord.</description>
   </item>
   <item>
    <title>Trier les cartes par numéro</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-trierlescartesparnumero</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/cartes.html?tri=numero</link>
+   <link>https://19lore.fr/cartes.html?tri=numero</link>
    <description>Le numéro en bas à gauche de la carte, comme 82/204 : il se trie et se cherche.</description>
   </item>
   <item>
    <title>Le best of des tournois</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lebestofdestournois</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/a-revoir.html#best-of</link>
+   <link>https://19lore.fr/a-revoir.html#best-of</link>
    <description>Six coups qui ont tout changé, joués à la suite dans le lecteur YouTube.</description>
   </item>
   <item>
    <title>Nouvelle vidéo : Hors d&#x27;atteinte</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-nouvellevideohorsdatteinte</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html#hors-d-atteinte</link>
+   <link>https://19lore.fr/strips.html#hors-d-atteinte</link>
    <description>Flammèche a un arc, quatre flèches et aucune chance. La règle, en 27 secondes.</description>
   </item>
   <item>
    <title>Des sons, si tu veux</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-dessonssituveux</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/compteur.html</link>
+   <link>https://19lore.fr/compteur.html</link>
    <description>Cartes, Lore, victoire et fin de ronde : le bouton est en bas de chaque page. Éteint par défaut.</description>
   </item>
   <item>
    <title>À revoir : les coups qui font basculer un match</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-arevoirlescoupsquifontbasculerunmatch</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/a-revoir.html</link>
+   <link>https://19lore.fr/a-revoir.html</link>
    <description>Six grands moments de Tampa, d&#x27;Hawaï et de Bangkok, expliqués, avec la vidéo à la bonne seconde.</description>
   </item>
   <item>
    <title>Nouvelle vidéo : La pioche parfaite</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-nouvellevideolapiocheparfaite</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html#la-pioche-parfaite</link>
+   <link>https://19lore.fr/strips.html#la-pioche-parfaite</link>
    <description>Flammèche n&#x27;a plus qu&#x27;une chance sur dix. Il va falloir être poli avec sa pioche.</description>
   </item>
   <item>
    <title>28 fiches de duel</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-28fichesdeduel</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/duels.html</link>
+   <link>https://19lore.fr/duels.html</link>
    <description>Chaque duel du méta vu des deux côtés : qui gagne, quelle main garder, quel plan suivre.</description>
   </item>
   <item>
    <title>Les Illumineurs à suivre</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-lesillumineursasuivre</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/illumineurs.html</link>
+   <link>https://19lore.fr/illumineurs.html</link>
    <description>Seize chaînes YouTube qui parlent de Lorcana en français, avec leur dernière vidéo.</description>
   </item>
   <item>
    <title>Ambre/Améthyste : deux versions à ne pas confondre</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-ambreamethystedeuxversionsanepasconfondre</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/guide-ambre-amethyste.html</link>
+   <link>https://19lore.fr/guide-ambre-amethyste.html</link>
    <description>Le deck vainqueur de Tampa et la version Merida n&#x27;ont pas les mêmes matchups : le guide les sépare.</description>
   </item>
   <item>
    <title>Des matchups recalés sur les parties de décembre</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-desmatchupsrecalessurlespartiesdedecembre</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/quel-deck.html</link>
+   <link>https://19lore.fr/quel-deck.html</link>
    <description>Trente-trois verdicts changent, d&#x27;après trois semaines de parties en ligne et les matchs de Tampa. Le classement de « Quel deck jouer ? » bouge avec eux.</description>
   </item>
   <item>
    <title>D&#x27;où vient chaque verdict de matchup</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-douvientchaqueverdictdematchup</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/antiseche.html</link>
+   <link>https://19lore.fr/antiseche.html</link>
    <description>Mesuré, plusieurs avis ou un seul : chaque duel des guides dit sur quoi il repose, avec le chiffre et sa date quand il existe.</description>
   </item>
   <item>
    <title>Princesses aggro, le deck finaliste de Tampa</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-23-princessesaggroledeckfinalistedetampa</guid>
    <pubDate>Wed, 23 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/guide-princesses.html</link>
+   <link>https://19lore.fr/guide-princesses.html</link>
    <description>Son guide, deux listes et ses matchups. « Quel deck jouer ? » le compte maintenant à part de Circle of Life.</description>
   </item>
   <item>
    <title>Des matchups complétés</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-desmatchupscompletes</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/quel-deck.html</link>
+   <link>https://19lore.fr/quel-deck.html</link>
    <description>Sept duels sans avis en ont un, avec leurs sources, surtout pour Ambre/Acier et Ambre/Améthyste.</description>
   </item>
   <item>
    <title>Espace compétition</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-espacecompetition</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/tournois.html#chemin</link>
+   <link>https://19lore.fr/tournois.html#chemin</link>
    <description>Le chemin de la boutique aux Mondiaux, les dates en Europe et les outils pour avant, pendant et après le tournoi.</description>
   </item>
   <item>
    <title>Mon tournoi : ai-je encore ma chance ?</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-montournoiaijeencoremachance</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/mon-tournoi.html</link>
+   <link>https://19lore.fr/mon-tournoi.html</link>
    <description>Note tes résultats : la page calcule ce que vaut une victoire, un nul ou une défaite pour ton top 8.</description>
   </item>
   <item>
    <title>Quel deck jouer ?</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-queldeckjouer</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/quel-deck.html</link>
+   <link>https://19lore.fr/quel-deck.html</link>
    <description>Règle le terrain que tu attends. Le site classe les decks contre lui, puis joue 1 500 tournois.</description>
   </item>
   <item>
    <title>Arbitre de poche</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-arbitredepoche</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/arbitre.html</link>
+   <link>https://19lore.fr/arbitre.html</link>
    <description>28 situations de tournoi avec la règle et la sanction, et 25 phrases à montrer en anglais, allemand ou italien. Avec un petit jeu : as-tu le droit ?</description>
   </item>
   <item>
    <title>Vidéo : la main cachée</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-videolamaincachee</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html#la-main-cachee</link>
+   <link>https://19lore.fr/strips.html#la-main-cachee</link>
    <description>Mirage jure qu&#x27;elle n&#x27;a pas de chanson en main. Sa main n&#x27;est pas d&#x27;accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.</description>
   </item>
   <item>
    <title>Compteur : les dernières rondes</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-compteurlesdernieresrondes</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/compteur.html</link>
+   <link>https://19lore.fr/compteur.html</link>
    <description>Le compteur garde les 10 dernières rondes avec le détail de chaque partie, et la feuille de score s&#x27;ouvre en plein écran.</description>
   </item>
   <item>
    <title>Guides : les erreurs fréquentes</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-guidesleserreursfrequentes</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/decks.html</link>
+   <link>https://19lore.fr/decks.html</link>
    <description>Chaque guide de deck a une nouvelle section : six erreurs courantes, pourquoi elles coûtent cher et quoi faire à la place.</description>
   </item>
   <item>
    <title>Épisode animé : la course au 20ᵉ point</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-episodeanimelacourseau20ᵉpoint</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html</link>
+   <link>https://19lore.fr/strips.html</link>
    <description>Flammèche défie tout ce qui bouge pendant qu&#x27;Ondin part à l&#x27;aventure : on gagne dès 20 points de Lore, et les défis n&#x27;en rapportent pas.</description>
   </item>
   <item>
    <title>Collection : trier par numéro</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-collectiontrierparnumero</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/collection.html</link>
+   <link>https://19lore.fr/collection.html</link>
    <description>La page Ma collection se trie par chapitre puis numéro de carte, comme un classeur, ou par nom, prix ou quantité possédée.</description>
   </item>
   <item>
    <title>Épisode animé : Le Léviathan</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-episodeanimeleleviathan</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html</link>
+   <link>https://19lore.fr/strips.html</link>
    <description>Deux cartes à la défausse, et une vague d&#x27;encre rouge bannit 2 + 3 + 5 = 10 de force d&#x27;un coup. Le troisième épisode des esprits d&#x27;encre explique Le Léviathan.</description>
   </item>
   <item>
    <title>Les esprits d&#x27;encre en mouvement</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-lesespritsdencreenmouvement</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html</link>
+   <link>https://19lore.fr/strips.html</link>
    <description>Six esprits, un par encre, dessinés à la plume et à l&#x27;aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».</description>
   </item>
   <item>
    <title>Le championnat de set de chaque boutique</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-lechampionnatdesetdechaqueboutique</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/boutiques.html</link>
+   <link>https://19lore.fr/boutiques.html</link>
    <description>La page des boutiques des Local Qualifiers donne la ville de chaque boutique, la date de ses championnats de set, les places restantes et le lien d&#x27;inscription sur Play Hub.</description>
   </item>
   <item>
    <title>Les boutiques des Local Qualifiers</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-lesboutiquesdeslocalqualifiers</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/boutiques.html</link>
+   <link>https://19lore.fr/boutiques.html</link>
    <description>Les 107 boutiques rattachées aux Local Qualifiers Nord et Sud, région par région, avec une recherche.</description>
   </item>
   <item>
    <title>« Quoi encrer en premier » dans chaque guide</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-22-quoiencrerenpremierdanschaqueguide</guid>
    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/guide.html#encrer</link>
+   <link>https://19lore.fr/guide.html#encrer</link>
    <description>Les sept guides disent quelles cartes encrer d&#x27;abord et lesquelles garder, avec le nombre de cartes encrables de la liste de référence.</description>
   </item>
   <item>
    <title>L&#x27;Atelier d&#x27;encre, les strips</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-latelierdencrelesstrips</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/strips.html</link>
+   <link>https://19lore.fr/strips.html</link>
    <description>Léo, Margaux et Goutte, la goutte d&#x27;encre, racontent les petites misères des joueurs en trois cases, avec la leçon qui va avec.</description>
   </item>
   <item>
    <title>L&#x27;École de stratégie</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lecoledestrategie</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/ecole.html</link>
+   <link>https://19lore.fr/ecole.html</link>
    <description>Huit leçons pour mieux jouer, quel que soit ton deck : l&#x27;encre, la course au Lore, les défis, le tempo, les menaces, le mulligan, la construction et le tournoi.</description>
   </item>
   <item>
    <title>La tier list du chapitre 14</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-latierlistduchapitre14</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/tier-list.html</link>
+   <link>https://19lore.fr/tier-list.html</link>
    <description>Les decks du méta classés de S à C, avec la raison de chaque rang, leur part à Tampa et leurs matchups.</description>
   </item>
   <item>
    <title>Le défi du jour</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-ledefidujour</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/puzzles.html</link>
+   <link>https://19lore.fr/puzzles.html</link>
    <description>Un puzzle et une carte mystère par jour, les mêmes pour tout le monde, avec ta série et un résultat à partager.</description>
   </item>
   <item>
    <title>23 puzzles « gagne ce tour »</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-23puzzlesgagnecetour</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/puzzles.html</link>
+   <link>https://19lore.fr/puzzles.html</link>
    <description>Trois puzzles par deck des guides, et deux sur les règles, avec une correction chiffrée.</description>
   </item>
   <item>
    <title>L&#x27;antisèche de tournoi</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lantisechedetournoi</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/antiseche.html</link>
+   <link>https://19lore.fr/antiseche.html</link>
    <description>Une fiche par deck à imprimer : la main de départ et le plan contre chaque adversaire.</description>
   </item>
   <item>
    <title>L&#x27;entraîneur de mulligan</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lentraineurdemulligan</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/mulligan.html</link>
+   <link>https://19lore.fr/mulligan.html</link>
    <description>Garde ou renvoie des mains tirées au hasard, et compare avec les conseils des guides.</description>
   </item>
   <item>
    <title>Le podcast « L&#x27;Encre du lundi »</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-lepodcastlencredulundi</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/podcast.html</link>
+   <link>https://19lore.fr/podcast.html</link>
    <description>Les vidéos Lorcana de la semaine résumées en français, à écouter en voiture.</description>
   </item>
   <item>
    <title>Le schéma « qui bat qui »</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-leschemaquibatqui</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/meta.html</link>
+   <link>https://19lore.fr/meta.html</link>
    <description>Les decks du méta et leurs matchups, d&#x27;un coup d&#x27;œil.</description>
   </item>
   <item>
    <title>Des replays de parties par deck</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-21-desreplaysdepartiespardeck</guid>
    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/replays.html</link>
+   <link>https://19lore.fr/replays.html</link>
    <description>Des matchs de tournoi et des parties de test, en vidéo.</description>
   </item>
   <item>
    <title>Quatre nouveaux guides de deck</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-quatrenouveauxguidesdedeck</guid>
    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/decks.html</link>
+   <link>https://19lore.fr/decks.html</link>
    <description>Émeraude/Acier, Améthyste/Acier, Ambre/Améthyste et Rétro, avec leurs listes de Tampa.</description>
   </item>
   <item>
    <title>Le DLC de Tampa</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-ledlcdetampa</guid>
    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/meta.html</link>
+   <link>https://19lore.fr/meta.html</link>
    <description>Le top 8 et la finale dans le méta et les actualités.</description>
   </item>
   <item>
    <title>Comparer deux listes</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-comparerdeuxlistes</guid>
    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/comparer.html</link>
+   <link>https://19lore.fr/comparer.html</link>
    <description>Deux decks au choix, côte à côte, carte par carte.</description>
   </item>
   <item>
    <title>L&#x27;encyclopédie des termes</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-lencyclopediedestermes</guid>
    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/encyclopedie.html</link>
+   <link>https://19lore.fr/encyclopedie.html</link>
    <description>Le jargon des cartes à collectionner et de Lorcana, expliqué.</description>
   </item>
   <item>
    <title>Guides Detectives et Circle of Life</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-20-guidesdetectivesetcircleoflife</guid>
    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
-   <link>https://alexpluch.github.io/lorcana-site/decks.html</link>
+   <link>https://19lore.fr/decks.html</link>
    <description>Le plan de jeu, la main de départ et les matchups de deux decks du méta.</description>
   </item>
  </channel>

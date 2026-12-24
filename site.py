@@ -131,7 +131,8 @@ PODCAST_GARDES = 4                                            # épisodes en lig
 # Formulaire « Proposer du contenu » : lien public Tally (https://tally.so/r/…). Vide : la page et ses liens n'existent que dans la version locale.
 FORMULAIRE = ""
 DEPOT = "https://github.com/AlexPluch/lorcana-site"
-ADRESSE = "https://alexpluch.github.io/lorcana-site/"                # adresse publique : aperçus de liens (Discord, messageries)
+DOMAINE = "19lore.fr"                                         # écrit dans docs/CNAME : GitHub Pages y lit le domaine du site
+ADRESSE = f"https://{DOMAINE}/"                                # adresse publique : aperçus de liens (Discord, messageries)
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
@@ -3117,7 +3118,7 @@ def main() -> None:
     journal = charger_journal(matchups)
     print(f"journal (privé) : {len(journal)} match(s)")
 
-    public = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, None) | {".nojekyll": ""}   # GitHub Pages sert les fichiers tels quels
+    public = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, None) | {".nojekyll": "", "CNAME": DOMAINE + "\n"}   # GitHub Pages sert les fichiers tels quels, sur ce domaine
     local = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, journal) | {"cartes.json": brut.decode("utf-8")}
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
         print(f"{dossier.relative_to(RACINE)}/ : {', '.join(sorties)}")

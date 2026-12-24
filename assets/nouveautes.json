@@ -3,6 +3,12 @@
  "entrees": [
   {
    "date": "2026-12-24",
+   "titre": "Nouvelle adresse : 19lore.fr",
+   "texte": "Les anciens liens mènent ici. Ta collection et tes scores étaient gardés dans le navigateur pour l'ancienne adresse : réimporte ton export CSV si tu en avais un.",
+   "lien": "collection.html"
+  },
+  {
+   "date": "2026-12-24",
    "titre": "Leviathan Retro après Tampa",
    "texte": "Quatre listes comparées carte par carte, les résultats de Tampa, et la date de mise à jour en haut de chaque guide.",
    "lien": "guide.html"

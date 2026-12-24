@@ -70,7 +70,7 @@ def liens_morts() -> list:
             chemin, _, ancre = h.partition("#")
             chemin = unquote(chemin.partition("?")[0]) or nom
             if nom == "404.html":
-                chemin = chemin.removeprefix("/lorcana-site/") or "index.html"
+                chemin = chemin.removeprefix("/") or "index.html"
             if chemin in ("./", "/"):
                 chemin = "index.html"
             if not (DOCS / chemin).exists() or (ancre and chemin in pages and "=" not in ancre and unquote(ancre) not in pages[chemin].ids):
