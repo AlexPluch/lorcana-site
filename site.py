@@ -130,9 +130,9 @@ ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'app
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
 # Formulaire « Proposer du contenu » : lien public Tally (https://tally.so/r/…). Vide : la page et ses liens n'existent que dans la version locale.
 FORMULAIRE = ""
-DEPOT = "https://github.com/AlexPluch/lorcana-site"
 DOMAINE = "19lore.fr"                                         # écrit dans docs/CNAME : GitHub Pages y lit le domaine du site
 ADRESSE = f"https://{DOMAINE}/"                                # adresse publique : aperçus de liens (Discord, messageries)
+CONTACT = f"contact@{DOMAINE}"                                 # redirection créée chez OVH : ne jamais écrire l'adresse personnelle ici
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
@@ -1294,8 +1294,7 @@ def page_proposer() -> str:
 
 def page_mentions() -> str:
     """Mentions légales et vie privée. À revoir si l'hébergeur, le domaine ou un service externe change (images, vignettes, formulaire)."""
-    contact = ('le <a href="proposer.html">formulaire du site</a>' if FORMULAIRE
-               else f'les <a href="{DEPOT}/issues" target="_blank" rel="noopener">signalements du dépôt GitHub</a> (visibles de tous, avec un compte GitHub)')
+    contact = f'<a href="mailto:{CONTACT}">{CONTACT}</a>' + (', ou le <a href="proposer.html">formulaire du site</a>' if FORMULAIRE else "")
     tally = "<li><strong>Le formulaire</strong> « Proposer du contenu » est chez Tally (Belgique). Ce que tu y écris est lu pour décider d'une publication. Aucun e-mail n'est demandé.</li>\n" if FORMULAIRE else ""
     return f"""<h1>Mentions légales et vie privée</h1>
 <p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
@@ -1304,7 +1303,7 @@ def page_mentions() -> str:
 <h2 id="hebergeur">L'hébergeur</h2>
 <p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
 <h2 id="contact">Nous écrire</h2>
-<p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
+<p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}. Ton message et ton adresse servent seulement à te répondre.</p>
 <h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
 <p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
 <h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
