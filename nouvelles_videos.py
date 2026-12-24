@@ -104,7 +104,8 @@ def recherches(doc: dict) -> list:
     return doc["requetes"] + [f"lorcana {v}" for v in villes]
 
 
-def decouvrir(doc: dict) -> None:
+def decouvrir(doc: dict) -> bool:
+    """Met le registre à jour ; False si la recherche n'a rien renvoyé (à refaire au prochain passage)."""
     connues = {c["id"]: c for c in doc["chaines"]}
     vues = {}
 
@@ -120,7 +121,7 @@ def decouvrir(doc: dict) -> None:
                     vues.setdefault(cid, (nom, q))
     if not vues:
         print("  aucune réponse de la recherche : registre inchangé")
-        return
+        return False
     # À examiner : les inconnues, les écartées d'il y a longtemps, les essais arrivés à terme, les chaînes en sommeil
     examen = [{"id": i, "nom": n, "origine": q} for i, (n, q) in vues.items() if i not in connues]
     for c in doc["chaines"]:
@@ -160,6 +161,7 @@ def decouvrir(doc: dict) -> None:
             if lue not in ("fr", "en"):
                 c["statut"] = "ecartee"
                 print(f'  {c["nom"]} : écartée, langue {lue}')
+    return True
 
 
 def main() -> None:
@@ -168,8 +170,8 @@ def main() -> None:
     p.add_argument("--decouvrir", action="store_true", help="cherche aussi de nouvelles chaînes et met le registre à jour")
     a = p.parse_args()
     doc = json.loads(REGISTRE.read_text(encoding="utf-8"))
-    if a.decouvrir:
-        decouvrir(doc)
+    if a.decouvrir and decouvrir(doc):
+        doc["decouverte"] = AUJ.isoformat()
     actives = [c for c in doc["chaines"] if c["statut"] in ("suivie", "essai")]
     with ThreadPoolExecutor(6) as pool:
         lus = list(pool.map(lire, actives))

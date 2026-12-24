@@ -21,6 +21,7 @@
 !/veille_videos.py
 !/chaines.py
 !/nouvelles_videos.py
+!/maj_videos.py
 !/controle_publication.py
 !/assets/
 !/docs/

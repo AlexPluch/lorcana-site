@@ -6,6 +6,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Données (cartes et prix) : `python3 -I donnees.py --dry-run`, puis sans `--dry-run`. `--forcer` ignore le cache de 20 h. Écrit `docs/cartes.json`.
 - Chaînes YouTube françaises : `python3 -I chaines.py --dry-run`, puis sans l'option (`assets/chaines.json` → `chaines-videos.json`).
 - Nouvelles vidéos (page `nouvelles.html`), sans compte YouTube : `python3 -I nouvelles_videos.py --dry-run`, puis sans l'option ; `--decouvrir` (environ 1 min) cherche de nouvelles chaînes et tient `assets/veille-chaines.json`. Écarter ou garder une chaîne à la main : changer `statut` et ajouter `"manuel": true`.
+- Chaque matin, `lorcana-videos.timer` (systemd utilisateur, `~/.config/systemd/user/`) lance `maj_videos.py` : vidéos relevées, contrôlées, commitées et poussées sans relecture. Journal : `journalctl --user -u lorcana-videos`. Arrêt : `systemctl --user disable --now lorcana-videos.timer`. Ne pas déplacer ce dossier sans changer le service.
 - Contrôle avant publication automatique : `python3 -I controle_publication.py` (`--commit` crée le commit, ne pousse jamais).
 - Pages : `python3 -I site.py --dry-run`, puis sans `--dry-run`. À relancer après `donnees.py`.
 - Aperçu local complet, avec le journal : `python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site`, puis http://127.0.0.1:8767/ (ouvrir le fichier directement ne marche pas : la recherche charge `cartes.json`).

@@ -108,6 +108,8 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
     ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Strips", ""), ("ressources.html", "Sites utiles", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
+# Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
+QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
 ONGLETS = [("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
@@ -3055,6 +3057,8 @@ def index_recherche(sorties: dict, mots: list) -> str:
         titre = texte(h1[1]) if h1 else f
         chapo = re.search(r'<p class="chapo">(.*?)</p>', t, re.S)
         main = t[t.find("<main"):t.rfind("</main>")]
+        if f in QUOTIDIENNES:     # sans les titres des vidéos ni leur ordre : l'index ne doit pas changer chaque matin
+            main = " ".join(sorted(mots_de(texte(re.sub(r'<ul class="nouvelles">.*?</ul>|<h2>.*?</h2>|<div class="filtre-replays".*?</div>|<p class="(?:derniere|note)">.*?</p>', " ", main, flags=re.S))).split()))
         sections = list(re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', main, re.S))
         debut = sections[0].start() if sections else len(main)
         entrees.append([titre, f, texte(chapo[1])[:140] if chapo else "", mots_de(texte(main[:debut]))])
@@ -3091,7 +3095,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
                 + [POLICES[0], "manifest.webmanifest"] + ICONES)
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
-    empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties)).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
+    empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
 
 
