@@ -154,6 +154,7 @@
 
 - **2026-12-24 (fin de session) :** vidéos publiées chaque jour par `maj_videos.py`, sans compte YouTube ; première publication automatique réelle encore à constater. Suite des travaux et points en attente : `prive/reprise.md` (hors Git).
 - **2026-12-24 (domaine 19lore.fr) :** acheté chez OVH, relié à GitHub Pages. `DOMAINE` dans `site.py` écrit `docs/CNAME` et `ADRESSE` ; l'ancienne adresse `alexpluch.github.io/lorcana-site/` redirige. Zone DNS chez OVH : quatre A et quatre AAAA de GitHub sur `19lore.fr`, `www` en CNAME vers `alexpluch.github.io`, entrées e-mail d'OVH laissées.
+- **2026-12-24 (contact et mentions légales) :** `contact@19lore.fr` (`CONTACT` dans `site.py`) remplace le lien vers les signalements GitHub : boîte Zimbra Starter gratuite incluse avec le domaine chez OVH, testée dans les deux sens ; SPF, DKIM et DMARC (`p=none`) dans la zone DNS. Rejeté : une simple redirection (classée en indésirable, et la réponse montre l'adresse personnelle). `mentions.html` complétée : article 1-1 de la loi de 2004 (l'anonymat suppose que l'hébergeur connaisse nom, prénoms, domicile et téléphone), usage des messages, durée (un an au plus après le dernier message), droits et CNIL, correction, retrait et droit de réponse, voix de synthèse. Changer la date en bas de la page à chaque modification.
 
 ## Décisions
 
