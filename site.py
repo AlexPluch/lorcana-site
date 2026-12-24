@@ -1299,23 +1299,33 @@ def page_mentions() -> str:
     return f"""<h1>Mentions légales et vie privée</h1>
 <p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
 <h2 id="editeur">L'éditeur</h2>
-<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet la loi française du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur.</p>
+<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur.</p>
 <h2 id="hebergeur">L'hébergeur</h2>
 <p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
 <h2 id="contact">Nous écrire</h2>
-<p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}. Ton message et ton adresse servent seulement à te répondre.</p>
+<p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
+<p class="texte-libre">Tu es nommé sur ce site, dans un résultat de tournoi ou une vidéo par exemple ? Écris à la même adresse pour faire corriger ou retirer ton nom, ou pour demander un droit de réponse. Tu peux aussi adresser ta demande de droit de réponse à l'hébergeur, qui la transmet.</p>
+<h2 id="messages">Tes messages et tes droits</h2>
+<p class="texte-libre">Si tu écris, l'éditeur du site reçoit ton adresse e-mail et ce que tu mets dans ton message. Il est responsable de ces données.</p>
+<ul class="texte">
+<li><strong>Pourquoi :</strong> te répondre et corriger le site, rien d'autre. La base légale est l'intérêt légitime de l'éditeur à traiter les demandes qu'il reçoit.</li>
+<li><strong>Qui les voit :</strong> l'éditeur, et OVHcloud (France), qui héberge la boîte e-mail. Elles ne sont ni vendues ni transmises à d'autres.</li>
+<li><strong>Combien de temps :</strong> le temps de traiter ta demande, puis un an au plus après le dernier message.</li>
+<li><strong>Tes droits :</strong> tu peux demander à voir, corriger ou effacer tes données, à limiter leur usage, ou t'y opposer, à la même adresse. Si la réponse ne te convient pas, tu peux <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">saisir la CNIL</a>.</li>
+</ul>
 <h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
-<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
+<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Ces données servent seulement aux fonctions que tu utilises, donc le site n'affiche pas de bandeau de consentement. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
 <h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
 <p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul class="texte">
-<li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>, en anglais.</li>
+<li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>, en anglais. Ces données peuvent être traitées aux États-Unis.</li>
 <li><strong>Ravensburger</strong> fournit les images des cartes.</li>
 <li><strong>YouTube</strong> (Google) fournit les vignettes des replays. Les vidéos s'ouvrent chez YouTube ou Twitch, si tu touches le lien. Seule exception : le best of de la page <a href="a-revoir.html">À revoir</a> charge le lecteur YouTube dans la page, en mode de confidentialité avancée, et seulement quand tu appuies sur « Lancer ». YouTube peut alors enregistrer des données dans ton navigateur.</li>
 {tally}</ul>
 <p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise lui-même aucun cookie.</p>
 <h2 id="droits">Droits et marques</h2>
-<p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>"""
+<p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> sont des voix de synthèse. Dernière mise à jour de cette page : 24 décembre 2026.</p>"""
 
 
 def page_actus(actus: dict) -> str:
@@ -2932,7 +2942,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         if FORMULAIRE and not re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", FORMULAIRE):
             raise SystemExit(f"FORMULAIRE : lien public Tally attendu (https://tally.so/r/…), pas {FORMULAIRE}")
         ajouter("proposer.html", "Proposer du contenu", page_proposer(), "Proposer un replay, une liste, une correction ou un puzzle Disney Lorcana. Chaque proposition est relue avant publication.")
-    ajouter("mentions.html", "Mentions légales et vie privée", page_mentions(), "Éditeur, hébergeur, données gardées dans le navigateur et serveurs contactés par ce site de fan Disney Lorcana.")
+    ajouter("mentions.html", "Mentions légales et vie privée", page_mentions(), "Éditeur, hébergeur, contact, données personnelles et droits des visiteurs de 19 Lore, site de fan français et gratuit sur Disney Lorcana.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("a-revoir.html", "À revoir", page_a_revoir(base), "Les plus beaux coups des grands tournois Disney Lorcana, expliqués en français, avec le lien vidéo à la seconde exacte.")
     ajouter("antiseche.html", "Antisèche de tournoi", page_antiseche(base, meta, matchups), "Le guide de chaque deck en une page : main de départ et plan contre chaque adversaire, à relire entre deux rondes.")
