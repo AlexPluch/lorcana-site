@@ -2,6 +2,129 @@
   "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »). Duo : chaque paragraphe commence par « Jessica : » ou « Pierre : » (voix Piper upmc), en dialogue : l'un expose, l'autre relance par une question courte ou réagit.",
   "episodes": [
     {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "titre": "Quel deck pour les championnats de set ?",
+      "resume": "Les trois decks conseillés pour les championnats de set, le mode d'emploi d'Ambre Améthyste, la leçon du mulligan, deux decks Saphir surprenants à Tampa et des nouvelles de Léviathan.",
+      "chapitres": [
+        {
+          "titre": "Bienvenue",
+          "texte": [
+            "Jessica : Bonjour à toi, Illumineur, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Je suis Jessica.",
+            "Pierre : Et moi, c'est Pierre. C'est Noël, alors joyeuses fêtes à toi, et merci de passer un moment avec nous.",
+            "Jessica : Aujourd'hui, on a écouté HarlanSweete, CrawfordCana, Danny Baker, DanielTLorcana, Roxora, vingt-quatre K Lorcana et Dragonjonz. Toutes ces vidéos datent du vingt-trois décembre.",
+            "Pierre : Au programme : quel deck choisir pour les championnats de set, comment jouer Ambre Améthyste, deux decks Saphir surprenants, et des nouvelles de Léviathan."
+          ]
+        },
+        {
+          "titre": "Trois decks pour les championnats de set",
+          "texte": [
+            "Jessica : On commence avec HarlanSweete, qui se demande quoi jouer aux championnats de set. Son conseil de départ : tout dépend de ta salle.",
+            "Pierre : C'est-à-dire ?",
+            "Jessica : Dans un tournoi local, on croise de tout. Des habitués avec leur deck préféré, des decks de lieux, du Mouse House. On ne prépare pas ça comme un très grand tournoi.",
+            "Pierre : Et son classement ?",
+            "Jessica : En numéro un, Detectives. Régulier, complet, et bon marché, puisqu'il ne contient aucune carte légendaire. En numéro deux, Ambre Améthyste. Et en numéro trois, Ambre Émeraude agressif, le finaliste de Tampa.",
+            "Pierre : Pourquoi l'agressif seulement troisième ?",
+            "Jessica : Parce que les deux autres laissent plus de choix pendant la partie. Avec l'agressif, parfois, on pose simplement ce que l'on a.",
+            "Pierre : Et Circle of Life ?",
+            "Jessica : HarlanSweete lui trouve peut-être la plus grande puissance du format, mais ne le conseille pas à quelqu'un qui le découvre : le deck n'a rien d'intuitif. Si tu le maîtrises déjà, en revanche, joue-le."
+          ]
+        },
+        {
+          "titre": "Ambre Améthyste, mode d'emploi",
+          "texte": [
+            "Pierre : CrawfordCana consacre une vidéo entière au deck gagnant de Tampa. Et l'idée centrale tient en une phrase : garder une petite main.",
+            "Jessica : Une petite main ? D'habitude, on veut plein de cartes !",
+            "Pierre : Oui, mais ici, les Gargouilles comme Demona et Goliath ne se redressent pas si tu as trois cartes ou plus en main. Alors leurs effets de défausse deviennent un avantage : tu vides ta main, et tu continues à défier.",
+            "Jessica : Donc un deck qui défie beaucoup, et qui étouffe l'adversaire.",
+            "Pierre : Exactement. Et Lionheart vient finir la partie. Autre conseil : ne pose pas trop tôt la boutique de Merlin. Elle brille surtout en fin de partie, quand la main est vide.",
+            "Jessica : Chez Danny Baker, dans l'émission deux cent quatre-vingt-un Top Cuts, on reconnaît s'être trompé sur ce deck. L'un des quatre l'a joué à Tampa, et la mise en garde est claire : il ne faut plus chercher les parties longues. On contrôle le début, puis on part à l'aventure.",
+            "Pierre : Et ils s'attendent à en voir beaucoup aux championnats de set."
+          ]
+        },
+        {
+          "titre": "La leçon du mulligan",
+          "texte": [
+            "Jessica : Dans cette même émission, les quatre animateurs ont tous atteint le deuxième jour à Tampa. Et j'ai aimé une leçon d'Alec, qui jouait les chansons agressives.",
+            "Pierre : Laquelle ?",
+            "Jessica : Dans un mauvais matchup, une main correcte ne suffit pas. Alec a gardé sept cartes convenables contre Ambre Améthyste, deux fois, et l'a regretté. Pour gagner un duel défavorable, il faut chercher sa meilleure ouverture, quitte à changer beaucoup de cartes.",
+            "Pierre : Autrement dit : contre un bon matchup, la régularité. Contre un mauvais, le risque."
+          ]
+        },
+        {
+          "titre": "Deux surprises en Saphir",
+          "texte": [
+            "Pierre : Place aux decks que personne n'attend. Roxora termine neuvième du Main Event deux, avec un deck de contrôle Ambre Saphir autour des princesses.",
+            "Jessica : Ambre Saphir ? Mais ce sont les encres de Detectives !",
+            "Pierre : Et c'est tout le sel de l'histoire. Le premier jour, les adversaires voyaient seulement les encres. Beaucoup ont choisi leur main de départ en pensant affronter Detectives.",
+            "Jessica : Malin ! Et le résultat ?",
+            "Pierre : Une défaite au premier match, puis sept victoires d'affilée. Au final, neuf victoires et deux défaites, et une invitation manquée de très peu, au départage. La carte clé est Raging Storm, qui bannit tous les personnages. Beaucoup d'adversaires n'avaient rien prévu contre elle.",
+            "Jessica : L'autre surprise vient de la chaîne vingt-quatre K Lorcana. Adam y présente son Rubis Saphir, à cinq victoires et trois défaites au Main Event un. C'est le meilleur résultat de cette paire d'encres, sur quinze joueurs.",
+            "Pierre : Son arme secrète ?",
+            "Jessica : Ralph la Casse. Quand il est banni, il emporte tous les personnages dont la force est inférieure ou égale à la sienne. L'adversaire n'ose donc plus partir à l'aventure. Mais Adam prévient : contre Detectives, qui pioche sans arrêt, c'est son pire matchup."
+          ]
+        },
+        {
+          "titre": "Et pour Rubis Émeraude ?",
+          "texte": [
+            "Pierre : Et Léviathan, dans tout ça ?",
+            "Jessica : DanielTLorcana l'a joué au Main Event deux : vingt-quatrième sur quatre cent vingt-huit, et meilleur résultat de sa paire d'encres. Avec deux victoires sur trois matchs contre Detectives, pourtant son pire adversaire.",
+            "Pierre : Son secret ?",
+            "Jessica : L'entraînement : plus de cent matchs en ligne avant le tournoi. Et une astuce utile. Si l'adversaire peut détruire tes objets, ne pose pas Retro Evolution Device dès le tour trois. Attends de pouvoir tout enchaîner dans le même tour.",
+            "Pierre : HarlanSweete garde des réserves pour les tournois locaux. Le deck est réglé pour battre les decks les plus connus. Il souffre contre Detectives, contre les lieux et contre Mouse House.",
+            "Jessica : Par contre, si ta salle est pleine d'Ambre Améthyste, c'est un très bon choix. Et Dragonjonz prévient les autres : sa liste de chansons Ambre Émeraude a battu trois Léviathan à Tampa, en mettant vite la pression avec Max Goof."
+          ]
+        },
+        {
+          "titre": "Ce qu'on retient",
+          "texte": [
+            "Pierre : Alors, Jessica, s'il fallait garder trois idées ?",
+            "Jessica : Un : choisis ton deck selon ta salle. Deux : dans un mauvais matchup, prends des risques dès la main de départ. Trois : un deck peu joué, mais bien maîtrisé, peut aller très loin.",
+            "Pierre : Dragonjonz le dit à sa façon : il n'y a pas vraiment de meilleur deck, tous peuvent se battre entre eux.",
+            "Jessica : Les liens de toutes les vidéos sont sur la page du podcast. Merci de nous avoir écoutés, c'était Jessica.",
+            "Pierre : Et Pierre. Passe de belles fêtes, Illumineur, et que ton encre ne sèche jamais."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "HbEcRdSmq0Y",
+          "titre": "The Best Decks For Set Champs!",
+          "chaine": "HarlanSweete"
+        },
+        {
+          "id": "qSVcA_JlmeE",
+          "titre": "The Deck That WON DLC Tampa! | Amber Amethyst Deck Guide | Disney Lorcana",
+          "chaine": "CrawfordCana"
+        },
+        {
+          "id": "XPAo8DjkIkw",
+          "titre": "All Four of Us Made Day 2 at DLC Tampa | 281 Top Cuts Ep 8: The 4 For 4 | Disney Lorcana",
+          "chaine": "Danny Baker"
+        },
+        {
+          "id": "Jt0F7AAonaA",
+          "titre": "9th Place at Lorcana DLC Tampa! - Tournament Recap (Main Event 2)",
+          "chaine": "Roxora"
+        },
+        {
+          "id": "JodUDkwvLQo",
+          "titre": "Ruby Sapphire Best Of DLC Tampa Deck Profile/Guide feat. Adam Q!!",
+          "chaine": "24k Lorcana"
+        },
+        {
+          "id": "t0TqmcHSMDw",
+          "titre": "DLC Tampa Main Event 2 Recap",
+          "chaine": "DanielTLorcana"
+        },
+        {
+          "id": "vcMvf4coeJc",
+          "titre": "Set 14 Lorcana - My Tampa DLC pick - Top 16",
+          "chaine": "Dragonjonz"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22",
       "date": "2026-12-22",
       "titre": "Après Tampa : ce que le méta a appris",
