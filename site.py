@@ -129,6 +129,7 @@ POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titr
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
 PARTAGES = ["leviathan", "detectives", "circle", "evasif", "amethyste-acier", "ambre-amethyste", "retro", "princesses", "tier-list"]   # un aperçu par deck : partage-<nom>.jpg
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
+PUBLICATIONS = json.loads((Path(__file__).resolve().parent / "assets/publications.json").read_text(encoding="utf-8"))   # première mise en ligne des articles (datePublished) : ajouter une ligne par nouveau guide
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
 # Formulaire « Proposer du contenu » : lien public Tally (https://tally.so/r/…). Vide : la page et ses liens n'existent que dans la version locale.
 FORMULAIRE = ""
@@ -178,7 +179,7 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
                                                   ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
 }
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
-RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html")}
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -1328,6 +1329,27 @@ def page_mentions() -> str:
 <h2 id="droits">Droits et marques</h2>
 <p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>
 <p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> sont des voix de synthèse. Dernière mise à jour de cette page : 24 décembre 2026.</p>"""
+
+
+def page_a_propos() -> str:
+    """Qui écrit, comment et pourquoi : ce que Google demande de rendre clair. À tenir à jour si la méthode change."""
+    return f"""<h1>Qui fait 19 Lore, et comment</h1>
+<p class="chapo">Un site gratuit pour jouer et progresser à Disney Lorcana en français, avec des sources que tu peux vérifier.</p>
+<h2 id="qui">Qui</h2>
+<p class="texte-libre">Un joueur français, seul et sur son temps libre. Le site n'a ni publicité, ni compte, ni partenariat, et n'est lié ni à Disney ni à Ravensburger.</p>
+<h2 id="comment">Comment les pages sont faites</h2>
+<ul class="texte">
+<li><strong>Les règles</strong> suivent les <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes officielles</a>, dont la version est indiquée sur la page.</li>
+<li><strong>Les cartes</strong> viennent de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a> et les prix de Cardmarket.</li>
+<li><strong>Le méta et les matchups</strong> s'appuient sur les résultats des grands tournois et sur les parties en ligne de Duels.ink. La <a href="tier-list.html#methode">méthode de la tier list</a> est expliquée.</li>
+<li><strong>Les conseils de jeu</strong> sont des avis. Chaque guide porte la date de sa dernière mise à jour.</li>
+<li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les strips. L'éditeur décide des guides et des avis qui sont publiés. Le podcast utilise des voix de synthèse.</li>
+<li><strong>Les listes de vidéos et de tournois</strong> sont relevées automatiquement.</li>
+</ul>
+<h2 id="pourquoi">Pourquoi</h2>
+<p class="texte-libre">Beaucoup de guides Lorcana n'existent qu'en anglais. Ici, tout est en français, avec le nom français des cartes.</p>
+<h2 id="erreur">Une erreur ?</h2>
+<p class="texte-libre">Écris à <a href="mailto:{CONTACT}">{CONTACT}</a> : une erreur signalée est vérifiée, puis corrigée. Le reste est dans les <a href="mentions.html">mentions légales</a>.</p>"""
 
 
 def page_actus(actus: dict) -> str:
@@ -2855,9 +2877,9 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
-    eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512">' for n in vedettes)
+    paresseux = "" if fichier == "index.html" else ' loading="lazy"'   # masquées sur téléphone hors accueil : lazy évite de les télécharger pour rien
+    eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512"{paresseux}>' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
-    icone = "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{STRIPS.LOGO}</svg>')
     titre_onglet = titre_google or f"{titre} – Disney Lorcana"
     adresse = ADRESSE + ("" if fichier == "index.html" else fichier)
     indexer = not prive and fichier != "404.html"
@@ -2870,11 +2892,11 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <script>try {{ document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); }} catch {{ document.documentElement.dataset.magie = "off"; }}</script>
 <title>{e(titre_onglet)}</title>
 <meta name="description" content="{e(description)}">
-{f'<link rel="canonical" href="{adresse}">' if indexer else '<meta name="robots" content="noindex">'}
+{f'<link rel="canonical" href="{adresse}">' + chr(10) + '<meta name="robots" content="max-image-preview:large">' if indexer else '<meta name="robots" content="noindex">'}
 <meta name="jouees" content="jouees.json?v={versions["jouees.json"]}">
 <meta property="og:site_name" content="{e(NOM_SITE)}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{e(titre)}">
+<meta property="og:title" content="{e(titre_onglet)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
 <meta property="og:image" content="{ADRESSE}{image_partage(fichier)}">
@@ -2883,7 +2905,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <meta property="og:image:alt" content="{e(NOM_SITE if image_partage(fichier) == PARTAGE else titre)}, {e(SOUS_TITRE)}">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{icone}">
+<link rel="icon" type="image/png" sizes="192x192" href="{ICONES[0]}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
 <link rel="apple-touch-icon" href="{ICONES[0]}">
@@ -2902,7 +2924,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="mentions.html">Mentions légales et vie privée</a></p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="a-propos.html">Qui fait ce site</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
 <p><button type="button" class="second sons" id="sons" aria-pressed="false" hidden>{picto("speaker-slash")}{picto("speaker-high")}<span>Activer les sons</span></button></p></footer>
 </body></html>
 """
@@ -2999,6 +3021,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         if FORMULAIRE and not re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", FORMULAIRE):
             raise SystemExit(f"FORMULAIRE : lien public Tally attendu (https://tally.so/r/…), pas {FORMULAIRE}")
         ajouter("proposer.html", "Proposer du contenu", page_proposer(), "Proposer un replay, une liste, une correction ou un puzzle Disney Lorcana. Chaque proposition est relue avant publication.")
+    ajouter("a-propos.html", "Qui fait 19 Lore, et comment", page_a_propos(), "Qui écrit 19 Lore, d'où viennent les règles, les cartes et les chiffres, et comment les guides Disney Lorcana sont faits.")
     ajouter("mentions.html", "Mentions légales et vie privée", page_mentions(), "Éditeur, hébergeur, contact, données personnelles et droits des visiteurs de 19 Lore, site de fan français et gratuit sur Disney Lorcana.")
     ajouter("replays.html", "Replays de parties", page_replays(meta), "Des parties filmées de Disney Lorcana : finales de tournoi, matchs commentés et tests, classés par deck.")
     ajouter("a-revoir.html", "À revoir", page_a_revoir(base), "Les plus beaux coups des grands tournois Disney Lorcana, expliqués en français, avec le lien vidéo à la seconde exacte.")
@@ -3078,7 +3101,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
     et le fil d'Ariane (Accueil › rubrique › page) partout ailleurs."""
     blocs = []
     if fichier == "index.html":
-        blocs.append({"@context": "https://schema.org", "@type": "WebSite", "name": NOM_SITE, "alternateName": "Disney Lorcana en français",
+        blocs.append({"@context": "https://schema.org", "@type": "WebSite", "name": NOM_SITE, "alternateName": ["19Lore", DOMAINE],
                       "url": ADRESSE, "inLanguage": "fr", "description": description})
     else:
         chemin = [("Accueil", ADRESSE)]
@@ -3090,8 +3113,10 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
     if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
-                   "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE},
+                   "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
+        if fichier in PUBLICATIONS:
+            article["datePublished"] = PUBLICATIONS[fichier]
         if modifie:
             article["dateModified"] = modifie
         blocs.append(article)

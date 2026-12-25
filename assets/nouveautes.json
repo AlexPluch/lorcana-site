@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-25", "titre": "Qui fait 19 Lore", "texte": "D'où viennent les règles, les chiffres et les conseils du site, et comment signaler une erreur.", "lien": "a-propos.html"},
   {"date": "2026-12-24", "titre": "Cinq mots-clés expliqués", "texte": "Insaisissable, Hors d'atteinte, Alter, Rempart et Soutien : la règle, les questions qui reviennent, et comment jouer avec ou contre.", "lien": "mot-insaisissable.html"},
   {
    "date": "2026-12-24",
