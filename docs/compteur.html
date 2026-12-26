@@ -27,15 +27,15 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#43204f">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=76f0d764">
+<link rel="stylesheet" href="style.css?v=4134447d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://19lore.fr/"}, {"@type": "ListItem", "position": 2, "name": "Tournois", "item": "https://19lore.fr/tournois.html"}, {"@type": "ListItem", "position": 3, "name": "Compteur de partie", "item": "https://19lore.fr/compteur.html"}]}</script>
-<script src="site.js?v=675ed478" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="sons.js?v=2de45a93" defer></script><script src="suggestions.js?v=d9539236" defer></script><script src="recherche.js?v=e6540a4d" defer></script><script src="tirage.js?v=7a40bbc4" defer></script><script src="compteur.js?v=caa62262" defer></script>
+<script src="site.js?v=675ed478" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="sons.js?v=2de45a93" defer></script><script src="suggestions.js?v=d9539236" defer></script><script src="recherche.js?v=e6540a4d" defer></script><script src="tirage.js?v=7a40bbc4" defer></script><script src="compteur.js?v=f059a80e" defer></script>
 </head><body class="ambre"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete court">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/></svg><span class="enseigne">19 Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="apprendre.html">Apprendre</a><a href="cartes.html">Cartes</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a><a href="a-revoir.html">À voir</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
 <div class="bandeau"><div class="intro">
 <h1>Compteur de partie</h1>
-<nav class="sous" aria-label="Tournois"><a href="tournois.html">Calendrier</a><a href="quel-deck.html">Quel deck jouer ?</a><a href="mon-tournoi.html">Mon tournoi</a><a href="compteur.html" aria-current=page>Compteur</a><a href="arbitre.html">Arbitre</a><a href="antiseche.html">Antisèche</a></nav></div></div>
+<nav class="sous" aria-label="Tournois"><a href="tournois.html">Calendrier</a><a href="quel-deck.html">Quel deck jouer ?</a><a href="mon-tournoi.html">Mes parties</a><a href="compteur.html" aria-current=page>Compteur</a><a href="arbitre.html">Arbitre</a><a href="antiseche.html">Antisèche</a></nav></div></div>
 </div>
 <main id="contenu" tabindex="-1">
 <div id="table">
@@ -71,7 +71,7 @@
 <p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. La ronde finie est gardée dans « Dernières rondes ». Les noms, les encres et les réglages restent.</p>
 <p class="actions"><button value="oui">Nouvelle ronde</button><button value="non" class="second" autofocus>Garder la ronde en cours</button></p></form></dialog>
 <section id="rondes" aria-labelledby="titre-rondes"><h2 id="titre-rondes">Dernières rondes</h2>
-<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ».</p>
+<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ». Ton <a href="carnet.html">carnet de parties</a> peut ensuite la reprendre.</p>
 <p id="rondes-vide">Aucune ronde gardée pour l'instant.</p>
 <ul class="rondes" id="rondes-liste"></ul>
 <p class="actions"><button type="button" class="second" id="rondes-effacer" hidden>Effacer l'historique</button></p></section>

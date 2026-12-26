@@ -1125,3 +1125,27 @@ main h2::after { width: min(190px, 60%); height: 11px; margin-top: 6px; border-r
 @media (max-width: 600px) { details > summary { padding-block: 11px; } }
 a.famille, .recit .liens a, .reglages-podcast a { display: inline-flex; align-items: center; min-height: 28px; }
 .actions > a { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Carnet de parties et mini-tournoi ---------- */
+#ajout-match, #reglages-mini, #filtres-carnet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; } #filtres-carnet { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+:is(#ajout-match, #reglages-mini, #filtres-carnet) :is(select, input:not([type=radio])) { width: 100%; } #ajout-match .large, #reglages-mini .large { grid-column: 1 / -1; } #ajout-match [hidden] { display: none; }
+.partie-carnet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; border: 0; } .partie-carnet legend { font-size: 14px; }
+.bascule { display: flex; border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; background: var(--surface); } .bascule label { --c: var(--accent); position: relative; flex: 1; cursor: pointer; } .bascule .gagne { --c: var(--gagne); } .bascule .perte { --c: var(--perd); }
+.bascule label + label { border-left: 1px solid var(--trait); } #ajout-match .bascule input { position: absolute; inset: 0; width: 100%; min-height: 0; margin: 0; opacity: 0; pointer-events: none; } .bascule span { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; text-align: center; line-height: 1.2; }
+.bascule :checked + span { background: var(--c); color: var(--surface); font-weight: 700; } .bascule :focus-visible + span { outline: 3px solid var(--accent); outline-offset: -4px; }
+.du-compteur { padding: 14px 18px 4px; margin-bottom: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--filet); } .du-compteur h3 { margin: 0; }
+#chiffres-carnet dd.info { font: inherit; font-size: 14px; } .liste-carnet { max-width: 860px; } .liste-carnet .gestes { flex: none !important; display: flex; gap: 6px; } label.bouton.second { cursor: pointer; }
+#importer-carnet:focus-visible { clip-path: none; width: auto; height: auto; }
+.entete-mini, .entete-ronde { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; } .entete-ronde h3 { margin: 0; font-size: 26px; } .chrono-mini { display: flex; align-items: center; gap: 12px; margin: 0; } .chrono-mini strong { font: 700 30px/1 var(--titre); font-variant-numeric: tabular-nums; }
+#ajout-joueur { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; } #ajout-joueur textarea { width: 100%; min-height: 44px; resize: vertical; }
+.liste-inscrits select { max-width: 42%; min-width: 0; }
+.tables { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; }
+.table { max-width: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; min-height: 68px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--filet); }
+.table.exempt { grid-template-columns: 30px minmax(0, 1fr) auto; } .table .no { color: var(--doux); font: 700 18px/1 var(--titre); text-align: center; } .cote-table { overflow-wrap: anywhere; line-height: 1.25; } .cote-table .info { display: block; font-size: 13px; } .score-table ~ .cote-table { text-align: right; }
+.cote-table.gagne strong { color: var(--gagne); } .cote-table.gagne strong::after { content: " ✓"; } b.score-table { white-space: nowrap; } select.score-table { min-width: 92px; font-weight: 700; }
+.classement-mini :is(th, td):nth-child(2) { text-align: left; } .classement-mini .coupe > * { border-bottom: 3px solid var(--accent); }
+.podium h3 { margin: 0; } .podium strong { font: 700 44px/1.1 var(--titre); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .partie-carnet { grid-template-columns: 1fr; } .liste-carnet li { flex-wrap: wrap; } .liste-carnet .gestes { flex-basis: 100% !important; padding-left: 46px; } .liste-inscrits li { flex-wrap: wrap; } .liste-inscrits select { max-width: none; flex: 1; margin-left: 46px; } .liste-inscrits li > span:not(.numero-ronde) { flex-basis: calc(100% - 60px); } }
+.tableau { position: relative; }   /* retient les textes « invisible » de ses cellules, qui élargissaient la page */
+.cote-table .info:empty { display: none; } .classement-mini { min-width: 0; } .classement-mini :is(th, td):nth-child(2) { white-space: normal; overflow-wrap: anywhere; min-width: 92px; }
+@media (max-width: 520px) { .table { grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; padding: 8px 10px; min-height: 60px; } .table.exempt { grid-template-columns: 18px minmax(0, 1fr) auto; } select.score-table { min-width: 0; width: 82px; padding-inline: 8px 4px; } .cote-table { font-size: 15px; } }

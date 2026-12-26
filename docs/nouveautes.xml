@@ -6,6 +6,20 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Ton carnet de parties</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-toncarnetdeparties</guid>
+   <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/carnet.html</link>
+   <description>Note tes matchs et vois contre quels decks tu gagnes, en commençant ou en second. Les rondes du compteur s&#x27;y ajoutent en deux touches.</description>
+  </item>
+  <item>
+   <title>Organise un mini-tournoi</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-organiseunminitournoi</guid>
+   <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/mini-tournoi.html</link>
+   <description>De 3 à 64 joueurs sur un seul téléphone : tables, rondes suisses, classement, tableau final et lien de suivi pour les joueurs.</description>
+  </item>
+  <item>
    <title>Les cartes s&#x27;affichent pendant que tu tapes</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-lescartessaffichentpendantquetutapes</guid>
    <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>

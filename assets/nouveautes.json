@@ -1,6 +1,8 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-26", "titre": "Ton carnet de parties", "texte": "Note tes matchs et vois contre quels decks tu gagnes, en commençant ou en second. Les rondes du compteur s'y ajoutent en deux touches.", "lien": "carnet.html"},
+  {"date": "2026-12-26", "titre": "Organise un mini-tournoi", "texte": "De 3 à 64 joueurs sur un seul téléphone : tables, rondes suisses, classement, tableau final et lien de suivi pour les joueurs.", "lien": "mini-tournoi.html"},
   {"date": "2026-12-26", "titre": "Les cartes s'affichent pendant que tu tapes", "texte": "Deux lettres suffisent : le visuel, le nom français ou anglais et le prix apparaissent sous le champ, sur l'accueil, la page Cartes et la loupe du bandeau.", "lien": "cartes.html"},
   {"date": "2026-12-26", "titre": "L'historique des scores en plein écran", "texte": "En pleine partie, le bouton « Historique » du compteur montre le score actuel et les derniers changements, les plus récents en haut.", "lien": "compteur.html"},
   {"date": "2026-12-25", "titre": "Qui fait 19 Lore", "texte": "D'où viennent les règles, les chiffres et les conseils du site, et comment signaler une erreur.", "lien": "a-propos.html"},

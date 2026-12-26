@@ -106,12 +106,13 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("apprendre.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mon tournoi", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
     ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Strips", ""), ("ressources.html", "Sites utiles", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
+ONGLETS = [("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
+           ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
@@ -123,7 +124,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -137,7 +138,7 @@ DOMAINE = "19lore.fr"                                         # écrit dans docs
 ADRESSE = f"https://{DOMAINE}/"                                # adresse publique : aperçus de liens (Discord, messageries)
 CONTACT = f"contact@{DOMAINE}"                                 # redirection créée chez OVH : ne jamais écrire l'adresse personnelle ici
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
-SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
+SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"], "mini-tournoi.html": ["suisse.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
     "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
@@ -1199,7 +1200,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
+{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
@@ -1317,7 +1318,7 @@ def page_mentions() -> str:
 <li><strong>Tes droits :</strong> tu peux demander à voir, corriger ou effacer tes données, à limiter leur usage, ou t'y opposer, à la même adresse. Si la réponse ne te convient pas, tu peux <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">saisir la CNIL</a>.</li>
 </ul>
 <h2 id="navigateur">Ce qui reste dans ton navigateur</h2>
-<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Ces données servent seulement aux fonctions que tu utilises, donc le site n'affiche pas de bandeau de consentement. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
+<p class="texte-libre">Ta collection, tes souhaits, tes decks en construction, les scores du compteur, ton carnet de parties, tes tournois, tes réponses aux quiz et aux puzzles, les nouvelles vidéos déjà affichées et tes réglages sont enregistrés sur ton appareil. Une copie des pages y est gardée aussi, pour le mode hors ligne. Rien n'est envoyé. Ces données servent seulement aux fonctions que tu utilises, donc le site n'affiche pas de bandeau de consentement. Si tu organises un mini-tournoi, les pseudos des joueurs restent sur ton appareil ; le lien de suivi les contient, donc quiconque a ce lien peut les lire. Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur : fais d'abord un export de ta collection si tu y tiens.</p>
 <h2 id="exterieur">Ce qui passe par d'autres serveurs</h2>
 <p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul class="texte">
@@ -1328,7 +1329,7 @@ def page_mentions() -> str:
 <p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise lui-même aucun cookie.</p>
 <h2 id="droits">Droits et marques</h2>
 <p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>
-<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> sont des voix de synthèse. Dernière mise à jour de cette page : 24 décembre 2026.</p>"""
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> sont des voix de synthèse. Dernière mise à jour de cette page : 26 décembre 2026.</p>"""
 
 
 def page_a_propos() -> str:
@@ -2590,6 +2591,97 @@ def page_mon_tournoi(m: dict) -> str:
 <noscript><p>Le suivi a besoin de JavaScript.</p></noscript>"""
 
 
+def page_carnet(m: dict) -> str:
+    """« Carnet de parties » (assets/carnet.js) : matchs notés à la main ou repris du compteur, bilan par adversaire et selon qui commence."""
+    tries = sorted(m["archetypes"], key=lambda a: -a.get("part", 0))
+    options = "".join(f'<option value="{e(a["id"])}">{e(a["nom"])}</option>' for a in tries) + '<option value="autre">Autre deck</option>'
+    duels = {a["id"]: {} for a in tries}
+    for f in lire_fiches():
+        lien = f'duel-{f["a"]}-{f["b"]}.html'
+        for x, y in ((f["a"], f["b"]), (f["b"], f["a"])):
+            if x in duels:
+                duels[x][y] = lien
+    donnees = json.dumps([{"id": a["id"], "nom": a["nom"], "encres": [classe(x) for x in a["encres"]], "duels": duels[a["id"]]} for a in tries], ensure_ascii=False).replace("<", "\\u003c")
+
+    def choix(nom, legende, *valeurs):
+        return f'<div class="bascule" role="radiogroup" aria-label="{legende}">' + "".join(f'<label class="{c}"><input type="radio" name="{nom}" value="{v}"><span>{t}</span></label>' for v, t, c in valeurs) + "</div>"
+    parties = "".join(f'<fieldset class="partie-carnet large" id="partie{k}"{"" if k == 1 else " hidden"}><legend>Partie {k}</legend>{choix(f"g{k}", f"Résultat de la partie {k}", (1, "Gagnée", "gagne"), (0, "Perdue", "perte"))}'
+                      f'{choix(f"c{k}", f"Qui commence la partie {k}", (1, "Je commence", ""), (0, "Je suis second", ""))}</fieldset>' for k in (1, 2, 3))
+    lieux = '<option value="tournoi">Tournoi</option><option value="entrainement">Entraînement</option><option value="ligne">En ligne</option>'
+    return f"""<h1>Carnet de parties</h1>
+<p class="chapo">Note tes matchs en quelques secondes. Le carnet te montre contre quels decks tu gagnes, et si commencer change tes résultats.</p>
+<div class="duo carnet"><section><h2 id="titre-saisie">Noter un match</h2>
+<section id="du-compteur" class="du-compteur" aria-labelledby="titre-du-compteur" hidden><h3 id="titre-du-compteur">Rondes de ton compteur</h3><ul id="rondes-compteur" class="liste-rondes"></ul></section>
+<form id="ajout-match"><div class="champ"><label for="mon-deck-carnet">Mon deck</label><select id="mon-deck-carnet" name="deck"><option value="">Non précisé</option>{options}</select></div>
+<div class="champ"><label for="contre">Deck adverse</label><select id="contre" name="contre"><option value="">Je ne sais pas</option>{options}</select></div>
+{parties}
+<div class="champ"><label for="date-match">Date</label><input type="date" id="date-match" name="date"></div>
+<div class="champ"><label for="lieu">Où</label><select id="lieu" name="lieu">{lieux}</select></div>
+<div class="champ large"><label for="note-match">Note (facultatif)</label><input id="note-match" name="note" maxlength="300" autocomplete="off" placeholder="Ce qui a fait la différence"></div>
+<p class="actions large"><button id="noter" disabled>Noter le match</button><button type="button" id="annuler-saisie" class="second" hidden>Annuler</button><span id="score-saisi" class="info" role="status"></span></p></form>
+<p id="message-carnet" class="note" role="status"></p></section>
+<section aria-labelledby="titre-bilan"><h2 id="titre-bilan">Mon bilan</h2>
+<p id="carnet-vide">Ton bilan apparaîtra ici dès le premier match noté.</p>
+<div id="stats" hidden><form id="filtres-carnet"><div class="champ"><label for="avec">Avec</label><select id="avec" name="avec"><option value="">Tous mes decks</option>{options}</select></div>
+<div class="champ"><label for="ou">Où</label><select id="ou" name="ou"><option value="">Partout</option>{lieux}</select></div>
+<div class="champ"><label for="periode">Période</label><select id="periode" name="periode"><option value="0">Depuis le début</option><option value="30">30 derniers jours</option><option value="90">90 derniers jours</option></select></div></form>
+<p id="resume-carnet" role="status"></p>
+<dl id="chiffres-carnet" class="chiffres ligne"></dl>
+<p id="prudence" class="note" hidden>Moins de 30 matchs : la chance pèse encore beaucoup dans ces chiffres.</p>
+<p id="a-travailler" class="note" hidden></p>
+<div id="tableau-carnet" class="tableau"><table class="comparatif"><thead><tr><th scope="col">Contre</th><th scope="col">Bilan</th><th scope="col">Victoires</th><th scope="col">En 1<sup>er</sup></th><th scope="col">En 2<sup>d</sup></th></tr></thead><tbody id="corps-carnet"></tbody></table></div></div></section></div>
+<section aria-labelledby="titre-matchs"><h2 id="titre-matchs">Mes matchs</h2>
+<ul id="liste-carnet" class="liste-rondes liste-carnet"></ul>
+<p class="actions"><button type="button" id="plus-carnet" class="second" hidden>Voir plus</button></p>
+<p class="actions"><button type="button" id="exporter-carnet" class="second">Exporter</button><label class="bouton second" for="importer-carnet">Importer</label><input type="file" id="importer-carnet" class="invisible" accept=".csv,text/csv"></p>
+<p class="info">Le carnet reste dans ce navigateur : rien n'est envoyé. Pour le garder ou le passer sur un autre appareil, exporte-le, puis importe le fichier là-bas.</p></section>
+<h2 id="lire-carnet">Comment lire les chiffres</h2>
+<ul class="texte"><li>« Victoires » compte les matchs. « En 1<sup>er</sup> » et « En 2<sup>d</sup> » comptent les parties, quand tu as précisé qui commençait.</li>
+<li>Sous 10 matchs contre un deck, le carnet écrit « trop peu » : un pourcentage tromperait plus qu'il n'aiderait.</li>
+<li>Une ronde rangée dans le <a href="compteur.html">compteur de partie</a> est proposée ici, avec son score. Il reste à vérifier les decks.</li></ul>
+<script type="application/json" id="donnees-carnet">{donnees}</script>
+<noscript><p>Le carnet a besoin de JavaScript.</p></noscript>"""
+
+
+def page_mini_tournoi(m: dict) -> str:
+    """« Mini-tournoi » (assets/mini-tournoi.js, moteur assets/suisse.js) : un organisateur, un appareil, rondes suisses et tableau final."""
+    options = '<option value="">Deck</option>' + "".join(f'<option value="{e(a["id"])}">{e(a["nom"])}</option>' for a in m["archetypes"]) + '<option value="autre">Autre deck</option>'
+    rondes = '<option value="0">Conseillé</option>' + "".join(f'<option value="{n}">{n}</option>' for n in range(1, 10))
+    return f"""<h1>Mini-tournoi</h1>
+<p class="chapo">Organise un tournoi entre amis, de 3 à 64 joueurs, sur un seul téléphone. La page fait les tables, le classement et le tableau final.</p>
+<div class="entete-mini"><h2 id="nom-mini">Mon mini-tournoi</h2><button type="button" id="effacer-mini" class="second petit" hidden>Effacer</button></div>
+<p id="mode-suivi" class="note" hidden>Tu suis ce tournoi en lecture seule, tel qu'il était à l'envoi du lien. <a href="mini-tournoi.html">Organiser le mien</a></p>
+<p id="message-mini" class="note" role="status"></p>
+<div id="inscriptions" class="duo"><section aria-labelledby="titre-inscrits"><h3 id="titre-inscrits">Les joueurs</h3>
+<form id="ajout-joueur"><div class="champ"><label for="noms-mini">Un pseudo, ou une liste collée (un par ligne)</label><textarea id="noms-mini" rows="2" autocomplete="off" spellcheck="false"></textarea></div><button>Ajouter</button></form>
+<p id="inscrits" class="info" role="status"></p><ol id="liste-inscrits" class="liste-rondes liste-inscrits"></ol></section>
+<section aria-labelledby="titre-format"><h3 id="titre-format">Le format</h3>
+<form id="reglages-mini"><div class="champ large"><label for="nom-du-mini">Nom du tournoi</label><input id="nom-du-mini" name="nom" maxlength="60" autocomplete="off" placeholder="Soirée du vendredi"></div>
+<div class="champ"><label for="format-mini">Match</label><select id="format-mini" name="format"><option value="3">Deux parties gagnantes</option><option value="1">Une seule partie</option></select></div>
+<div class="champ"><label for="minutes-mini">Durée d'une ronde</label><select id="minutes-mini" name="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (20, 25, 30, 40, 50, 60))}</select></div>
+<div class="champ"><label for="rondes-mini">Rondes suisses</label><select id="rondes-mini" name="rondes">{rondes}</select></div>
+<div class="champ"><label for="top-mini">Tableau final</label><select id="top-mini" name="top"><option value="-1">Conseillé</option><option value="0">Sans</option><option value="2">Finale seule</option><option value="4">Top 4</option><option value="8">Top 8</option></select></div></form>
+<p class="actions"><button type="button" id="lancer" disabled>Lancer la ronde 1</button></p><p id="lancer-aide" class="info"></p></section></div>
+<section id="partie-ronde" hidden>
+<div id="podium" class="tableau-bord podium" hidden><h3>Vainqueur</h3><p><strong id="vainqueur"></strong> <span id="vainqueur-detail"></span></p><p class="actions"><button type="button" id="rouvrir" class="second petit">Corriger un score</button></p></div>
+<div id="ronde-en-cours"><div class="entete-ronde"><h3 id="titre-ronde"></h3><p class="chrono-mini"><strong id="chrono-mini" role="timer"></strong> <button type="button" id="demarrer-chrono" class="second petit">Démarrer</button></p></div>
+<ol id="tables" class="tables"></ol>
+<p class="actions"><button type="button" id="suite" disabled></button><button type="button" id="defaire" class="second">Revenir en arrière</button><span id="reste" class="info" role="status"></span></p></div></section>
+<p class="actions" id="partie-partage" hidden><button type="button" id="copier-mini" class="second">Copier pour Discord</button><button type="button" id="lien-mini" class="second">Copier le lien de suivi</button></p>
+<section id="partie-classement" hidden><h3>Classement</h3>
+<div class="tableau"><table class="comparatif classement-mini"><thead><tr><th scope="col">Rang</th><th scope="col">Joueur</th><th scope="col">Points</th><th scope="col">Bilan</th><th scope="col">Adversaires</th><th scope="col">Parties</th><th scope="col" id="colonne-actions"><span class="invisible">Abandon</span></th></tr></thead><tbody id="corps-classement"></tbody></table></div>
+<div id="bloc-passees"><h3>Rondes passées</h3><div id="rondes-passees"></div></div></section>
+<h2 id="regles-mini">Comment ça marche</h2>
+<ul class="texte"><li><strong>Rondes suisses :</strong> chacun affronte un joueur au même nombre de points, sans rejouer deux fois le même adversaire tant que c'est possible. Personne n'est éliminé avant le tableau final.</li>
+<li><strong>Points :</strong> 3 pour une victoire, 1 pour un nul. Si les joueurs sont en nombre impair, le moins bien classé gagne la ronde sans jouer, une seule fois si possible.</li>
+<li><strong>À égalité :</strong> la page compare la force des adversaires rencontrés (« Adversaires »), puis la part de parties gagnées (« Parties »). C'est notre choix pour un tournoi amical, pas le règlement officiel.</li>
+<li><strong>Données :</strong> tout reste sur l'appareil de l'organisateur. Le lien de suivi contient les pseudos et les scores : évite les vrais noms, et ne l'envoie qu'aux joueurs.</li></ul>
+<p class="note">Pour un tournoi officiel, passe par une boutique et Play Hub. En cas de doute sur une règle, ouvre <a href="arbitre.html">l'arbitre de poche</a>.</p>
+<template id="decks-mini">{options}</template>
+<dialog id="demande" class="confirmer" aria-labelledby="titre-demande"><form method="dialog"><h2 id="titre-demande"></h2><p id="texte-demande"></p><p class="actions"><button value="oui">Oui</button><button value="non" class="second" autofocus>Non</button></p></form></dialog>
+<noscript><p>Le mini-tournoi a besoin de JavaScript.</p></noscript>"""
+
+
 def page_deplacee(vers: str, titre: str) -> str:
     """Ancienne adresse d'une page fondue dans une autre : GitHub Pages ne sait pas rediriger, la page s'en charge."""
     return f"""<!DOCTYPE html>
@@ -2745,7 +2837,7 @@ def page_compteur() -> str:
 <p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. La ronde finie est gardée dans « Dernières rondes ». Les noms, les encres et les réglages restent.</p>
 <p class="actions"><button value="oui">Nouvelle ronde</button><button value="non" class="second" autofocus>Garder la ronde en cours</button></p></form></dialog>
 <section id="rondes" aria-labelledby="titre-rondes"><h2 id="titre-rondes">Dernières rondes</h2>
-<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ».</p>
+<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ». Ton <a href="carnet.html">carnet de parties</a> peut ensuite la reprendre.</p>
 <p id="rondes-vide">Aucune ronde gardée pour l'instant.</p>
 <ul class="rondes" id="rondes-liste"></ul>
 <p class="actions"><button type="button" class="second" id="rondes-effacer" hidden>Effacer l'historique</button></p></section>
@@ -2969,6 +3061,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
+        "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
+        "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
@@ -3045,6 +3139,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
     ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Choisir son deck Disney Lorcana selon le terrain attendu : matchups des guides et tournois simulés.")
     ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
+    ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")
+    ajouter("mini-tournoi.html", "Mini-tournoi", page_mini_tournoi(meta), "Rondes suisses, classement et tableau final pour un tournoi Disney Lorcana de 3 à 64 joueurs, sur un seul téléphone. Gratuit, sans inscription.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]

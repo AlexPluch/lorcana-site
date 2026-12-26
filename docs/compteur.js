@@ -70,7 +70,7 @@
     if (e.lore.some(Boolean)) {                              // partie en cours : comptée si un seul joueur a atteint le but
       const finis = e.lore.flatMap((n, i) => n >= e.but && i < e.joueurs ? [i] : []), g = finis.length === 1 ? finis[0] : null;
       if (g !== null) gagnees[g]++;
-      manches.push({ g, lore: [...e.lore], feuille: e.feuille });
+      manches.push({ g, p: e.premier, lore: [...e.lore], feuille: e.feuille });
     }
     if (!manches.length && !gagnees.some(Boolean)) return;   // rien n'a été joué
     rondes = [{ d: Date.now(), joueurs: e.joueurs, noms: [...e.noms], encres: e.encres.map(x => [...x]), parties: gagnees, manches }, ...rondes].slice(0, GARDEES);
@@ -183,7 +183,7 @@
         e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
         if (e.lore[i] !== avant) { inscrire(i, e.lore[i] - avant); document.dispatchEvent(new CustomEvent('son', { detail: e.lore[i] >= e.but && avant < e.but ? 'victoire' : e.lore[i] > avant ? 'lore' : 'moins' })); }
       }
-      else { e.parties[i]++; e.manches.push({ g: i, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
+      else { e.parties[i]++; e.manches.push({ g: i, p: e.premier, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
