@@ -147,8 +147,15 @@
     },
     {
      "cartes": [
+      "Mickey Mouse - Best in Town"
+     ],
+     "conseil": "garder",
+     "max": 1,
+     "raison": "Un personnage à 1 encre et 2 Lore : il lance la course si Aurore ou Pluto manquent."
+    },
+    {
+     "cartes": [
       "Thomas - Wide-Eyed Recruit",
-      "Mickey Mouse - Best in Town",
       "Bobby Zimuruski - Spray Cheese Kid"
      ],
      "conseil": "libre",
