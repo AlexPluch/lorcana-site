@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import podcast, strips as S, video_quel_deck as V
 from video import F, IPS, Piste
-from video_main_cachee import OUTILS_JS, personnage
+from video_main_cachee import OUTILS_JS
 
 ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "prive" / "videos"
@@ -62,6 +62,31 @@ def goutte(x, y, k, plus):
     return f'<path transform="translate({x} {y}) scale({k})" d="{GOUTTE}" {plus}/>'
 
 
+HUMEURS, POSES, TREMBLES = ("fier", "malin", "surpris", "doux"), {"bas": (False, False), "haut": (True, True)}, 3
+CASE = (160, 180, 5.6)   # largeur et hauteur en unités du dessin (de -80 à 80 et de -110 à 70), agrandissement
+
+
+def dessiner(d):
+    """Chaque esprit une fois pour toutes, en PNG transparents : humeurs × poses en colonnes, trois tremblements en lignes. Refaire ces filtres à chaque image prenait 20 fois plus de temps."""
+    l, h, k = CASE
+    tremble = "".join(S.FILTRES.split("</filter>")[0].replace('id="tremble"', f'id="tremble{g}"').replace('seed="4"', f'seed="{4 + g}"') + "</filter>" for g in range(TREMBLES))
+    def un(qui):
+        cases = ""
+        for g in range(TREMBLES):
+            for n, (p, hu) in enumerate((p, hu) for p in POSES for hu in HUMEURS):
+                cases += f'<g transform="translate({n * l + 80} {g * h + 110})">{S.esprit(qui, f"{qui}{g}{n}", [("", hu)], POSES[p]).replace("url(#tremble)", f"url(#tremble{g})")}</g>'
+        L, H = 8 * l, TREMBLES * h
+        (d / f"{qui}.html").write_text(f'<!doctype html><meta charset="utf-8"><style>*{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {H}" width="{L * k:.0f}" height="{H * k:.0f}"><defs>{S.FILTRES}{tremble}</defs>{cases}</svg>', encoding="utf-8")
+        subprocess.run(["google-chrome", "--headless=new", f"--user-data-dir={d}/profil-{qui}", "--default-background-color=00000000", "--hide-scrollbars", f"--window-size={L * k:.0f},{H * k:.0f}", f"--screenshot={d}/{qui}.png", (d / f"{qui}.html").as_uri()], check=True, capture_output=True, timeout=90)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", d / f"{qui}.png", "-vf", f"untile=8x{TREMBLES}", "-start_number", "0", d / f"{qui}-%02d.png"], check=True)
+    with ThreadPoolExecutor(3) as ex: list(ex.map(un, QUI.values()))
+
+
+def poupee(ident, qui):
+    l, h, _ = CASE
+    return "".join(f'<image id="{ident}-{n}" href="{qui}-{n:02d}.png" x="-80" y="-110" width="{l}" height="{h}" style="display:none"/>' for n in range(8 * TREMBLES))
+
+
 def scene(i, genre, r, temps):
     c = ""
     if genre == "gros":
@@ -70,7 +95,7 @@ def scene(i, genre, r, temps):
         fort, clair = (NUIT, NUIT) if sombre else (OR, CREME)
         c += f'<rect width="1920" height="1080" fill="{FOND[a]}"/><path d="M1250 0H1930V1080H1050z" fill="{FOND[b]}"/>'
         for k, (encre, _, _) in enumerate(((b, 0, 0), (a, 0, 0))):
-            c += f'<g id="p{i}-{1 - k}">{personnage(QUI[encre], f"q{i}{1 - k}", ["fier", "malin", "surpris", "doux"], {"bas": (False, False), "haut": (True, True)})}</g>'
+            c += f'<g id="p{i}-{1 - k}">{poupee(f"q{i}{1 - k}", QUI[encre])}</g>'
         x = 90
         if "rang" in r:
             c += f'<rect x="90" y="66" width="104" height="104" rx="22" fill="{NUIT}"/>{t_(142, 146, r["rang"], 84, OR, "middle")}'
@@ -93,7 +118,7 @@ def scene(i, genre, r, temps):
                 c += (f'<g id="r{i}-{k}" opacity="0"><rect x="90" y="{y}" width="60" height="60" rx="14" fill="{OR}"/>{t_(120, y + 47, detail, 48, NUIT, "middle")}{t_(176, y + 46, nom, 50)}'
                       f'<rect id="v{i}-{k}" x="640" y="{y + 4}" width="0" height="52" rx="12" fill="{FOND[encre]}" stroke="{CREME}" stroke-width="2"/><text id="n{i}-{k}" y="{y + 48}" font-size="54" fill="{CREME}"></text></g>')
         if "hote" in r:
-            c += f'<g id="p{i}-h">{personnage(r["hote"], f"q{i}h", ["fier", "malin", "doux"], {"bas": (False, False), "haut": (True, True)})}</g>'
+            c += f'<g id="p{i}-h">{poupee(f"q{i}h", r["hote"])}</g>'
     return f'<g id="s{i}" opacity="0">{c}</g>'
 
 
@@ -106,11 +131,13 @@ def page(temps, total):
                "max": [s[1].get("max", 1) for s in V.SCENES], "unite": [s[1].get("unite", "") for s in V.SCENES]}
     js = OUTILS_JS + f"const D={json.dumps(donnees, ensure_ascii=False)};" + r'''
 const debut=D.genres.map((_,i)=>D.T.find(b=>b[0]===i)[2]-(i?.75:9));
+// une scène cachée sort du dessin : sinon Chrome recalcule ses filtres à chaque image
+const montre=(i,v)=>{ $(i).style.display=v?'':'none'; };
 window.rendu=t=>{
-  const im=Math.round(t*12); document.querySelectorAll('#tremble feTurbulence').forEach(x=>x.setAttribute('seed',4+Math.floor(im/3)%3));
+  const im=Math.round(t*12); const g=Math.floor(im/3)%3, joue=(q,h,p)=>{ const n=g*8+(p==='haut'?4:0)+['fier','malin','surpris','doux'].indexOf(h); for(let k=0;k<24;k++) montre(`${q}-${k}`,k===n); };
   let s=0; debut.forEach((d,i)=>{ if(t>=d) s=i; });
   const u=t-debut[s], b=D.T.filter(x=>x[0]===s&&t>=x[2]-.12).at(-1)??D.T.find(x=>x[0]===s), j=b[1], v=t-b[2]+.12;
-  D.genres.forEach((_,i)=>{ const vu=i===s||(i===s-1&&u<.5); op('s'+i,vu?1:0); if(vu) tr('s'+i,`translate(${i===s&&s?K(u,[[0,1940],[.5,0]]):0} 0)`); });
+  D.genres.forEach((_,i)=>{ const vu=i===s||(i===s-1&&u<.5); op('s'+i,1); montre('s'+i,vu); if(vu) tr('s'+i,`translate(${i===s&&s?K(u,[[0,1940],[.5,0]]):0} 0)`); });
   if(D.genres[s]==='gros'){
     D.T.filter(x=>x[0]===s).forEach(x=>{ const k=x[1], ici=k===j; op(`b${s}-${k}`,ici?1:0); if(!ici) return;
       const z=K(v,[[0,.72],[.2,1.06],[.34,1]]); tr(`g${s}-${k}`,`translate(80 500) scale(${z}) translate(-80 -500)`);
@@ -118,9 +145,9 @@ window.rendu=t=>{
     const parle=t<b[3]&&t>=b[2], p=D.voix[s][j]?1:0;
     [0,1].forEach(k=>{ const actif=parle&&k===p, h=actif?-Math.abs(Math.sin(t*5.2))*16:0, q=1+.02*Math.sin(t*3.6+k*2);
       tr(`p${s}-${k}`,`translate(${k?1735:1335} ${690+h}) rotate(${(k?5:-4)+(actif?2*Math.sin(t*5.2):0)}) scale(${5.2/q} ${5.2*q})`);
-      visage(`q${s}${k}`,actif?(j%2?'malin':'fier'):(v<1.1&&k!==p?'surpris':'doux')); pose(`q${s}${k}`,actif&&v<1.6?'haut':'bas'); });
+      joue(`q${s}${k}`,actif?(j%2?'malin':'fier'):(v<1.1&&k!==p?'surpris':'doux'),actif&&v<1.6?'haut':'bas'); });
   } else {
-    if(D.hote[s]){ const q=1+.02*Math.sin(t*3.6), a=t<b[3]&&t>=b[2]; tr(`p${s}-h`,`translate(1640 ${680-(a?Math.abs(Math.sin(t*5.2))*16:0)}) rotate(4) scale(${5.6/q} ${5.6*q})`); visage(`q${s}h`,a?(j%2?'malin':'fier'):'doux'); pose(`q${s}h`,v<1.6?'haut':'bas'); }
+    if(D.hote[s]){ const q=1+.02*Math.sin(t*3.6), a=t<b[3]&&t>=b[2]; tr(`p${s}-h`,`translate(1640 ${680-(a?Math.abs(Math.sin(t*5.2))*16:0)}) rotate(4) scale(${5.6/q} ${5.6*q})`); joue(`q${s}h`,a?(j%2?'malin':'fier'):'doux',v<1.6?'haut':'bas'); }
     const n=D.vues[s][j], avant=j?D.vues[s][j-1]:0;
     D.val[s].forEach((x,k)=>{ const w=k<avant?9:v-(k-avant)*.28, vu=k<n&&w>0; op(`r${s}-${k}`,vu?K(w,[[0,0],[.25,1]]):0); if(!vu) return;
       tr(`r${s}-${k}`,`translate(${K(w,[[0,-60],[.35,0]])} 0)`);
@@ -211,6 +238,7 @@ def main():
     temps, total = minutage(estime=o.planche and not all(fichier(q, t).exists() for _, _, q, t, _ in repliques()))
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
+        dessiner(d)
         (d / "page.html").write_text(page(temps, total), encoding="utf-8")
         if o.planche:
             instants = [min(y - .05, x + 2.6) for _, _, x, y in temps]
