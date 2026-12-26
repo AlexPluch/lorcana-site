@@ -107,7 +107,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
-    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Strips", ""), ("ressources.html", "Sites utiles", "")])]
+    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Petits films", ""), ("ressources.html", "Sites utiles", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
@@ -1345,7 +1345,7 @@ def page_a_propos() -> str:
 <li><strong>Les cartes</strong> viennent de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a> et les prix de Cardmarket.</li>
 <li><strong>Le méta et les matchups</strong> s'appuient sur les résultats des grands tournois et sur les parties en ligne de Duels.ink. La <a href="tier-list.html#methode">méthode de la tier list</a> est expliquée.</li>
 <li><strong>Les conseils de jeu</strong> sont des avis. Chaque guide porte la date de sa dernière mise à jour.</li>
-<li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les strips. L'éditeur décide des guides et des avis qui sont publiés. Le podcast utilise des voix de synthèse.</li>
+<li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les petits films. L'éditeur décide des guides et des avis qui sont publiés. Le podcast utilise des voix de synthèse.</li>
 <li><strong>Les listes de vidéos et de tournois</strong> sont relevées automatiquement.</li>
 </ul>
 <h2 id="pourquoi">Pourquoi</h2>
@@ -1651,23 +1651,18 @@ def lire_strips() -> list:
 
 
 def page_strips() -> str:
-    """« L'Atelier d'encre » : les strips de assets/strips.json, dessinés en SVG par strips.py, le plus récent en tête."""
+    """« L'Atelier d'encre » : les vidéos, les scènes animées de strips.py, puis la BD de assets/strips.json."""
     episodes = lire_strips()
     ids = [x["id"] for x in episodes]
     if len(set(ids)) != len(ids):
         raise SystemExit("strips.json : deux épisodes ont le même id")
     blocs = []
-    for n, ep in enumerate(episodes):
+    for ep in episodes:
         cases = "".join(f'<li>{svg}</li>' for svg in STRIPS.episode(ep))
-        blocs.append(f'<article class="strip" id="{e(ep["id"])}"><h2>{e(ep["titre"])}</h2><p class="info">Épisode {len(episodes) - n} · {date_fr(ep["date"])}</p>'
+        blocs.append(f'<article class="strip" id="{e(ep["id"])}"><h3>{e(ep["titre"])}</h3>'
                      f'<ol class="cases">{cases}</ol>'
                      f'<p class="morale"><strong>La morale :</strong> {e(ep["morale"])} <a href="{e(ep["lecon"])}">La leçon de l\'école</a></p></article>')
-    def portrait(qui, nom, phrase):
-        dessin = STRIPS.goutte(60, 70, "joie", 0, 1.1).replace("url(#encre)", "url(#encre-portrait)") if qui == "goutte" else STRIPS.joueur(qui, 60, "joie", "repos", 0).replace("<g>", '<g transform="translate(0 -88)">', 1)
-        degrade = '<defs><linearGradient id="encre-portrait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fb0"/><stop offset="1" stop-color="#3b1c5e"/></linearGradient></defs>' if qui == "goutte" else ""
-        return (f'<li><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">{degrade}'
-                f'<rect width="120" height="120" rx="60" fill="#f6ecd9"/>{dessin}</svg><div><strong>{nom}</strong><span>{phrase}</span></div></li>')
-    episodes_animes = blocs_video()
+    films, episodes_animes = blocs_video(), []
     for fabrique in STRIPS.ANIMES:
         titre, svg, css, texte = fabrique()
         ident = fabrique.__name__.removeprefix("anime_")
@@ -1676,17 +1671,17 @@ def page_strips() -> str:
                                f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></article>')
     galerie = "".join(f'<li><figure>{STRIPS.portrait_esprit(q)}<figcaption><strong>{e(v[0])}</strong> <span class="info">{e(v[1])}</span><span>{e(v[6])}</span></figcaption></figure></li>'
                       for q, v in STRIPS.ESPRITS.items())
-    anime = (f'<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les esprits d’encre</h2>'
-             f'<p class="texte-libre">Six esprits, un par encre, nés dans l’encrier des Illumineurs. Dans leurs épisodes animés, ils jouent les règles du jeu en moins de trente secondes.</p>'
-             f'<ul class="esprits">{galerie}</ul>{"".join(episodes_animes)}</section>')
-    persos = (portrait("leo", "Léo", "Débute à Lorcana, adore les cartes brillantes, oublie souvent de compter.")
-              + portrait("margaux", "Margaux", "Joue des tournois depuis le premier chapitre. A déjà tout vu, et ça se voit.")
-              + portrait("goutte", "Goutte", "Une goutte d'encre échappée de la réserve. Elle commente, et elle a souvent raison."))
     return f"""<h1>L'Atelier d'encre</h1>
-<p class="chapo">Les petites misères des joueurs de Lorcana, en trois cases. Chaque strip finit par une morale et renvoie à la leçon de l'École de stratégie qui va avec.</p>
-<ul class="persos">{persos}</ul>
-{anime}
+<p class="chapo">Six esprits d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
+<section class="en-mouvement" aria-labelledby="videos"><h2 id="videos">Les vidéos</h2>
+<div class="rangee-films">{"".join(films)}</div>
+<h2 id="animations">Les règles animées, sans le son</h2>
+<div class="rangee-animes">{"".join(episodes_animes)}</div></section>
+<h2 id="bd">La BD</h2>
 {"".join(blocs)}
+<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les esprits d’encre</h2>
+<p class="texte-libre">Un par encre, nés dans l’encrier des Illumineurs.</p>
+<ul class="esprits">{galerie}</ul></section>
 <p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
 
 
@@ -3150,7 +3145,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
-        "strips.html": "L'Atelier d'encre : les strips des joueurs de Disney Lorcana",
+        "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
         "duels.html": "Matchups Disney Lorcana : 28 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
         "nouvelles.html": "Nouvelles vidéos Disney Lorcana : tournois, decks, podcasts",
@@ -3213,7 +3208,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("boutiques.html", "Boutiques des Local Qualifiers", page_boutiques(), "Les boutiques rattachées aux Local Qualifiers Disney Lorcana Nord et Sud en France, région par région, d'après une liste communautaire.")
-    ajouter("strips.html", "Les strips", page_strips(), "L'Atelier d'encre : des strips sur les petites misères des joueurs de Disney Lorcana, avec la leçon de stratégie qui va avec.")
+    ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par six esprits d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()

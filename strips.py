@@ -1,6 +1,6 @@
 """Strips de « L'Atelier d'encre » : des cases dessinées en SVG à partir de assets/strips.json.
 
-Personnages originaux (aucun personnage ni visuel Disney) : Léo le débutant, Margaux la joueuse aguerrie,
+Personnages originaux (aucun personnage ni visuel Disney) : Noé le débutant, Margaux la joueuse aguerrie,
 et Goutte, une goutte d'encre qui commente. Chargé par site.py (importlib) : rien à lancer à part.
 Une case = 400 × 300 : bulles en haut, personnages au milieu, table en bas.
 """
@@ -21,10 +21,10 @@ def signature(x: float, y: float, taille: float, couleur: str, sur_clair: bool =
 
 L, H = 400, 300
 TETE_Y = 150                                                   # centre de la tête des joueurs
-PEAU = {"leo": "#f2c7a0", "margaux": "#c98e64"}
-HAUT = {"leo": "#e2763a", "margaux": "#2f8f83"}               # couleur du pull
-CHEVEUX = {"leo": "#5a3a22", "margaux": "#1f1a2e"}
-NOMS = {"leo": "Léo", "margaux": "Margaux", "goutte": "Goutte"}
+PEAU = {"noe": "#f2c7a0", "margaux": "#c98e64"}
+HAUT = {"noe": "#e2763a", "margaux": "#2f8f83"}               # couleur du pull
+CHEVEUX = {"noe": "#5a3a22", "margaux": "#1f1a2e"}
+NOMS = {"noe": "Noé", "margaux": "Margaux", "goutte": "Goutte"}
 DECORS = {"table": ("#f6ecd9", "#e9dcc2"), "boutique": ("#e8eef6", "#d3deec"), "nuit": ("#2a2350", "#352d63"), "tournoi": ("#f3e6ef", "#e6d2e1")}
 HUMEURS = {"joie", "fier", "surpris", "triste", "blase", "neutre", "decide"}
 GESTES = {"repos", "brandit", "cartes", "montre", "tete", "bras"}
@@ -76,7 +76,7 @@ def carte(x: float, y: float, angle: float = 0, brille: bool = False, l: float =
 def joueur(qui: str, x: float, humeur: str = "neutre", geste: str = "repos", regard: int = 0) -> str:
     peau, haut, cheveux, y = PEAU[qui], HAUT[qui], CHEVEUX[qui], TETE_Y
     corps = f'<path d="M{x - 46} 300v-88q0-26 26-26h40q26 0 26 26v88z" fill="{haut}"/>'
-    if qui == "leo":                                            # capuche et mèches en bataille
+    if qui == "noe":                                            # capuche et mèches en bataille
         corps += f'<path d="M{x - 22} 188q22 14 44 0" fill="none" stroke="#b9582a" stroke-width="5" stroke-linecap="round"/>'
         coiffe = (f'<path d="M{x - 35} {y - 6}q-2-38 35-40 38 2 35 40-8-16-14-14 4-10-10-14-6 12-14 6-8 10-14 4z" fill="{cheveux}"/>')
         lunettes = ""
