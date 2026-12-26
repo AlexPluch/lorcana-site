@@ -30,6 +30,8 @@ DEPLACEES = {"competition.html": ("tournois.html#chemin", "Le chemin jusqu'aux M
 ASSETS = RACINE / "assets"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # ignoré par Git : journal de parties et version locale du site
+CHAINE = "https://www.youtube.com/@19lorefr"                       # la chaîne YouTube du site (deux premières vidéos le 26/12/2026)
+VIDEO_DECKS = "https://youtu.be/UbCsipCyiv0"                       # « Quel deck Lorcana jouer au chapitre 14 ? » : à changer à chaque chapitre
 NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoire
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
@@ -1345,7 +1347,7 @@ def page_a_propos() -> str:
 <li><strong>Les cartes</strong> viennent de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a> et les prix de Cardmarket.</li>
 <li><strong>Le méta et les matchups</strong> s'appuient sur les résultats des grands tournois et sur les parties en ligne de Duels.ink. La <a href="tier-list.html#methode">méthode de la tier list</a> est expliquée.</li>
 <li><strong>Les conseils de jeu</strong> sont des avis. Chaque guide porte la date de sa dernière mise à jour.</li>
-<li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les petits films. L'éditeur décide des guides et des avis qui sont publiés. Le podcast utilise des voix de synthèse.</li>
+<li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les petits films. L'éditeur décide des guides et des avis qui sont publiés. Le podcast et les vidéos parlées de la <a href="{CHAINE}" target="_blank" rel="noopener">chaîne YouTube</a> utilisent des voix de synthèse.</li>
 <li><strong>Les listes de vidéos et de tournois</strong> sont relevées automatiquement.</li>
 </ul>
 <h2 id="pourquoi">Pourquoi</h2>
@@ -1675,6 +1677,7 @@ def page_strips() -> str:
 <p class="chapo">Six esprits d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
 <section class="en-mouvement" aria-labelledby="videos"><h2 id="videos">Les vidéos</h2>
 <div class="rangee-films">{"".join(films)}</div>
+<p class="actions"><a href="{CHAINE}" target="_blank" rel="noopener">Toutes nos vidéos sur YouTube</a></p>
 <h2 id="animations">Les règles animées, sans le son</h2>
 <div class="rangee-animes">{"".join(episodes_animes)}</div></section>
 <h2 id="bd">La BD</h2>
@@ -2522,6 +2525,7 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
     donnees = [{k: v for k, v in d.items() if k != "encres"} for d in decks]
     return f"""<h1>Quel deck jouer ?</h1>
 <p class="chapo">Dis ce que tu penses croiser : la page classe les decks du site contre ce terrain, puis joue le tournoi des centaines de fois.</p>
+<p class="texte-libre">Tu découvres ces decks ? <a href="{VIDEO_DECKS}" target="_blank" rel="noopener">Les huit principaux, présentés en six minutes sur YouTube</a>.</p>
 <div class="duo terrain"><section><h2 id="terrain-attendu">Le terrain attendu</h2>
 <div id="modeles" class="choix-antiseche" role="group" aria-label="Partir d'un terrain type"><button type="button" value="tampa" class="second petit">Comme à Tampa</button><button type="button" value="detectives" class="second petit">Beaucoup de Detectives</button><button type="button" value="circle" class="second petit">Beaucoup de Circle</button><button type="button" value="egal" class="second petit">Un peu de tout</button></div>
 <form id="terrain"><ul class="reglettes">{reglettes}</ul>
@@ -3093,7 +3097,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="a-propos.html">Qui fait ce site</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="{CHAINE}" target="_blank" rel="noopener">Notre chaîne YouTube</a> · <a href="a-propos.html">Qui fait ce site</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
 <p><button type="button" class="second sons" id="sons" aria-pressed="false" hidden>{picto("speaker-slash")}{picto("speaker-high")}<span>Activer les sons</span></button></p></footer>
 </body></html>
 """
@@ -3286,7 +3290,8 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
     blocs = []
     if fichier == "index.html":
         blocs.append({"@context": "https://schema.org", "@type": "WebSite", "name": NOM_SITE, "alternateName": ["19Lore", DOMAINE],
-                      "url": ADRESSE, "inLanguage": "fr", "description": description})
+                      "url": ADRESSE, "inLanguage": "fr", "description": description,
+                      "publisher": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE, "logo": ADRESSE + ICONES[1], "sameAs": [CHAINE]}})
     else:
         chemin = [("Accueil", ADRESSE)]
         rubrique = dict(MENU).get(parent) if parent and parent != fichier else None
