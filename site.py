@@ -3176,11 +3176,11 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
     ajouter("index.html", "Accueil", page_accueil(base, actus, meta, matchups, prive), "Tier list, guides de deck, matchups, règles et recherche de cartes Disney Lorcana en français. Site de fan gratuit, mis à jour après chaque grand tournoi.")
-    ajouter("regles.html", "Règles", page_regles(mots, base), "Mots-clés, formats, cartes bannies et errata de Disney Lorcana en français.")
-    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Les tournois, les archétypes et les avis des joueurs sur le méta Core de Disney Lorcana.")
+    ajouter("regles.html", "Règles", page_regles(mots, base), "Les règles de Disney Lorcana en français : chaque mot-clé expliqué avec une carte en exemple, les formats, les cartes bannies et les errata.")
+    ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Le méta Disney Lorcana du chapitre 14 : les decks les plus joués, les résultats des grands tournois et l'avis des joueurs, sources à l'appui.")
     ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
     ajouter("duels.html", "Les fiches de duel", page_duels(meta), "Les 28 duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
-    ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube françaises de Disney Lorcana, et leur dernière vidéo.")
+    ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube qui parlent de Disney Lorcana en français, avec leur dernière vidéo : tournois, guides de decks et découverte du jeu.")
     ajouter("nouvelles.html", "Nouvelles vidéos", page_nouvelles(), "Les dernières vidéos de tournoi, guides de decks et podcasts Disney Lorcana, en français et en anglais.")
     for f in lire_fiches():
         titre, corps = page_duel(f, base, meta)
@@ -3188,9 +3188,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         encre_a, cartes_a = BANDEAU_DECK[f["a"]]
         RUBRIQUES[f'duel-{f["a"]}-{f["b"]}.html'] = (encre_a, cartes_a[:2] + BANDEAU_DECK[f["b"]][1][:1])
         ajouter(f'duel-{f["a"]}-{f["b"]}.html', titre, corps, f"{titre} à Disney Lorcana : qui gagne, quelle main garder et le plan de chaque camp.")
-    ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "Le Grand Illuminarium, les Glimmers, les six encres et tous les chapitres de Disney Lorcana.")
-    ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Apprendre à jouer à Disney Lorcana en six étapes, avec des cartes légendées.")
-    ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les sites utiles pour jouer à Disney Lorcana, construire un deck et suivre le méta.")
+    ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "L'histoire de Disney Lorcana en français : le Grand Illuminarium, les Glimmers, les six encres et ce que raconte chaque chapitre.")
+    ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Comment jouer à Disney Lorcana ? La règle en six étapes, avec des cartes légendées : encre, personnages, aventure, défis et course aux 20 Lore.")
+    ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les meilleurs sites et outils Disney Lorcana pour construire un deck, jouer en ligne, suivre le méta et trouver un tournoi, triés par usage.")
     if FORMULAIRE or prive:
         if FORMULAIRE and not re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", FORMULAIRE):
             raise SystemExit(f"FORMULAIRE : lien public Tally attendu (https://tally.so/r/…), pas {FORMULAIRE}")
@@ -3209,31 +3209,31 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("boutiques.html", "Boutiques des Local Qualifiers", page_boutiques(), "Les boutiques rattachées aux Local Qualifiers Disney Lorcana Nord et Sud en France, région par région, d'après une liste communautaire.")
     ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par six esprits d'encre, en moins de trente secondes.")
-    ajouter("podcast.html", "Le podcast", page_podcast(), "L'Encre du lundi : les dernières vidéos Disney Lorcana résumées en français, à écouter en voiture.")
+    ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
-    ajouter("actus.html", "Actualités", page_actus(actus), "Les nouvelles de la semaine, les vidéos et les guides gratuits Disney Lorcana.")
+    ajouter("actus.html", "Actualités", page_actus(actus), "L'actualité Disney Lorcana de la semaine en français : tournois, annonces, cartes, vidéos à voir et guides gratuits, avec leurs sources.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Les decks Disney Lorcana du format Core : listes de tournoi, guide de jeu, matchups et prix de chaque liste.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
-    ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Choisir son deck Disney Lorcana selon le terrain attendu : matchups des guides et tournois simulés.")
+    ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Quel deck Disney Lorcana jouer à ton prochain tournoi ? Indique les decks attendus : le simulateur calcule lequel s'en sort le mieux.")
     ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
     ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")
     ajouter("mini-tournoi.html", "Mini-tournoi", page_mini_tournoi(meta), "Rondes suisses, classement et tableau final pour un tournoi Disney Lorcana de 3 à 64 joueurs, sur un seul téléphone. Gratuit, sans inscription.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
-    ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Légalité, courbe, prix et probabilités de pioche de n'importe quel deck Disney Lorcana.")
+    ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Colle ta liste Disney Lorcana : le testeur vérifie sa légalité et calcule sa courbe d'encre, son prix et tes probabilités de pioche.")
     ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
     ajouter("encyclopedie.html", "Encyclopédie", page_encyclopedie(base, mots), "Le vocabulaire de Disney Lorcana et des jeux de cartes : règles, construction de deck, tournois et collection, en français et en anglais.")
     for i, m in enumerate(MOTS):
         ajouter(f"mot-{m['id']}.html", m["mot"], page_mot(base, mots, decks, i), m["description"])
     ajouter("lieux.html", "Les lieux", page_lieux(base, decks), "Les lieux à Disney Lorcana : quand ils rapportent du Lore, comment y déplacer un personnage, comment les défier, et ceux que jouent les decks de tournoi.")
     ajouter("budget.html", "Le prix des decks", page_budget(base, decks), f"Combien coûte un deck Disney Lorcana ? {len(decks)} listes de tournoi chiffrées aux prix de Cardmarket, et les cartes à acheter en premier.")
-    ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Un quiz pour apprendre les mots-clés de Disney Lorcana : une définition, quatre réponses.")
+    ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Connais-tu tous les mots-clés de Disney Lorcana ? Un quiz gratuit en français : une définition, quatre réponses, et la bonne expliquée.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
-    ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Un petit jeu : retrouver une carte Disney Lorcana à partir de son illustration et d'indices.")
-    ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compter ses cartes Disney Lorcana, chapitre par chapitre, dans son navigateur.")
-    ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base, archetype="leviathan"), "Le combo, la main de départ, le rythme et les lignes de jeu de Leviathan Retro.")
+    ajouter("jeu.html", "La carte mystère", page_jeu(v_cartes), "Le jeu du jour pour les fans de Disney Lorcana : retrouve la carte mystère à partir de son illustration et d'indices. Gratuit, en français.")
+    ajouter("collection.html", "Ma collection", page_collection(base, v_cartes), "Compte tes cartes Disney Lorcana chapitre par chapitre et prépare tes échanges. Gratuit, sans inscription : tout reste dans ton navigateur.")
+    ajouter("guide.html", "Jouer Leviathan Retro", page_guide(base, archetype="leviathan"), "Leviathan Retro (Rubis/Émeraude) : le combo, la main de départ, le rythme de la partie, les lignes de jeu et les matchups.")
     ajouter("guide-detectives.html", "Jouer Detectives", page_guide(base, "guide-detectives-corps.html", "detectives"),
             "Detectives (Ambre/Saphir) : le moteur de pioche, la main de départ, les cibles à bannir et les matchups.")
     ajouter("guide-circle.html", "Jouer Circle of Life", page_guide(base, "guide-circle-corps.html", "circle"),
@@ -3274,6 +3274,12 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     return sorties
 
 
+OUTILS = {"testeur.html": "UtilitiesApplication", "compteur.html": "UtilitiesApplication", "pioche.html": "UtilitiesApplication", "collection.html": "UtilitiesApplication",
+          "comparer.html": "UtilitiesApplication", "carnet.html": "UtilitiesApplication", "mon-tournoi.html": "UtilitiesApplication", "mini-tournoi.html": "UtilitiesApplication",
+          "quel-deck.html": "UtilitiesApplication", "mulligan.html": "GameApplication", "quiz.html": "GameApplication", "jeu.html": "GameApplication",
+          "puzzles.html": "GameApplication"}          # pages qui sont des outils : décrites à Google comme des applications gratuites
+
+
 def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: str | None, modifie: str | None) -> str:
     """Données structurées (schema.org) lues par Google : le site sur l'accueil, un article pour les guides,
     et le fil d'Ariane (Accueil › rubrique › page) partout ailleurs."""
@@ -3298,6 +3304,17 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         if modifie:
             article["dateModified"] = modifie
         blocs.append(article)
+    if fichier in OUTILS:
+        blocs.append({"@context": "https://schema.org", "@type": "WebApplication", "name": titre, "description": description, "url": adresse,
+                      "applicationCategory": OUTILS[fichier], "operatingSystem": "Tout navigateur", "inLanguage": "fr", "isAccessibleForFree": True,
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}})
+    if fichier == "podcast.html":
+        blocs.append({"@context": "https://schema.org", "@type": "PodcastSeries", "name": "L'Encre du lundi", "description": description, "url": adresse,
+                      "webFeed": ADRESSE + "podcast.xml", "image": ADRESSE + ICONES[1], "inLanguage": "fr", "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"}})
+        blocs += [{"@context": "https://schema.org", "@type": "PodcastEpisode", "name": x["titre"], "description": x["resume"], "url": f"{adresse}#ep-{x['id']}",
+                   "datePublished": x["date"], "inLanguage": "fr", "partOfSeries": {"@type": "PodcastSeries", "name": "L'Encre du lundi", "url": adresse},
+                   "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{ADRESSE}podcast/{x['id']}.mp3", "encodingFormat": "audio/mpeg"}}
+                  for x in episodes_podcast() if x["audio"]]
     if fichier == "strips.html":
         blocs += [{"@context": "https://schema.org", "@type": "VideoObject", "name": f"{v.TITRE} : les esprits d'encre de Disney Lorcana", "description": " ".join(v.TEXTE),
                    "thumbnailUrl": f"{ADRESSE}videos/{v.ID}.jpg", "contentUrl": f"{ADRESSE}videos/{v.ID}.mp4", "uploadDate": v.PUBLIEE, "duration": f"PT{v.DUREE:.0f}S", "inLanguage": "fr"}
