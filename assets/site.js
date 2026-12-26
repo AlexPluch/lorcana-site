@@ -13,11 +13,11 @@ const Lorcana = (() => {
   const plat = t => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').replaceAll('’', "'").normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
   // Numéro comme sur la carte, en bas à gauche : 82/204, ou 12/P3 pour une promo. Les versions spéciales continuent après le total (209/204).
   const numero = i => { const t = i.promo ?? base.totaux?.[i.set]; return i.num == null ? '' : t ? `${i.num}/${t}` : `N° ${i.num}`; };
-  async function charger(source) {
-    const r = await fetch(source);
+  const charges = {};                                        // une seule lecture par page, même si deux scripts la demandent
+  const charger = source => charges[source] ??= fetch(source).then(async r => {
     if (!r.ok) throw new Error(r.status);
     return base = await r.json();
-  }
+  }).catch(err => { delete charges[source]; throw err; });
 
   /* Collection : { identifiant de la version: quantité }, dans ce navigateur seulement (une promo peut
      porter le même numéro que la carte normale du chapitre : le numéro ne suffit pas). Relue avant chaque écriture,

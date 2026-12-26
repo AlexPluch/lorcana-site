@@ -608,7 +608,8 @@ kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding:
 #feuille { margin-top: 28px; } #feuille h2 { margin-bottom: 4px; } #feuille > p { margin: 0 0 12px; }
 .feuille { min-width: 0; width: 100%; max-width: 560px; table-layout: fixed; font-variant-numeric: tabular-nums; } .feuille :is(th, td) { padding-right: 16px; overflow-wrap: anywhere; }
 .feuille td.gain strong { color: var(--accent); } .feuille td.perte strong { color: var(--doux); }
-.feuille tbody tr:last-child td:not(:empty) { font-weight: 650; }
+.feuille:not(.recent) tbody tr:last-child td:not(:empty), .feuille.recent tbody tr:first-child td:not(:empty) { font-weight: 650; }
+.score-actuel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; max-width: 560px; margin: 4px 0 0; } .score-actuel span { overflow-wrap: anywhere; } .score-actuel strong { display: block; font: 700 40px/1.1 var(--titre); font-variant-numeric: tabular-nums; }
 /* Dernières rondes, et la feuille par-dessus le plein écran */
 table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: left; } .rondes details > p { margin: 0 0 4px; }
 #voir-feuille { display: none; } #table.jeu #voir-feuille { display: inline-block; }
@@ -634,6 +635,7 @@ table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: l
 /* Compteur : « Annuler » dit ce qu'il défait ; boîte de nouvelle ronde au style du site */
 #annuler { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid #fff6; background: none; }
 #annuler span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+#voir-feuille svg { width: 18px; height: 18px; margin: -4px 7px -4px 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler:disabled { opacity: .45; }
 #consigne { color: #ffe6a6; }
@@ -829,6 +831,19 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
   .main-mulligan .faux .avis { color: #ff9fae; }
   .correction .alerte { color: #ffc27a; }
 }
+
+/* Lu par les lecteurs d'écran seulement */
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* ---------- Suggestions de cartes avec leur visuel (suggestions.js) ---------- */
+.suggestions { position: absolute; z-index: 20; margin: 0; padding: 6px; list-style: none; max-height: min(62svh, 560px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--texte); box-shadow: 0 18px 40px -12px #0007; }
+.suggestions[hidden] { display: none; }
+.suggestions li { cursor: pointer; border-radius: 10px; } .suggestions .toutes { padding: 12px; min-height: 44px; font-weight: 600; text-align: center; color: var(--accent); }
+.suggestions li:is(:hover, [aria-selected="true"]), .cartes-site button:is(:hover, :focus-visible, .actif) { background: color-mix(in srgb, var(--or) 18%, transparent); }
+.carte-trouvee { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px; text-align: left; }
+.carte-trouvee img { width: 58px; height: auto; aspect-ratio: 367 / 512; border-radius: 4px; background: var(--trait); }
+.quoi { display: grid; gap: 1px; font-weight: 400; } .quoi .titre { font-size: 16px; line-height: 1.3; } .quoi b { font-weight: 800; } .quoi :is(.vo, .infos) { font-size: 14px; color: var(--doux); }
+.cartes-site button { width: 100%; border: 0; border-radius: 10px; background: none; color: var(--texte); box-shadow: none; filter: none; }
+.cartes-site:not(:empty) { margin-top: 10px; }
 
 /* ---------- Recherche dans tout le site (recherche.js) ---------- */
 .recherche-site { width: min(94vw, 620px); max-height: min(80vh, 640px); margin: 9vh auto auto; padding: 18px 20px 12px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); color: var(--texte); box-shadow: var(--ombre); }

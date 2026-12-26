@@ -6,6 +6,20 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Les cartes s&#x27;affichent pendant que tu tapes</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-lescartessaffichentpendantquetutapes</guid>
+   <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/cartes.html</link>
+   <description>Deux lettres suffisent : le visuel, le nom français ou anglais et le prix apparaissent sous le champ, sur l&#x27;accueil, la page Cartes et la loupe du bandeau.</description>
+  </item>
+  <item>
+   <title>L&#x27;historique des scores en plein écran</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-lhistoriquedesscoresenpleinecran</guid>
+   <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/compteur.html</link>
+   <description>En pleine partie, le bouton « Historique » du compteur montre le score actuel et les derniers changements, les plus récents en haut.</description>
+  </item>
+  <item>
    <title>Qui fait 19 Lore</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-25-quifait19lore</guid>
    <pubDate>Fri, 25 Dec 2026 08:00:00 +0100</pubDate>

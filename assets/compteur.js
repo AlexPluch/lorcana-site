@@ -40,9 +40,10 @@
   const creer = (balise, props = {}, ...enfants) => { const x = Object.assign(document.createElement(balise), props); x.append(...enfants); return x; };
   const nomDans = (noms, i) => noms[i] || NOMS[i];
   // Tableau d'une feuille : une colonne par joueur, une ligne par ajout ou retrait
-  function tableau(lignes, joueurs, noms) {
+  function tableau(lignes, joueurs, noms, recent = false) {   // recent : la dernière ligne en haut
+    if (recent) lignes = lignes.toReversed?.() ?? [...lignes].reverse();
     const cols = Array.from({ length: joueurs }, (_, i) => i);
-    return creer('div', { className: 'tableau' }, creer('table', { className: 'comparatif feuille' },
+    return creer('div', { className: 'tableau' }, creer('table', { className: `comparatif feuille${recent ? ' recent' : ''}` },
       creer('thead', {}, creer('tr', {}, ...cols.map(i => creer('th', { scope: 'col', textContent: nomDans(noms, i) })))),
       creer('tbody', {}, ...lignes.filter(x => x.j < joueurs).map(x => creer('tr', {}, ...cols.map(i => i !== x.j ? creer('td')
         : creer('td', { className: x.d > 0 ? 'gain' : 'perte' }, creer('strong', { textContent: signe(x.d) }), ` → ${x.t}`)))))));
@@ -94,7 +95,8 @@
   function ouvrirFeuille() {
     const bloc = (titre, ...contenu) => contenu.length ? [creer('h3', { textContent: titre }), ...contenu] : [];
     $('feuille-jeu-corps').replaceChildren(
-      ...bloc('Partie en cours', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
+      creer('p', { className: 'score-actuel' }, ...Array.from({ length: e.joueurs }, (_, i) => creer('span', {}, creer('strong', { textContent: e.lore[i] }), nom(i)))),
+      ...bloc('Partie en cours, du plus récent au plus ancien', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms, true) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
       ...bloc('Parties finies de cette ronde', ...parties(e.manches, e.joueurs, e.noms)),
       ...bloc('Dernières rondes', ...rondes.length ? [creer('ul', { className: 'rondes' }, ...listeRondes())] : []));
     $('feuille-jeu').showModal(); $('feuille-jeu').scrollTop = 0;
