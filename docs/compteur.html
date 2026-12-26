@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#43204f">
 <link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4134447d">
+<link rel="stylesheet" href="style.css?v=af9ed325">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://19lore.fr/"}, {"@type": "ListItem", "position": 2, "name": "Tournois", "item": "https://19lore.fr/tournois.html"}, {"@type": "ListItem", "position": 3, "name": "Compteur de partie", "item": "https://19lore.fr/compteur.html"}]}</script>
 <script src="site.js?v=675ed478" defer></script><script src="magie.js?v=5f15d721" defer></script><script src="sons.js?v=2de45a93" defer></script><script src="suggestions.js?v=d9539236" defer></script><script src="recherche.js?v=e6540a4d" defer></script><script src="tirage.js?v=7a40bbc4" defer></script><script src="compteur.js?v=f059a80e" defer></script>
 </head><body class="ambre"><a class="evitement" href="#contenu">Aller au contenu</a>
@@ -55,8 +55,8 @@
 </div>
 <noscript><p>Le compteur a besoin de JavaScript.</p></noscript>
 <section id="feuille" aria-labelledby="titre-feuille"><h2 id="titre-feuille">Feuille de score</h2>
-<p class="info">Comme sur papier : chaque ligne est ce qui a été ajouté ou retiré, puis le nouveau total. Les touches d'un même joueur à moins de 4 secondes d'écart comptent ensemble.</p>
-<p id="feuille-vide">Rien pour l'instant : la feuille se remplit à chaque « + » ou « − ».</p>
+<p class="info">Comme sur papier : chaque ligne est ce qui a été ajouté ou retiré, puis le nouveau total. Les touches d'un même joueur à moins de 4 secondes d'écart comptent ensemble.</p>
+<p id="feuille-vide">Rien pour l'instant : la feuille se remplit à chaque « + » ou « − ».</p>
 <div id="feuille-partie"></div><div id="feuille-finies"></div></section>
 <div id="reglages">
 <p class="actions"><button type="button" id="sort">Tirer le premier joueur au sort</button><button type="button" class="second" id="partie">Remettre le Lore à 0</button><button type="button" class="second" id="ronde">Nouvelle ronde</button></p>
@@ -67,21 +67,21 @@
 <div class="champ cases"><label><input type="checkbox" id="retour"> Retourner les joueurs d'en face</label></div>
 </div>
 <dialog id="confirmer" class="confirmer" aria-labelledby="titre-confirmer"><form method="dialog">
-<h2 id="titre-confirmer">Commencer une nouvelle ronde ?</h2>
-<p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. La ronde finie est gardée dans « Dernières rondes ». Les noms, les encres et les réglages restent.</p>
+<h2 id="titre-confirmer">Commencer une nouvelle ronde ?</h2>
+<p>Les scores, les parties gagnées, la feuille et le minuteur repartent de zéro. La ronde finie est gardée dans « Dernières rondes ». Les noms, les encres et les réglages restent.</p>
 <p class="actions"><button value="oui">Nouvelle ronde</button><button value="non" class="second" autofocus>Garder la ronde en cours</button></p></form></dialog>
 <section id="rondes" aria-labelledby="titre-rondes"><h2 id="titre-rondes">Dernières rondes</h2>
-<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ». Ton <a href="carnet.html">carnet de parties</a> peut ensuite la reprendre.</p>
+<p class="info">Les 10 dernières, avec la feuille de chaque partie. Une ronde s'ajoute ici quand tu touches « Nouvelle ronde ». Ton <a href="carnet.html">carnet de parties</a> peut ensuite la reprendre.</p>
 <p id="rondes-vide">Aucune ronde gardée pour l'instant.</p>
 <ul class="rondes" id="rondes-liste"></ul>
 <p class="actions"><button type="button" class="second" id="rondes-effacer" hidden>Effacer l'historique</button></p></section>
 <dialog id="confirmer-effacer" class="confirmer" aria-labelledby="titre-effacer"><form method="dialog">
-<h2 id="titre-effacer">Effacer les dernières rondes ?</h2>
+<h2 id="titre-effacer">Effacer les dernières rondes ?</h2>
 <p>Elles seront supprimées de ce navigateur, sans retour possible. La ronde en cours ne change pas.</p>
 <p class="actions"><button value="oui">Effacer</button><button value="non" class="second" autofocus>Garder</button></p></form></dialog>
 <dialog id="feuille-jeu" class="confirmer" aria-labelledby="titre-feuille-jeu"><form method="dialog"><h2 id="titre-feuille-jeu">Historique des scores</h2><button autofocus>Fermer</button></form>
 <div id="feuille-jeu-corps"></div></dialog>
-<p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>
+<p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-21" data-seuil="10">21/12/2026</time>.</p>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p><a href="a-propos.html">Qui fait ce site</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>

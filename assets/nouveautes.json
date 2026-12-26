@@ -1,6 +1,8 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-26", "titre": "Combien coûte un deck ?", "texte": "Les listes de tournoi du site classées de 38 à 297 €, et les cartes à acheter en premier parce qu'elles servent dans plusieurs decks.", "lien": "budget.html"},
+  {"date": "2026-12-26", "titre": "Les lieux, enfin expliqués", "texte": "Quand un lieu rapporte, comment y déplacer un personnage, et ce qui se passe quand il est défié.", "lien": "lieux.html"},
   {"date": "2026-12-26", "titre": "Ton carnet de parties", "texte": "Note tes matchs et vois contre quels decks tu gagnes, en commençant ou en second. Les rondes du compteur s'y ajoutent en deux touches.", "lien": "carnet.html"},
   {"date": "2026-12-26", "titre": "Organise un mini-tournoi", "texte": "De 3 à 64 joueurs sur un seul téléphone : tables, rondes suisses, classement, tableau final et lien de suivi pour les joueurs.", "lien": "mini-tournoi.html"},
   {"date": "2026-12-26", "titre": "Les cartes s'affichent pendant que tu tapes", "texte": "Deux lettres suffisent : le visuel, le nom français ou anglais et le prix apparaissent sous le champ, sur l'accueil, la page Cartes et la loupe du bandeau.", "lien": "cartes.html"},

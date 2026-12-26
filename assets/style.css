@@ -324,7 +324,7 @@ h2[id] { scroll-margin-top: 12px; }
 /* Apprendre à jouer */
 .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; } .etapes > li { counter-increment: etape; padding-left: 68px; position: relative; } .etapes > li + li { margin-top: 52px; }
 .etapes > li::before { content: counter(etape); position: absolute; left: 0; top: -6px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--b); color: var(--sb); font: 700 24px/1 var(--titre); }
-.etapes h2 { margin-top: 0; } .etapes p { max-width: 68ch; }
+.etapes > li, .legende-carte li { max-width: none; } .etapes h2 { margin-top: 0; } .etapes p { max-width: 68ch; }
 .anatomie { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 20px; } .planche { position: relative; } .planche img { display: block; width: 100%; height: auto; border-radius: 4.5% / 3.2%; box-shadow: var(--ombre); }
 .repere, .legende-carte li::before { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ffc24a; color: #2e1a2c; font: 700 17px/1 var(--titre); } .repere { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 2px #2e1a2c, 0 3px 8px #0007; }
 .legende-carte { list-style: none; counter-reset: zone; margin: 0; padding: 0; display: grid; gap: 12px; } .legende-carte li { counter-increment: zone; display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; } .legende-carte li::before { content: counter(zone); grid-row: span 2; } .legende-carte strong { font-family: var(--titre); font-size: 18px; }
@@ -1149,3 +1149,9 @@ a.famille, .recit .liens a, .reglages-podcast a { display: inline-flex; align-it
 .tableau { position: relative; }   /* retient les textes « invisible » de ses cellules, qui élargissaient la page */
 .cote-table .info:empty { display: none; } .classement-mini { min-width: 0; } .classement-mini :is(th, td):nth-child(2) { white-space: normal; overflow-wrap: anywhere; min-width: 92px; }
 @media (max-width: 520px) { .table { grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; padding: 8px 10px; min-height: 60px; } .table.exempt { grid-template-columns: 18px minmax(0, 1fr) auto; } select.score-table { min-width: 0; width: 82px; padding-inline: 8px 4px; } .cote-table { font-size: 15px; } }
+
+.budget :is(th, td) { text-align: left !important; vertical-align: top; } .budget td:nth-child(2) { white-space: nowrap; font-weight: 700; } .budget td:last-child { min-width: 180px; }
+@media (max-width: 640px) { .budget thead { position: absolute; clip-path: inset(50%); } .budget tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; } .budget { min-width: 0; } .budget :is(th, td) { border: 0; } .budget tr { border-bottom: 1px solid var(--ligne, #0002); } .budget td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 0; white-space: normal; } }
+
+main :is(ul, ol) + p { margin-top: 1em; }
+@media (max-width: 360px) { table.tableau { font-size: 14px; } table.tableau :is(th, td) { padding-inline: 4px; } }
