@@ -1,7 +1,52 @@
 {
- "releve": "2026-12-24",
+ "releve": "2026-12-26",
  "chaines": 71,
  "videos": [
+  {
+   "id": "QymcVLtomTc",
+   "date": "2026-12-26",
+   "titre": "Tampa DLC Update. Detectives Deck Profile/Guide!! ",
+   "chaine": "UCwGXJ8hxD8chaJI9PmcNcQg",
+   "nom": "24k Lorcana",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "srYEbD2aiik",
+   "date": "2026-12-25",
+   "titre": "Je Teste un Deck de Noel pour battre la Meta de Lorcana ! (Joyeux Noel Lorcana !!)",
+   "chaine": "UCltCUdM0DfWDkKOIrmBcFVQ",
+   "nom": "Stygiian",
+   "langue": "fr",
+   "type": "deck"
+  },
+  {
+   "id": "T_-yB1_vPlo",
+   "date": "2026-12-25",
+   "titre": "Lorcana: Christmas Control 🔴🟢 Deck Guide",
+   "chaine": "UCKifIt4XmQz_2i7e9iv2pvw",
+   "nom": "DanielTLorcana",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "LTj-UfybIis",
+   "date": "2026-12-25",
+   "titre": "🏆 Best Decks to WIN Hyperia City Set Champs | Disney Lorcana",
+   "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
+   "nom": "Uninkable Dads",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "8pmxXrxMdRs",
+   "date": "2026-12-25",
+   "titre": "I Flew to Tampa for a Lorcana Tournament",
+   "chaine": "UCf216UabtUNpTp-p7CR7lcw",
+   "nom": "DanielQ",
+   "langue": "en",
+   "type": "tournoi"
+  },
   {
    "id": "qVXofJe49-I",
    "date": "2026-12-24",
@@ -10,6 +55,24 @@
    "nom": "Baguich",
    "langue": "fr",
    "type": "deck"
+  },
+  {
+   "id": "dz3-f8e9GLQ",
+   "date": "2026-12-24",
+   "titre": "Set 14 Lorcana - Best of Purple steel - Mox Jeremy",
+   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "N2_J-MRK2jo",
+   "date": "2026-12-24",
+   "titre": "Disney Lorcana | DLC Tampa Recap | SoCal Rises ft. Anatidae | The Lorcana Cookout EP. 64",
+   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
+   "nom": "TheLorcanaCookout",
+   "langue": "en",
+   "type": "tournoi"
   },
   {
    "id": "vcMvf4coeJc",
@@ -955,123 +1018,6 @@
    "nom": "The Illumiteers",
    "langue": "en",
    "type": "parler"
-  },
-  {
-   "id": "vlFpEMihnHM",
-   "date": "2026-12-11",
-   "titre": "Detectives Deck Profile & Mulligan",
-   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
-   "nom": "HarlanSweete",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "qzQbQTgnh-8",
-   "date": "2026-12-11",
-   "titre": "Worlds Lorcana 2026 DEBRIEF !!",
-   "chaine": "UCBgEcfmkoY4jr9qLi9hmCeA",
-   "nom": "Boba Fett Lorcana",
-   "langue": "fr",
-   "type": "parler"
-  },
-  {
-   "id": "jQLVPyzl_WU",
-   "date": "2026-12-11",
-   "titre": "On bloque tout le board de notre adversaire avec notre deck Lorcana!",
-   "chaine": "UCPcBjV3gwJGT7jSxMjbCyyA",
-   "nom": "L'illumineur",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "KN-jhZ2Nx3A",
-   "date": "2026-12-11",
-   "titre": "Mastering Detectives! (300 Games Later!)",
-   "chaine": "UChdIs1fGi3VYeVUBv_wdb-Q",
-   "nom": "The Illumiteers",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "Df137vZPOQg",
-   "date": "2026-12-11",
-   "titre": "How to Beat Princess Aggro 👑 Purple Steel for DLC Tampa | Disney Lorcana",
-   "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
-   "nom": "Uninkable Dads",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "Ac6n1kiElXs",
-   "date": "2026-12-11",
-   "titre": "Circle of Life Won Lorcana Worlds. Is It the Deck to Beat in Tampa?",
-   "chaine": "UCqWBmIWJHCuuZMr4kZaAmqw",
-   "nom": "The Upside",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "3dD-hhpvwTA",
-   "date": "2026-12-11",
-   "titre": "Disney Lorcana | Émeraude Acier « Location saisonnière » (deck lieux) – Live du 10 décembre",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "zCo1Owvizwg",
-   "date": "2026-12-10",
-   "titre": "Worlds Recap + What to take to Tampa | 281 Top Cuts Ep 07 | Disney Lorcana",
-   "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
-   "nom": "Danny Baker",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "puWuLUBydeY",
-   "date": "2026-12-10",
-   "titre": "Disney Lorcana | Améthyste Acier « Mercredeck : Ursula » – Live du 9 décembre",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "lnrbs2jJjxo",
-   "date": "2026-12-10",
-   "titre": "How to Beat Tilt, Nerves & Decision Fatigue at a DLC ft. Dr. Lore | More Lore Ep. 11",
-   "chaine": "UC_T0wv6ubYiAtOe-jHEyv9g",
-   "nom": "Prashaun Plays Lorcana",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "WqGCmL2r5ec",
-   "date": "2026-12-10",
-   "titre": "TOP 8 AT LORCANA WORLDS | Episode 115 | Club Lorcana Podcast",
-   "chaine": "UCzBbhYrk9quifEsIQbDj-xA",
-   "nom": "Zan Syed",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "WN-VujMcJPc",
-   "date": "2026-12-10",
-   "titre": "Set 14 E10 - Disney Lorcana Season Two World Championships Recap!",
-   "chaine": "UCXSrjZQODj--uAkGuusbYEQ",
-   "nom": "DuckTale Dads",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "DULboVDeViM",
-   "date": "2026-12-10",
-   "titre": "Emerald Steel Hyperia City Metagame Disney Lorcana Challenge DLC Tampa Prep",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "tournoi"
   }
  ]
 }
