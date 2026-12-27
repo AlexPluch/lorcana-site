@@ -1912,6 +1912,7 @@ def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
     choix = "".join(f'<button type="button" data-deck="{e(i)}" aria-pressed="false">{e(x["nom"])}</button>' for i, x in donnees.items())
     return f"""<h1>Entraîneur de mulligan</h1>
 <p class="chapo">Une main de 7 cartes, un adversaire tiré selon le méta et un ordre de jeu : choisis les cartes à renvoyer, puis compare avec les conseils du guide.</p>
+<p class="texte-libre"><strong>Tu débutes ?</strong> Garde les cartes qui coûtent 1 à 3 encres et renvoie le reste. Sur des centaines de parties jouées par des bots, cette règle simple a fait jeu égal avec les consignes détaillées des guides. Les consignes servent ensuite à t'adapter à l'adversaire.</p>
 <div class="choix-mulligan" role="group" aria-label="Choisir le deck">{choix}</div>
 <p class="liste-mulligan"><label>Liste <select id="liste-mulligan"></select></label></p>
 <section id="mulligan" class="mulligan" aria-live="polite">
