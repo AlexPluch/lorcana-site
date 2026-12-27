@@ -6,6 +6,27 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Les huit gardiens d&#x27;encre</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-28-leshuitgardiensdencre</guid>
+   <pubDate>Mon, 28 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/decks.html</link>
+   <description>Chaque deck du méta a son gardien, dessiné dans ses deux encres. Choisis le tien sur l&#x27;accueil : il ouvre son guide, qui commence maintenant par l&#x27;essentiel en bref.</description>
+  </item>
+  <item>
+   <title>Toutes les cartes, chapitre par chapitre</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-28-touteslescarteschapitreparchapitre</guid>
+   <pubDate>Mon, 28 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/chapitre-14.html</link>
+   <description>Quatorze listes à lire d&#x27;une traite : coût, rareté, prix, et les cartes les plus jouées et les plus chères de chaque chapitre.</description>
+  </item>
+  <item>
+   <title>Nos sources, toutes au même endroit</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-28-nossourcestoutesaumemeendroit</guid>
+   <pubDate>Mon, 28 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/sources.html</link>
+   <description>D&#x27;où viennent les cartes, les prix, les règles et les chiffres, avec chaque lien cité, page par page.</description>
+  </item>
+  <item>
    <title>Fuites et rumeurs</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-27-fuitesetrumeurs</guid>
    <pubDate>Sun, 27 Dec 2026 08:00:00 +0100</pubDate>

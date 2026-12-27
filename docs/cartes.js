@@ -1,7 +1,7 @@
 // Recherche de cartes : tout se passe dans le navigateur, à partir de cartes.json.
 // Copié de assets/ vers docs/ par site.py : modifier la version de assets/.
 (async () => {
-  const PAR_PAGE = 60;
+  const PAR_PAGE = innerWidth < 700 ? 24 : 60;
   const form = document.getElementById('filtres'), grille = document.getElementById('resultats');
   const compte = document.getElementById('compte'), plus = document.getElementById('plus'), effacer = document.getElementById('effacer');
   const { plat, collection, deck } = Lorcana;
@@ -20,10 +20,12 @@
   let jouees = {};
   try { jouees = await fetch(document.querySelector('meta[name="jouees"]').content).then(r => r.json()); } catch { /* hors ligne sans copie : filtre sans effet */ }
   const nbListes = c => jouees[c.cle]?.length ?? 0;
-  for (const c of base.cartes) {
+  // Le texte cherché n'est préparé qu'à la première recherche : la page s'affiche sans attendre les 2 784 cartes.
+  let indexe = false;
+  const indexer = () => { if (indexe) return; indexe = true; for (const c of base.cartes) {
     c.noms = plat(`${c.nom} ${c.en}`);
     c.index = plat([c.nom, c.en, c.texte, c.univers, c.type, ...c.sous, ...c.encres, ...c.imp.map(Lorcana.numero)].join(' '));
-  }
+  } };
 
   // « 82/204 », « 12/P3 » ou « /D23 » : montrer la version qui porte ce numéro. Avec un numéro devant la barre, « 2/204 » ne trouve pas « 82/204 ».
   const porte = (i, p) => { const n = plat(Lorcana.numero(i)); return /^\d/.test(p) ? n.startsWith(p) : n.includes(p); };
@@ -41,10 +43,11 @@
 
   // Barre du deck en construction, en bas de l'écran
   const barre = document.getElementById('mondeck'), parNom = new Map();
-  for (const c of base.cartes) for (const n of c.homonyme ? [c.en] : [c.nom, c.en]) parNom.set(deck.serrer(n), c);
+  const nommer = () => { if (parNom.size) return; for (const c of base.cartes) for (const n of c.homonyme ? [c.en] : [c.nom, c.en]) parNom.set(deck.serrer(n), c); };
   function bilan() {
     barre.hidden = !construire;
     if (!construire) return;
+    nommer();
     let total = 0;
     const encres = new Set();
     for (const t of deck.lire().split('\n')) {
@@ -64,6 +67,7 @@
     bilan();
     const encres = f.getAll('encre');
     const mots = plat(f.get('q')).split(' ').filter(Boolean);
+    if (mots.length) indexer();
     const type = f.get('type'), set = f.get('set'), mot = f.get('mot'), rarete = f.get('rarete'), tri = f.get('tri');
     const min = f.get('min') === '' ? -Infinity : Number(f.get('min')), max = f.get('max') === '' ? Infinity : Number(f.get('max'));
     const tout = collection.lire();
@@ -105,6 +109,7 @@
     nbFiltres.textContent = actifs ? ` (${actifs} actif${actifs > 1 ? 's' : ''})` : '';
     compte.textContent = trouvees.length ? `${trouvees.length.toLocaleString('fr-FR')} carte${trouvees.length > 1 ? 's' : ''}` : 'Aucune carte ne correspond à ces filtres.';
     grille.replaceChildren();
+    grille.dataset.pret = '';                                  // les cartes écrites dans la page par site.py ont été remplacées
     affichees = 0;
     suite();
   }
@@ -114,7 +119,7 @@
     grille.append(...trouvees.slice(affichees, affichees + PAR_PAGE).map((c, n) => {
       const i = affichees + n, jai = collection.total(c, tout);
       const b = creer('button', { type: 'button', className: 'carte' },
-        creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + c.imp[version(c)].mini })),
+        creer('span', { className: 'visuel' }, creer('img', { loading: i < 4 ? 'eager' : 'lazy', fetchPriority: i < 2 ? 'high' : 'auto', width: 367, height: 512, alt: '', src: base.images + c.imp[version(c)].mini })),
         creer('span', { className: 'nom', textContent: c.nom }),
         creer('span', { className: 'info', textContent: `${parNum ? Lorcana.numero(c.imp[version(c)]) || 'Sans numéro' : parRarete ? c.imp[version(c)].rarete.replace('Spécial', 'Promo') : `Coût ${c.cout}`}, ${Lorcana.euros(prix(c))}`
           + (form.elements.tri.value === 'jouees' && nbListes(c) ? `, dans ${nbListes(c)} liste${nbListes(c) > 1 ? 's' : ''}` : '') }),

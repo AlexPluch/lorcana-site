@@ -1194,10 +1194,23 @@ body.accueil { --al: #7d2a63; }
 /* En descendant la page, les fiches se posent une à une (navigateurs récents, magie allumée) ; jamais invisibles */
 @supports (animation-timeline: view()) {
   [data-magie="on"] :is(.vitraux li, .fiche-tier, .archetype, .entete-deck, .gardiens li, .carte-lecon, .chemin) { animation: se-pose linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  @keyframes se-pose { from { opacity: .35; transform: translateY(26px); } }
+  @keyframes se-pose { from { transform: translateY(26px); } }
   @media (max-width: 640px) { [data-magie="on"] .vitraux li { animation: none; } }
 }
 
 /* Sources : une page citée par ligne, ses liens au toucher */
 .citations { max-width: 760px; } .citations details { border-bottom: 1px solid var(--trait); margin: 0; } .citations summary { padding: 10px 0; cursor: pointer; } .citations li { overflow-wrap: anywhere; }
 .ressources small { display: block; color: var(--doux); font-size: 14px; margin-top: 2px; }
+
+/* « En bref » : le gardien du deck et l'essentiel, avant le détail */
+.en-bref { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; align-items: center; margin: 24px 0 8px; padding: 22px 26px; max-width: 860px; border-radius: 20px; background: linear-gradient(120deg, #17112e, #2d1f55 75%, #4d2c5e); color: #f6efe0; border: 1px solid #c9a35a; }
+.en-bref .plan { font-size: 20px; line-height: 1.4; margin: 0 0 14px; max-width: 52ch; text-wrap: pretty; } .en-bref dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; } .en-bref dt { font-size: 14px; color: #e9cf95; } .en-bref dd { margin: 0; font-weight: 600; }
+.en-bref a { color: #ffe9b8; } .en-bref .note { color: #cfc4e2; margin: 12px 0 0; } .en-bref .gardien { width: 150px; height: auto; }
+@media (max-width: 640px) { .en-bref { grid-template-columns: 84px minmax(0, 1fr); padding: 18px 16px; gap: 8px 16px; align-items: start; } .en-bref .gardien { width: 84px; } .en-bref > div { display: contents; } .en-bref .plan { font-size: 17px; margin: 0; align-self: center; } .en-bref dl, .en-bref .note { grid-column: 1 / -1; } }
+@media (max-width: 380px) { .en-bref dl { grid-template-columns: 1fr; } }
+
+/* Une page par chapitre : la liste écrite des cartes */
+.autres-chapitres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; } .autres-chapitres a { padding: 8px 14px; min-height: 40px; border: 1px solid var(--trait); border-radius: 20px; background: var(--surface); text-decoration: none; } .autres-chapitres [aria-current] { font-weight: 700; border-color: currentColor; }
+.liste-chapitre :is(td, th):first-child { width: 3.2em; } .liste-chapitre tbody th { font-weight: 600; } .liste-chapitre tr { content-visibility: auto; }
+#resultats > li { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+#resultats:not([data-pret]) { padding-bottom: 60vh; }

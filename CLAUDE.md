@@ -8,6 +8,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Nouvelles vidéos (page `nouvelles.html`), sans compte YouTube : `python3 -I nouvelles_videos.py --dry-run`, puis sans l'option ; `--decouvrir` (environ 1 min) cherche de nouvelles chaînes et tient `assets/veille-chaines.json`. Écarter ou garder une chaîne à la main : changer `statut` et ajouter `"manuel": true`.
 - Chaque matin, `lorcana-videos.timer` (systemd utilisateur, `~/.config/systemd/user/`) lance `maj_videos.py` : vidéos relevées, contrôlées, commitées et poussées sans relecture. Journal : `journalctl --user -u lorcana-videos`. Arrêt : `systemctl --user disable --now lorcana-videos.timer`. Ne pas déplacer ce dossier sans changer le service.
 - Contrôle avant publication automatique : `python3 -I controle_publication.py` (`--commit` crée le commit, ne pousse jamais).
+- Sources : `python3 sources.py` ouvre http://127.0.0.1:8819 (page locale : ajouter, modifier, masquer, supprimer dans `sources.json`, `ressources.json`, `chaines.json`, `veille-chaines.json`) ; `--dry-run`, `--liste`, `--verifier`. Copies de sécurité dans `prive/sources-sauvegardes/`. Ne publie jamais.
 - Pages : `python3 -I site.py --dry-run`, puis sans `--dry-run`. À relancer après `donnees.py`.
 - Aperçu local complet, avec le journal : `python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site`, puis http://127.0.0.1:8767/ (ouvrir le fichier directement ne marche pas : la recherche charge `cartes.json`).
 
@@ -21,6 +22,10 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Actualités : ajouter l'édition en tête de `editions` dans `assets/actus.json`. Duels.ink : jamais de script, relevé à la main dans `assets/tendances.json` (chiffres par semaine), affiché sur la seule page Tendances.
 - Jamais ma commune ni mes boutiques habituelles dans le dépôt. Seule exception, décidée le 22/12/2026 : la liste nationale des boutiques des Local Qualifiers (`assets/boutiques.json`, page `boutiques.html`), recopiée d'une feuille communautaire, sans dire lesquelles je fréquente.
 - Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.
+- Sources : `assets/sources.json` → `sources.html`, avec les liens cités relevés dans les pages. Une nouvelle source de données y a sa ligne ; `utilise` = le script qui la lit, impossible à supprimer tant qu'il s'en sert.
+- Gardiens et logo : `gardiens.py` (huit gardiens, un par archétype, toujours deux encres) et `LOGO` dans `strips.py` (nuit et parchemin : jamais les couleurs d'un deck). Après un changement : `visuel_partage.py`, puis les films (`video_*.py --site`).
+- « En bref » en haut des guides : `EN_BREF` dans `site.py` (plan, clé, liste) ; meilleur et pire duel calculés depuis `duels.json`.
+- Chapitres : `chapitre-N.html` créées toutes seules depuis `cartes.json`.
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.
 - Matchups : `assets/matchups.json`. `{Nom anglais|libellé}` crée un lien vers la carte ; un nom inconnu arrête `site.py`. Chaque fiche cite ses sources publiques. Champ `archetype` = identifiant d'un archétype de `meta.json` (`site.py` s'arrête s'il est inconnu) ; même nom que dans le méta. Verdicts possibles : `VERDICTS` dans `site.py`.
 - Guides : `<!--encrables:<deck>-->` écrit le nombre de cartes encrables et les non encrables de cette liste (section `#encrer`).
