@@ -23,14 +23,14 @@ CARTES = ("Stitch - Carefree Snowboarder", "Stitch - Rock Star")
 # (voix, texte lu, légende à l'écran, silence après)
 TEMPS = [
     (P, "Ton adversaire gagne au prochain tour. Et toi, tu es à dix-sept.", ("", ""), .25),
-    (J, "Tu as Stitch en jeu, quatre encres, et cette carte en main. Comment gagner maintenant ?", ("Stitch est prêt, tu as 4 encres.", "Gagne ce tour !"), .3),
+    (J, "Tu as Stitch en jeu, la rock star en main, et quatre encres. Comment gagner maintenant ?", ("Stitch est prêt, tu as 4 encres.", "Gagne ce tour !"), .3),
     (P, "Réponse A : Stitch part à l'aventure.", ("", ""), .15),
-    (P, "B : l'aventure d'abord, puis Alter.", ("", ""), .15),
-    (P, "C : Alter d'abord, puis l'aventure.", ("", ""), .25),
+    (P, "Réponse B : l'aventure d'abord, puis Alter.", ("", ""), .15),
+    (P, "Réponse C : Alter d'abord, puis l'aventure.", ("", ""), .25),
     (J, "Mets sur pause !", ("A, B ou C ?", ""), 3.1),
-    (J, "A : Stitch rapporte deux. Dix-neuf. Il manque un point.", ("17 + 2 = 19", "Il manque un point."), .5),
-    (P, "B : Stitch est déjà épuisé, alors la rock star arrive épuisée. Encore dix-neuf.", ("Stitch est épuisé :", "la rock star aussi."), .5),
-    (J, "C : Stitch était prêt, donc la rock star est prête aussi. Elle part tout de suite, et rapporte trois. Vingt !", ("Stitch est prêt :", "la rock star aussi !"), .7),
+    (J, "La A : Stitch rapporte deux. Dix-neuf. Il manque un point.", ("17 + 2 = 19", "Il manque un point."), .5),
+    (P, "La B : Stitch est déjà épuisé, alors la rock star arrive épuisée. Encore dix-neuf.", ("Stitch est épuisé :", "la rock star aussi."), .5),
+    (J, "La C : Stitch était prêt, donc la rock star est prête aussi. Elle part tout de suite. Dix-sept plus trois, vingt !", ("Stitch est prêt :", "la rock star aussi !"), .7),
     (P, "Retiens l'ordre : Alter, puis l'aventure.", ("", ""), .3),
     (J, "D'autres puzzles t'attendent sur le site dix-neuf Lore.", ("", ""), 1.0),
 ]
@@ -108,7 +108,7 @@ window.rendu=t=>{
   if(t<d(1)+.1){ tr('h0',`translate(545 ${1085+saute}) rotate(-4) scale(${4.4/q} ${4.4*q})`); joue('a','surpris','haut',g); }
   if(t>=d(9)-.35){ tr('h1',`translate(545 ${1060+saute}) rotate(4) scale(${4/q} ${4*q})`); joue('b',t<d(10)?'malin':'fier',t<d(10)?'bas':'haut',g); op('appel',K(t,[[d(10)-.1,0],[d(10)+.25,1]])); }
   // réponse en cours : 0 = énoncé, puis A, B, C
-  const r=t>=d(8)-.3?3:t>=d(7)-.3?2:t>=d(6)-.2?1:0, R=[null,A,B,C][r], av=R?.av??1e9, al=R?.al??1e9;
+  const r=t>=d(8)-.1?3:t>=d(7)-.1?2:t>=d(6)-.1?1:0, R=[null,A,B,C][r], av=R?.av??1e9, al=R?.al??1e9;
   const gain=r===3?3:2, pris=t>=av+.75?gain:0;
   $('moi').textContent=17+pris; const s=K(t,[[av+.7,1],[av+.85,1.18],[av+1.05,1]]); tr('score',`translate(66 385) scale(${s}) translate(-66 -385)`);
   for(let k=0;k<20;k++) op('j'+k,k<17?1:k<17+pris?1:k<19?.2:0); op('vide',pris===3?0:pris===2?.55+.45*Math.cos(t*9):1);
@@ -122,7 +122,7 @@ window.rendu=t=>{
   // gain de Lore qui monte vers le score
   const m=glisse(t,av+.25,av+.75); op('plus',t>=av+.2&&t<av+.8?1:0); $('plus-t').textContent='+'+gain; tr('plus',`translate(${280-90*m} ${828-502*m}) scale(${1-.35*m})`);
   // légendes et réponses
-  document.querySelectorAll('[id^=l]').forEach(e=>{ const k=+e.id.slice(1); if(!Number.isInteger(k)) return; const fin=k===5?d(6)-.2:(d(k+1)??TOTAL)-.1; e.setAttribute('opacity',t>=d(k)&&t<fin?1:0); });
+  document.querySelectorAll('[id^=l]').forEach(e=>{ const k=+e.id.slice(1); if(!Number.isInteger(k)) return; const fin=k===5?d(6)-.1:(d(k+1)??TOTAL)-.1; e.setAttribute('opacity',t>=d(k)&&t<fin?1:0); });
   [2,3,4].forEach((k,i)=>{ const v=glisse(t,d(k)-.05,d(k)+.25), vu=r===i+1, passe=r>i+1; op('r'+i,v*(r&&!vu?.4:1)); tr('r'+i,`translate(${-80*(1-v)} 0)`);
     $('f'+i).setAttribute('fill',vu?(i===2?'#1f6e45':'#7a2d3a'):'#3a2440'); op('x'+i,i<2&&(passe||(vu&&t>=R.av+.9&&t>=(R.al??0)))?1:0); op('v'+i,i===2&&vu&&t>=vingt-.3?1:0); });
   // compte à rebours
