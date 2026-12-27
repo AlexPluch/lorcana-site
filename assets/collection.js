@@ -1,7 +1,7 @@
 // Suivi de collection : une quantité par version de carte, gardée dans ce navigateur.
 // Copié de assets/ vers docs/ par site.py : modifier la version de assets/.
 (async () => {
-  const { creer, euros, plat, collection, souhaits } = Lorcana, PAR_PAGE = 250;
+  const { creer, euros, plat, collection, souhaits } = Lorcana, PAR_PAGE = innerWidth < 700 ? 60 : 250;
   const $ = id => document.getElementById(id);
   const form = $('classeur'), grille = $('cartes');
   const entier = n => n.toLocaleString('fr-FR');
@@ -11,7 +11,7 @@
     return;
   }
   const numero = i => parseInt(i.num) || 0;
-  const versions = base.cartes.flatMap(c => c.imp.map((i, n) => ({ c, i, n, cle: collection.cle(i), groupe: i.promo ?? i.set, noms: plat(`${c.nom} ${c.en}`) })))
+  const versions = base.cartes.flatMap(c => c.imp.map((i, n) => ({ c, i, n, cle: collection.cle(i), groupe: i.promo ?? i.set, get noms() { return this.texte ??= plat(`${c.nom} ${c.en}`); } })))
     .sort((a, b) => numero(a.i) - numero(b.i) || !!a.i.vo - !!b.i.vo);
   const parCle = new Map(versions.map(v => [v.cle, v])), parNumero = new Map();
   for (const v of versions) if (v.i.num != null && !parNumero.has(`${v.groupe}-${v.i.num}`)) parNumero.set(`${v.groupe}-${v.i.num}`, v.cle);

@@ -200,7 +200,7 @@
       "sources": ["s3"]
     },
     {
-      "id": "rubis-amethyste", "nom": "Midrange Rubis/Améthyste", "encres": ["Rubis", "Améthyste"], "verdict": "Favorable",
+      "id": "rubis-amethyste", "nom": "Rubis/Améthyste milieu de gamme", "encres": ["Rubis", "Améthyste"], "verdict": "Favorable",
       "preuve": ["duels", "amethyste-rubis"],
       "observe": "Aucune partie analysée. Sans doute le meilleur matchup selon Tuaphyx.",
       "resume": "Un adversaire lisible, sans défausse ni casse-objet : tu as le temps de dérouler ton plan.",

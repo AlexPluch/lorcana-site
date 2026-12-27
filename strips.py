@@ -259,13 +259,13 @@ def anime_insaisissable() -> tuple:
 
 
 def anime_chanter() -> tuple:
-    """« Chanter » : La Régente (coût 3) rate une chanson de coût 5, La Muse (Chanteur 5) la chante gratuitement. (titre, svg, css, texte) ; 15 s."""
+    """« Chanter » : La Régente (coût 3) rate une chanson de coût 5, La Muse (Mélomane 5) la chante gratuitement. (titre, svg, css, texte) ; 15 s."""
     D = 15
     texte = ["Une chanson de coût 5 est sur la table. La Régente, un personnage de coût 3 : « Je la chante ! » Elle chante… couac.",
-             "La Muse : « Coût 3. Il en faut 5. » Puis : « Moi, j'ai Chanteur 5. »",
+             "La Muse : « Coût 3. Il en faut 5. » Puis : « Moi, j'ai Mélomane 5. »",
              "La Muse s'épuise et chante : la chanson se joue sans dépenser d'encre.",
              "La Régente : « Gratuit ?! »",
-             "Chanter : un personnage de coût 5 ou plus (ou avec Chanteur 5) peut s'épuiser pour jouer gratuitement une chanson de coût 5."]
+             "Chanter : un personnage de coût 5 ou plus (ou avec Mélomane 5) peut s'épuiser pour jouer gratuitement une chanson de coût 5."]
     regente = esprit("regente", "a-a", [("a-a", "chante"), ("a-b", "triste"), ("a-c", "surpris")], (True, False))
     muse = esprit("muse", "a-o", [("o-a", "malin"), ("o-b", "fier"), ("o-c", "chante")])
     chanson = (f'<g class="chanson"><rect x="230" y="88" width="140" height="62" rx="8" fill="#fffaf0" stroke="{T}" stroke-width="2.4" filter="url(#tremble)"/>'
@@ -278,7 +278,7 @@ def anime_chanter() -> tuple:
         return f'<g class="{cl}" opacity="0"><path d="M{x} {y}v-24l14 -4v22" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><ellipse cx="{x - 4}" cy="{y}" rx="6" ry="4.5" fill="{c}"/><ellipse cx="{x + 10}" cy="{y - 2}" rx="6" ry="4.5" fill="{c}"/></g>'
     notes = note("na1", 170, 170) + note("na2", 196, 150) + note("na3", 150, 140) + note("no1", 470, 170, "#a6dcfb") + note("no2", 446, 146, "#a6dcfb") + note("no3", 494, 140, "#a6dcfb")
     etiquettes = (f'<g><rect x="104" y="306" width="92" height="28" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/><text x="150" y="325" text-anchor="middle" font-size="14.5" font-weight="700" fill="{T}" font-family="Georgia, serif">coût 3</text></g>'
-                  f'<g><rect x="414" y="306" width="112" height="28" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/><text x="470" y="325" text-anchor="middle" font-size="14.5" font-weight="700" fill="{T}" font-family="Georgia, serif">Chanteur 5</text></g>')
+                  f'<g><rect x="414" y="306" width="112" height="28" rx="9" fill="#fffaf0" stroke="{T}" stroke-width="2"/><text x="470" y="325" text-anchor="middle" font-size="14.5" font-weight="700" fill="{T}" font-family="Georgia, serif">Mélomane 5</text></g>')
     contenu = (halo + chanson + etiquettes
                + f'<g transform="translate(150 238)"><g class="a-tremble">{regente}</g></g>'
                + f'<g transform="translate(470 238)"><g class="o-epuise">{muse}</g></g>'
@@ -286,9 +286,9 @@ def anime_chanter() -> tuple:
                + f'<text class="gratuit" x="300" y="186" text-anchor="middle" font-size="22" font-weight="800" fill="#a6dcfb" font-family="Georgia, serif" opacity="0">0 encre dépensée</text>'
                + bulle_anim("b1", "Je la chante !", 150, 66, (150, 140))
                + bulle_anim("b2", "Coût 3.|Il en faut 5.", 470, 40, (470, 140))
-               + bulle_anim("b3", "Moi, j'ai Chanteur 5.", 506, 66, (480, 140))
+               + bulle_anim("b3", "Moi, j'ai Mélomane 5.", 506, 66, (480, 140))
                + bulle_anim("b4", "Gratuit ?!", 150, 66, (150, 140))
-               + legende("Une chanson de coût 5 se joue gratuitement en épuisant", "un personnage de coût 5 ou plus, ou avec Chanteur 5."))
+               + legende("Une chanson de coût 5 se joue gratuitement en épuisant", "un personnage de coût 5 ou plus, ou avec Mélomane 5."))
 
     def vol(cl, debut, dx, dy):
         return cles(cl, D, [(0, "opacity:0;transform:translate(0,0)"), (debut, "opacity:0;transform:translate(0,0)"), (debut + .2, "opacity:1;transform:translate(0,0)"),

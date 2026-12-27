@@ -539,7 +539,7 @@ def page_comparer(decks: list, base: dict) -> str:
 <form id="comparer" data-defaut="leviathan-standard leviathan-sky">{choix("a", "Première liste", a["slug"])}{choix("b", "Seconde liste", b["slug"])}
 <button type="button" id="inverser" class="bouton">Inverser</button></form>
 <div class="duo" id="avis-leviathan"><section><h2>Choisis la standard</h2><p>Si tu attends des parties longues. Photo de la famille Rivera donne du Lore chaque tour, Roller Bob remet tes pièces dans la pioche, et les quatre exemplaires du Coin déchiré fournissent les cartes.</p></section>
-<section><h2>Choisis celle de SKY</h2><p>Si tu attends surtout des decks agressifs. Le lapin blanc aide en jouant second, et rien ne meule tes pièces. Un joueur du deck la juge plus régulière contre l'aggro, mais plus faible contre Détectives.</p></section></div>
+<section><h2>Choisis celle de SKY</h2><p>Si tu attends surtout des decks agressifs. Le lapin blanc aide en jouant second, et rien ne meule tes pièces. Un joueur du deck la juge plus régulière contre l'aggro, mais plus faible contre Detectives.</p></section></div>
 <div id="comparaison">
 <h2>Les cartes qui changent</h2>
 <div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th>Coût</th><th>Standard</th><th>SKY</th><th>Écart</th></tr></thead><tbody>{lignes}</tbody></table></div>
@@ -549,7 +549,7 @@ def page_comparer(decks: list, base: dict) -> str:
 <h2>Le socle commun</h2>
 <ul class="socle">{"".join(f"<li>{qa[k]} {bouton(k)}</li>" for k in commun)}</ul>
 </div>
-<p class="note" id="note-leviathan">Avis sur la liste de SKY : <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">analyse vidéo d'Inquir Avenue</a>. Aux Worlds, aucune des deux n'a un bilan positif contre Détectives : voir les <a href="matchups.html">matchups</a>.</p>
+<p class="note" id="note-leviathan">Avis sur la liste de SKY : <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">analyse vidéo d'Inquir Avenue</a>. Aux Worlds, aucune des deux n'a un bilan positif contre Detectives : voir les <a href="matchups.html">matchups</a>.</p>
 <script type="application/json" id="listes">{json_page({"listes": listes, "menus": menus})}</script>
 {donnees_page(tous, base)}"""
 
@@ -1019,7 +1019,7 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
 {ligne_maj(*m["maj"], True)}
 {jargon("Matchup", "Méta", "Core", "DLC", "Mulligan", "Meuler")}
 <div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part du méta <span class="meme">par paire</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
-<p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>, relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
+<p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du tournoi (source : <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>), relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
 {LEGENDE_PREUVE}
 {fiches}{donnees_page(citees, base)}"""
@@ -3053,7 +3053,7 @@ def page_compteur() -> str:
 <p class="actions"><button value="oui">Effacer</button><button value="non" class="second" autofocus>Garder</button></p></form></dialog>
 <dialog id="feuille-jeu" class="confirmer" aria-labelledby="titre-feuille-jeu"><form method="dialog"><h2 id="titre-feuille-jeu">Historique des scores</h2><button autofocus>Fermer</button></form>
 <div id="feuille-jeu-corps"></div></dialog>
-<p class="note">Touche le côté « + » d'un camp pour ajouter une Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
+<p class="note">Touche le côté « + » d'un camp pour ajouter un Lore, le côté « − » pour en retirer. Les scores restent dans ton navigateur, même si tu fermes la page. Le minuteur ne sonne pas.</p>"""
 
 
 def page_testeur(decks: list, version: str) -> str:
@@ -3087,7 +3087,7 @@ def page_collection(base: dict, version: str) -> str:
     options = f'<optgroup label="Chapitres">{options}</optgroup><optgroup label="Promos">{promos}</optgroup><option value="">Tout ensemble</option>'
     return f"""<h1>Ma collection</h1>
 <p class="chapo">Compte tes cartes, marque celles que tu cherches, et vois ce que vaut ton classeur.</p>
-<div id="resume" class="chiffres ligne"></div>
+<dl id="resume" class="chiffres ligne"></dl>
 <div class="vues" role="group" aria-label="Présentation"><button type="button" data-vue="grille" aria-pressed="true">Grille</button><button type="button" data-vue="classeur" aria-pressed="false">Classeur</button></div>
 <form id="classeur" data-source="cartes.json?v={version}">
 <div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
