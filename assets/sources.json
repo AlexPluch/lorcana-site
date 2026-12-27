@@ -1,0 +1,25 @@
+{
+ "_note": "D'où viennent les données du site (page sources.html). Se modifie avec python3 sources.py (page locale). utilise : script ou fichier qui lit la source ; tant qu'il la lit, sources.py refuse de l'effacer. rythme : quand elle est relevée. pages : où elle sert. masquee : true pour la garder sans la montrer.",
+ "familles": [
+  {"titre": "Les cartes et les prix", "sources": [
+   {"nom": "LorcanaJSON", "url": "https://lorcanajson.org/", "quoi": "Le texte français et anglais de chaque carte, son coût, ses encres et sa légalité.", "langue": "en", "rythme": "à chaque nouveau chapitre", "pages": ["cartes.html", "decks.html"], "utilise": "donnees.py"},
+   {"nom": "Ravensburger, images des cartes", "url": "https://disneylorcana.com/fr/", "quoi": "Les visuels officiels, affichés depuis les serveurs de Ravensburger et jamais copiés ici.", "langue": "fr", "rythme": "en direct", "pages": ["cartes.html"], "utilise": "donnees.py"},
+   {"nom": "Cardmarket", "url": "https://www.cardmarket.com/fr/Lorcana", "quoi": "Le guide de prix public, en euros : c'est lui qui chiffre les decks et ta collection.", "langue": "fr", "rythme": "chaque semaine", "pages": ["budget.html", "tresors.html", "collection.html"], "utilise": "donnees.py"}]},
+  {"titre": "Les règles", "sources": [
+   {"nom": "Règles complètes, en français", "url": "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf", "quoi": "La version d'octobre 2026, celle que suivent nos explications.", "langue": "fr", "rythme": "à chaque mise à jour officielle", "pages": ["regles.html", "encyclopedie.html"], "utilise": "site.py"},
+   {"nom": "Règlement de tournoi, en français", "url": "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf", "quoi": "Le déroulement d'une ronde, le temps, les listes et les égalités.", "langue": "fr", "rythme": "à chaque mise à jour officielle", "pages": ["arbitre.html", "tournois.html"], "utilise": "site.py"},
+   {"nom": "Guide de correction des erreurs", "url": "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_Guidelines_052124update.pdf", "quoi": "Ce que fait un arbitre quand une erreur est commise. En anglais : la traduction française n'est plus à jour.", "langue": "en", "rythme": "à chaque mise à jour officielle", "pages": ["arbitre.html"], "utilise": "site.py"},
+   {"nom": "Format Core et cartes bannies", "url": "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/", "quoi": "L'annonce officielle qui fixe les cartes jouables en tournoi.", "langue": "fr", "rythme": "à chaque annonce", "pages": ["regles.html", "cartes.html"], "utilise": "site.py"}]},
+  {"titre": "Le méta et les matchups", "sources": [
+   {"nom": "Duels.ink, statistiques", "url": "https://duels.ink/stats/core-bo3", "quoi": "Les parties classées en ligne, deck contre deck. Elles donnent les pourcentages des duels.", "langue": "fr", "rythme": "chaque semaine", "pages": ["duels.html", "tendances.html"], "utilise": "assets/duels.json"},
+   {"nom": "Lorcanahunter", "url": "https://lorcanahunter.com/", "quoi": "Les résultats des grands tournois et la part de chaque paire d'encres.", "langue": "fr", "rythme": "après chaque grand tournoi", "pages": ["meta.html", "tier-list.html"], "utilise": "assets/duels.json"},
+   {"nom": "InkDecks", "url": "https://inkdecks.com/lorcana-metagame", "quoi": "Les listes jouées en tournoi, pour recouper.", "langue": "en", "rythme": "après chaque grand tournoi", "pages": ["matchups.html"], "utilise": "assets/matchups.json"}]},
+  {"titre": "Les tournois et les boutiques", "sources": [
+   {"nom": "Ravensburger Play Hub", "url": "https://tcg.ravensburgerplay.com/events", "quoi": "Les dates et les lieux des tournois ouverts à l'inscription.", "langue": "en", "rythme": "chaque jour", "pages": ["tournois.html", "boutiques.html"], "utilise": "tournois.py"},
+   {"nom": "Lorcana Challenge", "url": "https://disneylorcana.com/fr/play/lorcana-challenge/", "quoi": "Le calendrier du circuit officiel et la façon de se qualifier.", "langue": "fr", "rythme": "à chaque annonce", "pages": ["tournois.html"], "utilise": "site.py"},
+   {"nom": "Boutiques rattachées aux qualifications", "url": "https://docs.google.com/spreadsheets/d/1zhAHfQFRgY6l9pZ4kL2T1ZAplINdR0yTpAA4QoHfGsI/edit?gid=0#gid=0", "quoi": "Une liste tenue par la communauté française.", "langue": "fr", "rythme": "quand elle change", "pages": ["boutiques.html"], "utilise": "assets/boutiques.json"}]},
+  {"titre": "Les outils du site", "sources": [
+   {"nom": "Phosphor Icons", "url": "https://phosphoricons.com/", "quoi": "Les pictogrammes, sous licence MIT.", "langue": "en", "rythme": "", "pages": [], "utilise": "assets/icones/phosphor.json"},
+   {"nom": "Manjari", "url": "https://gitlab.com/smc/fonts/manjari", "quoi": "La police des titres, sous licence libre OFL.", "langue": "en", "rythme": "", "pages": [], "utilise": "assets/polices/manjari-bold.woff2"}]}
+ ]
+}

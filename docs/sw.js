@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-5768f8b38b';
+const CACHE = 'lorcana-56ffd50a21';
 const FICHIERS = [
  "./",
  "404.html",
@@ -110,15 +110,16 @@ const FICHIERS = [
  "ressources.html",
  "retro-blazinazn.html",
  "retro-jordenjorden.html",
+ "sources.html",
  "strips.html",
  "tendances.html",
  "testeur.html",
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=19208e79",
+ "style.css?v=be9ef8f6",
  "site.js?v=675ed478",
- "magie.js?v=5f15d721",
+ "magie.js?v=a0a75ab5",
  "chroniques.js?v=d36c1933",
  "jeu.js?v=b6dc7835",
  "quiz.js?v=ed57574f",
@@ -144,7 +145,7 @@ const FICHIERS = [
  "puzzles.js?v=46c66597",
  "accueil.js?v=6ccaa5af",
  "boutiques.js?v=358e566c",
- "strips.js?v=7b239285",
+ "strips.js?v=db69188d",
  "arbitre.js?v=83944810",
  "simulation.js?v=eb72f677",
  "quel-deck.js?v=188bada8",
@@ -159,8 +160,17 @@ const FICHIERS = [
  "jouees.json?v=e0c6cd84",
  "manjari-bold.woff2",
  "manifest.webmanifest",
+ "paysage.svg",
  "icone-192.png",
- "icone-512.png"
+ "icone-512.png",
+ "gardien-vigie.svg",
+ "gardien-abysse.svg",
+ "gardien-zenith.svg",
+ "gardien-rafale.svg",
+ "gardien-augure.svg",
+ "gardien-muse.svg",
+ "gardien-chronarque.svg",
+ "gardien-regente.svg"
 ];
 const ATTENTE = 4000;   // au-delà, une page est servie depuis la copie (réseau de salle de tournoi)
 

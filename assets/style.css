@@ -143,10 +143,6 @@ details { margin-top: 10px; font-size: 14px; } summary { cursor: pointer; color:
 @media (max-width: 980px) { .chemins { grid-template-columns: 1fr 1fr; } .chemin.tournoi { grid-column: 1 / -1; } .chemin.tournoi .paire { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .chemins { grid-template-columns: minmax(0, 1fr); } .chemin.tournoi .paire { grid-template-columns: minmax(0, 1fr); } }
 /* Accueil : une tuile compacte par deck, vers son guide */
-.tuiles-decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; margin: 16px 0; }
-.tuile-deck { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 14px; background: var(--surface); color: inherit; text-decoration: none; }
-.tuile-deck img { width: 62px; height: auto; border-radius: 4px; } .tuile-deck > span { display: grid; gap: 5px; } .tuile-deck strong { font: 700 18px/1.2 var(--titre); } .tuile-deck .encre { font-size: 14px; }
-.tuile-deck:hover { border-color: var(--accent); } .tuile-deck:hover strong { text-decoration: underline; }
 .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
 .deck { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); color: inherit; text-decoration: none; }
 .deck:hover strong { text-decoration: underline; } .deck strong { font-size: 21px; line-height: 1.2; } .deck > span:last-child { display: grid; gap: 8px; }
@@ -376,9 +372,9 @@ button.magie:hover { background: #0002; filter: none; }
 button.magie[aria-pressed="true"] { background: #0003; } button.magie[aria-pressed="true"] svg { color: #ffc24a; filter: drop-shadow(0 0 4px #ffc24a); }
 body.ambre:not(.bicolore) button.magie[aria-pressed="true"] svg { color: #4a1a3c; filter: none; }
 
-/* Le titre d'accueil s'illumine : un éclat doré traverse le texte de temps en temps */
+/* Le titre d'accueil s'illumine : un éclat doré traverse le texte deux fois à l'arrivée (en boucle, il occupait le processeur du téléphone) */
 [data-magie="on"] .accueil h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 38%, #fff 50%, #ffe7a6 52%, #fff3d0 62%) 0 0 / 300% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s infinite; }
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s 2 both; }
 @keyframes illumine { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0 0; } }
 
 /* Changer de page : le bandeau reste, le contenu se dépose comme de l'encre (navigateurs récents seulement) */
@@ -959,10 +955,10 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 
 /* ---------- Strips (L'Atelier d'encre) ---------- */
 .strip { margin: 0 0 36px; scroll-margin-top: 16px; } .strip h3 { margin: 0 0 12px; } .strip > .info { margin: 0 0 12px; }
-.cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.cases li { line-height: 0; } .cases svg { width: 100%; height: auto; border: 3px solid #2a1d3a; border-radius: 6px; background: #fff; }
+.planches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.planches li { line-height: 0; } .planches svg { width: 100%; height: auto; border: 3px solid #2a1d3a; border-radius: 6px; background: #fff; }
 .morale { max-width: 80ch; } .morale a { white-space: nowrap; }
-@media (max-width: 760px) { .cases { grid-template-columns: 1fr; max-width: 440px; } }
+@media (max-width: 760px) { .planches { grid-template-columns: 1fr; max-width: 440px; } }
 
 /* ---------- Boutiques des Local Qualifiers ---------- */
 .filtre-boutiques { max-width: 420px; margin: 8px 0 20px; display: grid; gap: 6px; } .filtre-boutiques .info { margin: 0; min-height: 1.4em; }
@@ -977,9 +973,6 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .anime { margin: 12px 0 0; max-width: 720px; } .anime .scene { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: var(--ombre); }
 .en-mouvement details { margin-top: 8px; max-width: 720px; }
 @media (prefers-reduced-motion: reduce) { .anime.joue * { animation: none !important; } }
-.esprits { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
-.esprits figure { margin: 0; } .esprits svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--ombre); }
-.esprits figcaption { margin-top: 8px; font-size: 15px; line-height: 1.45; } .esprits figcaption span:last-child { display: block; color: var(--doux); }
 .episode-anime { margin-top: 28px; } .episode-video video { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin-top: 12px; border-radius: 18px; background: #2b1a45; box-shadow: var(--ombre); } .episode-anime h3 { margin-bottom: 4px; }
 
 /* Compétition : arbitre de poche, quel deck, mon tournoi */
@@ -1064,7 +1057,7 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .defi-carte .picto { grid-row: 1 / span 3; width: 46px; height: 46px; align-self: center; color: var(--or); }
 @media (prefers-color-scheme: dark) { .defi-carte .picto { color: var(--or-clair); } }
 
-/* Titres de section : la goutte étoilée du logo, puis un filet d'or qui s'efface */
+/* Titres de section : une étoile, puis un filet d'or qui s'efface */
 main h2::after { width: min(190px, 60%); height: 11px; margin-top: 6px; border-radius: 0;
   background: linear-gradient(90deg, var(--or), transparent) 16px 50% / calc(100% - 16px) 1.5px no-repeat, var(--etoile-or) 0 50% / 11px 11px no-repeat; }
 :root { --etoile-or: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b8862a' d='M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z'/%3E%3C/svg%3E"); }
@@ -1169,4 +1162,42 @@ main :is(ul, ol) + p { margin-top: 1em; }
 @media (max-width: 360px) { table.tableau { font-size: 14px; } table.tableau :is(th, td) { padding-inline: 4px; } }
 .rangee-films, .rangee-animes { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 760px) { .rangee-films { grid-template-columns: repeat(3, minmax(0, 340px)); } .rangee-animes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; } .rangee-films .episode-anime, .rangee-animes .episode-anime { margin: 0; } }
-@media (min-width: 1000px) { .esprits { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* ---------- Les gardiens d'encre (accueil, decks, tier list, Atelier) ---------- */
+.vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
+.vitrail { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; padding: 0 0 6px; border-radius: 14px; }
+.vitrail img, .gardiens img { display: block; width: 100%; height: auto; }
+.vitrail img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .5s; transform-origin: 50% 100%; }
+.vitrail strong { font: 700 17px/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
+.vitrail:is(:hover, :focus-visible) strong { text-decoration: underline; }
+@media (hover: hover) { [data-magie="on"] .vitrail:hover img { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 14px 18px #1a0f3a66) brightness(1.12); } }
+@media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; } }
+@media (max-width: 640px) {   /* téléphone : la galerie défile sous le pouce, un vitrail dépasse pour le montrer */
+  .vitraux { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 14px; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-left: 20px; scrollbar-width: thin; }
+  .vitraux li { flex: 0 0 136px; scroll-snap-align: start; }
+}
+.gardiens { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 26px 20px; }
+.gardiens figure { margin: 0; } .gardiens figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; display: grid; gap: 4px; justify-items: start; } .gardiens strong { font: 700 21px/1.1 var(--titre); }
+@media (min-width: 1000px) { .gardiens { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.gardien { flex: none; height: auto; }
+.entete-deck { display: flex; gap: 18px; align-items: end; margin: 48px 0 16px; } .entete-deck h2 { margin-top: 0; } .entete-deck p { margin: 0; }
+.fiche-tier .gardien { float: right; margin: -4px -4px 8px 16px; }
+
+/* L'accueil s'ouvre sur la nuit d'encre et son observatoire (paysage.svg, dessiné par gardiens.py) */
+body.accueil .tete { background: #130d2a url(paysage.svg) 50% 100% / cover no-repeat; }
+body.accueil { --al: #7d2a63; }
+@media (max-width: 640px) {
+  .accueil .cartes { display: none; }
+  body.accueil .tete { background-size: auto 480px; background-position: 66% 100%; } .accueil .intro { padding-bottom: 176px; }
+}
+
+/* En descendant la page, les fiches se posent une à une (navigateurs récents, magie allumée) ; jamais invisibles */
+@supports (animation-timeline: view()) {
+  [data-magie="on"] :is(.vitraux li, .fiche-tier, .archetype, .entete-deck, .gardiens li, .carte-lecon, .chemin) { animation: se-pose linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes se-pose { from { opacity: .35; transform: translateY(26px); } }
+  @media (max-width: 640px) { [data-magie="on"] .vitraux li { animation: none; } }
+}
+
+/* Sources : une page citée par ligne, ses liens au toucher */
+.citations { max-width: 760px; } .citations details { border-bottom: 1px solid var(--trait); margin: 0; } .citations summary { padding: 10px 0; cursor: pointer; } .citations li { overflow-wrap: anywhere; }
+.ressources small { display: block; color: var(--doux); font-size: 14px; margin-top: 2px; }

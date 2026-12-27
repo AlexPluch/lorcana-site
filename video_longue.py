@@ -19,7 +19,7 @@ SORTIE = ICI / "prive" / "videos"
 VOIX = SORTIE / f"{V.ID}-voix"
 NUIT, OR, CREME = "#1b0f1c", "#ffc24a", "#fffaf0"
 FOND = {"ambre": "#f2aa3d", "amethyste": "#5a2c91", "emeraude": "#1f6e45", "rubis": "#c43d24", "saphir": "#1f5a99", "acier": "#55616d"}
-QUI = {"ambre": "aurore", "amethyste": "mirage", "emeraude": "zephyrine", "rubis": "flammeche", "saphir": "ondin", "acier": "boulon"}
+QUI = {"ambre": "muse", "amethyste": "augure", "emeraude": "rafale", "rubis": "abysse", "saphir": "vigie", "acier": "chronarque"}   # la vidéo publiée le 26/12 montre encore les anciens esprits
 CASE_LORE = "M-30 -46H30A14 14 0 0 1 44 -32V32A14 14 0 0 1 30 46H-30A14 14 0 0 1 -44 32V-32A14 14 0 0 1 -30 -46Z"   # une case de la piste de score, 88 × 92 ; jamais une goutte (décision du 27/12)
 DEPART, PAUSE, ENTRE_SCENES, FIN = .5, .3, 1.1, 2.2
 e = lambda s: html.escape(str(s), quote=True)

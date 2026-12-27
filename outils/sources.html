@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les sources de 19 Lore</title>
+<style>
+@font-face { font-family: Manjari; src: url(/manjari.woff2) format("woff2"); font-weight: 700; ascent-override: 84%; descent-override: 24%; }
+:root { color-scheme: light dark; --fond: #f5eedf; --surface: #fffcf5; --trait: #dccba9; --texte: #221c35; --doux: #5e5672; --accent: #5b2a73; --sur: #fff; --non: #a8321f; --oui: #1d6b3a; --or: #c9a35a; }
+@media (prefers-color-scheme: dark) { :root { --fond: #0f0b1f; --surface: #1b1532; --trait: #3a3158; --texte: #f3ecdc; --doux: #b5abc9; --accent: #d9a9ec; --sur: #1a0f2a; --non: #ff9c8f; --oui: #8fd8a2; } }
+* { box-sizing: border-box; } body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, sans-serif; }
+header { background: linear-gradient(100deg, #130d2a, #33215c 70%, #6d3a6c); color: #fff; border-bottom: 2px solid var(--or); } header > div, main { max-width: 1120px; margin: 0 auto; padding: 22px 20px; }
+h1 { font: 700 34px/1.1 Manjari, sans-serif; margin: 0 0 6px; color: #ffe9b8; } header p { margin: 0; max-width: 68ch; } h2 { font: 700 23px/1.2 Manjari, sans-serif; margin: 30px 0 10px; }
+[role=tablist] { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; } button { font: 600 15px/1.2 system-ui, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); cursor: pointer; }
+button:hover { border-color: var(--accent); } button.fort, [aria-selected=true] { background: var(--accent); color: var(--sur); border-color: var(--accent); } button:disabled { opacity: .5; cursor: default; } :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--fond); padding: 10px 0; border-bottom: 1px solid var(--trait); }
+input, select, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 8px 10px; min-height: 40px; width: 100%; } .barre input { flex: 1 1 200px; width: auto; }
+.source { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--trait); align-items: start; } .source p { margin: 0; color: var(--doux); font-size: 15px; } .source a { color: var(--accent); overflow-wrap: anywhere; font-size: 14px; }
+.source strong { font-size: 17px; } .source.masquee > div:first-child { opacity: .55; } .outils { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; } .outils button { min-height: 36px; padding: 5px 12px; font-size: 14px; } .retirer { color: var(--non); }
+.etiquette { font-size: 13px; font-weight: 600; margin-left: 8px; color: var(--doux); } .ok { color: var(--oui); } .mort { color: var(--non); } #message { min-height: 1.5em; font-weight: 600; margin: 12px 0; white-space: pre-line; } #message.non { color: var(--non); } #message.oui { color: var(--oui); }
+dialog { border: 1px solid var(--or); border-radius: 18px; background: var(--fond); color: inherit; width: min(560px, calc(100vw - 32px)); padding: 24px; } dialog::backdrop { background: #0b0718bb; } dialog label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; } dialog h2 { margin-top: 0; } dialog .outils { margin-top: 20px; } .ligne { display: flex; gap: 8px; } .ligne button { flex: none; } label.case { display: flex; gap: 10px; align-items: center; } label.case input { width: auto; min-height: 0; }
+code { background: var(--surface); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--trait); } details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; } details li { margin: 6px 0; overflow-wrap: anywhere; } details a { color: var(--accent); }
+@media (max-width: 640px) { .source { grid-template-columns: 1fr; } .outils { justify-content: start; } }
+</style></head><body>
+<header><div><h1>Les sources de 19 Lore</h1><p>Ajoute, modifie, masque ou supprime. Chaque enregistrement garde une copie de l'ancienne version sur ton disque. Rien ne part en ligne depuis cette page.</p></div></header>
+<main><div role="tablist" aria-label="Registres" id="onglets"></div>
+<p id="note"></p><div class="barre" id="barre"></div><p id="message" role="status"></p><div id="liste"></div></main>
+<dialog id="fiche"></dialog>
+<script>
+const JETON = '__JETON__', SIMULATION = __SIMULATION__;
+const $ = id => document.getElementById(id);
+const el = (t, p = {}, ...enfants) => { const x = Object.assign(document.createElement(t), p); x.append(...enfants.filter(e => e != null)); return x; };
+const ONGLETS = {
+  sources: ['Données du site', 'D\'où viennent les cartes, les prix, les règles et les chiffres. Montrées sur la page « Sources ». Celles qu\'un script lit encore peuvent être masquées, pas supprimées.'],
+  ressources: ['Sites utiles', 'La page « Sites utiles » : les outils que tu conseilles aux joueurs.'],
+  chaines: ['Chaînes françaises', 'La page « Chaînes françaises » : elles sont montrées avec leur dernière vidéo.'],
+  veille: ['Veille vidéo', 'Les chaînes lues chaque jour pour la page « Nouvelles vidéos ». « Suivie » : ses vidéos sont proposées. « Écartée » : jamais. Ton choix n\'est plus changé par la découverte automatique.'],
+  citations: ['Liens cités', 'Tous les liens vers l\'extérieur dans les pages du site. Pour en retirer un, modifie la page qui le cite.'] };
+const STATUTS = { suivie: 'Suivie', essai: 'À l\'essai', sommeil: 'En sommeil', ecartee: 'Écartée' };
+let D, onglet = 'sources', etats = {}, modifie = new Set();
+const appel = async (chemin, corps) => { try { const r = await fetch(chemin, corps ? { method: 'POST', headers: { 'X-Jeton': JETON, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {}); return await r.json(); } catch { return { erreurs: ['Le serveur ne répond plus : relance python3 sources.py.'] }; } };
+const dire = (t, genre = '') => { $('message').textContent = t; $('message').className = genre; };
+const doc = () => D.registres[onglet].doc;
+const groupes = () => onglet === 'ressources' ? doc().map(g => [g.titre, g.liens]) : onglet === 'sources' ? doc().familles.map(g => [g.titre, g.sources])
+  : onglet === 'veille' ? Object.keys(STATUTS).map(s => [STATUTS[s], doc().chaines.filter(c => c.statut === s)]) : [['', doc().chaines]];
+const adresse = x => x.url ?? `https://www.youtube.com/channel/${x.id}`;
+const lien = u => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', textContent: u });
+
+function dessiner() {
+  $('onglets').replaceChildren(...Object.entries(ONGLETS).map(([k, [nom]]) => { const b = el('button', { type: 'button', textContent: nom + (modifie.has(k) ? ' (non enregistré)' : '') }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === onglet); b.onclick = () => { onglet = k; dire(''); $('filtre') && ($('filtre').value = ''); barre(); dessiner(); }; return b; }));
+  $('note').textContent = ONGLETS[onglet][1];
+  const q = ($('filtre')?.value ?? '').toLowerCase(), garde = x => !q || JSON.stringify(x).toLowerCase().includes(q);
+  if (onglet === 'citations') {
+    const n = D.citations.reduce((s, x) => s + x.liens.length, 0);
+    return $('liste').replaceChildren(el('p', { textContent: `${n} liens vers ${D.citations.length} sites.` }), ...D.citations.map(s => ({ ...s, liens: s.liens.filter(garde) })).filter(s => s.liens.length).map(s => {
+      const d = el('details', { open: !!q }, el('summary', { textContent: `${s.site} (${s.liens.length})` }), el('ul', {}, ...s.liens.map(l => el('li', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', textContent: l.texte || l.url }), pastille(l.url), el('br'), el('small', { textContent: 'dans ' + l.pages.slice(0, 6).join(', ') + (l.pages.length > 6 ? ` et ${l.pages.length - 6} autres` : '') })))));
+      return d; }));
+  }
+  $('liste').replaceChildren(...groupes().filter(([, l]) => l.some(garde) || !q).flatMap(([titre, l]) => [titre ? el('h2', { textContent: `${titre} (${l.length})` }) : null, ...l.filter(garde).map(x => ligne(x, l))].filter(Boolean)));
+}
+const pastille = u => etats[u] ? el('span', { className: `etiquette ${etats[u][0] === 'mort' ? 'mort' : 'ok'}`, textContent: { ok: 'répond', refus: 'répond (refuse les robots)', mort: `ne répond plus (${etats[u][1]})` }[etats[u][0]] }) : null;
+function ligne(x, l) {
+  const b = (t, f, c = '') => { const y = el('button', { type: 'button', textContent: t, className: c, onclick: f }); y.setAttribute('aria-label', `${t} ${x.nom}`); return y; };
+  const touche = () => { modifie.add(onglet); barre(); dessiner(); };
+  const i = l.indexOf(x);
+  return el('div', { className: 'source' + (x.masquee ? ' masquee' : '') },
+    el('div', {}, el('strong', { textContent: x.nom }), x.langue === 'en' ? el('span', { className: 'etiquette', textContent: 'en anglais' }) : null, x.masquee ? el('span', { className: 'etiquette', textContent: 'masquée' }) : null, x.manuel ? el('span', { className: 'etiquette', textContent: 'choix manuel' }) : null, pastille(adresse(x)),
+      el('p', { textContent: x.quoi ?? (x.origine ? `Trouvée par : ${x.origine}` : '') }), lien(adresse(x)), x.utilise ? el('p', { textContent: `Lue par ${x.utilise}${x.rythme ? ', ' + x.rythme : ''}.` }) : null),
+    el('div', { className: 'outils' }, onglet !== 'veille' && i > 0 ? b('Monter', () => { l.splice(i - 1, 0, l.splice(i, 1)[0]); touche(); }) : null, b('Modifier', () => fiche(x)),
+      onglet !== 'veille' ? b(x.masquee ? 'Montrer' : 'Masquer', () => { x.masquee ? delete x.masquee : x.masquee = true; touche(); }) : null,
+      x.utilise ? null : b('Supprimer', () => { if (!confirm(`Supprimer « ${x.nom} » ? Tu pourras annuler tant que tu n'as pas enregistré.`)) return; const src = onglet === 'veille' || onglet === 'chaines' ? doc().chaines : l; src.splice(src.indexOf(x), 1); touche(); }, 'retirer')));
+}
+function barre() {
+  const q = $('filtre')?.value ?? '';
+  const f = el('input', { id: 'filtre', type: 'search', placeholder: 'Filtrer par nom ou adresse', value: q, oninput: dessiner }); f.setAttribute('aria-label', 'Filtrer');
+  const change = modifie.has(onglet);
+  $('barre').replaceChildren(f, ...(onglet === 'citations' ? [] : [el('button', { type: 'button', textContent: 'Ajouter', onclick: () => fiche() }), el('button', { type: 'button', className: 'fort', textContent: SIMULATION ? 'Simuler l\'enregistrement' : 'Enregistrer', disabled: !change, onclick: enregistrer }), change ? el('button', { type: 'button', textContent: 'Annuler', onclick: async () => { modifie.delete(onglet); const o = await appel('/api/tout'); if (!o.erreurs) D.registres[onglet] = o.registres[onglet]; dire('Modifications annulées.'); barre(); dessiner(); } }) : null].filter(Boolean)),
+    el('button', { type: 'button', textContent: 'Essayer les liens', onclick: essayer }), el('button', { type: 'button', textContent: 'Refaire le site', onclick: refaire }));
+}
+async function enregistrer() {
+  const r = await appel('/api/enregistrer', { registre: onglet, doc: doc(), empreinte: D.registres[onglet].empreinte });
+  if (r.erreurs) return dire(r.erreurs.join('\n'), 'non');
+  const b = r.bilan, bouts = [['ajoutée', b.ajoutees], ['retirée', b.retirees], ['modifiée', b.modifiees]].filter(([, l]) => l.length).map(([m, l]) => `${l.length} ${m}${l.length > 1 ? 's' : ''} (${l.join(', ')})`).join(', ') || 'ordre changé';
+  if (r.simulation) return dire(`Simulation, rien n'est écrit : ${bouts}.`, 'oui');
+  D.registres[onglet].empreinte = r.empreinte; modifie.delete(onglet); barre(); dessiner();
+  dire(`Enregistré : ${bouts}.\nClique sur « Refaire le site » pour voir le résultat, puis publie comme d'habitude (commit et push).`, 'oui');
+}
+async function essayer(ev) {
+  const urls = onglet === 'citations' ? D.citations.flatMap(s => s.liens.map(l => l.url)) : groupes().flatMap(([, l]) => l.map(adresse));
+  ev.target.disabled = true; dire(`J'essaie ${Math.min(400, urls.length)} liens…`);
+  const r = await appel('/api/verifier', { urls }); ev.target.disabled = false;
+  if (r.erreurs) return dire(r.erreurs.join('\n'), 'non');
+  for (const [u, e, d] of r.etats) etats[u] = [e, d];
+  const morts = r.etats.filter(x => x[1] === 'mort').length; dire(morts ? `${morts} lien${morts > 1 ? 's ne répondent' : ' ne répond'} plus sur ${r.etats.length}.` : `Les ${r.etats.length} liens répondent.`, morts ? 'non' : 'oui'); dessiner();
+}
+async function refaire(ev) {
+  if (modifie.size) return dire('Enregistre ou annule d\'abord tes modifications.', 'non');
+  ev.target.disabled = true; dire('Je refais les pages, une vingtaine de secondes…'); const r = await appel('/api/refaire', {}); ev.target.disabled = false;
+  dire(r.erreurs ? r.erreurs.join('\n') : r.ok ? 'Le site local est à jour (docs/ et prive/site/). Rien n\'est publié.' : `Le site n'a pas pu être refait : ${r.message}`, r.ok ? 'oui' : 'non');
+}
+function fiche(x) {
+  const neuve = !x, yt = onglet === 'chaines' || onglet === 'veille'; x ??= {};
+  const champ = (id, nom, v = '', t = 'input') => [el('label', { htmlFor: id, textContent: nom }), el(t, { id, value: v })];
+  const choix = (id, nom, options, v) => { const s = el('select', { id }, ...options.map(([a, b]) => el('option', { value: a, textContent: b }))); if (v != null) s.value = v; return [el('label', { htmlFor: id, textContent: nom }), s]; };
+  const coche = (id, nom, v) => { const l = el('label', { className: 'case' }, el('input', { id, type: 'checkbox', checked: !!v }), nom); return [l]; };
+  const gr = onglet === 'ressources' || onglet === 'sources' ? groupes().map(([t]) => [t, t]) : null, ici = gr && !neuve ? groupes().find(([, l]) => l.includes(x))[0] : null;
+  const erreur = el('p', { className: 'mort' }); erreur.setAttribute('role', 'alert');
+  let recherche = [];
+  if (yt && neuve) { const b = el('button', { type: 'button', textContent: 'Trouver', onclick: async () => { b.disabled = true; erreur.textContent = ''; const r = await appel('/api/chaine', { adresse: $('f-yt').value }); b.disabled = false; if (r.erreurs) return erreur.textContent = r.erreurs.join(' '); $('f-id').value = r.id; $('f-nom').value = r.nom; } }); recherche = [el('label', { htmlFor: 'f-yt', textContent: 'Adresse de la chaîne, ou d\'une de ses vidéos' }), el('div', { className: 'ligne' }, el('input', { id: 'f-yt', placeholder: 'youtube.com/@nom' }), b)]; }
+  const f = $('fiche');
+  f.replaceChildren(el('h2', { textContent: neuve ? 'Ajouter' : `Modifier ${x.nom}` }), ...recherche, ...champ('f-nom', 'Nom', x.nom),
+    ...(yt ? champ('f-id', 'Identifiant YouTube (UC…)', x.id) : champ('f-url', 'Adresse', x.url)), ...(onglet === 'veille' ? [] : champ('f-quoi', yt ? 'De quoi parle la chaîne, en une phrase' : 'À quoi elle sert, en une phrase', x.quoi, 'textarea')),
+    ...(gr ? choix('f-groupe', 'Rubrique', [...gr, ['+', 'Nouvelle rubrique…']], ici ?? gr[0]?.[0]) : []), ...(gr ? champ('f-nouveau', 'Nom de la nouvelle rubrique (si tu as choisi « Nouvelle rubrique »)') : []),
+    ...(onglet !== 'chaines' ? choix('f-langue', 'Langue', [['fr', 'Français'], ['en', 'Anglais']], x.langue ?? 'fr') : []), ...(onglet === 'sources' ? champ('f-rythme', 'Quand elle est relevée', x.rythme) : []),
+    ...(onglet === 'veille' ? choix('f-statut', 'Statut', Object.entries(STATUTS), x.statut ?? 'suivie') : []), ...(yt ? coche('f-dediee', 'Chaîne consacrée à Lorcana', x.dediee ?? true) : []), erreur,
+    el('div', { className: 'outils' }, el('button', { type: 'button', textContent: 'Fermer', onclick: () => f.close() }), el('button', { type: 'button', className: 'fort', textContent: neuve ? 'Ajouter à la liste' : 'Garder ces changements', onclick: () => {
+      const v = id => $(id)?.value.trim(), y = { ...x, nom: v('f-nom') };
+      if (yt) { y.id = v('f-id'); y.dediee = $('f-dediee').checked; } else y.url = v('f-url');
+      if (onglet !== 'veille') y.quoi = v('f-quoi'); if (onglet !== 'chaines') y.langue = v('f-langue');
+      if (onglet === 'sources') { y.rythme = v('f-rythme'); y.pages ??= []; }
+      if (onglet === 'veille') { if (neuve || y.statut !== v('f-statut')) y.depuis = new Date().toLocaleDateString('sv'); y.statut = v('f-statut'); y.manuel = true; y.origine ??= 'ajoutée à la main'; }
+      if (!y.nom || !(y.url || y.id) || (onglet !== 'veille' && !y.quoi)) return erreur.textContent = 'Remplis le nom, l\'adresse et la phrase.';
+      if (yt && !/^UC[\w-]{22}$/.test(y.id)) return erreur.textContent = 'L\'identifiant commence par UC et compte 24 caractères. Le bouton « Trouver » le remplit pour toi.';
+      if (!yt && !/^https?:\/\/[^\s"<>]+\.[^\s"<>]+$/.test(y.url)) return erreur.textContent = 'L\'adresse doit commencer par https://';
+      if (yt) { const l = doc().chaines; neuve ? l.push(y) : l.splice(l.indexOf(x), 1, y); }
+      else { const nom = v('f-groupe') === '+' ? v('f-nouveau') : v('f-groupe'); if (!nom) return erreur.textContent = 'Donne un nom à la nouvelle rubrique.';
+        const liste = onglet === 'ressources' ? doc() : doc().familles, cle = onglet === 'ressources' ? 'liens' : 'sources'; let g = liste.find(q => q.titre === nom); if (!g) liste.push(g = { titre: nom, [cle]: [] });
+        const avant = liste.find(q => q[cle].includes(x)); if (avant === g) g[cle].splice(g[cle].indexOf(x), 1, y); else { if (avant) avant[cle].splice(avant[cle].indexOf(x), 1); g[cle].push(y); }
+        for (let i = liste.length; i--;) if (!liste[i][cle].length) liste.splice(i, 1); }
+      modifie.add(onglet); f.close(); barre(); dessiner(); dire('Pense à enregistrer.'); } })));
+  f.showModal();
+}
+addEventListener('beforeunload', ev => { if (modifie.size) ev.preventDefault(); });
+appel('/api/tout').then(r => { if (r.erreurs) return dire(r.erreurs.join('\n'), 'non'); D = r; barre(); dessiner(); if (SIMULATION) dire('Mode simulation : rien ne sera écrit.'); });
+</script></body></html>

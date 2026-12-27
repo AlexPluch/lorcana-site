@@ -51,7 +51,7 @@ const Magie = (() => {
                couleur: choisir(couleurs()), vie: Infinity, age: 0, derive: hasard(8, 26), etoile: Math.random() < 0.12, fond: true };
     }
     function semer() {
-      const n = Math.max(14, Math.min(80, Math.round(largeur * hauteur / 9000)));
+      const n = Math.max(12, Math.min(largeur < 700 ? 22 : 56, Math.round(largeur * hauteur / 9000)));   // moins de poussière sur téléphone : la batterie d'abord
       parts = parts.filter(p => !p.fond);
       for (let i = 0; i < n; i++) parts.push(poussiere());
     }
@@ -136,7 +136,9 @@ const Magie = (() => {
   // Page outil (compteur) : pas de poussière ni de gerbe au clic pendant la partie, seulement la gerbe de victoire
   const sobre = !!document.getElementById('table');
   const tete = sobre ? null : document.querySelector('.tete');
-  if (tete) {
+  // La poussière attend que la page soit affichée et le navigateur au repos : elle ne retarde ni la lecture ni le premier clic.
+  const auRepos = f => { const g = () => (window.requestIdleCallback ?? (h => setTimeout(h, 600)))(f, { timeout: 3000 }); document.readyState === 'complete' ? g() : addEventListener('load', g, { once: true }); };
+  if (tete) auRepos(() => {
     const c = Object.assign(document.createElement('canvas'), { className: 'poussiere' });
     c.setAttribute('aria-hidden', 'true');
     tete.prepend(c);
@@ -153,7 +155,8 @@ const Magie = (() => {
       bandeau.etincelles(x, y, 1, { force: 18, gravite: 25, grand: 0.55 });
     });
     tete.addEventListener('pointerleave', () => bandeau.lancer());
-  }
+    bandeau.lancer();
+  });
 
   // Gerbes au-dessus de toute la page (clic, victoire au compteur) : un canvas posé seulement le temps qu'il faut
   function gerbe(x, y, { n = 18, couleurs, force = 160, grand = 1 } = {}) {

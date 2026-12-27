@@ -1,4 +1,4 @@
-"""Dessin animé vertical « Hors d'atteinte » (1080 × 1920) : Flammèche vise Zéphyrine, que personne ne peut choisir.
+"""Dessin animé vertical « Hors d'atteinte » (1080 × 1920) : L'Abysse vise La Rafale, que personne ne peut choisir.
 
 Chargé par video.py. Situation inventée, personnages de strips.py. La vraie carte Milo Thatch est montrée entière dans le panneau de fin,
 pour illustrer la règle : l'image est lue chez Ravensburger au moment du rendu et gardée dans prive/visuels/ (hors de Git).
@@ -16,11 +16,11 @@ ATTENTE = 5.6   # seconde de l'image affichée avant la lecture
 TITRE = "Hors d'atteinte"
 CARTE = "Milo Thatch - Getting His Hands Dirty"
 SUITE = '<p>Le mot-clé, expliqué : <a href="regles.html">les règles et les mots-clés</a>.</p>'
-TEXTE = ["Flammèche bande son arc : « Je te choisis. Bannie ! »",
-         "La flèche file vers Zéphyrine, fait demi-tour et se plante aux pieds de Flammèche. Zéphyrine : « Raté. »",
-         "Trois flèches de plus, trois demi-tours. Zéphyrine : « Hors d'atteinte. Tu ne peux pas me choisir. »",
-         "Zéphyrine part à l'aventure : « Bon, moi je file gagner du Lore. » Sa carte s'épuise.",
-         "Flammèche pose son arc : « Tu es épuisée ? Alors je te défie ! » Zéphyrine : « Ah. Ça, tu as le droit… »",
+TEXTE = ["L'Abysse bande son arc : « Je te choisis. Bannie ! »",
+         "La flèche file vers La Rafale, fait demi-tour et se plante aux pieds de L'Abysse. La Rafale : « Raté. »",
+         "Trois flèches de plus, trois demi-tours. La Rafale : « Hors d'atteinte. Tu ne peux pas me choisir. »",
+         "La Rafale part à l'aventure : « Bon, moi je file gagner du Lore. » Sa carte s'épuise.",
+         "L'Abysse pose son arc : « Tu es épuisée ? Alors je te défie ! » La Rafale : « Ah. Ça, tu as le droit… »",
          "La règle : tes adversaires ne peuvent pas choisir un personnage Hors d'atteinte, sauf pour le défier. Exemple : Milo Thatch, Se salit les mains."]
 T = S.T
 RACINE = Path(__file__).resolve().parent
@@ -50,26 +50,22 @@ def fleche(ident):
 
 
 def page(police):
-    f = personnage("flammeche", "f", ["fier", "colere", "surpris", "malin", "chante", "triste"], {"bas": (False, False), "haut": (True, True)})
-    z = personnage("zephyrine", "z", ["clin", "malin", "dort", "surpris", "fier", "doux"], {"bas": (False, False), "haut": (True, True)})
+    f = personnage("abysse", "f", ["fier", "colere", "surpris", "malin", "chante", "triste"], {"bas": (False, False), "haut": (True, True)})
+    z = personnage("rafale", "z", ["clin", "malin", "dort", "surpris", "fier", "doux"], {"bas": (False, False), "haut": (True, True)})
     arc = (f'<path d="M0 -58Q44 0 0 58" fill="none" stroke="{T}" stroke-width="11" stroke-linecap="round"/><path d="M0 -58Q44 0 0 58" fill="none" stroke="#c98d55" stroke-width="6" stroke-linecap="round"/>'
            f'<path id="corde" d="M0 -58L0 0L0 58" fill="none" stroke="#fffaf0" stroke-width="2.6"/>')
-    # la carte de Zéphyrine : une feuille au vent, dans un halo
+    # la carte de La Rafale : une feuille au vent, dans un halo
     feuille = f'<path d="M-14 12Q-18 -14 14 -18Q18 12 -14 12zM-14 12L6 -8" transform="translate(0 -12)" fill="#c3f0b6" stroke="{T}" stroke-width="2.6" stroke-linejoin="round"/>'
     carte_z = (f'<rect x="-31" y="-44" width="62" height="88" rx="7" fill="#fffaf0"/><rect x="-25" y="-38" width="50" height="50" rx="4" fill="#4caf6e" filter="url(#aqua)"/>{feuille}'
                f'<path d="M-20 22H20M-20 30H12" stroke="{T}" stroke-width="2" opacity=".45"/>' + S.trait("M-31 -37q0 -7 7 -7h48q7 0 7 7v74q0 7 -7 7h-48q-7 0 -7 -7z", 3))
     fleches = "".join(fleche(f"a{i}") for i in range(4))
-    boings = "".join(f'<g id="o{i}" opacity="0">{texte(0, 0, "boing", 30, "#1f6e45")}</g>' for i in range(4))
+    boings = "".join(f'<g id="o{i}" opacity="0">{texte(0, 0, "boing", 30, "#a9ecb9")}</g>' for i in range(4))
     poussiere = "".join(f'<circle id="n{i}" r="26" fill="#fff4d6" stroke="{T}" stroke-width="2.6" opacity="0"/>' for i in range(7))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="1080" height="1920"><defs>{S.FILTRES}
-<linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8c4"/><stop offset=".55" stop-color="#dff0d3"/><stop offset="1" stop-color="#fbeed3"/></linearGradient>
-<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient>
+<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a5c"/><stop offset="1" stop-color="#1a1233"/></linearGradient>
 <radialGradient id="bulle-v"><stop offset=".55" stop-color="#8fe0a8" stop-opacity="0"/><stop offset=".92" stop-color="#8fe0a8" stop-opacity=".55"/><stop offset="1" stop-color="#e9fff0" stop-opacity=".9"/></radialGradient></defs>
 <g id="camera">
-<rect x="-60" y="-60" width="660" height="1080" fill="url(#ciel)"/>
-<circle cx="270" cy="470" r="225" fill="#fffbe4" opacity=".7" filter="url(#aqua)"/>
-<path d="M-60 560Q80 480 220 535T450 500T600 525V760H-60z" fill="#7dbb8d" opacity=".8" filter="url(#aqua)"/>
-<path d="M-60 612Q120 562 300 602T600 586V760H-60z" fill="#4f9468" filter="url(#aqua)"/>
+<g transform="translate(-60 -60)">{S.gardiens.nuit("film", 660, 780, 640, (330, 1.5), .26, table=False)}</g>
 <g id="zeph">{z}</g><circle id="garde" cx="0" cy="0" r="104" fill="url(#bulle-v)" opacity="0"/>
 <g id="flam">{f}</g><g id="arc">{arc}</g>
 <rect x="-60" y="672" width="660" height="480" fill="url(#bois)" filter="url(#aqua)"/>{S.trait("M-60 674Q270 666 600 674", 4)}
@@ -84,10 +80,10 @@ def page(police):
 {bulle("b7", 165, 440, 240, ["ALORS JE", "TE DÉFIE !"], 42, True)}
 {bulle("b8", 385, 440, 340, ["Ah. Ça,", "tu as le droit…"])}
 </g>
-<g id="bandeau">{texte(270, 128, TITRE, 34, "#1f6e45")}{S.signature(270, 170, 25, "#1f6e45", sur_clair=True)}</g>
-<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#123f2a"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
-<g id="titre-t">{texte(270, 400, "Hors", 92, "#ffe9a8")}{texte(270, 492, "d'atteinte", 92, "#ffe9a8")}{texte(270, 562, "Un épisode des esprits d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
-<g id="conseil" opacity="0"><rect x="-10" y="-10" width="560" height="980" fill="#123f2a" opacity=".93"/>
+<g id="bandeau">{texte(270, 128, TITRE, 34, "#ffe9a8")}{S.signature(270, 170, 25, "#fffaf0")}</g>
+<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#17112e"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
+<g id="titre-t">{texte(270, 400, "Hors", 92, "#ffe9a8")}{texte(270, 492, "d'atteinte", 92, "#ffe9a8")}{texte(270, 562, "Un épisode des gardiens d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
+<g id="conseil" opacity="0"><rect x="-10" y="-10" width="560" height="980" fill="#17112e" opacity=".93"/>
 <g id="vraie"><image href="{vraie_carte()}" x="-165" y="-230" width="330" height="460"/></g>
 <rect x="34" y="640" width="472" height="192" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 692, "Hors d'atteinte", 34, "#1f6e45")}{texte(270, 742, "On ne peut pas le choisir,", 31)}{texte(270, 792, "sauf pour le défier.", 36, "#8a2b17")}</g>
@@ -102,7 +98,7 @@ window.rendu=t=>{
   tr('camera',`translate(${sec} ${sec*.6})`);
   op('titre',K(t,[[1.6,1],[1.95,0]])); tr('titre-t',`translate(0 ${K(t,[[0,24],[.4,0]])})`);
   op('bandeau',t<FIN?1:0);
-  // Flammèche : tire, recule à chaque tir, puis pose l'arc et charge
+  // L'Abysse : tire, recule à chaque tir, puis pose l'arc et charge
   let recul=0; for(const [a] of TIRS) recul+=K(t,[[a,0],[a+.08,-12],[a+.3,0]]);
   const charge=K(t,[[19.15,0],[19.35,-26],[DEFI,150],[20.4,150],[20.9,20]]), cri=entre(t,18.0,19.3), fs=1+.025*Math.sin(t*5);
   const bond=t>=19.35&&t<DEFI?-50*Math.sin((t-19.35)/(DEFI-19.35)*Math.PI):0;
@@ -114,7 +110,7 @@ window.rendu=t=>{
   let bande=0; TIRS.forEach(([a,i])=>{ if(entre(t,dep[i],a)) bande=K(t,[[dep[i],0],[a-.1,1]]); });
   tr('arc',`translate(${222+recul-60*chute} ${590+270*chute}) rotate(${-88*chute}) scale(1.05)`);
   $('corde').setAttribute('d',`M0 -58L${-40*bande} 0L0 58`);
-  // les flèches : tendue sur la corde, vol, rebond sur la garde, retour planté dans la table devant Flammèche
+  // les flèches : tendue sur la corde, vol, rebond sur la garde, retour planté dans la table devant L'Abysse
   TIRS.forEach(([a,i])=>{
     const sol=[[95,722],[165,706],[205,736],[128,748]][i], imp=[292,560+i*14], r=a+.17;
     let x,y,g;
@@ -124,7 +120,7 @@ window.rendu=t=>{
     op('a'+i,t>=dep[i]&&t<FIN?1:0); tr('a'+i,`translate(${x} ${y}) rotate(${g})`);
     op('o'+i,entre(t,r,r+.5)?1:0); tr('o'+i,`translate(${300+i*22} ${505-i*26-30*(t-r)}) rotate(${[-8,6,-4,9][i]}) scale(${K(t,[[r,.4],[r+.12,1.2],[r+.25,1]])})`);
   });
-  // Zéphyrine : tranquille, puis à l'aventure, puis rattrapée
+  // La Rafale : tranquille, puis à l'aventure, puis rattrapée
   let eclat=0; for(const [a] of TIRS) eclat=Math.max(eclat,K(t,[[a+.1,0],[a+.17,1],[a+.7,0]]));
   const zs=1+.02*Math.sin(t*3.4), saut=entre(t,13.1,14.6)?-Math.abs(Math.sin((t-13.1)*Math.PI/.75))*34:0, tape=K(t,[[DEFI,0],[DEFI+.12,26],[20.5,0]]);
   tr('zeph',`translate(${400+tape} ${655+saut}) rotate(${K(t,[[DEFI,0],[DEFI+.12,16],[20.6,0]])}) scale(${1.7/zs} ${1.7*zs}) translate(0 -55)`);

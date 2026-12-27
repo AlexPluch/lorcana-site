@@ -109,7 +109,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
     ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
-    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Petits films", ""), ("ressources.html", "Sites utiles", "")])]
+    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Petits films", ""), ("ressources.html", "Sites utiles", ""), ("sources.html", "Sources", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
@@ -147,7 +147,7 @@ CLOUDFLARE = {
                  "https://:nom.:compte.workers.dev/*\n  X-Robots-Tag: noindex\n"),       # adresse d'essai : hors des moteurs de recherche
     ".assetsignore": "CNAME\n.nojekyll\n",
 }
-COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
+COULEUR_APPLI = "#130d2a"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"], "mini-tournoi.html": ["suisse.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
@@ -189,9 +189,11 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
     **{i: RUBRIQUES[f"guide-{g}.html"] for i, g in (("detectives", "detectives"), ("circle", "circle"), ("green-steel", "evasif"), ("purple-steel", "amethyste-acier"),
                                                   ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
 }
+GUIDES = {"leviathan": "guide.html", "detectives": "guide-detectives.html", "circle": "guide-circle.html", "green-steel": "guide-evasif.html", "purple-steel": "guide-amethyste-acier.html",
+          "yurple": "guide-ambre-amethyste.html", "retro": "guide-retro.html", "princesses": "guide-princesses.html"}      # archétype de meta.json → son guide
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
-RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "sources.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -1059,7 +1061,7 @@ def page_nouvelles() -> str:
 
 def page_illumineurs() -> str:
     """Les chaînes françaises (assets/chaines.json) et leur dernière vidéo (chaines.py). Plus de 90 jours sans vidéo : « À redécouvrir »."""
-    chaines = json.loads((ASSETS / "chaines.json").read_text(encoding="utf-8"))["chaines"]
+    chaines = [c for c in json.loads((ASSETS / "chaines.json").read_text(encoding="utf-8"))["chaines"] if not c.get("masquee")]
     v = json.loads((ASSETS / "chaines-videos.json").read_text(encoding="utf-8"))
     limite = (datetime.date.fromisoformat(v["releve"]) - datetime.timedelta(days=90)).isoformat()
     vues = sorted(chaines, key=lambda c: v["videos"].get(c["id"], [""])[0], reverse=True)
@@ -1172,14 +1174,26 @@ def flux_nouveautes() -> str:
 """
 
 
-def tuiles_decks(base: dict, m: dict, matchups: dict) -> str:
-    """Accueil : une tuile par deck qui a un guide, du plus joué au moins joué, avec la première carte de son bandeau."""
-    par_cle, parts, blocs = {c["cle"]: c for c in base["cartes"]}, parts_decks(m, matchups), ""
+def alleger_css(t: str) -> str:
+    """La feuille de style servie : sans commentaires ni blancs inutiles (la version lisible reste dans assets/)."""
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    return re.sub(r"\s*([{};,])\s*", r"\1", re.sub(r"\s+", " ", t)).replace(";}", "}").strip()
+
+
+def vitraux(m: dict, matchups: dict) -> str:
+    """Accueil : un vitrail par deck qui a un guide, du plus joué au moins joué. Le gardien (gardiens.py) porte les deux encres du deck."""
+    parts, blocs = parts_decks(m, matchups), ""
+    qui = {v[1]: q for q, v in STRIPS.GARDIENS.items()}
     for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
-        c = par_cle[cle(BANDEAU_DECK[a["id"]][1][0])]
-        blocs += (f'<a class="tuile-deck" href="{f}"><img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy" decoding="async">'
-                  f'<span><strong>{e(a["nom"])}</strong><span>{pastilles(a["encres"])}</span><span class="info">{nombre(parts[a["id"]])} % à Tampa</span></span></a>')
-    return f'<div class="tuiles-decks">{blocs}</div>'
+        blocs += (f'<li><a class="vitrail" href="{f}"><img src="gardien-{qui[a["id"]]}.svg" alt="" width="220" height="260" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
+                  f'{pastilles(a["encres"])}<span class="info">{nombre(parts[a["id"]])} % à Tampa</span></a></li>')
+    return f'<ul class="vitraux">{blocs}</ul>'
+
+
+def gardien_du_deck(archetype: str, cote: int = 120) -> str:
+    """Le vitrail du deck, en décoration à côté de son nom."""
+    qui = next(q for q, v in STRIPS.GARDIENS.items() if v[1] == archetype)
+    return f'<img class="gardien" src="gardien-{qui}.svg" alt="" width="{cote}" height="{round(cote * 260 / 220)}" loading="lazy" decoding="async">'
 
 
 def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) -> str:
@@ -1204,7 +1218,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
                 f' (avant-premières le {date_fr(suivant["avant"])}).' if suivant else "")
     cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
     def tuile(f, nom, phrase, encre, image=""):
-        img = f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512">' if image else ""   # tuiles du premier écran : chargées tout de suite
+        img = f'<img src="{e(visuel(base, image))}" alt="" width="367" height="512" loading="lazy" decoding="async">' if image else ""   # masquées sur téléphone : lazy évite de les télécharger
         return f'<a class="tuile {encre}{" large" if image else ""}" href="{f}"><span><strong>{e(nom)}</strong><span>{e(phrase)}</span></span>{img}</a>'
 
     def liens(*paires):
@@ -1230,8 +1244,12 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <p class="chapo">Bienvenue chez les Illumineurs ! À 19 Lore, il ne manque qu'un point pour gagner. Ici, les decks, les règles et les cartes de Disney Lorcana, en français, pour aller le chercher.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
-{defi}
+<section class="galerie" aria-labelledby="gardiens"><h2 id="gardiens">Choisis ton gardien</h2>
+<p class="texte-libre">Huit grands decks, huit gardiens d'encre, du plus joué au moins joué au Challenge de Tampa. Chacun ouvre son guide.</p>
+{vitraux(m, matchups)}
+<p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}
+{defi}
 <div class="une">
 {neuf}
 <div class="cote">
@@ -1243,10 +1261,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
 <p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
 </div></div>
-<h2>Les decks du moment</h2>
-<p class="texte-libre">Du plus joué au moins joué au Challenge de Tampa. Chaque tuile ouvre le guide du deck.</p>
-{tuiles_decks(base, m, matchups)}
-<p class="actions"><a href="decks.html">Toutes les listes et leur prix</a><a href="tier-list.html">Tier list</a></p>"""
+"""
 
 
 def page_decks(decks: list, base: dict) -> str:
@@ -1256,7 +1271,8 @@ def page_decks(decks: list, base: dict) -> str:
         outils = "".join(f'<li><a href="{f}">{e(libelle)}</a> : {e(phrase)}</li>' for f, libelle, phrase in pages if phrase)
         ancre = f"d-{cle(nom)}"
         sauts.append(f'<a href="#{ancre}">{e(nom)}</a>')
-        dossiers += f"<h2 id=\"{ancre}\">{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
+        arche = next(a for a, g in GUIDES.items() if g == pages[0][0])
+        dossiers += f"<div class=\"entete-deck\">{gardien_du_deck(arche, 96)}<div><h2 id=\"{ancre}\">{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p></div></div>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
     return f"""<h1>Decks Disney Lorcana</h1>
 <p class="chapo">Les decks travaillés ici, avec leurs listes et de quoi les jouer.</p>
 <p class="actions">{"".join(sauts)}<a href="#d-outils">Pour n'importe quel deck</a></p>
@@ -1272,12 +1288,58 @@ def page_ressources(groupes: list) -> str:
     corps = ""
     for g in groupes:
         liens = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["nom"])}</a>{"" if x["langue"] == "fr" else " <span class=info>en anglais</span>"}'
-                        f'<span>{e(x["quoi"])}</span></li>' for x in g["liens"])
+                        f'<span>{e(x["quoi"])}</span></li>' for x in g["liens"] if not x.get("masquee"))
         corps += f'<section><h2>{e(g["titre"])}</h2><ul class="liens">{liens}</ul></section>'
     return f"""<h1>Ressources Lorcana</h1>
 <p class="chapo">Les sites utiles pour jouer, construire un deck et suivre la compétition.</p>
 <div class="ressources">{corps}</div>
-<p class="note">Ces sites sont indépendants de celui-ci, et la plupart sont faits par des fans.</p>"""
+<p class="note">Ces sites sont indépendants de celui-ci, et la plupart sont faits par des fans. Pour savoir d'où viennent nos chiffres et nos cartes : <a href="sources.html">les sources du site</a>.</p>"""
+
+
+def page_sources(sorties: dict) -> str:
+    """D'où viennent les données (assets/sources.json, géré par sources.py), puis tous les liens cités, relevés dans les pages elles-mêmes."""
+    doc = json.loads((ASSETS / "sources.json").read_text(encoding="utf-8"))
+    noms = {f: n for _, _, pages in SOUS_MENUS for f, n, _ in pages} | {f: n for _, pages in ONGLETS for f, n in pages} | {"matchups.html": "Matchups de Leviathan Retro", "budget.html": "Prix des decks", "decks.html": "Decks", "cartes.html": "Cartes"}
+    familles = ""
+    for g in doc["familles"]:
+        lignes = ""
+        for x in g["sources"]:
+            if x.get("masquee"):
+                continue
+            pour = ", ".join(f'<a href="{f}">{e(noms.get(f, f))}</a>' for f in x["pages"] if f in sorties or sys.exit(f"sources.json : {x['nom']} : la page {f} n'existe pas"))
+            detail = " ".join(filter(None, (f'Relevée {e(x["rythme"])}.' if x.get("rythme") else "", f"Sert à : {pour}." if pour else "")))
+            lignes += (f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["nom"])}</a>{"" if x["langue"] == "fr" else " <span class=info>en anglais</span>"}<span>{e(x["quoi"])}'
+                       + (f'<small>{detail}</small>' if detail else "") + "</span></li>")
+        familles += f'<section><h2>{e(g["titre"])}</h2><ul class="liens">{lignes}</ul></section>' if lignes else ""
+    sites, par_page = {}, []
+    for f, t in sorties.items():
+        if not f.endswith(".html") or f in QUOTIDIENNES or f in DEPLACEES or f in ("ressources.html", "mentions.html", "journal.html"):
+            continue
+        titre = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)[1])
+        vus = {}
+        for url, texte in re.findall(r'<a [^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', t[t.find("<main"):t.rfind("</main>")], re.S):
+            vus.setdefault(url, re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", texte)).strip() or url)
+            sites.setdefault(re.sub(r"^https?://(?:www\.)?([^/]+).*", r"\1", url).replace("youtu.be", "youtube.com"), set()).add(url)
+        if vus:
+            par_page.append(f'<details><summary><span>{titre}</span> <span class="info">{len(vus)} lien{"s" * (len(vus) > 1)}</span></summary><ul class="texte"><li><a href="{f}">Ouvrir la page</a></li>'
+                            + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{x}</a></li>' for u, x in vus.items()) + "</ul></details>")
+    total = sum(map(len, sites.values()))
+    grands = "".join(f"<tr><th scope=row>{e(s_)}</th><td>{len(u)}</td></tr>" for s_, u in sorted(sites.items(), key=lambda x: (-len(x[1]), x[0]))[:12])
+    chaines = json.loads((ASSETS / "veille-chaines.json").read_text(encoding="utf-8"))["chaines"]
+    suivies = sum(c["statut"] in ("suivie", "essai") for c in chaines)
+    return f"""<h1>Les sources de 19 Lore</h1>
+<p class="chapo">D'où viennent les cartes, les règles, les prix et les chiffres de ce site. Chaque conseil doit pouvoir se vérifier.</p>
+<div class="ressources">{familles}</div>
+<h2 id="videos">Les vidéos et les joueurs</h2>
+<p class="texte-libre">{suivies} chaînes YouTube consacrées en tout ou partie à Lorcana sont lues chaque jour. Les conseils des guides viennent des joueurs qui ont placé ces decks en tournoi : leur vidéo ou leur article est cité à côté de chaque conseil. À voir aussi : <a href="illumineurs.html">les chaînes françaises</a> et <a href="ressources.html">les sites utiles</a>.</p>
+<h2 id="priorites">Quand deux sources se contredisent</h2>
+<ol class="texte"><li>Le texte officiel de Ravensburger passe avant tout le reste.</li><li>Pour un matchup, les parties mesurées passent avant un avis. Un petit échantillon est signalé comme tel.</li><li>Un résultat récent passe avant un ancien, et une date accompagne chaque relevé.</li></ol>
+<h2 id="liens">Tous les liens cités</h2>
+<p class="texte-libre">{total} liens différents dans les pages du site, vers {len(sites)} sites. Cette liste se met à jour toute seule quand une page change.</p>
+<div class="tableau"><table class="comparatif gauche"><thead><tr><th scope="col">Site</th><th scope="col">Liens cités</th></tr></thead><tbody>{grands}</tbody></table></div>
+<h3>Page par page</h3>
+<div class="citations">{"".join(par_page)}</div>
+<p class="note">Une source manque, ou un lien ne marche plus ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
 
 
 def page_proposer() -> str:
@@ -1364,6 +1426,7 @@ def page_a_propos() -> str:
 <li><strong>Les règles</strong> suivent les <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes officielles</a>, dont la version est indiquée sur la page.</li>
 <li><strong>Les cartes</strong> viennent de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a> et les prix de Cardmarket.</li>
 <li><strong>Le méta et les matchups</strong> s'appuient sur les résultats des grands tournois et sur les parties en ligne de Duels.ink. La <a href="tier-list.html#methode">méthode de la tier list</a> est expliquée.</li>
+<li><strong>Toutes les sources</strong> sont réunies sur <a href="sources.html">une page</a>, avec chaque lien cité.</li>
 <li><strong>Les conseils de jeu</strong> sont des avis. Chaque guide porte la date de sa dernière mise à jour.</li>
 <li><strong>L'intelligence artificielle</strong> aide à écrire les textes, à programmer le site et à dessiner les petits films. L'éditeur décide des guides et des avis qui sont publiés. Le podcast et les vidéos parlées de la <a href="{CHAINE}" target="_blank" rel="noopener">chaîne YouTube</a> utilisent des voix de synthèse.</li>
 <li><strong>Les listes de vidéos et de tournois</strong> sont relevées automatiquement.</li>
@@ -1710,7 +1773,7 @@ def page_strips() -> str:
     for ep in episodes:
         cases = "".join(f'<li>{svg}</li>' for svg in STRIPS.episode(ep))
         blocs.append(f'<article class="strip" id="{e(ep["id"])}"><h3>{e(ep["titre"])}</h3>'
-                     f'<ol class="cases">{cases}</ol>'
+                     f'<ol class="planches">{cases}</ol>'
                      f'<p class="morale"><strong>La morale :</strong> {e(ep["morale"])} <a href="{e(ep["lecon"])}">La leçon de l\'école</a></p></article>')
     films, episodes_animes = blocs_video(), []
     for fabrique in STRIPS.ANIMES:
@@ -1719,10 +1782,10 @@ def page_strips() -> str:
         episodes_animes.append(f'<article class="episode-anime"><h3>{e(titre)}</h3><style>{css}</style><figure class="anime" id="anim-{ident}">{svg}</figure>'
                                f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-{ident}">Lancer l\'épisode</button></p>'
                                f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></article>')
-    galerie = "".join(f'<li><figure>{STRIPS.portrait_esprit(q)}<figcaption><strong>{e(v[0])}</strong> <span class="info">{e(v[1])}</span><span>{e(v[6])}</span></figcaption></figure></li>'
-                      for q, v in STRIPS.ESPRITS.items())
+    galerie = "".join(f'<li><figure><img src="gardien-{q}.svg" alt="" width="220" height="260" loading="lazy" decoding="async"><figcaption><strong>{e(v[0])}</strong> <span class="info">{pastilles(list(v[2]))}</span><span>{e(v[3])}</span><a href="{GUIDES[v[1]]}">Le guide de son deck</a></figcaption></figure></li>'
+                      for q, v in STRIPS.GARDIENS.items())
     return f"""<h1>L'Atelier d'encre</h1>
-<p class="chapo">Six esprits d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
+<p class="chapo">Huit gardiens d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
 <section class="en-mouvement" aria-labelledby="videos"><h2 id="videos">Les vidéos</h2>
 <div class="rangee-films">{"".join(films)}</div>
 <p class="actions"><a href="{CHAINE}" target="_blank" rel="noopener">Toutes nos vidéos sur YouTube</a></p>
@@ -1730,9 +1793,9 @@ def page_strips() -> str:
 <div class="rangee-animes">{"".join(episodes_animes)}</div></section>
 <h2 id="bd">La BD</h2>
 {"".join(blocs)}
-<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les esprits d’encre</h2>
-<p class="texte-libre">Un par encre, nés dans l’encrier des Illumineurs.</p>
-<ul class="esprits">{galerie}</ul></section>
+<section class="en-mouvement" aria-labelledby="mouvement"><h2 id="mouvement">Les gardiens d’encre</h2>
+<p class="texte-libre">Un par grand deck du chapitre. Chacun porte les deux encres de son deck.</p>
+<ul class="gardiens">{galerie}</ul></section>
 <p class="note">Personnages et dessins originaux, créés pour ce site. Un nouvel épisode s'annonce dans les <a href="index.html#quoi-de-neuf">nouveautés</a>.</p>"""
 
 
@@ -1836,7 +1899,7 @@ def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
                          f'<b>{len(rangee) - pour - contre}</b> équilibré{s_(len(rangee) - pour - contre)} ou incertain{s_(len(rangee) - pour - contre)}, <b>{contre}</b> défavorable{s_(contre)}.</li>')
             liens = [f'<a href="{e(f)}">Son guide</a>'] if f else []
             liens.append(f'<a href="meta.html#{e(a["id"])}">Sa fiche du méta</a>')
-            fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}"><h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
+            fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}">{gardien_du_deck(a["id"], 104) if a["id"] in GUIDES else ""}<h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
                           f'<p>{d["pourquoi"]}</p><ul class="chiffres-tier">'
                           + (f'<li><b>{nombre(part)} %</b> des decks à Tampa.</li>' if part else "")
                           + f'{bilan}</ul><p class="liens-fiche">{" · ".join(liens)}</p></article>')
@@ -3101,7 +3164,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     decks_page = DUOS.get(fichier, [])                                # une page de deck porte ses deux encres, un duel celles des deux camps
     bandes = "".join(f'<i class="{classe(x)}"></i>' for d in decks_page for x in d)
     bandes = f'<div class="bandes" aria-hidden="true">{bandes}</div>' if bandes else ""
-    paresseux = "" if fichier == "index.html" else ' loading="lazy"'   # masquées sur téléphone hors accueil : lazy évite de les télécharger pour rien
+    paresseux = ' loading="lazy" decoding="async"'                 # masquées sur téléphone : lazy évite de les télécharger pour rien
     eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512"{paresseux}>' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
     titre_onglet = titre_google or f"{titre} – {'Disney ' if len(titre) < 44 else ''}Lorcana"
@@ -3149,7 +3212,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 {corps}
 </main>
 <footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du {date_age(base["cartes_du"])}. Prix : Cardmarket, {date_age(base["prix_du"], 10)}.</p>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="{CHAINE}" target="_blank" rel="noopener">Notre chaîne YouTube</a> · <a href="a-propos.html">Qui fait ce site</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p>{'<a href="proposer.html">Proposer du contenu</a> · ' if proposer else ""}<a href="{CHAINE}" target="_blank" rel="noopener">Notre chaîne YouTube</a> · <a href="a-propos.html">Qui fait ce site</a> · <a href="sources.html">Nos sources</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
 <p><button type="button" class="second sons" id="sons" aria-pressed="false" hidden>{picto("speaker-slash")}{picto("speaker-high")}<span>Activer les sons</span></button></p></footer>
 </body></html>
 """
@@ -3161,6 +3224,11 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     chroniques = json.loads((ASSETS / "chroniques.json").read_text(encoding="utf-8"))
     meta = json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
+    sorties["style.css"] = alleger_css(sorties["style.css"])
+    ouvre = '<svg xmlns="http://www.w3.org/2000/svg" '
+    for q in STRIPS.GARDIENS:                                       # les vitraux des gardiens, dessinés une fois et gardés en cache par le navigateur
+        sorties[f"gardien-{q}.svg"] = STRIPS.portrait_esprit(q).replace("<svg ", ouvre, 1)
+    sorties["paysage.svg"] = f'{ouvre}viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">{STRIPS.gardiens.nuit("p", 1600, 620, 520, (1010, 1.55), .3)}</svg>'
     # Dans quelles listes du site chaque carte est jouée : la fiche d'une carte le montre (site.js, chargé à la demande)
     jouees = {}
     for d in decks:
@@ -3179,6 +3247,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "apprendre.html": "Apprendre à jouer à Disney Lorcana : la règle en six étapes",
         "encyclopedie.html": "Lexique Disney Lorcana et TCG : le vocabulaire expliqué",
         "meta.html": f"Méta Disney Lorcana, chapitre {n} : tournois et archétypes",
+        "sources.html": "Sources et données de 19 Lore, site Disney Lorcana français",
         "tendances.html": f"Tendances du méta Disney Lorcana, chapitre {n}, par semaine",
         "tier-list.html": f"Tier list Disney Lorcana, chapitre {n} : les meilleurs decks",
         "ecole.html": "École de stratégie Disney Lorcana : apprendre à mieux jouer",
@@ -3273,7 +3342,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("boutiques.html", "Boutiques des Local Qualifiers", page_boutiques(), "Les boutiques rattachées aux Local Qualifiers Disney Lorcana Nord et Sud en France, région par région, d'après une liste communautaire.")
-    ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par six esprits d'encre, en moins de trente secondes.")
+    ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par huit gardiens d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
@@ -3323,6 +3392,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     if prive:
         ajouter("journal.html", "Journal de parties", page_journal(journal, matchups, decks), "Mes résultats avec Leviathan Retro.")
     ajouter("cartes.html", "Cartes", page_cartes(base, v_cartes, mots), "Toutes les cartes Disney Lorcana en français : cherche par nom, texte, encre, coût ou mot-clé, avec la légalité en Core et le prix.")
+    ajouter("sources.html", "Les sources", page_sources(sorties), "D'où viennent les cartes, les prix, les règles et les statistiques Disney Lorcana de 19 Lore, avec tous les liens cités, page par page.")
     for f, (vers, titre) in DEPLACEES.items():
         sorties[f] = page_deplacee(vers, titre)
     sorties["recherche.json"] = index_recherche(sorties, mots)
@@ -3382,7 +3452,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
                    "associatedMedia": {"@type": "MediaObject", "contentUrl": f"{ADRESSE}podcast/{x['id']}.mp3", "encodingFormat": "audio/mpeg"}}
                   for x in episodes_podcast() if x["audio"]]
     if fichier == "strips.html":
-        blocs += [{"@context": "https://schema.org", "@type": "VideoObject", "name": f"{v.TITRE} : les esprits d'encre de Disney Lorcana", "description": " ".join(v.TEXTE),
+        blocs += [{"@context": "https://schema.org", "@type": "VideoObject", "name": f"{v.TITRE} : les gardiens d'encre de Disney Lorcana", "description": " ".join(v.TEXTE),
                    "thumbnailUrl": f"{ADRESSE}videos/{v.ID}.jpg", "contentUrl": f"{ADRESSE}videos/{v.ID}.mp4", "uploadDate": v.PUBLIEE, "duration": f"PT{v.DUREE:.0f}S", "inLanguage": "fr"}
                   for v in VIDEOS if (DOCS / "videos" / f"{v.ID}.mp4").exists()]
     return "".join(f'\n<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocs)
@@ -3476,7 +3546,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
-                + [POLICES[0], "manifest.webmanifest"] + ICONES)
+                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"gardien-{q}.svg" for q in STRIPS.GARDIENS])
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))

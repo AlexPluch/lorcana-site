@@ -20,7 +20,7 @@ SCENES = [
         (P, "Et à l'autre bout, il y en a un à presque trois cents euros, qui n'est même pas classé aussi haut.", ("297 €", "le plus cher", "Et il est classé", "un cran plus bas.")),
         (J, "Alors, quel deck jouer au chapitre quatorze ? On passe les huit principaux en revue : ce qu'ils font, ce qui les bat, ce qu'ils coûtent. Et à la fin, trois questions pour choisir le tien.", ("8", "decks au banc d'essai", "Leur plan, leur point faible,", "leur prix.")),
     )),
-    ("barres", {"titre": "Sur quoi repose ce classement", "chapitre": "La méthode", "hote": "ondin", "max": 1, "lignes": [
+    ("barres", {"titre": "Sur quoi repose ce classement", "chapitre": "La méthode", "hote": "vigie", "max": 1, "lignes": [
         ("Les grands tournois", "Bangkok, Londres, Tampa", None, "ambre"), ("La part du terrain", "1 388 decks connus à Tampa", None, "emeraude"), ("Les duels", "parties en ligne, 6 au 23 décembre", None, "saphir")]}, (
         (P, "Attends un peu. Les meilleurs decks, mais selon qui ?", 0),
         (J, "Trois sources. D'abord les grands tournois du chapitre : Bangkok, Londres et Tampa.", 1),
@@ -82,7 +82,7 @@ SCENES = [
         (P, "Entre cent quinze et cent cinquante euros, trois decks très jouables.", 5),
         (J, "Et au-dessus, trois decks qui gagnent des tournois. Mais Detectives en gagne aussi, pour bien moins cher : le prix ne fait pas le rang. Ces prix sont ceux de Cardmarket le vingt et un décembre, sans les frais de port.", 8),
     )),
-    ("barres", {"titre": "Trois questions pour choisir", "chapitre": "Trois questions pour choisir", "hote": "zephyrine", "max": 1, "lignes": [
+    ("barres", {"titre": "Trois questions pour choisir", "chapitre": "Trois questions pour choisir", "hote": "rafale", "max": 1, "lignes": [
         ("Combien de soirs pour t'entraîner ?", "peu : Émeraude/Acier ou Detectives", None, "emeraude"), ("Que joue-t-on autour de toi ?", "beaucoup de Detectives : Princesses", None, "ambre"), ("Qu'est-ce qui t'amuse ?", "tu joueras mieux ce que tu aimes", None, "amethyste")]}, (
         (J, "Alors, lequel est pour toi ? Première question : combien de soirs peux-tu t'entraîner ? Si c'est peu, prends Émeraude et Acier, ou Detectives. Évite les deux decks Rétro.", 1),
         (P, "Deuxième question : qu'est-ce qu'on joue autour de toi ? Si ta boutique est pleine de Detectives, Princesses aggro devient un excellent choix. Si elle est pleine d'aggro, prends Améthyste et Acier.", 2),
