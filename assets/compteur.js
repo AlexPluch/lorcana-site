@@ -201,7 +201,7 @@
       $('table').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     else if (ev.target.id === 'sort') {
-      tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encre: e.encres[i][0] })), i => { e.premier = i; dessiner(); });
+      tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encres: e.encres[i] })), i => { e.premier = i; dessiner(); });
       return;
     }
     else if (ev.target.id === 'ronde') {

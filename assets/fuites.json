@@ -1,0 +1,32 @@
+{
+ "_note": "Fuites et rumeurs (fuites.html). Texte et lien seulement : jamais l'image d'une carte pas encore annoncée, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite'). Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
+ "releve": "2026-12-27",
+ "chapitres": [
+  {
+   "nom": "Entrez en Encresombre (chapitre 15)",
+   "dates": "Avant-première le 5 février 2027, sortie le 12 février 2027.",
+   "fuites": [
+    {
+     "titre": "Trois cartes Enchantées vues sur Reddit",
+     "etat": "non-verifiee",
+     "vu": "2026-12-19",
+     "ou": "Reddit (r/Lorcana)",
+     "source": "TheGamer",
+     "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
+     "cartes": ["Hades – Dark Usurper", "Snow White – Inkdark Adventurer", "Stitch – Giant Troublemaker"],
+     "note": "Hades – Dark Usurper existe bien : Ravensburger l'a annoncé comme lot du circuit 26/27. Le texte et l'illustration qui circulent, eux, n'ont pas été confirmés."
+    },
+    {
+     "titre": "Quatre cartes Enchantées vues sur Instagram",
+     "etat": "non-verifiee",
+     "vu": "2026-12-19",
+     "ou": "Instagram",
+     "source": "TheGamer",
+     "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
+     "cartes": ["Moana – Versatile Voyager", "Gaston – Ruthless Hunter", "Queen of Hearts – Entitled Ruler", "The Seven Dwarves – Found Family"],
+     "note": "Les messages disaient que ces cartes venaient du site de Ravensburger. TheGamer ne les y a pas trouvées."
+    }
+   ]
+  }
+ ]
+}

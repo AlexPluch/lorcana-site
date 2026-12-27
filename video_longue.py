@@ -20,7 +20,7 @@ VOIX = SORTIE / f"{V.ID}-voix"
 NUIT, OR, CREME = "#1b0f1c", "#ffc24a", "#fffaf0"
 FOND = {"ambre": "#f2aa3d", "amethyste": "#5a2c91", "emeraude": "#1f6e45", "rubis": "#c43d24", "saphir": "#1f5a99", "acier": "#55616d"}
 QUI = {"ambre": "aurore", "amethyste": "mirage", "emeraude": "zephyrine", "rubis": "flammeche", "saphir": "ondin", "acier": "boulon"}
-GOUTTE = "M0 -50C10 -34 34 -8 34 14A34 34 0 0 1 -34 14C-34 -8 -10 -34 0 -50Z"
+CASE_LORE = "M-30 -46H30A14 14 0 0 1 44 -32V32A14 14 0 0 1 30 46H-30A14 14 0 0 1 -44 32V-32A14 14 0 0 1 -30 -46Z"   # une case de la piste de score, 88 × 92 ; jamais une goutte (décision du 27/12)
 DEPART, PAUSE, ENTRE_SCENES, FIN = .5, .3, 1.1, 2.2
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -58,8 +58,8 @@ def t_(x, y, s, n, c=CREME, a="start", plus=""):
     return f'<text x="{x}" y="{y}" font-size="{n}" fill="{c}" text-anchor="{a}" {plus}>{e(s)}</text>'
 
 
-def goutte(x, y, k, plus):
-    return f'<path transform="translate({x} {y}) scale({k})" d="{GOUTTE}" {plus}/>'
+def case_lore(x, y, k, plus):
+    return f'<path transform="translate({x} {y}) scale({k})" d="{CASE_LORE}" {plus}/>'
 
 
 HUMEURS, POSES, TREMBLES = ("fier", "malin", "surpris", "doux"), {"bas": (False, False), "haut": (True, True)}, 3
@@ -111,7 +111,7 @@ def scene(i, genre, r, temps):
         for k, (nom, detail, valeur, encre) in enumerate(r["lignes"]):
             if valeur is None:
                 y = 330 + k * 200
-                c += (f'<g id="r{i}-{k}" opacity="0">{goutte(140, y - 6, 1.35, f"""fill="{FOND[encre]}" stroke="{CREME}" stroke-width="4" """)}{t_(140, y + 26, k + 1, 60, CREME, "middle")}'
+                c += (f'<g id="r{i}-{k}" opacity="0">{case_lore(140, y - 6, 1.35, f"""fill="{FOND[encre]}" stroke="{CREME}" stroke-width="4" """)}{t_(140, y + 26, k + 1, 60, CREME, "middle")}'
                       f'{t_(240, y - 4, nom, 72)}{t_(240, y + 64, detail, 50, "#e9d9ea")}</g>')
             else:
                 y = 208 + k * 88
@@ -124,8 +124,8 @@ def scene(i, genre, r, temps):
 
 def page(temps, total):
     corps = "".join(scene(i, *s) for i, s in enumerate(V.SCENES))
-    jauge = "".join(goutte(116 + k * 59, 1008, .62, f'id="j{k}" fill="{OR}" opacity=".18"') for k in range(19))
-    jauge += goutte(116 + 19 * 59, 1008, .62, f'id="jv" fill="none" stroke="{CREME}" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round"') + goutte(116 + 19 * 59, 1008, .62, f'id="j19" fill="{OR}" opacity="0"')
+    jauge = "".join(case_lore(116 + k * 59, 1008, .62, f'id="j{k}" fill="{OR}" opacity=".18"') for k in range(19))
+    jauge += case_lore(116 + 19 * 59, 1008, .62, f'id="jv" fill="none" stroke="{CREME}" stroke-width="6"') + case_lore(116 + 19 * 59, 1008, .62, f'id="j19" fill="{OR}" opacity="0"')
     donnees = {"T": temps, "total": total, "genres": [s[0] for s in V.SCENES], "vues": [[x[2] if s[0] == "barres" else 0 for x in s[2]] for s in V.SCENES],
                "voix": [[x[0] == V.P for x in s[2]] for s in V.SCENES], "hote": ["hote" in s[1] for s in V.SCENES], "val": [[l[2] for l in s[1]["lignes"]] if s[0] == "barres" else [] for s in V.SCENES],
                "max": [s[1].get("max", 1) for s in V.SCENES], "unite": [s[1].get("unite", "") for s in V.SCENES]}

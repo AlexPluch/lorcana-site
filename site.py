@@ -113,7 +113,8 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
+ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Fuites et rumeurs")]),
+           ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
@@ -181,8 +182,9 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
     **{i: RUBRIQUES[f"guide-{g}.html"] for i, g in (("detectives", "detectives"), ("circle", "circle"), ("green-steel", "evasif"), ("purple-steel", "amethyste-acier"),
                                                   ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
 }
+DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
-RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -344,6 +346,9 @@ def jargon(*mots: str) -> str:
 
 
 def pastilles(encres: list) -> str:
+    """Les encres d'un deck : une seule pastille coupée en deux quand il y en a deux."""
+    if len(encres) == 2:
+        return f'<span class="encre double"><i class="{classe(encres[0])}"></i><i class="{classe(encres[1])}"></i>{e("/".join(encres))}</span>'
     return " ".join(f'<span class="encre {classe(x)}">{e(x)}</span>' for x in encres)
 
 
@@ -1074,10 +1079,12 @@ def page_duel(f: dict, base: dict, m: dict) -> tuple:
     pc, n, g, d = DUELS["mesures"][a, b]
     court = DUELS["noms"]
 
+    raies = {i: "".join(f'<i class="{classe(t)}"></i>' for t in archetypes[i]["encres"]) for i in (a, b)}   # chaque camp dans ses deux encres
+
     def partage(ou, x, total):
         x = round(x)
         return (f'<div class="partage"><p class="ou">{ou}</p><p class="scores-duel"><span><b>{x} %</b> {e(court[a])}</span><span>{e(court[b])} <b>{100 - x} %</b></span></p>'
-                f'<div class="barre-duel" aria-hidden="true"><i style="width:{x}%"></i></div><p class="note">{total}</p></div>')
+                f'<div class="barre-duel" aria-hidden="true"><span style="width:{x}%">{raies[a]}</span><span>{raies[b]}</span></div><p class="note">{total}</p></div>')
 
     chiffres = partage(f'En ligne, du {date_fr(DUELS["debut"])} au {date_fr(DUELS["releve"])}', pc, f'{milliers(n)} parties sur <a href="{e(DUELS["en_ligne"][1])}" target="_blank" rel="noopener">{e(DUELS["en_ligne"][0])}</a>')
     if g + d >= 50:
@@ -1306,9 +1313,10 @@ def page_mentions() -> str:
     return f"""<h1>Mentions légales et vie privée</h1>
 <p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
 <h2 id="editeur">L'éditeur</h2>
-<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur.</p>
+<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur. Le site n'a ni publicité, ni lien rémunéré, ni vente.</p>
 <h2 id="hebergeur">L'hébergeur</h2>
 <p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
+<p class="texte-libre">Le nom de domaine et la boîte e-mail du site sont chez OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
 <h2 id="contact">Nous écrire</h2>
 <p class="texte-libre">Pour une erreur, une demande de retrait ou une question sur cette page : {contact}.</p>
 <p class="texte-libre">Tu es nommé sur ce site, dans un résultat de tournoi ou une vidéo par exemple ? Écris à la même adresse pour faire corriger ou retirer ton nom, ou pour demander un droit de réponse. Tu peux aussi adresser ta demande de droit de réponse à l'hébergeur, qui la transmet.</p>
@@ -1332,7 +1340,10 @@ def page_mentions() -> str:
 <p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise lui-même aucun cookie.</p>
 <h2 id="droits">Droits et marques</h2>
 <p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>
-<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> sont des voix de synthèse. Dernière mise à jour de cette page : 26 décembre 2026.</p>"""
+<h2 id="fuites">Fuites et demandes de retrait</h2>
+<p class="texte-libre">La page <a href="fuites.html">Fuites et rumeurs</a> signale des cartes dont la presse ou les réseaux parlent avant leur annonce. Ces informations ne sont pas vérifiées et peuvent être fausses. Le site n'y montre aucune image de carte non annoncée.</p>
+<p class="texte-libre">Tu as des droits sur un contenu cité ou affiché ici ? Écris à {contact} en indiquant la page et ce qu'il faut retirer. La demande est traitée dès sa lecture.</p>
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 27 décembre 2026.</p>"""
 
 
 def page_a_propos() -> str:
@@ -1374,6 +1385,36 @@ def page_actus(actus: dict) -> str:
 {edition(derniere)}
 {archives}
 <p class="actions"><a href="tendances.html">Les chiffres du méta, semaine par semaine</a><a href="meta.html">Le méta du chapitre, deck par deck</a></p>"""
+
+
+ETATS_FUITE = {"non-verifiee": ("Non vérifiée", "une seule source, ou une origine inconnue"), "confirmee": ("Confirmée", "Ravensburger a montré la carte depuis"),
+               "fausse": ("Fausse", "démentie, ou différente de la vraie carte")}
+
+
+def page_fuites() -> str:
+    """Cartes vues avant leur annonce (assets/fuites.json) : du texte et la source, jamais d'image. L'avertissement passe avant tout le reste."""
+    d = json.loads((ASSETS / "fuites.json").read_text(encoding="utf-8"))
+    etiquette = lambda x: f'<span class="etat-fuite {x}">{ETATS_FUITE[x][0]}</span>'
+
+    def fiche(x):
+        if x["etat"] not in ETATS_FUITE or not x["url"].startswith("https://") or (x["etat"] == "confirmee" and not x.get("suite", "").startswith("https://")):
+            raise SystemExit(f"fuites.json : {x['titre']} : état inconnu, source sans https ou confirmation sans lien « suite »")
+        suite = f' <a href="{e(x["suite"])}" target="_blank" rel="noopener">L\'annonce officielle</a>.' if x.get("suite") else ""
+        return (f'<details class="fuite"><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="texte" lang="en">{"".join(f"<li>{e(c)}</li>" for c in x["cartes"])}</ul>'
+                f'<p class="texte-libre">{e(x["note"])}{suite}</p><p class="note">Vu sur {e(x["ou"])}, rapporté par <a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{e(x["source"])}</a> le {date_fr(x["vu"])}. Noms en anglais, tels qu\'ils circulent.</p></details>')
+    blocs = "".join(f'<h2>{e(c["nom"])}</h2>\n<p class="info">{e(c["dates"])}</p>\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
+    return f"""<h1>Fuites et rumeurs</h1>
+<p class="chapo">Les cartes Lorcana vues avant leur annonce, avec leur source. Touche un titre pour voir les noms.</p>
+<div class="alerte" role="note"><h2>À prendre avec des pincettes</h2>
+<p>Rien ici n'est annoncé par Ravensburger, sauf mention « Confirmée ». Ces cartes circulent sur les réseaux : leur nom, leur texte ou leur image peuvent être faux, incomplets ou fabriqués. N'achète rien et ne construis pas de deck sur cette base.</p></div>
+{blocs}<h2>Ce que veulent dire les étiquettes</h2>
+<ul class="texte">{"".join(f"<li>{etiquette(k)}{e(t)}.</li>" for k, (_, t) in ETATS_FUITE.items())}</ul>
+<h2>Ce que le site fait, et ne fait pas</h2>
+<ul class="texte"><li>Il donne le nom des cartes et un lien vers un article ou un message public. Il ne montre pas leur image.</li>
+<li>Il ne publie rien qui vienne d'un groupe privé, et ne nomme pas les particuliers.</li>
+<li>Il retire une fuite sur demande de l'éditeur du jeu ou de la personne concernée : <a href="mailto:{CONTACT}">{CONTACT}</a>.</li></ul>
+<p class="texte-libre">Tu as vu une fuite sur Reddit, Discord ou Facebook ? Écris à la même adresse avec le lien du message public, sans joindre d'image.</p>
+<p class="note">Page relue le {date_fr(d["releve"])}. Les cartes officielles sont dans <a href="cartes.html">la recherche de cartes</a>, les annonces dans <a href="actus.html">les actualités</a>.</p>"""
 
 
 def page_regles(mots: list, base: dict) -> str:
@@ -3050,6 +3091,9 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
+    decks_page = DUOS.get(fichier, [])                                # une page de deck porte ses deux encres, un duel celles des deux camps
+    bandes = "".join(f'<i class="{classe(x)}"></i>' for d in decks_page for x in d)
+    bandes = f'<div class="bandes" aria-hidden="true">{bandes}</div>' if bandes else ""
     paresseux = "" if fichier == "index.html" else ' loading="lazy"'   # masquées sur téléphone hors accueil : lazy évite de les télécharger pour rien
     eventail = "" if fichier in SANS_CARTES else "".join(f'<img src="{e(visuel(base, n))}" alt="" width="367" height="512"{paresseux}>' for n in vedettes)
     eventail = f'<div class="cartes" aria-hidden="true">{eventail}</div>' if eventail else ""
@@ -3087,10 +3131,10 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={versions["style.css"]}">{donnees_structurees}
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
-</head><body class="{encre}"><a class="evitement" href="#contenu">Aller au contenu</a>
+</head><body class="{encre}{" bicolore" if bandes else ""}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
 <header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">{STRIPS.LOGO}</svg><span class="enseigne">{e(NOM_SITE)}<small>{e(SOUS_TITRE)}</small></span></a><nav aria-label="Principal">{menu}</nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
-<div class="bandeau"><div class="intro">
+<div class="bandeau">{bandes}<div class="intro">
 {intro.strip()}
 {sous}</div>{eventail}</div>
 {onglets}</div>
@@ -3165,6 +3209,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "comparer.html": "Comparer deux listes de deck Disney Lorcana, carte par carte",
         "tresors.html": "Les cartes Disney Lorcana les plus chères sur Cardmarket",
         "actus.html": "Actualités Disney Lorcana de la semaine, en français",
+        "fuites.html": "Fuites et rumeurs Lorcana : les cartes du chapitre 15",
     }
 
     def ajouter(fichier, titre, corps, description):
@@ -3180,6 +3225,13 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         modifie = date_page(fichier)
         sorties[fichier] = page(titre, fichier, corps, description, base, versions, prive, titre_google, modifie)
 
+    par_id = {a["id"]: a["encres"] for a in meta["archetypes"]}
+    for d in decks:                                                 # même ordre partout : celui du méta (« Rubis/Émeraude »)
+        d["encres"] = next((x for x in par_id.values() if set(x) == set(d["encres"])), d["encres"])
+    DUOS.update({f"{d['slug']}.html": [d["encres"]] for d in decks})
+    DUOS.update({f: [a["encres"]] for f, a in avis_guides(meta, matchups)[0]})
+    DUOS["matchups.html"] = [par_id["leviathan"]]
+    DUOS.update({f'duel-{f["a"]}-{f["b"]}.html': [par_id[f["a"]], par_id[f["b"]]] for f in lire_fiches()})
     ajouter("index.html", "Accueil", page_accueil(base, actus, meta, matchups, prive), "Tier list, guides de deck, matchups, règles et recherche de cartes Disney Lorcana en français. Site de fan gratuit, mis à jour après chaque grand tournoi.")
     ajouter("regles.html", "Règles", page_regles(mots, base), "Les règles de Disney Lorcana en français : chaque mot-clé expliqué avec une carte en exemple, les formats, les cartes bannies et les errata.")
     ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Le méta Disney Lorcana du chapitre 14 : les decks les plus joués, les résultats des grands tournois et l'avis des joueurs, sources à l'appui.")
@@ -3193,6 +3245,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         encre_a, cartes_a = BANDEAU_DECK[f["a"]]
         RUBRIQUES[f'duel-{f["a"]}-{f["b"]}.html'] = (encre_a, cartes_a[:2] + BANDEAU_DECK[f["b"]][1][:1])
         ajouter(f'duel-{f["a"]}-{f["b"]}.html', titre, corps, f"{titre} à Disney Lorcana : qui gagne, quelle main garder et le plan de chaque camp.")
+    ajouter("fuites.html", "Fuites et rumeurs", page_fuites(), "Les cartes Disney Lorcana vues avant leur annonce : fuites et rumeurs du prochain chapitre, avec leur source. Rien de vérifié, peut-être faux.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "L'histoire de Disney Lorcana en français : le Grand Illuminarium, les Glimmers, les six encres et ce que raconte chaque chapitre.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Comment jouer à Disney Lorcana ? La règle en six étapes, avec des cartes légendées : encre, personnages, aventure, défis et course aux 20 Lore.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les meilleurs sites et outils Disney Lorcana pour construire un deck, jouer en ligne, suivre le méta et trouver un tournoi, triés par usage.")

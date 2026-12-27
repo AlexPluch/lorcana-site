@@ -44,6 +44,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Méta du chapitre", meta["releve"], 21, "assets/meta.json (palmarès, archétypes)"),
         ("Tournois de la région", lire("region.json")["releve"], 9, "python3 -I tournois.py"),
         ("Calendrier officiel", lire("calendrier.json")["verifie"], 30, "assets/calendrier.json, d'après la page officielle"),
+        ("Fuites et rumeurs", lire("fuites.json")["releve"], 14, "assets/fuites.json : relire chaque état ; une carte montrée par Ravensburger devient « confirmee »"),
         ("Replays de parties", lire("replays.json")["releve"], 14, "assets/replays.json : vidéos des derniers tournois (YouTube, rediffusions Twitch)"),
         ("Nouvelles vidéos", lire("nouvelles-videos.json")["releve"], 9, "python3 -I nouvelles_videos.py --decouvrir, puis site.py"),
         ("Podcast", max(x["date"] for x in lire("podcast.json")["episodes"]), 9, "assets/podcast.json : un épisode par semaine, puis python3 -I podcast.py"),

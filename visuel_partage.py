@@ -25,6 +25,7 @@ DECKS = {
     "princesses": ("Princesses aggro", "Ambre / Émeraude", ("aurore", "zephyrine")),
     "tier-list": ("Tier list", "Les meilleurs decks du chapitre", ("aurore", "mirage", "zephyrine", "flammeche", "ondin", "boulon")),
 }
+FOND = {"aurore": "#f2aa3d", "mirage": "#5a2c91", "zephyrine": "#1f6e45", "flammeche": "#c43d24", "ondin": "#1f5a99", "boulon": "#55616d"}
 HUMEURS = {"aurore": "doux", "mirage": "malin", "zephyrine": "clin", "flammeche": "colere", "ondin": "fier", "boulon": "fier"}
 
 
@@ -43,11 +44,15 @@ def page(nom: str = "") -> str:
         haut = f'''{S.signature(600, 78, 44, "#ffe9a8")}
 <text x="600" y="192" text-anchor="middle" font-size="98" fill="#fffaf0">{titre}</text>
 <text x="600" y="256" text-anchor="middle" font-size="40" fill="#e9d9ef">{"Disney Lorcana : " + sous.lower() if nom == "tier-list" else "Guide Disney Lorcana, " + sous}</text>'''
+    sol = '<rect width="1200" height="630" fill="url(#fond)"/><ellipse cx="600" cy="600" rx="720" ry="258" fill="#f3dcc0"/><rect y="566" width="1200" height="64" fill="url(#bois)"/>'
+    if nom and len(DECKS[nom][2]) == 2:                         # un deck : ses deux encres sous ses deux esprits
+        a, b = (FOND[q] for q in DECKS[nom][2])
+        sol = f'<rect width="1200" height="630" fill="#1b0f1c"/><path d="M0 300H620L580 572H0z" fill="{a}"/><path d="M620 300H1200V572H580z" fill="{b}"/>'
     return f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:Manjari;src:url({police});font-weight:700}}body{{margin:0}}text{{font-family:Manjari;font-weight:700}}</style>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><defs>{S.FILTRES}
 <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a45"/><stop offset="1" stop-color="#7a2a48"/></linearGradient>
 <linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#fond)"/><ellipse cx="600" cy="600" rx="720" ry="258" fill="#f3dcc0"/><rect y="566" width="1200" height="64" fill="url(#bois)"/>
+{sol}
 {haut}
 {esprits}<text x="600" y="608" text-anchor="middle" font-size="22" fill="#fffaf0">19lore.fr · site de fan gratuit et non officiel</text></svg>
 <script>document.fonts.load("700 20px Manjari"); window.rendu = () => {{}};</script>'''

@@ -6,17 +6,19 @@ Une case = 400 × 300 : bulles en haut, personnages au milieu, table en bas.
 """
 from html import escape as e
 
-LOGO = '<path d="M16 2C10 11 5 15 5 21a11 10 0 0 0 22 0C27 15 22 11 16 2Z" fill="#ffc24a"/><path d="M16 12c.8 5.5 2.5 7.2 8 8-5.5.8-7.2 2.5-8 8-.8-5.5-2.5-7.2-8-8 5.5-.8 7.2-2.5 8-8Z" fill="#4a1a3c"/>'   # goutte du site, 32 × 32
+# Logo 32 × 32 : un disque coupé en deux encres (comme un deck), « 1 » sur l'Ambre et « 9 » sur l'Améthyste. Chiffres en tracés : aucune police à charger.
+LOGO = ('<circle cx="16" cy="16" r="15" fill="#ffc24a"/><path d="M18.1 1.15A15 15 0 1 1 12.5 30.6Z" fill="#5a2c91"/>'
+        '<path d="M8 12.6 11 10v12M8 22h5.4" fill="none" stroke="#1b0f1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<g fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"><circle cx="21.2" cy="13.8" r="3.9"/><path d="M25.1 13.8c.2 4.9-1.8 7.9-5.7 8.2"/></g>')
 
 
 def signature(x: float, y: float, taille: float, couleur: str, sur_clair: bool = False, nom_long: bool = False) -> str:
     """Logo et adresse du site (nom_long : « 19 Lore » à la place), centrés sur x ; y = ligne de base du nom. Sert aux strips, aux vidéos et à l'image de partage.
-    sur_clair : la goutte prend la couleur du nom, car le jaune du logo se perd sur un fond clair."""
-    logo = LOGO.replace("#ffc24a", couleur).replace("#4a1a3c", "#fffaf0") if sur_clair else LOGO
-    goutte, blanc, nom = taille * 1.15, taille * .22, taille * (3.35 if nom_long else 3.75)
-    g = x - (goutte * 1.16 + blanc + nom) / 2                 # 16 % de vide à gauche de la goutte
-    return (f'<g><g transform="translate({g:.1f} {y - taille * .98:.1f}) scale({goutte / 32:.4f})">{logo}</g>'
-            f'<text x="{g + goutte + blanc:.1f}" y="{y}" font-size="{taille}" font-weight="700" fill="{couleur}">{"19 Lore" if nom_long else "19lore.fr"}</text></g>')
+    sur_clair : sans effet depuis que le logo porte son propre fond, gardé pour les épisodes qui le passent."""
+    disque, blanc, nom = taille * 1.15, taille * .22, taille * (3.35 if nom_long else 3.75)
+    g = x - (disque + blanc + nom) / 2
+    return (f'<g><g transform="translate({g:.1f} {y - taille * .98:.1f}) scale({disque / 32:.4f})">{LOGO}</g>'
+            f'<text x="{g + disque + blanc:.1f}" y="{y}" font-size="{taille}" font-weight="700" fill="{couleur}">{"19 Lore" if nom_long else "19lore.fr"}</text></g>')
 
 
 L, H = 400, 300

@@ -2,6 +2,8 @@
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
   {"date": "2026-12-26", "titre": "Commencer ou pas ?", "texte": "Cinq guides disent quoi choisir quand tu gagnes le dé et quoi garder quand tu le perds. L'entraîneur de mulligan s'ouvre sur une règle simple pour débuter.", "lien": "mulligan.html"},
+  {"date": "2026-12-27", "titre": "Fuites et rumeurs", "texte": "Les cartes du chapitre 15 qui circulent avant leur annonce, avec leur source. Rien n'est vérifié : à prendre avec des pincettes.", "lien": "fuites.html"},
+  {"date": "2026-12-27", "titre": "Chaque deck dans ses deux encres", "texte": "Guides, listes, duels et tirage au sort montrent maintenant les deux encres du deck. Le site change aussi de logo.", "lien": "duels.html"},
   {"date": "2026-12-26", "titre": "19 Lore est sur YouTube", "texte": "Quel deck jouer au chapitre 14, en six minutes, et les trois decks à battre après Tampa. Le lien vers la chaîne est sous les vidéos.", "lien": "strips.html"},
   {"date": "2026-12-26", "titre": "Combien coûte un deck ?", "texte": "Les listes de tournoi du site classées de 38 à 297 €, et les cartes à acheter en premier parce qu'elles servent dans plusieurs decks.", "lien": "budget.html"},
   {"date": "2026-12-26", "titre": "Les lieux, enfin expliqués", "texte": "Quand un lieu rapporte, comment y déplacer un personnage, et ce qui se passe quand il est défié.", "lien": "lieux.html"},

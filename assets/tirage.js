@@ -1,6 +1,6 @@
 // Tirage au sort du premier joueur. Copié de assets/ vers docs/ par site.py.
-// Au doigt : chacun pose un doigt, une encre est choisie. Sans écran tactile : une roulette passe d'un joueur à l'autre.
-// Usage : tirage(joueurs, fin) avec joueurs = [{ nom, encre }] ; fin(i) est appelé seulement par la roulette, qui connaît les noms.
+// Au doigt : chacun pose un doigt et reçoit les deux encres d'un deck. Sans écran tactile : une roulette passe d'un joueur à l'autre.
+// Usage : tirage(joueurs, fin) avec joueurs = [{ nom, encres }] (une ou deux) ; fin(i) est appelé seulement par la roulette, qui connaît les noms.
 const tirage = (() => {
   const ATTENTE = 2500;
   // Symboles redessinés d'après les icônes d'encre du jeu. p = plein blanc, e = creux, t = ruban, f = rainure (e et f : couleur de l'encre)
@@ -13,7 +13,10 @@ const tirage = (() => {
     acier: '<g transform="translate(0 1.3)"><path class="p" d="M32 10.2L23 14.5V30.5H20.8V16.2L14 20V26L15.5 28V33.5L13.5 35.2V41L32 51.3Z"/><path class="p" d="M32 10.2L23 14.5V30.5H20.8V16.2L14 20V26L15.5 28V33.5L13.5 35.2V41L32 51.3Z" transform="matrix(-1 0 0 1 64 0)"/><path class="f" stroke-width="1.7" d="M32 9V39"/><path class="e" d="M32.2 46L19.5 39.6L27.6 41L24 34.2L30.4 39.2L32.2 37Z"/><path class="e" d="M32.2 46L19.5 39.6L27.6 41L24 34.2L30.4 39.2L32.2 37Z" transform="matrix(-1 0 0 1 64 0)"/></g>',
   };
   const NOMS = { ambre: 'Ambre', amethyste: 'Améthyste', emeraude: 'Émeraude', rubis: 'Rubis', saphir: 'Saphir', acier: 'Acier' };
-  const embleme = encre => `<svg viewBox="0 0 64 64" aria-hidden="true"><path class="hexa" d="M32 4l24 14v28L32 60 8 46V18Z"/>${FORMES[encre]}</svg>`;
+  // Un joueur = un deck : ses deux encres côte à côte (une seule si le compteur n'en a qu'une)
+  const embleme = encres => `<svg viewBox="0 0 ${16 + 48 * encres.length} 64" aria-hidden="true">${encres.map((x, i) => `<g transform="translate(${48 * i})" style="--e:var(--n-${x})"><path class="hexa" d="M32 4l24 14v28L32 60 8 46V18Z"/>${FORMES[x]}</g>`).join('')}</svg>`;
+  const nomPaire = encres => encres.map(x => NOMS[x]).join('/');
+  const TOUTES = Object.keys(FORMES), PAIRES = TOUTES.flatMap((a, i) => TOUTES.slice(i + 1).map(b => [a, b]));
   const hasard = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 
   const boite = document.createElement('dialog');
@@ -35,9 +38,9 @@ const tirage = (() => {
     flaque.classList.remove('monte');
     bouton('encore').hidden = true;
   }
-  function inonder(encre, x, y, texte) {                       // l'encre gagnante envahit l'écran depuis le gagnant
+  function inonder(encres, x, y, texte) {                      // les encres du gagnant envahissent l'écran depuis le gagnant
     etat = 'fini';
-    flaque.style.background = `var(--f-${encre})`;
+    flaque.style.background = `linear-gradient(115deg, var(--f-${encres[0]}) 50%, var(--f-${encres.at(-1)}) 50%)`;
     flaque.style.setProperty('--px', `${x}px`); flaque.style.setProperty('--py', `${y}px`);
     void flaque.offsetWidth;
     flaque.classList.add('monte');
@@ -67,17 +70,18 @@ const tirage = (() => {
     const tous = [...doigts.values()], elu = tous[hasard(tous.length)];
     for (const d of tous) d.rond.classList.add(d === elu ? 'elu' : 'perdu');
     boite.classList.remove('compte');
-    inonder(elu.encre, elu.x, elu.y, `L’encre ${NOMS[elu.encre]} commence !`);
+    inonder(elu.encres, elu.x, elu.y, `${nomPaire(elu.encres)} commence !`);
   }
   arene.addEventListener('pointerdown', ev => {
     if (etat !== 'doigts' || doigts.has(ev.pointerId)) return;
-    const prises = [...doigts.values()].map(d => d.encre), libres = Object.keys(FORMES).filter(x => !prises.includes(x));
-    if (!libres.length) return;                                // six encres, donc six doigts au plus
-    const encre = libres[hasard(libres.length)], rond = document.createElement('div');
+    if (doigts.size >= 6) return;                              // six doigts au plus, comme avant : l'écran d'un téléphone est plein
+    const prises = [...doigts.values()].map(d => d.encres), libres = PAIRES.filter(p => !prises.includes(p));
+    const neuves = libres.filter(p => !prises.flat().some(x => p.includes(x)));   // jusqu'à trois joueurs, aucune encre en commun si possible
+    const choix = neuves.length ? neuves : libres, encres = choix[hasard(choix.length)], rond = document.createElement('div');
     rond.className = 'rond';
-    rond.style.setProperty('--e', `var(--n-${encre})`);
-    rond.innerHTML = embleme(encre);
-    const d = { encre, rond };
+    rond.style.setProperty('--e', `var(--n-${encres[0]})`); rond.style.setProperty('--e2', `var(--n-${encres[1]})`);
+    rond.innerHTML = embleme(encres);
+    const d = { encres, rond };
     doigts.set(ev.pointerId, d);
     placer(d, ev);
     arene.append(rond);
@@ -110,8 +114,7 @@ const tirage = (() => {
     const jetons = joueurs.map(j => {
       const x = document.createElement('div'), nom = document.createElement('strong');
       x.className = 'jeton';
-      x.style.setProperty('--e', `var(--n-${j.encre})`);
-      x.innerHTML = embleme(j.encre);
+      x.innerHTML = embleme(j.encres);
       nom.textContent = j.nom;
       x.append(nom);
       return x;
@@ -125,7 +128,7 @@ const tirage = (() => {
       minuterie = setTimeout(() => {
         const r = jetons[elu].querySelector('svg').getBoundingClientRect();
         jetons.forEach((x, i) => x.classList.add(i === elu ? 'elu' : 'perdu'));
-        inonder(joueurs[elu].encre, r.x + r.width / 2, r.y + r.height / 2, `Premier joueur : ${joueurs[elu].nom}`);
+        inonder(joueurs[elu].encres, r.x + r.width / 2, r.y + r.height / 2, `Premier joueur : ${joueurs[elu].nom}`);
         fin(elu);
       }, 450);
     };

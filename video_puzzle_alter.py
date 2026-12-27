@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import podcast, strips as S, video_longue as L
 from video import F, IPS, Piste
-from video_longue import CREME, NUIT, OR, goutte, t_
+from video_longue import CREME, NUIT, OR, case_lore, t_
 from video_main_cachee import OUTILS_JS
 
 ICI = Path(__file__).resolve().parent
@@ -38,7 +38,7 @@ REPONSES = ("L'aventure", "L'aventure, puis Alter", "Alter, puis l'aventure")
 L.VOIX = SORTIE / f"{ID}-voix"
 L.V = sys.modules[__name__]
 SCENES = [("", {}, [(q, t, 0) for q, t, _, _ in TEMPS])]   # forme attendue par video_longue.parler()
-L.QUI = {"ambre": "aurore"}
+L.QUI = {"ambre": "aurore", "saphir": "ondin"}   # les deux encres du deck de l'exemple
 
 
 def minutage():
@@ -67,17 +67,18 @@ def visuel(nom, k):
 
 def page(temps, total):
     m = lambda x, y, s, n, c=CREME, plus="": t_(x, y, s, n, c, "middle", plus)
-    ambre = "#f2aa3d"
+    encre = lambda k, n: L.FOND["ambre" if k < n / 2 else "saphir"]
+    duo = f'<path d="M0 745H640L580 1290H0z" fill="{L.FOND["ambre"]}"/><path d="M640 745H1080V1290H580z" fill="{L.FOND["saphir"]}"/>'
     lcarte, hcarte = 372, 519
     cartes = "".join(f'<g id="c{k}" opacity="0"><image href="{visuel(n, k)}" x="{-lcarte / 2}" y="{-hcarte / 2}" width="{lcarte}" height="{hcarte}"/></g>' for k, n in enumerate(CARTES))
-    jauge = "".join(goutte(92 + k * 47.2, 452, .42, f'id="j{k}" fill="{OR}"') for k in range(20)) + goutte(92 + 19 * 47.2, 452, .42, f'id="vide" fill="none" stroke="{CREME}" stroke-width="7" stroke-dasharray="13 9" stroke-linecap="round"')
-    encres = "".join(goutte(690 + k * 62, 1130, .42, f'id="e{k}" fill="{ambre}" stroke="{CREME}" stroke-width="5"') for k in range(4))
+    jauge = "".join(case_lore(92 + k * 47.2, 452, .42, f'id="j{k}" fill="{encre(k, 20)}"') for k in range(20)) + case_lore(92 + 19 * 47.2, 452, .42, f'id="vide" fill="none" stroke="{OR}" stroke-width="7"')
+    encres = "".join(case_lore(690 + k * 62, 1130, .42, f'id="e{k}" fill="{encre(k, 4)}" stroke="{CREME}" stroke-width="5"') for k in range(4))
     legendes = "".join(f'<g id="l{k}" opacity="0">{m(540, 1236 if b else 1270, a, 66)}{m(540, 1310, b, 66, OR)}</g>' for k, (_, _, (a, b), _) in enumerate(TEMPS) if a)
     reponses = "".join(f'<g id="r{k}" opacity="0"><rect id="f{k}" x="70" y="{1346 + k * 104}" width="850" height="90" rx="24" fill="#3a2440"/><rect x="82" y="{1356 + k * 104}" width="70" height="70" rx="18" fill="{OR}"/>'
                        f'{m(117, 1411 + k * 104, "ABC"[k], 58, NUIT)}{t_(180, 1410 + k * 104, r, 56)}'
                        f'<path id="x{k}" d="M842 {1373 + k * 104}l36 36m0 -36l-36 36" stroke="#ff8f7a" stroke-width="12" stroke-linecap="round" opacity="0"/>'
                        f'<path id="v{k}" d="M836 {1392 + k * 104}l16 18l32 -38" fill="none" stroke="#8fe0a8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g>' for k, r in enumerate(REPONSES))
-    eclats = "".join(goutte(0, 0, .5, f'id="g{k}" fill="{OR}" opacity="0"') for k in range(14))
+    eclats = "".join(case_lore(0, 0, .5, f'id="g{k}" fill="{OR}" opacity="0"') for k in range(14))
     corps = f'''<rect width="1080" height="1920" fill="{NUIT}"/>
 <g id="table"><path d="M0 500H1080V1920H0z" fill="#2b1730"/>
 {t_(72, 205, "Toi", 56, "#e9d9ea")}<g id="score"><text id="moi" x="66" y="385" font-size="210" fill="{OR}" letter-spacing="-8">17</text></g>
@@ -87,12 +88,12 @@ def page(temps, total):
 <g id="plus" opacity="0"><circle r="82" fill="{OR}" stroke="{NUIT}" stroke-width="8"/><text id="plus-t" y="32" font-size="92" fill="{NUIT}" text-anchor="middle"></text></g>
 {legendes}{reponses}
 <g id="rebours" opacity="0"><circle r="150" fill="{OR}" stroke="{NUIT}" stroke-width="12"/><text id="rebours-t" y="76" font-size="220" fill="{NUIT}" text-anchor="middle"></text></g></g>
-<g id="accroche"><rect width="1080" height="1920" fill="{ambre}"/><path d="M0 1290Q540 1180 1080 1290V1920H0z" fill="{NUIT}"/>
-{t_(80, 230, "Le puzzle", 64, NUIT)}<g id="gros">{t_(56, 560, "17–18", 350, NUIT, "start", 'letter-spacing="-18"')}</g>{t_(80, 680, "Il gagne au prochain tour.", 76, NUIT)}
-<g id="h0">{L.poupee("a", "aurore")}</g>{m(540, 1450, "Tu peux gagner", 112)}{m(540, 1570, "maintenant.", 112, OR)}</g>
-<g id="fin"><rect width="1080" height="1920" fill="{ambre}"/><path d="M0 1290Q540 1180 1080 1290V1920H0z" fill="{NUIT}"/>
-{t_(80, 230, "Retiens l'ordre", 64, NUIT)}{t_(72, 420, "1. Alter", 178, NUIT)}{t_(72, 610, "2. L'aventure", 146, NUIT)}
-<g id="h1">{L.poupee("b", "aurore")}</g><g id="appel" opacity="0">{m(540, 1425, "D'autres puzzles sur", 84)}{m(540, 1555, "19lore.fr", 140, OR)}</g>
+<g id="accroche"><rect width="1080" height="1920" fill="{NUIT}"/>{duo}
+{t_(80, 215, "Le puzzle", 64, "#e9d9ea")}<g id="gros">{t_(56, 560, "17–18", 350, OR, "start", 'letter-spacing="-18"')}</g>{t_(80, 680, "Il gagne au prochain tour.", 76)}
+<g id="h0">{L.poupee("a", "aurore")}</g><g id="h2">{L.poupee("c", "ondin")}</g>{m(540, 1450, "Tu peux gagner", 112)}{m(540, 1570, "maintenant.", 112, OR)}</g>
+<g id="fin"><rect width="1080" height="1920" fill="{NUIT}"/>{duo}
+{t_(80, 230, "Retiens l'ordre", 64, "#e9d9ea")}{t_(72, 420, "1. Alter", 178, OR)}{t_(72, 610, "2. L'aventure", 146, OR)}
+<g id="h1">{L.poupee("b", "aurore")}</g><g id="h3">{L.poupee("d", "ondin")}</g><g id="appel" opacity="0">{m(540, 1425, "D'autres puzzles sur", 84)}{m(540, 1555, "19lore.fr", 140, OR)}</g>
 {m(540, 1650, "Site de fan, non affilié à Disney ni à Ravensburger", 34, "#e9d9ea")}</g>'''
     js = OUTILS_JS + f"const T={json.dumps(temps)}, TOTAL={total};" + r'''
 const d=k=>T[k][0], f=k=>T[k][1], montre=(i,v)=>{ $(i).style.display=v?'':'none'; };
@@ -105,8 +106,8 @@ window.rendu=t=>{
   montre('accroche',t<d(1)+.1); montre('fin',t>=d(9)-.35);
   tr('accroche',`translate(${K(t,[[d(1)-.25,0],[d(1)+.1,-1090]])} 0)`); tr('fin',`translate(${K(t,[[d(9)-.35,1090],[d(9),0]])} 0)`);
   const z=K(t,[[0,.9],[.18,1.05],[.32,1]]); tr('gros',`translate(56 560) scale(${z}) translate(-56 -560)`);
-  if(t<d(1)+.1){ tr('h0',`translate(545 ${1085+saute}) rotate(-4) scale(${4.4/q} ${4.4*q})`); joue('a','surpris','haut',g); }
-  if(t>=d(9)-.35){ tr('h1',`translate(545 ${1060+saute}) rotate(4) scale(${4/q} ${4*q})`); joue('b',t<d(10)?'malin':'fier',t<d(10)?'bas':'haut',g); op('appel',K(t,[[d(10)-.1,0],[d(10)+.25,1]])); }
+  if(t<d(1)+.1){ tr('h0',`translate(305 ${1080+saute}) rotate(-4) scale(${3.1/q} ${3.1*q})`); joue('a','surpris','haut',g); tr('h2',`translate(805 ${1062-saute}) rotate(4) scale(${3.1*q} ${3.1/q})`); joue('c','malin','bas',g); }
+  if(t>=d(9)-.35){ tr('h1',`translate(305 ${1080+saute}) rotate(-4) scale(${3.1/q} ${3.1*q})`); joue('b',t<d(10)?'malin':'fier',t<d(10)?'bas':'haut',g); tr('h3',`translate(805 ${1062-saute}) rotate(4) scale(${3.1*q} ${3.1/q})`); joue('d','fier',t<d(10)?'bas':'haut',g); op('appel',K(t,[[d(10)-.1,0],[d(10)+.25,1]])); }
   // réponse en cours : 0 = énoncé, puis A, B, C
   const r=t>=d(8)-.1?3:t>=d(7)-.1?2:t>=d(6)-.1?1:0, R=[null,A,B,C][r], av=R?.av??1e9, al=R?.al??1e9;
   const gain=r===3?3:2, pris=t>=av+.75?gain:0;

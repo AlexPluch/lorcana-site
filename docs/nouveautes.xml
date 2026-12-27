@@ -6,6 +6,20 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Fuites et rumeurs</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-27-fuitesetrumeurs</guid>
+   <pubDate>Sun, 27 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/fuites.html</link>
+   <description>Les cartes du chapitre 15 qui circulent avant leur annonce, avec leur source. Rien n&#x27;est vérifié : à prendre avec des pincettes.</description>
+  </item>
+  <item>
+   <title>Chaque deck dans ses deux encres</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-27-chaquedeckdanssesdeuxencres</guid>
+   <pubDate>Sun, 27 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/duels.html</link>
+   <description>Guides, listes, duels et tirage au sort montrent maintenant les deux encres du deck. Le site change aussi de logo.</description>
+  </item>
+  <item>
    <title>Commencer ou pas ?</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-26-commenceroupas</guid>
    <pubDate>Sat, 26 Dec 2026 08:00:00 +0100</pubDate>
