@@ -140,6 +140,13 @@ FORMULAIRE = ""
 DOMAINE = "19lore.fr"                                         # écrit dans docs/CNAME : GitHub Pages y lit le domaine du site
 ADRESSE = f"https://{DOMAINE}/"                                # adresse publique : aperçus de liens (Discord, messageries)
 CONTACT = f"contact@{DOMAINE}"                                 # redirection créée chez OVH : ne jamais écrire l'adresse personnelle ici
+# Fichiers lus par Cloudflare (wrangler.toml), jamais servis aux visiteurs ; GitHub Pages n'en tient pas compte.
+CLOUDFLARE = {
+    "_redirects": "/ /index.html 200\n",                      # wrangler.toml garde les adresses en .html : l'accueil est donc à déclarer
+    "_headers": ("/*\n  Cache-Control: public, max-age=600\n  X-Content-Type-Options: nosniff\n"
+                 "https://:nom.:compte.workers.dev/*\n  X-Robots-Tag: noindex\n"),       # adresse d'essai : hors des moteurs de recherche
+    ".assetsignore": "CNAME\n.nojekyll\n",
+}
 COULEUR_APPLI = "#43204f"                                      # barre du navigateur et écran de démarrage de l'appli installée
 SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"], "mini-tournoi.html": ["suisse.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
@@ -3493,7 +3500,7 @@ def main() -> None:
     journal = charger_journal(matchups)
     print(f"journal (privé) : {len(journal)} match(s)")
 
-    public = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, None) | {".nojekyll": "", "CNAME": DOMAINE + "\n",
+    public = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, None) | CLOUDFLARE | {".nojekyll": "", "CNAME": DOMAINE + "\n",
                                                                                                                    "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ADRESSE}sitemap.xml\n"}   # GitHub Pages sert les fichiers tels quels, sur ce domaine
     local = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, journal) | {"cartes.json": brut.decode("utf-8")}
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):

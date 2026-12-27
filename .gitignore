@@ -21,6 +21,8 @@
 !/video_puzzle_alter.py
 !/visuel_partage.py
 !/rendu.mjs
+!/wrangler.toml
+!/medias.js
 !/veille_videos.py
 !/chaines.py
 !/nouvelles_videos.py
