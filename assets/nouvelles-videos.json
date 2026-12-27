@@ -1,7 +1,16 @@
 {
- "releve": "2026-12-26",
+ "releve": "2026-12-27",
  "chaines": 71,
  "videos": [
+  {
+   "id": "uOvMp6IarXA",
+   "date": "2026-12-27",
+   "titre": "Set 14 Lorcana - Amber amethyst is the Tampa winner",
+   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "langue": "en",
+   "type": "deck"
+  },
   {
    "id": "QymcVLtomTc",
    "date": "2026-12-26",
@@ -991,33 +1000,6 @@
    "nom": "Dan Arnold Lorcana",
    "langue": "en",
    "type": "tournoi"
-  },
-  {
-   "id": "zQNiy7XHOwI",
-   "date": "2026-12-12",
-   "titre": "Glasgow CCQ and More! Meta & Madness - Disney Lorcana Podcast 6",
-   "chaine": "UCfNz5f-Qp5qDkPaoVdlRbCw",
-   "nom": "Meta & Madness",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "ujQu7DeWLN4",
-   "date": "2026-12-12",
-   "titre": "Is Amethyst Still Viable in Disney Lorcana? Pre DLC Tampa Decklists",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "p49dW9nOW7w",
-   "date": "2026-12-12",
-   "titre": "Meet the World Champion! | Let's Talk Lorcana #162",
-   "chaine": "UChdIs1fGi3VYeVUBv_wdb-Q",
-   "nom": "The Illumiteers",
-   "langue": "en",
-   "type": "parler"
   }
  ]
 }
