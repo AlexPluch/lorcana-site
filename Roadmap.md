@@ -18,6 +18,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Étape 3 : comparaison standard / SKY, matchups, probabilités de pioche (2026-12-17)
 - [x] Lot 1 : base générale (menu, règles, ressources, fiches de cartes)
 - [x] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
+- [ ] Publier la page des decks de démarrage (branche `deck-demarrage`, sources seulement) : relire, fusionner dans `main`, ajouter sa date dans `publications.json` et une entrée dans `nouveautes.json`, relancer `site.py`, puis pousser après accord
 - [ ] Après chaque annonce officielle : mettre à jour `assets/calendrier.json`
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink ; après un grand tournoi, `meta` de `matchups.json`
 - [x] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes (20/12 : liste hybride ajoutée, `leviathan-tampa`)

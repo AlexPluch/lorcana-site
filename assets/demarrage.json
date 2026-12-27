@@ -1,0 +1,399 @@
+{
+ "_note": "Page deck-demarrage.html (texte : demarrage-corps.html). Listes officielles : fichiers de decks de LorcanaJSON (S14-1 et S14-2), recoupés avec lorcanaplayer.com le 27/12/2026. À refaire à chaque nouveau coffret ; « releve » : date des prix en boutique et de la relecture.",
+ "releve": "2026-12-27",
+ "chapitre": "14",
+ "boutique": [
+  29.9,
+  34.9
+ ],
+ "decks": [
+  {
+   "id": "magie",
+   "titre": "Magie Folle",
+   "encres": [
+    "Améthyste",
+    "Acier"
+   ],
+   "brillantes": [
+    "Merlin - Profoundly Curious",
+    "Madam Mim - Resourceful Trickster"
+   ],
+   "cartes": [
+    {"qte": 1, "en": "Zootopia - Police Headquarters"},
+    {"qte": 2, "en": "Lumpy - Hunny Druid"},
+    {"qte": 2, "en": "Scuttle - Directing Traffic"},
+    {"qte": 3, "en": "David Xanatos - Arcane Industrialist"},
+    {"qte": 3, "en": "Merlin - Bauble Expert"},
+    {"qte": 3, "en": "Archimedes - Has Had Enough"},
+    {"qte": 3, "en": "Madam Mim - Bauble Chaser"},
+    {"qte": 2, "en": "Merlin - Ink Drop Tinkerer"},
+    {"qte": 1, "en": "Merlin - Profoundly Curious"},
+    {"qte": 1, "en": "Archimedes - Messenger Owl"},
+    {"qte": 1, "en": "Madam Mim - Resourceful Trickster"},
+    {"qte": 2, "en": "Mim's Malice"},
+    {"qte": 2, "en": "Magnificent, Marvelous"},
+    {"qte": 1, "en": "Creative Inspiration"},
+    {"qte": 2, "en": "Merlin's Wand"},
+    {"qte": 3, "en": "Merlin's Shop and Smithy - Magical Market"},
+    {"qte": 1, "en": "Arthur - Merlin's Assistant"},
+    {"qte": 3, "en": "Kit Cloudkicker - Unpredictable Courier"},
+    {"qte": 2, "en": "Tick-Tock - Canal Croc"},
+    {"qte": 2, "en": "Napoleon - Patient Watchdog"},
+    {"qte": 3, "en": "Sir Kay - Determined to Win"},
+    {"qte": 2, "en": "Sir Pellinore - Tougher Than He Looks"},
+    {"qte": 3, "en": "Arthur - Novice Blacksmith"},
+    {"qte": 1, "en": "Marie - Caught in the Act"},
+    {"qte": 2, "en": "Sir Ector - Blustery Knight"},
+    {"qte": 2, "en": "Arthur - Jousting Knight"},
+    {"qte": 2, "en": "Jousting Match"},
+    {"qte": 3, "en": "Ink Explosion"},
+    {"qte": 2, "en": "Central Station - Transportation Hub"}
+   ],
+   "ajouter": [
+    {
+     "qte": 3,
+     "en": "Judy Hopps - Snowball Patrol",
+     "pourquoi": "Tient bien au début grâce à Résistance +1, et ne coûte que 1 à ton premier tour si tu joues en second."
+    },
+    {
+     "qte": 3,
+     "en": "Francine - Eyeing the Evidence",
+     "pourquoi": "3 de force, 4 de volonté et Résistance +1 pour 3 encres : elle gagne beaucoup de défis."
+    },
+    {
+     "qte": 3,
+     "en": "Elsa - Exploring the Unknown",
+     "pourquoi": "Un personnage qui te rend une carte en arrivant : ta main se vide moins vite."
+    },
+    {
+     "qte": 1,
+     "en": "Merlin's Shop and Smithy - Magical Market",
+     "pourquoi": "Le quatrième exemplaire : une carte et 1 Lore quand un personnage s'y déplace, une fois par tour."
+    }
+   ],
+   "retirer": [
+    {"qte": 2, "en": "Central Station - Transportation Hub"},
+    {"qte": 1, "en": "Zootopia - Police Headquarters"},
+    {"qte": 2, "en": "Merlin's Wand"},
+    {"qte": 2, "en": "Lumpy - Hunny Druid"},
+    {"qte": 2, "en": "Tick-Tock - Canal Croc"},
+    {"qte": 1, "en": "Creative Inspiration"}
+   ]
+  },
+  {
+   "id": "techno",
+   "titre": "Technologie Brillante",
+   "encres": [
+    "Émeraude",
+    "Saphir"
+   ],
+   "brillantes": [
+    "Baymax - Amped Up",
+    "Minnie Mouse - Urban Visionary"
+   ],
+   "cartes": [
+    {"qte": 1, "en": "Dug - Good Boy"},
+    {"qte": 2, "en": "Pluto - Suspicious Sentry"},
+    {"qte": 3, "en": "Trusty - Along for the Ride"},
+    {"qte": 3, "en": "Don Karnage - Khan's Courier"},
+    {"qte": 2, "en": "Hiro Hamada - Versatile Inventor"},
+    {"qte": 2, "en": "Go Go Tomago - Extreme Tester"},
+    {"qte": 3, "en": "Fred - Assembling the Team"},
+    {"qte": 2, "en": "Captain Hook - Concerned Captain"},
+    {"qte": 3, "en": "Jock - Enjoying the Sights"},
+    {"qte": 1, "en": "Baymax - Lab Assistant"},
+    {"qte": 1, "en": "Fred - Awesome Boss"},
+    {"qte": 2, "en": "Don Karnage - Debonair Pirate"},
+    {"qte": 2, "en": "Fred - Big Stomper"},
+    {"qte": 2, "en": "Honey Lemon - Testing the Limits"},
+    {"qte": 3, "en": "Air Drop"},
+    {"qte": 2, "en": "Chemical Reaction"},
+    {"qte": 2, "en": "Wasabi - Future Thinker"},
+    {"qte": 3, "en": "Baymax - Qualified Physician"},
+    {"qte": 2, "en": "Honey Lemon - Ingenious Researcher"},
+    {"qte": 3, "en": "Hiro Hamada - Pioneering Inventor"},
+    {"qte": 3, "en": "Honey Lemon - Endlessly Curious"},
+    {"qte": 1, "en": "Minnie Mouse - Urban Visionary"},
+    {"qte": 1, "en": "Baymax - Amped Up"},
+    {"qte": 1, "en": "A Dark Age No More"},
+    {"qte": 2, "en": "Intense Research"},
+    {"qte": 3, "en": "Blinding Chem Ball"},
+    {"qte": 3, "en": "Prototype Chem Ball"},
+    {"qte": 1, "en": "Upgraded Chem Purse"},
+    {"qte": 1, "en": "Institute of Technology - Honey Lemon's Lab"}
+   ],
+   "ajouter": [
+    {
+     "qte": 4,
+     "en": "Tod - Clever Fox",
+     "pourquoi": "Il pioche 2 cartes et en défausse 1 : tu trouves ce qui te manque. Il est dans presque tous les decks Émeraude du site."
+    },
+    {
+     "qte": 3,
+     "en": "Malicious, Mean, and Scary",
+     "pourquoi": "1 dommage sur chaque personnage adverse. Ensuite, Largage aérien inflige 5 au lieu de 3."
+    },
+    {
+     "qte": 2,
+     "en": "Don Karnage - Debonair Pirate",
+     "pourquoi": "Il passe à quatre exemplaires. Posé sur le petit Don Carnage, il ne coûte que 4 et blesse toute la table adverse."
+    },
+    {
+     "qte": 1,
+     "en": "Don Karnage - Khan's Courier",
+     "pourquoi": "Le quatrième petit Don Carnage, pour avoir plus souvent sur qui poser le grand."
+    }
+   ],
+   "retirer": [
+    {"qte": 1, "en": "Upgraded Chem Purse"},
+    {"qte": 1, "en": "Institute of Technology - Honey Lemon's Lab"},
+    {"qte": 1, "en": "Dug - Good Boy"},
+    {"qte": 1, "en": "A Dark Age No More"},
+    {"qte": 2, "en": "Fred - Big Stomper"},
+    {"qte": 2, "en": "Honey Lemon - Ingenious Researcher"},
+    {"qte": 2, "en": "Captain Hook - Concerned Captain"}
+   ]
+  }
+ ],
+ "anciens": [
+  {
+   "chapitre": "12",
+   "decks": [
+    {
+     "titre": "Coopération Ludique",
+     "encres": [
+      "Ambre",
+      "Émeraude"
+     ],
+     "hors_core": 0
+    },
+    {
+     "titre": "Héroïsme Audacieux",
+     "encres": [
+      "Améthyste",
+      "Rubis"
+     ],
+     "hors_core": 0
+    }
+   ]
+  },
+  {
+   "chapitre": "10",
+   "decks": [
+    {
+     "titre": "Spectres Spectaculaires",
+     "encres": [
+      "Ambre",
+      "Émeraude"
+     ],
+     "hors_core": 0
+    },
+    {
+     "titre": "Soyez sur l'Affaire",
+     "encres": [
+      "Acier",
+      "Saphir"
+     ],
+     "hors_core": 0
+    }
+   ]
+  },
+  {
+   "chapitre": "9",
+   "decks": [
+    {
+     "titre": "Le Pouvoir des Princesses",
+     "encres": [
+      "Ambre",
+      "Saphir"
+     ],
+     "hors_core": 0
+    },
+    {
+     "titre": "Têtes d'Affiche Incontournables",
+     "encres": [
+      "Rubis",
+      "Émeraude"
+     ],
+     "hors_core": 0
+    }
+   ]
+  },
+  {
+   "chapitre": "8",
+   "decks": [
+    {
+     "titre": "Une Équipe Harmonieuse",
+     "encres": [
+      "Ambre",
+      "Améthyste"
+     ],
+     "hors_core": 60
+    },
+    {
+     "titre": "Courageux et Effrontés",
+     "encres": [
+      "Acier",
+      "Rubis"
+     ],
+     "hors_core": 60
+    }
+   ]
+  },
+  {
+   "chapitre": "7",
+   "decks": [
+    {
+     "titre": "Redoutable Plumage",
+     "encres": [
+      "Acier",
+      "Améthyste"
+     ],
+     "hors_core": 60
+    },
+    {
+     "titre": "Un Couple Inventif",
+     "encres": [
+      "Rubis",
+      "Saphir"
+     ],
+     "hors_core": 60
+    }
+   ]
+  },
+  {
+   "chapitre": "6",
+   "decks": [
+    {
+     "titre": "Un Équipage paré pour l'Aventure",
+     "encres": [
+      "Ambre",
+      "Rubis"
+     ],
+     "hors_core": 60
+    },
+    {
+     "titre": "Le Génie Réinventé",
+     "encres": [
+      "Saphir",
+      "Émeraude"
+     ],
+     "hors_core": 60
+    }
+   ]
+  },
+  {
+   "chapitre": "5",
+   "decks": [
+    {
+     "titre": "Prêts à se Lâcher",
+     "encres": [
+      "Améthyste",
+      "Rubis"
+     ],
+     "hors_core": 60
+    },
+    {
+     "titre": "Une Liste d'Invité Rugissante",
+     "encres": [
+      "Acier",
+      "Émeraude"
+     ],
+     "hors_core": 60
+    }
+   ]
+  },
+  {
+   "chapitre": "4",
+   "decks": [
+    {
+     "titre": "Magie des Madrigal",
+     "encres": [
+      "Ambre",
+      "Améthyste"
+     ],
+     "hors_core": 34
+    },
+    {
+     "titre": "Être Solidaires",
+     "encres": [
+      "Acier",
+      "Saphir"
+     ],
+     "hors_core": 33
+    }
+   ]
+  },
+  {
+   "chapitre": "3",
+   "decks": [
+    {
+     "titre": "Tenace et Dynamique",
+     "encres": [
+      "Ambre",
+      "Émeraude"
+     ],
+     "hors_core": 43
+    },
+    {
+     "titre": "Beaucoup d'Audace",
+     "encres": [
+      "Rubis",
+      "Saphir"
+     ],
+     "hors_core": 38
+    }
+   ]
+  },
+  {
+   "chapitre": "2",
+   "decks": [
+    {
+     "titre": "Tactique d'Équipe",
+     "encres": [
+      "Ambre",
+      "Saphir"
+     ],
+     "hors_core": 48
+    },
+    {
+     "titre": "Puissance et Magie",
+     "encres": [
+      "Acier",
+      "Améthyste"
+     ],
+     "hors_core": 40
+    }
+   ]
+  },
+  {
+   "chapitre": "1",
+   "decks": [
+    {
+     "titre": "Cœur de la Magie",
+     "encres": [
+      "Ambre",
+      "Améthyste"
+     ],
+     "hors_core": 48
+    },
+    {
+     "titre": "Audace et Tromperie",
+     "encres": [
+      "Rubis",
+      "Émeraude"
+     ],
+     "hors_core": 39
+    },
+    {
+     "titre": "Une Stratégie Inébranlable",
+     "encres": [
+      "Acier",
+      "Saphir"
+     ],
+     "hors_core": 32
+    }
+   ]
+  }
+ ]
+}

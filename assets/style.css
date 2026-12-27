@@ -1170,3 +1170,11 @@ main :is(ul, ol) + p { margin-top: 1em; }
 .rangee-films, .rangee-animes { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 760px) { .rangee-films { grid-template-columns: repeat(3, minmax(0, 340px)); } .rangee-animes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; } .rangee-films .episode-anime, .rangee-animes .episode-anime { margin: 0; } }
 @media (min-width: 1000px) { .esprits { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Decks de démarrage : listes en colonnes, tableaux d'échange et d'anciens decks */
+.decompte { list-style: none; margin: 0 0 18px; padding: 0; columns: 3 17rem; column-gap: 32px; } .decompte li { break-inside: avoid; display: flex; align-items: baseline; gap: 7px; padding: 5px 0; } .decompte .lien, .qte-carte .lien { text-align: left; } .decompte .info { white-space: nowrap; } .qte-carte { display: flex; align-items: baseline; gap: 7px; } .qte-carte > span { white-space: nowrap; }
+.echange, .anciens { max-width: 62rem; } .comparatif.echange th { min-width: 15rem; } .comparatif.echange td:nth-child(2) { white-space: nowrap; } .comparatif:is(.echange, .anciens) :is(th, td) { vertical-align: top; }
+@media (max-width: 640px) {   /* téléphone : une ligne de tableau devient un bloc, au lieu de trois colonnes serrées */
+  .comparatif:is(.echange, .anciens) { display: block; min-width: 0; } .comparatif:is(.echange, .anciens) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .comparatif.echange th { min-width: 0; }   .comparatif:is(.echange, .anciens) tbody { display: block; } .comparatif:is(.echange, .anciens) tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+  .comparatif:is(.echange, .anciens) :is(th, td) { display: block; padding: 0; border: 0; } .comparatif:is(.echange, .anciens) td:last-child, .comparatif.anciens :is(th, td) { grid-column: 1 / -1; }
+}

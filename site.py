@@ -113,7 +113,8 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Fuites et rumeurs")]),
+ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarrage.html", "Premier deck")]),
+           ("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Fuites et rumeurs")]),
            ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
@@ -184,6 +185,7 @@ BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de
 }
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
+RUBRIQUES["deck-demarrage.html"] = ("saphir", ["Madam Mim - Resourceful Trickster", "Baymax - Amped Up", "Arthur - Jousting Knight"])
 RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -1212,7 +1214,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 {liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
-{liens(("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
+{liens(("deck-demarrage.html", "Premier deck", "treasure-chest"), ("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
 <section class="chemin cartes-chemin"><h2>Les cartes</h2>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
 {liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("testeur.html", "Testeur de deck", "flask"))}</section>
@@ -1257,6 +1259,7 @@ def page_decks(decks: list, base: dict) -> str:
 <h2 id="d-outils">Pour n'importe quel deck</h2>
 <ul class="texte outils"><li><a href="testeur.html">Testeur de deck</a> : colle une liste pour voir sa légalité, sa courbe et son prix.</li>
 <li><a href="pioche.html">Chances de pioche</a> : la probabilité de trouver tes cartes à chaque tour.</li>
+<li><a href="deck-demarrage.html">Decks de démarrage</a> : les listes du coffret, et dix cartes à ajouter.</li>
 <li><a href="budget.html">Le prix des decks</a> : ce que coûte chaque liste, et les cartes à acheter en premier.</li>
 <li><a href="meta.html">Le méta du chapitre</a> : les decks qui gagnent en ce moment.</li></ul>"""
 
@@ -2394,7 +2397,7 @@ def page_apprendre(base: dict) -> str:
 <p>Tout l'art du jeu est là : avancer vers 20, ou freiner l'autre ?</p></li>
 </ol>
 <h2>Et maintenant ?</h2>
-<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="quiz.html">Tester tes mots-clés</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
+<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="deck-demarrage.html">Choisir ton premier deck</a> <a href="cartes.html?deck=1&amp;core=1">Construire un deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="quiz.html">Tester tes mots-clés</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
 {donnees_page(montrees, base)}"""
 
 
@@ -2791,8 +2794,76 @@ def page_budget(base: dict, decks: list) -> str:
 <li><strong>Groupe tes achats.</strong> Quelques vendeurs seulement : avec des cartes à 10 centimes, le port peut coûter plus que les cartes.</li>
 <li><strong>Prends la version simple.</strong> Brillante ou illustrée autrement, la carte se joue pareil.</li>
 <li><strong>Regarde ce que tu as déjà.</strong> <a href="collection.html">Ma collection</a> et le <a href="testeur.html">testeur de deck</a> t'aident à chiffrer ce qu'il te manque.</li></ul>
-<p class="actions"><a href="decks.html">Toutes les listes</a><a href="tresors.html">Les cartes les plus chères</a><a href="quel-deck.html">Quel deck jouer ?</a></p>
+<p class="actions"><a href="deck-demarrage.html">Débuter avec un deck de démarrage</a><a href="decks.html">Toutes les listes</a><a href="tresors.html">Les cartes les plus chères</a><a href="quel-deck.html">Quel deck jouer ?</a></p>
 {donnees_page(citees, base)}"""
+
+
+def page_demarrage(base: dict) -> str:
+    """Decks de démarrage : texte dans assets/demarrage-corps.html, listes, échanges et prix en boutique dans assets/demarrage.json.
+    Quantités, légalité et prix des cartes sont calculés ici : une liste fausse arrête la génération."""
+    doc = json.loads((ASSETS / "demarrage.json").read_text(encoding="utf-8"))
+    par_cle = {c["cle"]: c for c in base["cartes"]}
+    noms = {c["code"]: c["nom"] for c in base["chapitres"]}
+    lire = lambda x, ou: par_cle.get(cle(x["en"])) or sys.exit(f"demarrage.json, {ou} : carte inconnue : {x['en']}")
+    lien = lambda c: f'{{{c["en"]}}}'
+    texte = (ASSETS / "demarrage-corps.html").read_text(encoding="utf-8")
+    valeur = 0
+    for d in doc["decks"]:
+        ou = d["titre"]
+        liste = [(x["qte"], lire(x, ou)) for x in d["cartes"]]
+        plus, moins = ([(x["qte"], lire(x, ou), x.get("pourquoi", "")) for x in d[k]] for k in ("ajouter", "retirer"))
+        apres = collections.Counter({c["cle"]: q for q, c in liste})
+        for q, c, _ in plus:
+            apres[c["cle"]] += q
+        for q, c, _ in moins:
+            apres[c["cle"]] -= q
+        if (sum(q for q, _ in liste), sum(q for q, _, _ in plus), sum(q for q, _, _ in moins), sum(apres.values())) != (60, 10, 10, 60):
+            sys.exit(f"demarrage.json, {ou} : il faut 60 cartes, 10 ajouts et 10 retraits")
+        for k, q in apres.items():
+            c = par_cle[k]
+            if not 0 <= q <= c["max"] or not c["core"] or not set(c["encres"]) <= set(d["encres"]):
+                sys.exit(f"demarrage.json, {ou} : {c['nom']} : {q} exemplaires, Core {c['core']}, encres {c['encres']}")
+        prix = sum(q * (c["prix"] or 0) for q, c in liste)
+        valeur += prix
+        chiffres = (f'<p>{pastilles(d["encres"])} <span class="etiquette">Core</span></p>\n<div class="resume"><dl class="chiffres"><div><dt>Cartes</dt><dd>60</dd></div>'
+                    f'<div><dt>Encrables</dt><dd>{sum(q for q, c in liste if c["encrable"])}</dd></div><div><dt>À l\'unité</dt><dd>{euros(prix)}</dd></div></dl>\n{courbe({"liste": liste})}</div>')
+        blocs = ""
+        ordre = sorted(liste, key=lambda x: (x[1]["cout"], x[1]["nom"]))
+        for nom, pluriel in [("Personnage", "Personnages"), ("Action", "Actions"), ("Chanson", "Chansons"), ("Objet", "Objets"), ("Lieu", "Lieux")]:
+            membres = [x for x in ordre if famille(x[1]) == nom]
+            if membres:
+                lignes = "".join(f'<li><span>{q}</span> {lien(c)} <span class="info">{c["cout"]}{", brillante" if c["en"] in d["brillantes"] else ""}</span></li>' for q, c in membres)
+                blocs += f'<h4>{pluriel if sum(q for q, _ in membres) > 1 else nom} <span class="compte">{sum(q for q, _ in membres)}</span></h4>\n<ul class="decompte">{lignes}</ul>\n'
+        copie = lambda l, paires: e("\n".join(f"{q} {c[l]}" for q, c in paires))
+        modifie = [(q, par_cle[k]) for k, q in apres.items() if q]
+        bouton = lambda libelle, contenu, second="": f'<button type="button" class="copier{second}" data-texte="{contenu}" hidden>{libelle}</button>'
+        bloc_liste = (f'<h3 id="liste-{d["id"]}">La liste complète de {e(d["titre"])}</h3>\n<p class="note">Le chiffre après chaque nom est son coût en encre. Touche un nom pour voir la carte.</p>\n{blocs}'
+                      f'<p class="actions">{bouton("Copier la liste (français)", copie("nom", ordre))}{bouton("Copier la liste (anglais)", copie("en", ordre), " second")}</p>')
+        achat = sum(q * (c["prix"] or 0) for q, c, _ in plus)
+        rangs = "".join(f'<tr><th scope="row"><span class="qte-carte"><span>{q} ×</span> {lien(c)}</span></th><td>{euros(q * (c["prix"] or 0))}</td><td>{e(p)}</td></tr>' for q, c, p in plus)
+        echange = (f'<h3 id="dix-{d["id"]}">Les dix cartes à ajouter</h3>\n<p class="texte-libre">Environ <strong>{euros(achat)}</strong> les dix, sans le port, qui coûtera sans doute plus que les cartes : regarde d\'abord les classeurs de ta boutique.</p>\n'
+                   f'<div class="tableau"><table class="comparatif gauche echange"><thead><tr><th scope="col">Ajoute</th><th scope="col">Prix</th><th scope="col">Pourquoi</th></tr></thead><tbody>{rangs}</tbody></table></div>\n'
+                   f'<h4>À retirer</h4>\n<p class="texte-libre">Les cartes les plus lentes, et celles qui ont besoin d\'une autre pour servir.</p>\n<ul class="decompte">{"".join(f"<li><span>{q}</span> {lien(c)}</li>" for q, c, _ in moins)}</ul>\n'
+                   f'<p class="actions">{bouton("Copier le deck modifié (français)", copie("nom", modifie))}{bouton("Copier le deck modifié (anglais)", copie("en", modifie), " second")}</p>')
+        for nom, bloc in (("chiffres", chiffres), ("liste", bloc_liste), ("echange", echange)):
+            texte = texte.replace(f'<!--{nom}:{d["id"]}-->', bloc)
+    bas, haut = doc["boutique"]
+    texte = texte.replace("<!--releve-->", f'<p class="note maj">Page relue le <strong>{date_age(doc["releve"], 60)}</strong>. Prix des cartes : Cardmarket, {date_age(base["prix_du"], 10)}.</p>')
+    texte = texte.replace("<!--prix-->", f'<p class="texte-libre"><strong>Le prix :</strong> de {euros(bas)} à {euros(haut)} dans deux boutiques françaises en ligne, le {date_fr(doc["releve"])}. Les 120 cartes achetées à l\'unité, dans leur version la moins chère, '
+                          f'reviendraient à {euros(valeur)} environ, sans les frais de port. Tu paies donc surtout le confort : tout est là, prêt à jouer.</p>')
+    rangs = ""
+    for x in doc["anciens"]:
+        hors = [d["hors_core"] for d in x["decks"]]
+        etat = "Autorisés" if not any(hors) else "Interdits"
+        detail = "" if not any(hors) else " : aucune carte autorisée" if min(hors) == 60 else f" : {min(hors)} à {max(hors)} cartes interdites sur 60"
+        decks = "<br>".join(f'{e(d["titre"])} <span class="info">{e("/".join(i for i in ENCRES if i in d["encres"]))}</span>' for d in x["decks"])
+        rangs += f'<tr><th scope="row">Chapitre {x["chapitre"]}<span class="info bloc">{e(noms[x["chapitre"]])}</span></th><td>{decks}</td><td><strong>{etat}</strong>{detail}</td></tr>'
+    texte = texte.replace("<!--anciens-->", f'<div class="tableau"><table class="comparatif gauche anciens"><thead><tr><th scope="col">Chapitre</th><th scope="col">Decks</th><th scope="col">En tournoi Core</th></tr></thead><tbody>{rangs}</tbody></table></div>\n'
+                          f'<p class="note">Légalité relevée le {date_fr(doc["releve"])}. Les chapitres 11 et 13 n\'ont pas de deck de démarrage dans notre source de cartes.</p>')
+    if reste := re.search(r"<!--(?!proposer)[a-z]+(:[a-z]+)?-->", texte):
+        sys.exit(f"demarrage-corps.html : repère inconnu : {reste[0]}")
+    corps, citees = rendre(base, "demarrage-corps.html", texte)
+    return f"{corps}\n<!--proposer:Une erreur sur cette page, ou une question de débutant ?-->\n{donnees_page(citees, base)}"
 
 
 def page_deplacee(vers: str, titre: str) -> str:
@@ -3187,6 +3258,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
         "lieux.html": "Les lieux à Disney Lorcana : règles, déplacement et défis",
+        "deck-demarrage.html": "Deck de démarrage Lorcana : listes et cartes à ajouter",
         "budget.html": "Prix d'un deck Disney Lorcana : le budget liste par liste",
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
         "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
@@ -3286,6 +3358,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     for i, m in enumerate(MOTS):
         ajouter(f"mot-{m['id']}.html", m["mot"], page_mot(base, mots, decks, i), m["description"])
     ajouter("lieux.html", "Les lieux", page_lieux(base, decks), "Les lieux à Disney Lorcana : quand ils rapportent du Lore, comment y déplacer un personnage, comment les défier, et ceux que jouent les decks de tournoi.")
+    ajouter("deck-demarrage.html", "Decks de démarrage", page_demarrage(base), "Deck de démarrage Disney Lorcana, chapitre 14 : la liste complète des deux decks du coffret, lequel choisir, et les dix cartes à ajouter ensuite.")
     ajouter("budget.html", "Le prix des decks", page_budget(base, decks), f"Combien coûte un deck Disney Lorcana ? {len(decks)} listes de tournoi chiffrées aux prix de Cardmarket, et les cartes à acheter en premier.")
     ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Connais-tu tous les mots-clés de Disney Lorcana ? Un quiz gratuit en français : une définition, quatre réponses, et la bonne expliquée.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
@@ -3354,7 +3427,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
@@ -3398,7 +3471,7 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
-    source = {"meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
+    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
         return doc.get("releve") or doc["date"]
