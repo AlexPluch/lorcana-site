@@ -35,11 +35,10 @@ def fichier(qui, texte):
 
 def parler():
     VOIX.mkdir(parents=True, exist_ok=True)
-    travail = [{"voix": podcast.VOIX_POCKET[q], "texte": podcast.pour_la_voix(t), "sortie": str(fichier(q, t))} for _, _, q, t, _ in repliques() if not fichier(q, t).exists()]
+    travail = [(q, t, fichier(q, t)) for _, _, q, t, _ in repliques() if not fichier(q, t).exists()]
     print(f"{len(travail)} répliques à lire")
-    parts = [p for k in range(3) if (p := travail[k::3])]
-    with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda p: subprocess.run([str(podcast.POCKET), str(ICI / "podcast_pocket.py")], input=json.dumps(p), text=True, check=True, capture_output=True), parts))
+    if travail:
+        podcast.lire_repliques(travail)
 
 
 def minutage(estime=False):
