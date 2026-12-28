@@ -42,6 +42,15 @@ SCENES = [("", {}, [(q, t, 0) for q, t, _, _ in TEMPS])]   # forme attendue par 
 L.QUI = {"hote": "vigie"}   # la Vigie et sa loupe mènent l'enquête ; ses encres, Ambre et Saphir, sont celles de l'exemple
 
 
+def resserrer():
+    """Ramène à 0,35 s les blancs plus longs laissés par les voix : un Short reste sous la minute."""
+    for q, texte, _, _ in TEMPS:
+        f = L.fichier(q, texte)
+        serre = f.with_suffix(".serre.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-af", "silenceremove=stop_periods=-1:stop_duration=0.35:stop_silence=0.35:stop_threshold=-42dB", "-c:a", "pcm_s16le", str(serre)], check=True)
+        serre.replace(f)
+
+
 def minutage():
     t, sortie = .1, []
     for q, texte, _, silence in TEMPS:
@@ -169,7 +178,7 @@ def main():
     o = a.parse_args()
     if o.dry_run:
         return print(f"prive/videos/{ID}.mp4 : {minutage()[1]:.1f} s, {len(TEMPS)} répliques")
-    L.parler()
+    L.parler(); resserrer()
     temps, total = minutage()
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)

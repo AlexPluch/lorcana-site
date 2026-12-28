@@ -129,7 +129,7 @@ def juger(texte: str, entendu: list) -> tuple:
     """(fidélité de 0 à 1, fin utile en secondes ou None) : coupe les mots inventés après la dernière partie du texte."""
     voulu, mieux = _plat(texte), (0.0, None)
     for n in range(max(1, len(entendu) - 6), len(entendu) + 1):
-        note = difflib.SequenceMatcher(None, voulu, _plat("".join(m[0] for m in entendu[:n])), autojunk=False).ratio()
+        note = difflib.SequenceMatcher(None, voulu, _plat(" ".join(m[0] for m in entendu[:n])), autojunk=False).ratio()
         if note >= mieux[0]:
             mieux = (note, None if n == len(entendu) else (entendu[n - 1][2] + entendu[n][1]) / 2)
     return mieux
