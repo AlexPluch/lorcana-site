@@ -1214,3 +1214,4 @@ body.accueil { --al: #7d2a63; }
 .liste-chapitre :is(td, th):first-child { width: 3.2em; } .liste-chapitre tbody th { font-weight: 600; } .liste-chapitre tr { content-visibility: auto; }
 #resultats > li { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 #resultats:not([data-pret]) { padding-bottom: 60vh; }
+@media (max-width: 420px) { .entete-deck h2 { font-size: 24px; } } .entete-deck > div { min-width: 0; }

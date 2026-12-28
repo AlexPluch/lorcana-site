@@ -402,3 +402,14 @@ for (const t of document.querySelectorAll('time.age')) {
 
 // Mode hors ligne (sw.js) : en salle de tournoi, le site reste utilisable sans réseau
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Un tableau plus large que l'écran, sans lien dedans : le clavier doit pouvoir s'y arrêter pour le faire défiler
+const large = new ResizeObserver(vus => {
+  for (const { target: t } of vus) {
+    if (t.tabIndex === 0 || t.scrollWidth <= t.clientWidth || t.querySelector('a, button')) continue;
+    t.tabIndex = 0;
+    t.setAttribute('role', 'region');
+    t.setAttribute('aria-label', `Tableau à faire défiler : ${[...t.querySelectorAll('th')].slice(0, 3).map(x => x.textContent.trim()).filter(Boolean).join(', ')}`);
+  }
+});
+for (const t of document.querySelectorAll('.tableau')) large.observe(t);

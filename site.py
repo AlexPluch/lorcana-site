@@ -2140,7 +2140,7 @@ def schema_matchups(m: dict, matchups: dict) -> str:
 <svg viewBox="0 0 60 12" width="60" height="12"><line x1="2" y1="6" x2="50" y2="6" class="fleche net"/><path d="M48,1 L58,6 L48,11 z"/></svg> avantage
 <svg viewBox="0 0 60 12" width="60" height="12"><line x1="2" y1="6" x2="50" y2="6" class="fleche leger"/><path d="M48,1 L58,6 L48,11 z"/></svg> léger avantage</p>
 <p class="etat-schema" role="status"></p>
-<figure class="schema-meta"><svg viewBox="0 0 900 600" role="img" aria-labelledby="schema-titre"><title id="schema-titre">Qui bat qui entre les {n} decks qui ont un guide</title>
+<figure class="schema-meta"><svg viewBox="0 0 900 600" role="group" aria-labelledby="schema-titre"><title id="schema-titre">Qui bat qui entre les {n} decks qui ont un guide</title>
 <defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <g class="fleches">{fleches}</g><g class="noeuds">{noeuds}</g></svg>
 <figcaption class="info">D'après les tableaux de matchups des guides du site, tirés des parties récentes en ligne et à Tampa, ou d'avis de joueurs quand les chiffres manquent : des tendances.</figcaption></figure>

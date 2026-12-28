@@ -172,6 +172,8 @@
   - **Une page par chapitre** (14) : la recherche de cartes dépend de JavaScript, donc un moteur n'y lisait aucune carte. Toujours rejeté : une page par carte (2 784 pages presque vides).
   - **Vitesse** : première série de cartes écrite dans la page, texte de recherche préparé à la première recherche, CSS allégé, particules après le chargement. Mesuré avec Lighthouse sur un serveur local, profil téléphone : page Cartes de 69 à 95, accueil de 443 à 225 Ko.
   - **Hors ligne vérifié** : serveur coupé, les 125 pages s'ouvrent depuis la copie du navigateur. Lighthouse à refaire quand le PC est au repos : les parties de bots de `lorcana-simulateur` (charge de 20 à 30) font tomber la note de pages inchangées.
+  - **Accessibilité** : axe-core (WCAG A et AA) sans défaut sur les 126 pages, en mode sombre, effets coupés (360 px) et ordinateur. Pour le mode sombre, donner à axe la vraie couleur de fond : elle est dessinée par `body::before`, qu'il ne voit pas.
+  - **Vitesse sous charge** : comparer le temps processeur (`Performance.getMetrics`, `threadTicks`), pas la note Lighthouse. De 0,4 à 0,8 s par page, identique avant et après la refonte.
   - **Apparitions au défilement** : déplacement seulement, jamais d'opacité (le texte perdait son contraste).
   - **Relecture** : une phrase fausse retirée (Detectives contre Circle of Life parlait des « Nick » d'un deck qui n'en a pas), noms français des cartes rétablis, « Chanteur 5 » devenu Mélomane 5 dans l'épisode animé, conseil sur les cartes non encrables aligné sur les vraies listes.
 
