@@ -3085,9 +3085,10 @@ def page_collection(base: dict, version: str) -> str:
         raise SystemExit(f"séries promo à nommer dans PROMOS : {presents ^ set(PROMOS)}")
     promos = "".join(f'<option value="{k}">{k}. {e(n)}</option>' for k, n in PROMOS.items())
     options = f'<optgroup label="Chapitres">{options}</optgroup><optgroup label="Promos">{promos}</optgroup><option value="">Tout ensemble</option>'
+    total = f'{sum(len(c["imp"]) for c in base["cartes"]):,}'.replace(",", "\u202f")  # écrit d'avance : rempli par le script, le résumé poussait le formulaire
     return f"""<h1>Ma collection</h1>
 <p class="chapo">Compte tes cartes, marque celles que tu cherches, et vois ce que vaut ton classeur.</p>
-<dl id="resume" class="chiffres ligne"></dl>
+<dl id="resume" class="chiffres ligne"><div><dt>Exemplaires</dt><dd>0</dd></div><div><dt>Versions différentes</dt><dd>0 sur {total}</dd></div><div><dt>Valeur Cardmarket</dt><dd>0,00 €</dd></div></dl>
 <div class="vues" role="group" aria-label="Présentation"><button type="button" data-vue="grille" aria-pressed="true">Grille</button><button type="button" data-vue="classeur" aria-pressed="false">Classeur</button></div>
 <form id="classeur" data-source="cartes.json?v={version}">
 <div class="champ"><label for="set">Chapitre</label><select id="set">{options}</select></div>
@@ -3273,7 +3274,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 <link rel="apple-touch-icon" href="{ICONES[0]}">
 <meta name="theme-color" content="{COULEUR_APPLI}">
 <link rel="preload" href="{POLICES[0]}" as="font" type="font/woff2" crossorigin>
-{f'<link rel="preconnect" href="https://api.lorcana.ravensburger.com">' + chr(10) + f'<link rel="preload" href="cartes.json?v={versions["cartes.json"]}" as="fetch" crossorigin>' + chr(10) if fichier == "cartes.html" else ""}<link rel="stylesheet" href="style.css?v={versions["style.css"]}">{donnees_structurees}
+{f'<link rel="preconnect" href="https://api.lorcana.ravensburger.com">' + chr(10) + f'<link rel="preload" href="cartes.json?v={versions["cartes.json"]}" as="fetch" crossorigin>' + chr(10) if fichier == "cartes.html" else ""}{'<link rel="preload" href="paysage.svg" as="image" fetchpriority="high">' + chr(10) if fichier == "index.html" else ""}<link rel="stylesheet" href="style.css?v={versions["style.css"]}">{donnees_structurees}
 {"".join(f'<script src="{s}?v={versions[s]}" defer></script>' for s in scripts)}
 </head><body class="{encre}{" bicolore" if bandes else ""}"><a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="tete{"" if eventail else " court"}">
