@@ -335,6 +335,10 @@ h2[id] { scroll-margin-top: 12px; }
 #table:is([data-joueurs="3"], [data-joueurs="4"]) { & .minuteur { grid-area: barre; } & #joueur0 { grid-area: j0; } & #joueur1 { grid-area: j1; } & #joueur2 { grid-area: j2; } & #joueur3 { grid-area: j3; } & .joueur { border-radius: 22px; } & .retour { rotate: 180deg; } & .parties { display: none; } & .compter { top: auto; bottom: 14px; } & .joueur output { font-size: min(40cqw, 50cqh); } }
 @container (max-width: 260px) { #table .joueur .compter { bottom: 62px; padding-inline: 10px; font-size: 15px; } .joueur [data-pas] { position: absolute; inset: 0 0 50%; height: 50%; align-items: flex-end; justify-content: center !important; } .joueur [data-pas="-1"] { inset: 50% 0 0; align-items: flex-start; } .joueur [data-pas] span { width: 44px; height: 44px; margin: 0; } .joueur [data-pas="1"] { align-items: flex-start; padding-top: 48px; } .joueur [data-pas="-1"] { align-items: flex-end; padding-bottom: 18px; } }
 
+/* Cartes du prochain chapitre montrées par Ravensburger */
+.officiel { margin: 18px 0 10px; } .montrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 260px)); gap: 26px; margin: 0; padding: 0; list-style: none; }
+.montrees img { display: block; width: 100%; height: auto; border-radius: 5%; } .montrees h4 { margin: 12px 0 4px; font-size: 18px; } .montrees p { margin: 0; font-size: 16px; }
+@media (max-width: 640px) { .montrees { grid-template-columns: 1fr 1fr; gap: 14px; } }
 /* Fuites et rumeurs : l'avertissement d'abord, puis une fiche repliée par fuite */
 .alerte { max-width: 820px; padding: 18px 22px; border: 2px solid #b3261e; border-radius: 14px; background: color-mix(in srgb, #b3261e 9%, var(--surface)); } .alerte h2 { margin: 0; font-size: 22px; color: #8f1d17; } main .alerte h2::after { display: none; } .alerte p { margin: 6px 0 0; }
 .fuite { max-width: 820px; margin: 12px 0; padding: 6px 18px; border: 1px solid var(--trait); border-radius: 12px; background: var(--surface); } .fuite summary { padding: 8px 0; min-height: 44px; font-weight: 650; cursor: pointer; }

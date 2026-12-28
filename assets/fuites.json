@@ -1,10 +1,26 @@
 {
- "_note": "Fuites et rumeurs (fuites.html). Texte et lien seulement : jamais l'image d'une carte pas encore annoncée, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite'). Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
- "releve": "2026-12-27",
+ "_note": "Prochain chapitre (fuites.html). montrees = cartes montrées par Ravensburger : visuel officiel affiché depuis disneylorcana.com, jamais copié ici. fuites = texte et lien seulement : jamais l'image d'une carte pas encore annoncée, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite') : l'ajouter alors dans montrees. Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
+ "releve": "2026-12-28",
  "chapitres": [
   {
    "nom": "Entrez en Encresombre (chapitre 15)",
    "dates": "Avant-première le 5 février 2027, sortie le 12 février 2027.",
+   "montrees": [
+    {
+     "nom": "Maléfique – Attendant son heure",
+     "image": "https://i0.wp.com/disneylorcana.com/wp-content/uploads/2026/09/en_oltlj5wosd.png",
+     "url": "https://disneylorcana.com/fr/product/into-the-inkdark/",
+     "alt": "Carte Maléfique, Attendant son heure, version Illustre : la fée penchée sur un orbe rose, dans un halo doré.",
+     "note": "Améthyste, coût 1. Une carte du premier chapitre, redessinée par Kendall Hale. Version Illustre, numérotée sur 23."
+    },
+    {
+     "nom": "La Reine – Autorité naturelle",
+     "image": "https://i0.wp.com/disneylorcana.com/wp-content/uploads/2026/09/en_qtjbhgwkgx.webp",
+     "url": "https://disneylorcana.com/fr/product/into-the-inkdark/",
+     "alt": "Carte La Reine, Autorité naturelle, version Illustre : la Méchante Reine lève une coupe magique, un corbeau à ses côtés.",
+     "note": "Ambre, coût 5, Alter 2. Une carte du deuxième chapitre, redessinée par Arch Apolar. Version Illustre, numérotée sur 23."
+    }
+   ],
    "fuites": [
     {
      "titre": "Trois cartes Enchantées vues sur Reddit",
@@ -13,7 +29,11 @@
      "ou": "Reddit (r/Lorcana)",
      "source": "TheGamer",
      "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
-     "cartes": ["Hades – Dark Usurper", "Snow White – Inkdark Adventurer", "Stitch – Giant Troublemaker"],
+     "cartes": [
+      "Hades – Dark Usurper",
+      "Snow White – Inkdark Adventurer",
+      "Stitch – Giant Troublemaker"
+     ],
      "note": "Hades – Dark Usurper existe bien : Ravensburger l'a annoncé comme lot du circuit 26/27. Le texte et l'illustration qui circulent, eux, n'ont pas été confirmés."
     },
     {
@@ -23,7 +43,12 @@
      "ou": "Instagram",
      "source": "TheGamer",
      "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
-     "cartes": ["Moana – Versatile Voyager", "Gaston – Ruthless Hunter", "Queen of Hearts – Entitled Ruler", "The Seven Dwarves – Found Family"],
+     "cartes": [
+      "Moana – Versatile Voyager",
+      "Gaston – Ruthless Hunter",
+      "Queen of Hearts – Entitled Ruler",
+      "The Seven Dwarves – Found Family"
+     ],
      "note": "Les messages disaient que ces cartes venaient du site de Ravensburger. TheGamer ne les y a pas trouvées."
     }
    ]

@@ -113,7 +113,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Fuites et rumeurs")]),
+ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
            ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
@@ -1423,16 +1423,16 @@ def page_mentions() -> str:
 <p class="texte-libre">Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul class="texte">
 <li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>, en anglais. Ces données peuvent être traitées aux États-Unis.</li>
-<li><strong>Ravensburger</strong> fournit les images des cartes.</li>
+<li><strong>Ravensburger</strong> fournit les images des cartes. Celles de la page Spoilers viennent de son site disneylorcana.com, qui les distribue par le service d'images de WordPress (Automattic).</li>
 <li><strong>YouTube</strong> (Google) fournit les vignettes des replays. Les vidéos s'ouvrent chez YouTube ou Twitch, si tu touches le lien. Seule exception : le best of de la page <a href="a-revoir.html">À revoir</a> charge le lecteur YouTube dans la page, en mode de confidentialité avancée, et seulement quand tu appuies sur « Lancer ». YouTube peut alors enregistrer des données dans ton navigateur.</li>
 {tally}</ul>
 <p class="texte-libre">Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. Il n'utilise lui-même aucun cookie.</p>
 <h2 id="droits">Droits et marques</h2>
 <p class="texte-libre">Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana, ses personnages, ses visuels et les textes des cartes appartiennent à Disney et Ravensburger. Les prix viennent de Cardmarket et sont donnés à titre indicatif. Icônes : <a href="https://phosphoricons.com/" target="_blank" rel="noopener">Phosphor Icons</a> (<a href="phosphor-MIT.txt">licence MIT</a>).</p>
 <h2 id="fuites">Fuites et demandes de retrait</h2>
-<p class="texte-libre">La page <a href="fuites.html">Fuites et rumeurs</a> signale des cartes dont la presse ou les réseaux parlent avant leur annonce. Ces informations ne sont pas vérifiées et peuvent être fausses. Le site n'y montre aucune image de carte non annoncée.</p>
+<p class="texte-libre">La page <a href="fuites.html">Spoilers et fuites</a> signale des cartes dont la presse ou les réseaux parlent avant leur annonce. Ces informations ne sont pas vérifiées et peuvent être fausses. Le site n'y montre aucune image de carte non annoncée.</p>
 <p class="texte-libre">Tu as des droits sur un contenu cité ou affiché ici ? Écris à {contact} en indiquant la page et ce qu'il faut retirer. La demande est traitée dès sa lecture.</p>
-<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 27 décembre 2026.</p>"""
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 28 décembre 2026.</p>"""
 
 
 def page_a_propos() -> str:
@@ -1481,8 +1481,12 @@ ETATS_FUITE = {"non-verifiee": ("Non vérifiée", "une seule source, ou une orig
                "fausse": ("Fausse", "démentie, ou différente de la vraie carte")}
 
 
+ALERTE_FUITES = """<div class="alerte" role="note"><h2>À prendre avec des pincettes</h2>
+<p>Rien dans cette partie n'est annoncé par Ravensburger, sauf mention « Confirmée ». Ces cartes circulent sur les réseaux : leur nom, leur texte ou leur image peuvent être faux, incomplets ou fabriqués. N'achète rien et ne construis pas de deck sur cette base.</p></div>"""
+
+
 def page_fuites() -> str:
-    """Cartes vues avant leur annonce (assets/fuites.json) : du texte et la source, jamais d'image. L'avertissement passe avant tout le reste."""
+    """Prochain chapitre (assets/fuites.json) : d'abord les cartes montrées par Ravensburger, avec leur visuel officiel ; puis les fuites, du texte et la source, jamais d'image."""
     d = json.loads((ASSETS / "fuites.json").read_text(encoding="utf-8"))
     etiquette = lambda x: f'<span class="etat-fuite {x}">{ETATS_FUITE[x][0]}</span>'
 
@@ -1492,15 +1496,22 @@ def page_fuites() -> str:
         suite = f' <a href="{e(x["suite"])}" target="_blank" rel="noopener">L\'annonce officielle</a>.' if x.get("suite") else ""
         return (f'<details class="fuite"><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="texte" lang="en">{"".join(f"<li>{e(c)}</li>" for c in x["cartes"])}</ul>'
                 f'<p class="texte-libre">{e(x["note"])}{suite}</p><p class="note">Vu sur {e(x["ou"])}, rapporté par <a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{e(x["source"])}</a> le {date_fr(x["vu"])}. Noms en anglais, tels qu\'ils circulent.</p></details>')
-    blocs = "".join(f'<h2>{e(c["nom"])}</h2>\n<p class="info">{e(c["dates"])}</p>\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
-    return f"""<h1>Fuites et rumeurs</h1>
-<p class="chapo">Les cartes Lorcana vues avant leur annonce, avec leur source. Touche un titre pour voir les noms.</p>
-<div class="alerte" role="note"><h2>À prendre avec des pincettes</h2>
-<p>Rien ici n'est annoncé par Ravensburger, sauf mention « Confirmée ». Ces cartes circulent sur les réseaux : leur nom, leur texte ou leur image peuvent être faux, incomplets ou fabriqués. N'achète rien et ne construis pas de deck sur cette base.</p></div>
+
+    def montree(x):   # visuel affiché depuis le site officiel du jeu, jamais copié dans le dépôt
+        if not x["image"].startswith("https://i0.wp.com/disneylorcana.com/") or not x["url"].startswith("https://disneylorcana.com/"):
+            raise SystemExit(f"fuites.json : {x['nom']} : une carte montrée doit avoir son image et sa page sur disneylorcana.com")
+        src = lambda l: e(f'{x["image"]}?w={l}&ssl=1')
+        return (f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><img src="{src(387)}" srcset="{src(260)} 260w, {src(387)} 387w, {src(537)} 537w" sizes="(max-width: 640px) 44vw, 260px" width="537" height="750" loading="lazy" decoding="async" '
+                f'alt="{e(x["alt"])}"></a><h4>{e(x["nom"])}</h4><p>{e(x["note"])}</p></li>')
+    blocs = "".join(f'<h2>{e(c["nom"])}</h2>\n<p class="info">{e(c["dates"])}</p>\n'
+                    + (f'<h3 class="officiel"><span class="etat-fuite confirmee">Officiel</span>Cartes montrées par Ravensburger</h3>\n<ul class="montrees">{"".join(map(montree, c["montrees"]))}</ul>\n<p class="note">Visuels affichés depuis le site officiel du jeu, relevés le {date_fr(d["releve"])}. © Disney / Ravensburger.</p>\n' if c.get("montrees") else "")
+                    + f'<h2 id="fuites">Fuites et rumeurs</h2>\n{ALERTE_FUITES}\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
+    return f"""<h1>Spoilers et fuites</h1>
+<p class="chapo">Le prochain chapitre de Lorcana : d'abord les cartes que Ravensburger a montrées, en images, puis celles qui circulent avant leur annonce.</p>
 {blocs}<h2>Ce que veulent dire les étiquettes</h2>
 <ul class="texte">{"".join(f"<li>{etiquette(k)}{e(t)}.</li>" for k, (_, t) in ETATS_FUITE.items())}</ul>
 <h2>Ce que le site fait, et ne fait pas</h2>
-<ul class="texte"><li>Il donne le nom des cartes et un lien vers un article ou un message public. Il ne montre pas leur image.</li>
+<ul class="texte"><li>Pour les fuites, il donne le nom des cartes et un lien vers un article ou un message public. Il ne montre pas leur image tant que Ravensburger ne l'a pas fait.</li>
 <li>Il ne publie rien qui vienne d'un groupe privé, et ne nomme pas les particuliers.</li>
 <li>Il retire une fuite sur demande de l'éditeur du jeu ou de la personne concernée : <a href="mailto:{CONTACT}">{CONTACT}</a>.</li></ul>
 <p class="texte-libre">Tu as vu une fuite sur Reddit, Discord ou Facebook ? Écris à la même adresse avec le lien du message public, sans joindre d'image.</p>
@@ -3358,7 +3369,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "comparer.html": "Comparer deux listes de deck Disney Lorcana, carte par carte",
         "tresors.html": "Les cartes Disney Lorcana les plus chères sur Cardmarket",
         "actus.html": "Actualités Disney Lorcana de la semaine, en français",
-        "fuites.html": "Fuites et rumeurs Lorcana : les cartes du chapitre 15",
+        "fuites.html": "Spoilers Lorcana chapitre 15 : cartes montrées et fuites",
     }
 
     def ajouter(fichier, titre, corps, description):
@@ -3396,7 +3407,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         encre_a, cartes_a = BANDEAU_DECK[f["a"]]
         RUBRIQUES[f'duel-{f["a"]}-{f["b"]}.html'] = (encre_a, cartes_a[:2] + BANDEAU_DECK[f["b"]][1][:1])
         ajouter(f'duel-{f["a"]}-{f["b"]}.html', titre, corps, f"{titre} à Disney Lorcana : qui gagne, quelle main garder et le plan de chaque camp.")
-    ajouter("fuites.html", "Fuites et rumeurs", page_fuites(), "Les cartes Disney Lorcana vues avant leur annonce : fuites et rumeurs du prochain chapitre, avec leur source. Rien de vérifié, peut-être faux.")
+    ajouter("fuites.html", "Spoilers et fuites", page_fuites(), "Les spoilers Disney Lorcana du chapitre 15, Entrez en Encresombre : les cartes montrées par Ravensburger en images, puis les fuites et rumeurs avec leur source.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "L'histoire de Disney Lorcana en français : le Grand Illuminarium, les Glimmers, les six encres et ce que raconte chaque chapitre.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Comment jouer à Disney Lorcana ? La règle en six étapes, avec des cartes légendées : encre, personnages, aventure, défis et course aux 20 Lore.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les meilleurs sites et outils Disney Lorcana pour construire un deck, jouer en ligne, suivre le méta et trouver un tournoi, triés par usage.")
