@@ -1,20 +1,20 @@
 {
   "chapitre": "14",
-  "releve": "2026-12-21",
+  "releve": "2026-12-28",
   "intro": "Tiré de près de 200 vidéos publiques (bilans de tournois, présentations de decks, podcasts), résumées pour ce site : chaque fiche cite ses vidéos.",
   "palmares": [
     {"date": "2026-10-31", "nom": "DLC de Bangkok", "joueurs": 778, "vainqueur": "Avery (Quest For Two)", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Émeraude/Acier est le plus joué (environ 24 %), Circle of Life convertit le mieux (31 %).", "source": "waZPcdkY0cY"},
     {"date": "2026-11-13", "nom": "DLC de Londres, Main Event 1", "joueurs": 1633, "vainqueur": "Kurt Spice (Maelstrom)", "deck": "Detectives", "encres": ["Ambre", "Saphir"], "note": "Finale gagnée contre Circle of Life ; trois Rétro et un Ambre/Acier aggro (3e) dans le top 8.", "source": "TynvMCxs2Yo"},
     {"date": "2026-11-14", "nom": "DLC de Londres, Main Event 2", "joueurs": 345, "vainqueur": "TT_LeXtreme", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "Onze rondes suisses sans top 8 ; Émeraude/Acier y a la meilleure conversion.", "source": "_qmyrc7kXb8"},
-    {"date": "2026-12-04", "nom": "Championnat du monde, Hawaï", "joueurs": 38, "vainqueur": "Jacob Frank", "deck": "", "encres": [], "note": "38 invités de 14 pays, en scellé, Core et Infinity. Une seule liste Rubis/Émeraude au top 8 : celle de SKY.", "lien": "leviathan-sky.html"},
+    {"date": "2026-12-04", "nom": "Championnat du monde, Hawaï", "joueurs": 38, "vainqueur": "Jacob Frank", "deck": "Circle of Life", "encres": ["Ambre", "Émeraude"], "note": "38 invités de 14 pays, en scellé, Core et Infinity. Jacob Frank (Autriche) bat le Polonais Wojciech Złomek en finale : 2-1 en scellé, 2-0 en Core contre un Ambre/Émeraude rapide. Une seule liste Rubis/Émeraude au top 8 : celle de SKY.", "lien": "circle-frank.html"},
     {"date": "2026-12-19", "nom": "DLC de Tampa, Main Event 2", "joueurs": 428, "vainqueur": "Gabe", "deck": "", "encres": [], "note": "Onze rondes suisses sans top 8 ; quatre joueurs à 9-1-1, Gabe premier au départage (couleurs déclarées : Améthyste/Émeraude ; listes pas encore publiées). Ambre/Émeraude 16,4 % des decks, Ambre/Saphir 15,1 %, Ambre/Améthyste 11,7 %, Améthyste/Acier 10,7 %. Classement Lorcanahunter du 21/12."},
-    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1516, "vainqueur": "Jsho", "deck": "Ambre/Améthyste", "encres": ["Ambre", "Améthyste"], "note": "Jsho gagne la finale 3-2 contre Justin Nguyen (Princesses aggro). En demi-finale, Justin Nguyen bat Scott (Detectives) 3-2 et Jsho bat Haymak3r (Circle of Life) 3-1. En quart, Scott bat doutor 3-2, Haymak3r bat Casemind 3-0, Jsho bat RSG Anatidae (Émeraude/Acier) 3-1 et Justin Nguyen bat Doug Rice (Detectives, 1er des rondes en 13-2-0) 3-2. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "guide-ambre-amethyste.html"}
+    {"date": "2026-12-18", "nom": "DLC de Tampa, Main Event 1", "joueurs": 1516, "vainqueur": "Jsho", "deck": "Ambre/Améthyste", "encres": ["Ambre", "Améthyste"], "note": "Jsho (Jared Shorter) gagne la finale 3-2 contre Justin Nguyen (Princesses aggro). En demi-finale, Justin Nguyen bat Scott (Detectives) 3-2 et Jsho bat Haymak3r (Circle of Life) 3-1. En quart, Scott bat doutor 3-2, Haymak3r bat Casemind 3-0, Jsho bat RSG Anatidae (Émeraude/Acier) 3-1 et Justin Nguyen bat Doug Rice (Detectives, 1er des rondes en 13-2-0) 3-2. Ambre/Émeraude représente 24,6 % des decks, Ambre/Saphir 16,6 %, Améthyste/Acier 10,7 %. Meilleur Rubis/Émeraude : KaiKami, 11e (12-3-0).", "lien": "guide-ambre-amethyste.html"}
   ],
   "parts": {"source": "Lorcanahunter, DLC de Tampa", "url": "https://lorcanahunter.com/tournament/19987/pastimes-events-disney-lorcana-challenge-friday-main-event-1", "releve": "2026-12-24", "decks": 1388},
   "archetypes": [
     {"id": "circle", "part": 15.4, "nom": "Circle of Life et chansons", "encres": ["Ambre", "Émeraude"], "lien": "guide-circle.html",
      "idee": "Des chanteurs, beaucoup de chansons et une pioche qui ne s'arrête pas. Le deck nettoie le plateau avec la combo {Prince Phillip - Vanquisher of Foes|Prince Philippe} + {Malicious, Mean, and Scary|Malin, méchant, vilain}. Une variante plus rapide, « aggro songs », mise sur Miguel Rivera, Aurore et Angel.",
-     "resultats": ["Gagne Bangkok, puis le Main Event 2 de Londres ; 2e du Main Event 1.", "Le plus joué à Londres (23,4 %) et à Tampa (15,4 %, 214 listes).", "Fin novembre, 12 des 40 places de top 8 de cinq tournois ; {Above the Crowd} entre dans les listes."],
+     "resultats": ["Gagne Bangkok, puis le Main Event 2 de Londres ; 2e du Main Event 1. Deck Core du champion du monde, Jacob Frank.", "Le plus joué à Londres (23,4 %) et à Tampa (15,4 %, 214 listes).", "Fin novembre, 12 des 40 places de top 8 de cinq tournois ; {Above the Crowd} entre dans les listes."],
      "avis": "La menace centrale du format. Certains le croyaient en baisse après Londres, mais il revient dès qu'un autre deck le freine moins.",
      "sources": ["waZPcdkY0cY", "L2Aj_jfQSSA", "jMVxXv8Ympg", "3EddHa1A7Lw", "WzLfmIg1e60"]},
     {"id": "detectives", "part": 15.1, "nom": "Detectives", "encres": ["Ambre", "Saphir"], "lien": "guide-detectives.html",
@@ -40,8 +40,8 @@
      "sources": ["59wnNtK8Sag", "8JwRPanB-fM", "TynvMCxs2Yo", "WzLfmIg1e60"]},
     {"id": "purple-steel", "part": 10.5, "nom": "Améthyste/Acier", "encres": ["Améthyste", "Acier"], "lien": "guide-amethyste-acier.html",
      "idee": "Un milieu de gamme avec du retrait, du gain de Lore et de la pioche ; certaines versions jouent les lieux d'Hyperia City.",
-     "resultats": ["Gagne Once Upon a CCQ (134 joueurs) après Londres.", "10,5 % des decks à Tampa ; RHS_Moxjeremy 10e après les rondes suisses."],
-     "avis": "Le contre-choix face à l'aggro. Contre Detectives, le duel est serré : 49 % en ligne en décembre, 42 % à Tampa.",
+     "resultats": ["Gagne Once Upon a CCQ (134 joueurs) après Londres, et le Conflux Ink Clash en Belgique (120 joueurs, 20 décembre) avec CHNORD_Kelyscha.", "10,5 % des decks à Tampa ; RHS_Moxjeremy 10e après les rondes suisses."],
+     "avis": "Le contre-choix face à l'aggro. Contre Detectives, le duel est serré : 48 % en ligne en décembre, 42 % à Tampa.",
      "sources": ["kt-2i0siraw", "NXfK0dEIL6w"]},
     {"id": "amber-steel", "part": 5.4, "nom": "Ambre/Acier aggro", "encres": ["Ambre", "Acier"],
      "idee": "Pression dès le premier tour avec {Lilo & Stitch - Fun-Loving Friends|Lilo & Stitch}, {Stitch - Rock Star|Stitch Rock Star}, {Mr. Big - Distribution Magnate|Mr. Big} et {Toulouse - Rough and Tumble|Toulouse}.",
@@ -66,19 +66,19 @@
   ],
   "duels": [
     ["Princesses aggro", "Detectives", "66 % en ligne en décembre"],
-    ["Detectives", "Leviathan Retro", "65 % en ligne, 63 % à Tampa"],
-    ["Rétro vert-violet", "Leviathan Retro", "61 % en ligne, 67 % à Tampa"],
+    ["Detectives", "Leviathan Retro", "64 % en ligne, 63 % à Tampa"],
+    ["Rétro vert-violet", "Leviathan Retro", "63 % en ligne, 67 % à Tampa"],
     ["Améthyste/Acier", "Princesses aggro", "61 % en ligne"],
-    ["Ambre/Acier aggro", "Detectives", "60 % en ligne, 50 % à Tampa"],
+    ["Ambre/Acier aggro", "Detectives", "59 % en ligne, 50 % à Tampa"],
     ["Émeraude/Acier", "Princesses aggro", "60 % en ligne"],
     ["Améthyste/Acier", "Ambre/Acier aggro", "60 % en ligne, 63 % à Tampa"],
-    ["Ambre/Acier aggro", "Leviathan Retro", "59 % en ligne"],
+    ["Ambre/Acier aggro", "Leviathan Retro", "60 % en ligne"],
     ["Rétro vert-violet", "Circle of Life", "58 % en ligne"],
     ["Ambre/Améthyste", "Émeraude/Acier", "56 % en ligne, 61 % à Tampa"],
-    ["Leviathan Retro", "Ambre/Améthyste", "54 % en ligne, 72 % à Tampa"]
+    ["Leviathan Retro", "Ambre/Améthyste", "55 % en ligne, 72 % à Tampa"]
   ],
   "lecons": [
-    "Commencer reste un avantage : 56,6 % de victoires en une manche, 52,8 % en deux manches gagnantes, d'après les parties en ligne de la première semaine.",
+    "Commencer reste un avantage : en deux manches gagnantes, celui qui commence la première manche gagne 53,4 % des matchs (369 000 matchs du chapitre sur Duels.ink, au 28 décembre).",
     "Une dizaine de cartes non encrables, et une main de départ qui joue aux tours 1, 2 et 3.",
     "Un deck de plus de 60 cartes est moins régulier : chaque carte en plus éloigne tes meilleures.",
     "Les cartes de réponse décident beaucoup : {Mowgli - Man Cub|Mowgli}, {Toulouse - Rough and Tumble|Toulouse} et la destruction d'objets.",

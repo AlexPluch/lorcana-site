@@ -30,7 +30,8 @@ def repliques():
 
 
 def fichier(qui, texte):
-    return VOIX / (hashlib.sha256(f"{qui}|{texte}".encode()).hexdigest()[:14] + ".wav")
+    timbre = podcast.VOIX_POCKET.get(qui, podcast.TIMBRE_PIERRE.name)   # changer de voix refait les répliques
+    return VOIX / (hashlib.sha256(f"{qui}|{timbre}|{texte}".encode()).hexdigest()[:14] + ".wav")
 
 
 def parler():

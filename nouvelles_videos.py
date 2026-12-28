@@ -35,7 +35,7 @@ JOURS, SEUIL, PART = 14, 2, .25       # jours affichés ; vidéos utiles et part
 AUJ = datetime.date.today()
 LORCANA = re.compile(r"lorcana|illumineer|illumineur", re.I)
 # Hors sujet pour un site de compétition : ouvertures, collection, prix, concours, autres jeux
-HORS = re.compile(r"advent|calendrier de l|pack ?opening|unbox|opening|ouverture|\bouvre|giveaway|rip ?'?n'? ?ship|pok[eé]mon|one piece|riftbound|flesh and blood|"
+HORS = re.compile(r"advent|calendrier de l|pack ?opening|unbox|opening|ouverture|\bouvre|giveaway|rip ?'?n'? ?ship|pok[eé]mon|one piece|riftbound|star wars|\bswu\b|flesh and blood|"
                   r"market|buyout|cheap|\bbuy(ing)?\b|\bdeals?\b|undervalued|collect|enchant|iconic|\bpsa\b|graded|\bprix\b|price|invest|booster|display|\bbox\b|\btroves?\b|spoiler|reveal|#shorts", re.I)
 _liste = RACINE / "prive" / "mots-interdits.txt"
 INTERDITS = [m.strip().lower().lstrip("~") for m in _liste.read_text(encoding="utf-8").splitlines() if m.strip() and not m.startswith("#")] if _liste.exists() else []

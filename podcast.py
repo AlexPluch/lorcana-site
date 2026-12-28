@@ -108,7 +108,20 @@ def phrases(texte: str, limite: int = 160) -> list:
     return sortie
 
 
+def en_lettres(n: int) -> str:
+    """0 à 99 en toutes lettres : l'écoute écrit « 17 » là où le texte dit « dix-sept »."""
+    petits = "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf".split()
+    if n < 20:
+        return petits[n]
+    d, u = divmod(n, 10)
+    if d in (7, 9):
+        d, u = d - 1, u + 10
+    base = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante", 8: "quatre-vingt"}[d]
+    return base + ("" if not u else " et " + petits[u] if u in (1, 11) and d != 8 else "-" + petits[u])
+
+
 def _plat(t: str) -> str:
+    t = re.sub(r"\b\d{1,2}\b", lambda m: en_lettres(int(m[0])), t)
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode())
 
 

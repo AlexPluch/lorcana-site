@@ -1,0 +1,82 @@
+{
+ "titre": "Ambre/Améthyste, liste de Jsho",
+ "resume": "La liste qui gagne le DLC de Tampa (1 516 joueurs, décembre 2026), publiée par Ravensburger. Très proche de celle de doutor : quatre Rafiki et quatre Lionheart pour finir plus vite.",
+ "description": "Deck Ambre/Améthyste de Jsho (Jared Shorter), vainqueur du DLC de Tampa : la liste officielle complète, son prix et ses cartes clés.",
+ "format": "Core",
+ "source": "https://disneylorcana.com/en/news/2026/12/holder-tampa-challenge-recap/",
+ "vedettes": [
+  "Demona - Scourge of the Wyvern Clan",
+  "Lionheart - Incumbent Mayor",
+  "Rafiki - Mystical Fighter"
+ ],
+ "cartes": [
+  {
+   "qte": 4,
+   "en": "Luisa Madrigal - Pushing Through"
+  },
+  {
+   "qte": 4,
+   "en": "Rafiki - Mystical Fighter"
+  },
+  {
+   "qte": 4,
+   "en": "Grandmother Willow - Ancient Advisor"
+  },
+  {
+   "qte": 4,
+   "en": "Hamm - Piggy Bank"
+  },
+  {
+   "qte": 2,
+   "en": "Mowgli - Man Cub"
+  },
+  {
+   "qte": 4,
+   "en": "Cheshire Cat - Inexplicable"
+  },
+  {
+   "qte": 3,
+   "en": "Demona - Imperious Spellcaster"
+  },
+  {
+   "qte": 2,
+   "en": "Dale - Ready for His Shot"
+  },
+  {
+   "qte": 3,
+   "en": "Goliath - Transformed Warrior"
+  },
+  {
+   "qte": 4,
+   "en": "Isis Vanderchill - Ice Queen of St. Canard"
+  },
+  {
+   "qte": 3,
+   "en": "Gaston - Superior Archer"
+  },
+  {
+   "qte": 4,
+   "en": "Hades - Looking for a Deal"
+  },
+  {
+   "qte": 4,
+   "en": "Demona - Scourge of the Wyvern Clan"
+  },
+  {
+   "qte": 4,
+   "en": "Lionheart - Incumbent Mayor"
+  },
+  {
+   "qte": 4,
+   "en": "Besties, Assemble!"
+  },
+  {
+   "qte": 3,
+   "en": "The Horseman Strikes!"
+  },
+  {
+   "qte": 4,
+   "en": "Merlin's Shop and Smithy - Magical Market"
+  }
+ ]
+}

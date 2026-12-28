@@ -1,5 +1,5 @@
 {
-  "maj": ["2026-12-23", "le DLC de Tampa"],
+  "maj": ["2026-12-28", "le DLC de Tampa"],
   "deck": "leviathan-standard",
   "sources": {
     "w1": ["Worlds, top 8 : SKY contre Edmond Chiu", "https://youtu.be/2G9lSa-VvLY"],
@@ -96,7 +96,7 @@
       "sources": ["w3", "m1", "m2"]
     },
     {
-      "id": "emeraude-acier", "nom": "Émeraude/Acier évasif", "archetype": "green-steel", "encres": ["Émeraude", "Acier"], "verdict": "Plutôt défavorable",
+      "id": "emeraude-acier", "nom": "Émeraude/Acier évasif", "archetype": "green-steel", "encres": ["Émeraude", "Acier"], "verdict": "Équilibré",
       "preuve": ["duels", "green-steel"],
       "observe": "2-0 dans un test filmé, en jouant second. Fin octobre, Tuaphyx l'estimait à 70/30 en jouant premier, et au mieux égal en jouant second.",
       "resume": "Deux balayages rapprochés. Après un seul, ils ont le temps de se stabiliser.",

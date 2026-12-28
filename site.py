@@ -35,7 +35,7 @@ VIDEO_DECKS = "https://youtu.be/UbCsipCyiv0"                       # « Quel dec
 NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoire
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("tournois.html", "Tournois"), ("a-revoir.html", "À voir"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
@@ -67,6 +67,7 @@ DOSSIERS = {"Leviathan Retro": [
 ], "Circle of Life": [
     ("guide-circle.html", "Jouer le deck", "Les chanteurs, le balayage de Prince Philippe, l'ordre du tour et les matchups."),
     ("guide-circle.html#matchups", "Matchups", ""),
+    ("circle-frank.html", "Liste de Jacob Frank", ""),
     ("circle-casemind.html", "Liste de Casemind", ""),
     ("circle-haymak3r.html", "Liste de Haymak3r", ""),
     ("comparer.html?a=circle-casemind&b=circle-haymak3r", "Comparer", ""),
@@ -85,6 +86,7 @@ DOSSIERS = {"Leviathan Retro": [
 ], "Ambre/Améthyste": [
     ("guide-ambre-amethyste.html", "Jouer le deck", "La rampe jusqu'à Démona, les réponses et les matchups."),
     ("guide-ambre-amethyste.html#matchups", "Matchups", ""),
+    ("ambre-amethyste-jsho.html", "Liste de Jsho", ""),
     ("ambre-amethyste-doutor.html", "Liste de doutor", ""),
     ("ambre-amethyste-zubrin.html", "Liste de Zubrin", ""),
     ("comparer.html?a=ambre-amethyste-doutor&b=ambre-amethyste-zubrin", "Comparer", ""),
@@ -162,6 +164,7 @@ RUBRIQUES = {
     "detectives-doug.html": ("saphir", ["Pluto - Friendly Pooch", "Judy Hopps - Uncovering Clues", "Belle - Snowfield Strategist"]),
     "detectives-scott.html": ("saphir", ["Grandmother Willow - Ancient Advisor", "Elisa Maza - Hardworking Detective", "Gaston - Superior Archer"]),
     "guide-circle.html": ("emeraude", ["Prince Phillip - Vanquisher of Foes", "Ursula - Vanessa", "Milo Thatch - Getting His Hands Dirty"]),
+    "circle-frank.html": ("emeraude", ["Ariel - Ethereal Voice", "Tod - Clever Fox", "Meilin Lee - Losing Control"]),
     "circle-casemind.html": ("emeraude", ["Angel - Siren Singer", "Max Goof - Chart Topper", "Chernabog - Unnatural Force"]),
     "circle-haymak3r.html": ("emeraude", ["Aurora - Delightful Musician", "Max Goof - Rebellious Teen", "Don Karnage - Debonair Pirate"]),
     "guide-evasif.html": ("acier", ["Elinor - Renowned Diplomat", "Mushu - Stealthy Dragon", "Vixey - Forest Friend"]),
@@ -171,6 +174,7 @@ RUBRIQUES = {
     "amethyste-acier-moxjeremy.html": ("amethyste", ["Marie - Caught in the Act", "Luisa Madrigal - Confident Climber", "Ursula - Whisper of Vanessa"]),
     "amethyste-acier-lovetrain.html": ("amethyste", ["Tinker Bell - Curious Fairy", "Violet Parr - Force Field Practice", "Hades - Looking for a Deal"]),
     "guide-ambre-amethyste.html": ("ambre", ["Lionheart - Incumbent Mayor", "Isis Vanderchill - Ice Queen of St. Canard", "Grandmother Willow - Ancient Advisor"]),
+    "ambre-amethyste-jsho.html": ("ambre", ["Rafiki - Mystical Fighter", "Luisa Madrigal - Pushing Through", "Demona - Imperious Spellcaster"]),
     "ambre-amethyste-doutor.html": ("ambre", ["Gaston - Superior Archer", "Mowgli - Man Cub", "Hamm - Piggy Bank"]),
     "ambre-amethyste-zubrin.html": ("ambre", ["Mickey Mouse - Best in Town", "Stitch - Carefree Surfer", "Tigger - Bouncing All the Way"]),
     "guide-princesses.html": ("ambre", ["Pocahontas - Peacekeeper", "Elinor - Renowned Diplomat", "Dale - Ready for His Shot"]),
@@ -198,7 +202,7 @@ EN_BREF = {
     "circle": ("Fais chanter tes personnages, blesse tout le plateau, puis ramène Prince Philippe de ta défausse pour tout bannir.", "Prince Philippe, dans ta défausse", "circle-casemind"),
     "green-steel": ("Pose un personnage par tour, puis Elinor au tour 4 : elle pioche, marque et blesse tant qu'elle reste en vie.", "Elinor, avec Mushu", "evasif-anatidae"),
     "purple-steel": ("Gagne chaque défi avec des petits personnages qui frappent fort, puis épuise tout le plateau adverse avec Démona.", "Shere Khan, puis Démona", "amethyste-acier-moxjeremy"),
-    "yurple": ("Prends deux encres d'avance, puis épuise et défie : un adversaire qui ne part pas à l'aventure ne gagne pas.", "Grand-Mère Feuillage et Bayonne", "ambre-amethyste-doutor"),
+    "yurple": ("Prends deux encres d'avance, puis épuise et défie : un adversaire qui ne part pas à l'aventure ne gagne pas.", "Grand-Mère Feuillage et Bayonne", "ambre-amethyste-jsho"),
     "retro": ("Transforme tes personnages en plus gros avec le Rétro-fusil, de Rox jusqu'à Prince Philippe, qui balaie les blessés.", "Milo, puis le Rétro-fusil", "retro-jordenjorden"),
     "princesses": ("Remplis le plateau en deux tours, puis envoie tout le monde à l'aventure le même tour qu'Elinor.", "Elinor en premier, Tac en second", "princesses-nguyen")}
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()

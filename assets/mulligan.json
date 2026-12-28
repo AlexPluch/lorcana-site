@@ -31,7 +31,7 @@
    ]
   },
   "circle": {
-   "listes": ["circle-haymak3r", "circle-casemind"],
+   "listes": ["circle-haymak3r", "circle-casemind", "circle-frank"],
    "regles": [
     {"cartes": ["Angel - Siren Singer", "Ursula - Vanessa"], "conseil": "garder", "raison": "Un chanteur à 2 se garde."},
     {"cartes": ["Tod - Clever Fox", "Meilin Lee - Losing Control", "Max Goof - Rebellious Teen"], "conseil": "garder", "raison": "De la pioche à 3 se garde."},
@@ -71,7 +71,7 @@
    ]
   },
   "yurple": {
-   "listes": ["ambre-amethyste-doutor", "ambre-amethyste-zubrin"],
+   "listes": ["ambre-amethyste-doutor", "ambre-amethyste-jsho", "ambre-amethyste-zubrin"],
    "regles": [
     {"cartes": ["Grandmother Willow - Ancient Advisor", "Hamm - Piggy Bank"], "conseil": "garder", "raison": "Grand-Mère Feuillage ou Bayonne accélèrent jusqu'à Démona."},
     {"cartes": ["Isis Vanderchill - Ice Queen of St. Canard", "Cheshire Cat - Inexplicable"], "conseil": "garder", "raison": "Une carte qui contrôle le plateau au tour 3 ou 4 se garde."},
