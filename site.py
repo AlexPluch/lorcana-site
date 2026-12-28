@@ -1485,16 +1485,26 @@ ALERTE_FUITES = """<div class="alerte" role="note"><h2>À prendre avec des pince
 <p>Rien dans cette partie n'est annoncé par Ravensburger, sauf mention « Confirmée ». Ces cartes circulent sur les réseaux : leur nom, leur texte ou leur image peuvent être faux, incomplets ou fabriqués. N'achète rien et ne construis pas de deck sur cette base.</p></div>"""
 
 
-def page_fuites() -> str:
+def page_fuites(base: dict) -> str:
     """Prochain chapitre (assets/fuites.json) : d'abord les cartes montrées par Ravensburger, avec leur visuel officiel ; puis les fuites, du texte et la source, jamais d'image."""
     d = json.loads((ASSETS / "fuites.json").read_text(encoding="utf-8"))
     etiquette = lambda x: f'<span class="etat-fuite {x}">{ETATS_FUITE[x][0]}</span>'
+    par_nom = {c["en"]: c for c in base["cartes"]}
+    numero = iter(range(1, 1000))
+
+    def apercu(x):   # bulle au survol, au clavier ou au toucher : la capacité rapportée, et une carte déjà publiée du même personnage (jamais l'image qui a fuité)
+        if x["deja"] not in par_nom:
+            raise SystemExit(f"fuites.json : {x['nom']} : carte « deja » inconnue ({x['deja']})")
+        c, n = par_nom[x["deja"]], next(numero)
+        return (f'<li class="nom-fuite"><button type="button" aria-describedby="apercu-{n}"><b lang="en">{e(x["nom"])}</b>{"" if x["qui"] in x["nom"] else f' <span>{e(x["qui"])}</span>'}</button>'
+                f'<div class="bulle-carte" role="tooltip" id="apercu-{n}"><img src="{e(base["images"] + c["imp"][0]["mini"])}" width="367" height="512" loading="lazy" alt="">'
+                f'<div><p>{e(x["texte"])}</p><p class="note"><strong>Image : une autre carte, déjà en jeu.</strong> {e(c["nom"])}</p></div></div></li>')
 
     def fiche(x):
         if x["etat"] not in ETATS_FUITE or not x["url"].startswith("https://") or (x["etat"] == "confirmee" and not x.get("suite", "").startswith("https://")):
             raise SystemExit(f"fuites.json : {x['titre']} : état inconnu, source sans https ou confirmation sans lien « suite »")
         suite = f' <a href="{e(x["suite"])}" target="_blank" rel="noopener">L\'annonce officielle</a>.' if x.get("suite") else ""
-        return (f'<details class="fuite"><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="texte" lang="en">{"".join(f"<li>{e(c)}</li>" for c in x["cartes"])}</ul>'
+        return (f'<details class="fuite" open><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="noms-fuite">{"".join(map(apercu, x["cartes"]))}</ul>'
                 f'<p class="texte-libre">{e(x["note"])}{suite}</p><p class="note">Vu sur {e(x["ou"])}, rapporté par <a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{e(x["source"])}</a> le {date_fr(x["vu"])}. Noms en anglais, tels qu\'ils circulent.</p></details>')
 
     def montree(x):   # visuel affiché depuis le site officiel du jeu, jamais copié dans le dépôt
@@ -1503,9 +1513,12 @@ def page_fuites() -> str:
         src = lambda l: e(f'{x["image"]}?w={l}&ssl=1')
         return (f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener"><img src="{src(387)}" srcset="{src(260)} 260w, {src(387)} 387w, {src(537)} 537w" sizes="(max-width: 640px) 44vw, 260px" width="537" height="750" loading="lazy" decoding="async" '
                 f'alt="{e(x["alt"])}"></a><h4>{e(x["nom"])}</h4><p>{e(x["note"])}</p></li>')
+    citees = lambda x: (f'<h3>Montrées aussi, sans visuel sur le site officiel</h3>\n<ul class="texte">{"".join(f'<li><b lang="en">{e(c["nom"])}</b> : {e(c["texte"])}</li>' for c in x["cartes"])}</ul>\n'
+                        f'<p class="note">{e(x["note"])} <a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["source"])}</a>.</p>\n')
     blocs = "".join(f'<h2>{e(c["nom"])}</h2>\n<p class="info">{e(c["dates"])}</p>\n'
                     + (f'<h3 class="officiel"><span class="etat-fuite confirmee">Officiel</span>Cartes montrées par Ravensburger</h3>\n<ul class="montrees">{"".join(map(montree, c["montrees"]))}</ul>\n<p class="note">Visuels affichés depuis le site officiel du jeu, relevés le {date_fr(d["releve"])}. © Disney / Ravensburger.</p>\n' if c.get("montrees") else "")
-                    + f'<h2 id="fuites">Fuites et rumeurs</h2>\n{ALERTE_FUITES}\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
+                    + (citees(c["citees"]) if c.get("citees") else "")
+                    + f'<h2 id="fuites">Fuites et rumeurs</h2>\n{ALERTE_FUITES}\n<p class="texte-libre aide-fuites">Passe sur un nom, ou touche-le : tu verras ce qu\'on dit de la carte, et une autre carte du même personnage.</p>\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
     return f"""<h1>Spoilers et fuites</h1>
 <p class="chapo">Le prochain chapitre de Lorcana : d'abord les cartes que Ravensburger a montrées, en images, puis celles qui circulent avant leur annonce.</p>
 {blocs}<h2>Ce que veulent dire les étiquettes</h2>
@@ -3407,7 +3420,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         encre_a, cartes_a = BANDEAU_DECK[f["a"]]
         RUBRIQUES[f'duel-{f["a"]}-{f["b"]}.html'] = (encre_a, cartes_a[:2] + BANDEAU_DECK[f["b"]][1][:1])
         ajouter(f'duel-{f["a"]}-{f["b"]}.html', titre, corps, f"{titre} à Disney Lorcana : qui gagne, quelle main garder et le plan de chaque camp.")
-    ajouter("fuites.html", "Spoilers et fuites", page_fuites(), "Les spoilers Disney Lorcana du chapitre 15, Entrez en Encresombre : les cartes montrées par Ravensburger en images, puis les fuites et rumeurs avec leur source.")
+    ajouter("fuites.html", "Spoilers et fuites", page_fuites(base), "Les spoilers Disney Lorcana du chapitre 15, Entrez en Encresombre : les cartes montrées par Ravensburger en images, puis les fuites et rumeurs avec leur source.")
     ajouter("chroniques.html", "L'histoire de Lorcana", page_chroniques(base, chroniques), "L'histoire de Disney Lorcana en français : le Grand Illuminarium, les Glimmers, les six encres et ce que raconte chaque chapitre.")
     ajouter("apprendre.html", "Apprendre à jouer", page_apprendre(base), "Comment jouer à Disney Lorcana ? La règle en six étapes, avec des cartes légendées : encre, personnages, aventure, défis et course aux 20 Lore.")
     ajouter("ressources.html", "Ressources", page_ressources(ressources), "Les meilleurs sites et outils Disney Lorcana pour construire un deck, jouer en ligne, suivre le méta et trouver un tournoi, triés par usage.")

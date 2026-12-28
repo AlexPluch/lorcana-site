@@ -339,6 +339,15 @@ h2[id] { scroll-margin-top: 12px; }
 .officiel { margin: 18px 0 10px; } .montrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 260px)); gap: 26px; margin: 0; padding: 0; list-style: none; }
 .montrees img { display: block; width: 100%; height: auto; border-radius: 5%; } .montrees h4 { margin: 12px 0 4px; font-size: 18px; } .montrees p { margin: 0; font-size: 16px; }
 @media (max-width: 640px) { .montrees { grid-template-columns: 1fr 1fr; gap: 14px; } }
+/* Cartes qui ont fuité : la bulle donne le texte rapporté et une carte déjà publiée du même personnage */
+.noms-fuite { margin: 4px 0 10px; padding: 0; list-style: none; } .nom-fuite { position: relative; }
+.nom-fuite button { display: block; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: help; } .nom-fuite button b { text-decoration: underline dotted; text-underline-offset: 4px; } .nom-fuite button span { color: var(--doux); }
+.nom-fuite:hover button, .nom-fuite button:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
+.bulle-carte { display: none; position: absolute; z-index: 20; top: 100%; left: 10px; width: min(460px, 100%); gap: 16px; padding: 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); box-shadow: 0 14px 34px rgb(0 0 0 / .28); }
+.bulle-carte img { flex: 0 0 150px; width: 150px; height: auto; align-self: flex-start; border-radius: 5%; } .bulle-carte p { margin: 0 0 10px; font-size: 16px; } .bulle-carte .note { font-size: 14px; }
+.nom-fuite:hover .bulle-carte, .nom-fuite:focus-within .bulle-carte { display: flex; }
+@media (max-width: 640px), (hover: none) { .bulle-carte { position: static; width: 100%; box-shadow: none; } .bulle-carte img { flex-basis: 110px; width: 110px; } }
+.aide-fuites { margin-top: 16px; }
 /* Fuites et rumeurs : l'avertissement d'abord, puis une fiche repliée par fuite */
 .alerte { max-width: 820px; padding: 18px 22px; border: 2px solid #b3261e; border-radius: 14px; background: color-mix(in srgb, #b3261e 9%, var(--surface)); } .alerte h2 { margin: 0; font-size: 22px; color: #8f1d17; } main .alerte h2::after { display: none; } .alerte p { margin: 6px 0 0; }
 .fuite { max-width: 820px; margin: 12px 0; padding: 6px 18px; border: 1px solid var(--trait); border-radius: 12px; background: var(--surface); } .fuite summary { padding: 8px 0; min-height: 44px; font-weight: 650; cursor: pointer; }
