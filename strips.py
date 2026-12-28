@@ -17,9 +17,18 @@ _spec.loader.exec_module(emblemes)
 
 # Logo 32 × 32 : un disque coupé en deux, la nuit et le parchemin, cerclé d'or. Aucune des six encres : le site ne porte les couleurs d'aucun deck (28/12/2026).
 # Chiffres en tracés : aucune police à charger.
-LOGO = ('<circle cx="16" cy="16" r="15.4" fill="#c9a35a"/><circle cx="16" cy="16" r="14" fill="#17112e"/><path d="M18.02 2.15A14 14 0 1 1 12.7 29.6Z" fill="#fff1d2"/><path d="M18.02 2.15L12.7 29.6" stroke="#c9a35a" stroke-width=".7"/>'
-        '<path d="M8 12.6 11 10v12M8 22h5.4" fill="none" stroke="#fff1d2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<g fill="none" stroke="#17112e" stroke-width="2.4" stroke-linecap="round"><circle cx="21.2" cy="13.8" r="3.9"/><path d="M25.1 13.8c.2 4.9-1.8 7.9-5.7 8.2"/></g>')
+def dessin_logo() -> str:
+    """« 19 » sur un hexagone de nuit, un côté par encre : la forme des emblèmes de decks, et tous les decks à la fois (choix d'Alexandre, 28/12/2026). 32 × 32."""
+    hexa = "M110 10L197 60V160L110 210L23 160V60Z"
+    pts = ((110, 10), (197, 60), (197, 160), (110, 210), (23, 160), (23, 60))
+    encres = ("Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier")
+    cotes = "".join(f'<path d="M{x} {y}L{pts[(i + 1) % 6][0]} {pts[(i + 1) % 6][1]}" stroke="{gardiens.TEINTES[q][1]}" stroke-width="16"/>' for i, (q, (x, y)) in enumerate(zip(encres, pts)))
+    coins = "".join(f'<circle cx="{x}" cy="{y}" r="8"/>' for x, y in pts)
+    return (f'<g transform="scale(.14545)"><path d="{hexa}" fill="#17112e" stroke="#17112e" stroke-width="20" stroke-linejoin="round"/>{cotes}<g fill="#c9a35a">{coins}</g>'
+            '<path d="M51 93L73 76V146M50 146H94M172 96A24 24 0 1 0 124 96A24 24 0 1 0 172 96C173 128 161 146 134 147" fill="none" stroke="#fff1d2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+LOGO = dessin_logo()
 
 
 def signature(x: float, y: float, taille: float, couleur: str, sur_clair: bool = False, nom_long: bool = False) -> str:
