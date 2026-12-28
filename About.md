@@ -165,7 +165,7 @@
 
 ## Décisions
 
-- **2026-12-28, grande passe (branche `grande-passe`, à publier avec l'accord d'Alexandre) :**
+- **2026-12-28, grande passe (publiée le 28/12, commit `43fb1de`) :**
   - **Logo nuit et parchemin, anneau doré.** L'ancien, ambre et améthyste, était la paire d'un deck existant. Aucune des six encres n'y figure plus.
   - **Huit gardiens d'encre** à la place des esprits en goutte, jugés trop enfantins : un par archétype du méta, dans ses deux encres. Ils jouent aussi les films et les bandes dessinées. Rejeté : des gouttes et toute forme proche.
   - **Sources réunies** (`assets/sources.json`, page `sources.html`) et gérées par une page locale, `sources.py`. Rejeté : une administration en ligne. Il faudrait un compte, un serveur et une clé d'écriture sur le dépôt, pour un seul utilisateur.
