@@ -29,7 +29,7 @@ def signature(x: float, y: float, taille: float, couleur: str, sur_clair: bool =
 
 
 L, H = 400, 300
-PIEDS, TETE = 196, 78                                          # hauteur des gardiens dans une case, et distance jusqu'au sommet de la capuche
+PIEDS, TETE = 196, 78                                          # hauteur des gardiens dans une case, et distance jusqu'au sommet de la tête
 NOMS = {q: v[0] for q, v in gardiens.GARDIENS.items()}
 HUMEURS = {"malin", "colere", "clin", "doux", "surpris", "triste", "dort", "chante", "fier"}
 GESTES = {"repos": (False, False), "gauche": (True, False), "droite": (False, True), "bras": (True, True)}
@@ -121,7 +121,7 @@ def case(c: dict, n: int, total: int, ep: str) -> str:
         posees.append(rect)
         precedent, bas_max = y, max(bas_max, y + h)
         texte_alt.append(f'{NOMS[qui]} : {b["texte"]}')
-    if bas_max > 118:                                           # bas des bulles : au-dessus des capuches
+    if bas_max > 118:                                           # bas des bulles : au-dessus des têtes
         raise SystemExit(f"strips.json, {ep}, case {n} : trop de texte, les bulles descendent sur les visages")
     alt = f"Case {n} sur {total}. " + " ".join(texte_alt)
     svg = f'<svg viewBox="0 0 {L} {H}" role="img" aria-label="{e(alt)}" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS, system-ui, sans-serif">{DEFS}{"".join(corps)}{signature(178, H - 14, 13, "#fffaf0") if n == total else ""}</svg>'
@@ -283,7 +283,7 @@ def anime_chanter() -> tuple:
                + f'<g transform="translate(150 238)"><g class="a-tremble">{regente}</g></g>'
                + f'<g transform="translate(470 238)"><g class="o-epuise">{muse}</g></g>'
                + notes + f'<text class="couac" x="196" y="206" font-size="24" font-weight="800" fill="#ffc58a" font-family="Georgia, serif" opacity="0">couac !</text>'
-               + f'<text class="gratuit" x="300" y="186" text-anchor="middle" font-size="22" font-weight="800" fill="#a6dcfb" font-family="Georgia, serif" opacity="0">0 encre dépensée</text>'
+               + f'<text class="gratuit" x="316" y="186" text-anchor="middle" font-size="22" font-weight="800" fill="#a6dcfb" font-family="Georgia, serif" opacity="0">0 encre dépensée</text>'
                + bulle_anim("b1", "Je la chante !", 150, 66, (150, 140))
                + bulle_anim("b2", "Coût 3.|Il en faut 5.", 470, 40, (470, 140))
                + bulle_anim("b3", "Moi, j'ai Mélomane 5.", 506, 66, (480, 140))

@@ -743,7 +743,7 @@ def en_bref(a: str, base: dict) -> str:
     return (f'<aside class="en-bref" aria-label="Le deck en bref">{gardien_du_deck(a, 150)}<div><p class="plan">{e(plan)}</p>'
             f'<dl><div><dt>La clé</dt><dd>{e(cle_)}</dd></div><div><dt>Meilleur duel</dt><dd>{lien(duels[-1])}</dd></div><div><dt>Pire duel</dt><dd>{lien(duels[0])}</dd></div>'
             f'<div><dt>Pour commencer</dt><dd><a href="{liste}.html">{e(re.sub("^l", "L", charger_deck(liste, base)["titre"].split(", ", 1)[-1]))}</a></dd></div></dl>'
-            f'<p class="note">Son gardien : {e(STRIPS.GARDIENS[qui][0])}.</p></div></aside>\n')
+            f'<p class="note">Son gardien : {e(STRIPS.GARDIENS[qui][0])}, {e(STRIPS.GARDIENS[qui][6])}.</p></div></aside>\n')
 
 
 def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
@@ -1208,7 +1208,7 @@ def vitraux(m: dict, matchups: dict) -> str:
     parts, blocs = parts_decks(m, matchups), ""
     qui = {v[1]: q for q, v in STRIPS.GARDIENS.items()}
     for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
-        blocs += (f'<li><a class="vitrail" href="{f}"><img src="gardien-{qui[a["id"]]}.svg" alt="" width="220" height="260" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
+        blocs += (f'<li><a class="vitrail" href="{f}"><img src="gardien-{qui[a["id"]]}.svg" alt="" width="220" height="262" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
                   f'{pastilles(a["encres"])}<span class="info">{nombre(parts[a["id"]])} % à Tampa</span></a></li>')
     return f'<ul class="vitraux">{blocs}</ul>'
 
@@ -1216,7 +1216,7 @@ def vitraux(m: dict, matchups: dict) -> str:
 def gardien_du_deck(archetype: str, cote: int = 120) -> str:
     """Le vitrail du deck, en décoration à côté de son nom."""
     qui = next(q for q, v in STRIPS.GARDIENS.items() if v[1] == archetype)
-    return f'<img class="gardien" src="gardien-{qui}.svg" alt="" width="{cote}" height="{round(cote * 260 / 220)}" loading="lazy" decoding="async">'
+    return f'<img class="gardien" src="gardien-{qui}.svg" alt="" width="{cote}" height="{round(cote * 262 / 220)}" loading="lazy" decoding="async">'
 
 
 def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) -> str:
@@ -1268,7 +1268,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 <section class="galerie" aria-labelledby="gardiens"><h2 id="gardiens">Choisis ton gardien</h2>
-<p class="texte-libre">Huit grands decks, huit gardiens d'encre, du plus joué au moins joué au Challenge de Tampa. Chacun ouvre son guide.</p>
+<p class="texte-libre">Huit grands decks, huit créatures d'encre nées de leurs cartes, du plus joué au moins joué au Challenge de Tampa. Chacune ouvre son guide.</p>
 {vitraux(m, matchups)}
 <p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}
@@ -1805,7 +1805,7 @@ def page_strips() -> str:
         episodes_animes.append(f'<article class="episode-anime"><h3>{e(titre)}</h3><style>{css}</style><figure class="anime" id="anim-{ident}">{svg}</figure>'
                                f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-{ident}">Lancer l\'épisode</button></p>'
                                f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></article>')
-    galerie = "".join(f'<li><figure><img src="gardien-{q}.svg" alt="" width="220" height="260" loading="lazy" decoding="async"><figcaption><strong>{e(v[0])}</strong> <span class="info">{pastilles(list(v[2]))}</span><span>{e(v[3])}</span><a href="{GUIDES[v[1]]}">Le guide de son deck</a></figcaption></figure></li>'
+    galerie = "".join(f'<li><figure><img src="gardien-{q}.svg" alt="" width="220" height="262" loading="lazy" decoding="async"><figcaption><strong>{e(v[0])}</strong> <span>{e(v[6][0].upper() + v[6][1:])}</span> <span class="info">{pastilles(list(v[2]))}</span><span>{e(v[3])}</span><a href="{GUIDES[v[1]]}">Le guide de son deck</a></figcaption></figure></li>'
                       for q, v in STRIPS.GARDIENS.items())
     return f"""<h1>L'Atelier d'encre</h1>
 <p class="chapo">Huit gardiens d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
