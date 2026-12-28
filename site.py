@@ -1268,7 +1268,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 <section class="galerie" aria-labelledby="gardiens"><h2 id="gardiens">Choisis ton gardien</h2>
-<p class="texte-libre">Huit grands decks, huit créatures d'encre nées de leurs cartes, du plus joué au moins joué au Challenge de Tampa. Chacune ouvre son guide.</p>
+<p class="texte-libre">Huit grands decks, huit petites souris inspirées de leurs cartes, du plus joué au moins joué au Challenge de Tampa. Chacune ouvre son guide.</p>
 {vitraux(m, matchups)}
 <p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}

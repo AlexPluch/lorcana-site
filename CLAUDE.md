@@ -23,7 +23,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Jamais ma commune ni mes boutiques habituelles dans le dépôt. Seule exception, décidée le 22/12/2026 : la liste nationale des boutiques des Local Qualifiers (`assets/boutiques.json`, page `boutiques.html`), recopiée d'une feuille communautaire, sans dire lesquelles je fréquente.
 - Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.
 - Sources : `assets/sources.json` → `sources.html`, avec les liens cités relevés dans les pages. Une nouvelle source de données y a sa ligne ; `utilise` = le script qui la lit, impossible à supprimer tant qu'il s'en sert.
-- Gardiens et logo : `gardiens.py` (huit créatures originales, une par archétype, toujours deux encres, thèmes tirés de la decklist, jamais un personnage Disney) et `LOGO` dans `strips.py` (nuit et parchemin : jamais les couleurs d'un deck). Après un changement : `visuel_partage.py`, puis les films (`video_*.py --site`).
+- Gardiens et logo : `gardiens.py` (huit petites souris originales, une par archétype ; une oreille par encre, accessoire tiré de la decklist, fond uni ; jamais la silhouette ni le costume de Mickey) et `LOGO` dans `strips.py` (nuit et parchemin : jamais les couleurs d'un deck). Après un changement : `visuel_partage.py`, puis les films (`video_*.py --site`).
 - « En bref » en haut des guides : `EN_BREF` dans `site.py` (plan, clé, liste) ; meilleur et pire duel calculés depuis `duels.json`.
 - Chapitres : `chapitre-N.html` créées toutes seules depuis `cartes.json`.
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.
