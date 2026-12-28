@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-27",
+ "releve": "2026-12-28",
  "chaines": 71,
  "videos": [
   {
@@ -9,6 +9,42 @@
    "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
    "nom": "Dragonjonz",
    "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "kErpmU6ZW0g",
+   "date": "2026-12-27",
+   "titre": "Yurple Masterclass with DKP: The Deck That Won DLC Tampa | Lorcana Meta Talk",
+   "chaine": "UC_T0wv6ubYiAtOe-jHEyv9g",
+   "nom": "Prashaun Plays Lorcana",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "BWcDjBBzpKQ",
+   "date": "2026-12-27",
+   "titre": "LORCANA : PréShow des Worlds Championship 2026 ! - Jour 2",
+   "chaine": "UC0CMYIOFF2uBqV_EXqAHfxw",
+   "nom": "Val'",
+   "langue": "fr",
+   "type": "tournoi"
+  },
+  {
+   "id": "AvX-wm6QOXA",
+   "date": "2026-12-27",
+   "titre": "The 7 Best Decks to Play at your Set Champs in 2027!",
+   "chaine": "UC4BjrV318h0d7pELBpN07eA",
+   "nom": "Dan Arnold Lorcana",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "2rnKDkNNZSs",
+   "date": "2026-12-27",
+   "titre": "Disney Lorcana | Tier list des 162 légendaires (et ma LOAT) – Réveillon du 24 décembre",
+   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
+   "nom": "Baguich",
+   "langue": "fr",
    "type": "deck"
   },
   {
@@ -41,7 +77,7 @@
   {
    "id": "LTj-UfybIis",
    "date": "2026-12-25",
-   "titre": "🏆 Best Decks to WIN Hyperia City Set Champs | Disney Lorcana",
+   "titre": "🎄 Don't Take the WRONG Deck to Set Champs! | Disney Lorcana",
    "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
    "nom": "Uninkable Dads",
    "langue": "en",
@@ -955,51 +991,6 @@
    "nom": "Dragonjonz",
    "langue": "en",
    "type": "deck"
-  },
-  {
-   "id": "tPNmc3MgyaI",
-   "date": "2026-12-13",
-   "titre": "🔴 LIVE | Disney Lorcana Hyperia City | Trials of the Illumineer Qualifier @ Grail and Grade",
-   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
-   "nom": "TheLorcanaCookout",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "krnQT_JVRRA",
-   "date": "2026-12-13",
-   "titre": "Lorcana Season 2 World Championship! w/ Ed, Dave & Shane! - Disney Lorcana Podcast - Ep 24",
-   "chaine": "UC7NPBERT1Q0Kg6s0VLVC2_Q",
-   "nom": "Sharks After Dark Podcast",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "eh5NAXou9Eg",
-   "date": "2026-12-13",
-   "titre": "J'ai testé le Deck Rouge Violet : Est-ce viable ? Lorcana Set 14 !",
-   "chaine": "UCltCUdM0DfWDkKOIrmBcFVQ",
-   "nom": "Stygiian",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "_cQeONFjXXQ",
-   "date": "2026-12-13",
-   "titre": "2nd Place at the Disney Lorcana World Championship | Player Interview with Wojciech",
-   "chaine": "UCU_QCY4c_k9WEw-uA6kw35g",
-   "nom": "Lorcana Villain",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "8jVJ269Nrzs",
-   "date": "2026-12-13",
-   "titre": "Lorcana's Best Deck Just Won a CCQ  Week 10 Meta Report",
-   "chaine": "UC4BjrV318h0d7pELBpN07eA",
-   "nom": "Dan Arnold Lorcana",
-   "langue": "en",
-   "type": "tournoi"
   }
  ]
 }
