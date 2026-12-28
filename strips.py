@@ -172,9 +172,10 @@ def bulle_anim(ident: str, texte: str, cx: float, haut: float, pointe: tuple) ->
     h = 24 * len(lignes_) + 18
     px, py = pointe
     tspans = "".join(f'<tspan x="{cx}" dy="{0 if i == 0 else 24}">{e(t)}</tspan>' for i, t in enumerate(lignes_))
-    return (f'<g class="{ident}"><path d="M{cx - 10} {haut + h - 3}L{px} {py}L{cx + 10} {haut + h - 3}z" fill="#fffaf0" stroke="{T}" stroke-width="2.2"/>'
+    bord, joint = (haut + 3, haut - 1) if py < haut else (haut + h - 3, haut + h - 5)      # la pointe sort par le haut ou par le bas
+    return (f'<g class="{ident}"><path d="M{cx - 10} {bord}L{px} {py}L{cx + 10} {bord}z" fill="#fffaf0" stroke="{T}" stroke-width="2.2"/>'
             f'<rect x="{cx - l / 2}" y="{haut}" width="{l}" height="{h}" rx="16" fill="#fffaf0" stroke="{T}" stroke-width="2.4"/>'
-            f'<rect x="{cx - 9}" y="{haut + h - 5}" width="18" height="6" fill="#fffaf0"/>'
+            f'<rect x="{cx - 9}" y="{joint}" width="18" height="6" fill="#fffaf0"/>'
             f'<text x="{cx}" y="{haut + 28}" text-anchor="middle" font-size="19" font-weight="700" fill="{T}" font-family="Georgia, serif">{tspans}</text></g>')
 
 
@@ -409,7 +410,7 @@ def anime_course() -> tuple:
                + victoire
                + bulle_anim("b1", "Je vais tous vous bannir !", 230, 76, (140, 160))
                + bulle_anim("b2", "Pendant ce temps,|je pars à l'aventure.", 410, 70, (510, 160))
-               + bulle_anim("b3", "Attends, j'avais pas fini !", 250, 186, (210, 196))
+               + bulle_anim("b3", "Attends, j'avais pas fini !", 200, 308, (184, 290))
                + legende("On gagne dès 20 points de Lore, tout de suite.", "Bannir des personnages ne rapporte pas de Lore."))
     k = [fondu("b1", D, .2, 1.9),
          cles("f-course", D, [(0, "transform:translateX(0)"), (2.0, "transform:translateX(0)"), (2.8, "transform:translateX(150px)"), (3.2, "transform:translateX(60px)"), (D, "transform:translateX(60px)")]),
