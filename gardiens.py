@@ -1,8 +1,7 @@
-"""Les gardiens d'encre : huit petites souris, une par grand deck du chapitre (28/12/2026).
+"""Les gardiens d'encre : les huit emblèmes de decks (emblemes.py) devenus personnages, avec un visage, des bras et l'accessoire de leur symbole (28/12/2026).
 
-Personnages originaux, clin d'œil à la plus célèbre des souris sans la copier : pelage naturel, moustaches, jamais la tête noire aux deux disques, ni culotte rouge ni gants blancs.
-Les deux encres du deck se lisent aux oreilles (une par encre) et sur l'accessoire, tiré de la decklist ; tout le reste est sobre. Les souris jouent les scènes de l'Atelier (strips, animations, films) ; ailleurs, chaque deck a son emblème (emblemes.py). SVG pur, sans filtre.
-Repère d'un gardien : (0, 0) au milieu du corps, sommet vers -78, pieds vers 56, largeur utile de -50 à 54.
+Personnages originaux, qui jouent les scènes de l'Atelier (strips, animations, films). Le corps est l'hexagone aux deux encres du deck. Ni gants blancs, ni oreilles rondes, ni visuel Disney. SVG pur, sans filtre.
+Repère d'un gardien : (0, 0) au milieu du corps, sommet vers -78, pieds vers 56, largeur utile de -55 à 55 (ailes : 80).
 """
 import math
 import random
@@ -15,14 +14,14 @@ TEINTES = {
 }
 # id : nom, deck (archétype de meta.json), encres, caractère, humeur du portrait, pose du portrait, qui elle est
 GARDIENS = {
-    "vigie": ("La Vigie", "detectives", ("Ambre", "Saphir"), "Rien n'échappe à sa loupe. Elle relève chaque indice, pioche une carte de plus, et referme le dossier.", "malin", (False, False), "souris détective"),
-    "abysse": ("L'Abysse", "leviathan", ("Rubis", "Émeraude"), "Il attend au fond, sans un bruit. Quand il remonte, la table entière est emportée.", "colere", (False, False), "souris exploratrice des profondeurs"),
-    "zenith": ("Le Zénith", "circle", ("Ambre", "Émeraude"), "Ce qui fane entre ses pattes refleurit. Une chanson, et ce qui dormait dans la défausse se relève.", "fier", (False, False), "souris des saisons"),
-    "rafale": ("La Rafale", "green-steel", ("Émeraude", "Acier"), "Tu la vois passer, jamais s'arrêter. Le temps de lever les yeux, elle a déjà gagné deux Lore.", "clin", (False, False), "souris ailée"),
-    "augure": ("L'Augure", "purple-steel", ("Améthyste", "Acier"), "Le jour, elle dort sur son grimoire. La nuit, elle a déjà lu la fin de la partie avant le premier tour.", "fier", (False, False), "souris au grimoire"),
-    "muse": ("La Muse", "yurple", ("Ambre", "Améthyste"), "Sa voix allume les étoiles une à une. Personne ne remarque que la main se vide.", "chante", (False, False), "souris chanteuse"),
-    "chronarque": ("Le Chronarque", "retro", ("Émeraude", "Améthyste"), "Il rejoue l'instant jusqu'à ce qu'il lui convienne. Ta meilleure carte ? Retournée dans ta main.", "malin", (False, False), "souris horlogère"),
-    "regente": ("La Régente", "princesses", ("Ambre", "Émeraude"), "Elle ne court pas : on s'écarte. Au quatrième tour, la couronne est déjà posée.", "fier", (False, False), "souris couronnée"),
+    "vigie": ("La Vigie", "detectives", ("Ambre", "Saphir"), "Rien n'échappe à sa loupe. Elle relève chaque indice, pioche une carte de plus, et referme le dossier.", "malin", (False, False), "l'œil des Detectives"),
+    "abysse": ("L'Abysse", "leviathan", ("Rubis", "Émeraude"), "Il attend au fond, sans un bruit. Quand il remonte, la table entière est emportée.", "colere", (False, False), "la machine des profondeurs"),
+    "zenith": ("Le Zénith", "circle", ("Ambre", "Émeraude"), "Ce qui fane entre ses mains refleurit. Une chanson, et ce qui dormait dans la défausse se relève.", "fier", (False, False), "le soleil de la savane"),
+    "rafale": ("La Rafale", "green-steel", ("Émeraude", "Acier"), "Tu la vois passer, jamais s'arrêter. Le temps de lever les yeux, elle a déjà gagné deux Lore.", "clin", (False, False), "l'aile qu'on n'attrape pas"),
+    "augure": ("L'Augure", "purple-steel", ("Améthyste", "Acier"), "Le jour, elle dort sur son grimoire. La nuit, elle a déjà lu la fin de la partie avant le premier tour.", "fier", (False, False), "la gargouille au grimoire"),
+    "muse": ("La Muse", "yurple", ("Ambre", "Améthyste"), "Sa voix allume les étoiles une à une. Personne ne remarque que la main se vide.", "chante", (False, False), "la flamme qui chante"),
+    "chronarque": ("Le Chronarque", "retro", ("Émeraude", "Améthyste"), "Il rejoue l'instant jusqu'à ce qu'il lui convienne. Ta meilleure carte ? Retournée dans ta main.", "malin", (False, False), "la montre qui recule"),
+    "regente": ("La Régente", "princesses", ("Ambre", "Émeraude"), "Elle ne court pas : on s'écarte. Au quatrième tour, la couronne est déjà posée.", "fier", (False, False), "la couronne des Princesses"),
 }
 
 
@@ -101,135 +100,99 @@ def feuille(x: float, y: float, t: float, c: str, k: float = 1) -> str:
     return f'<g transform="translate({x} {y}) rotate({t}) scale({k})"><path d="M0 0Q6 -7 0 -15Q-6 -7 0 0Z" fill="{c}"/><path d="M0 -1V-12" stroke="#fff" stroke-width=".8" opacity=".5"/></g>'
 
 
-def ailes(b: tuple, B: str, dx: float = 0, dy: float = 0, k: float = 1) -> str:
-    """Deux ailes de plumes ; classe « aile » : elles battent dans les animations."""
-    plumes = "".join(forme(d, B, t) for d, t in (("M8 30C38 34 60 12 64 -16C66 -32 68 -42 62 -54C50 -46 45 -34 44 -22Z", 1.6), ("M8 28C32 30 50 12 52 -12C53 -26 54 -36 49 -46C39 -38 34 -28 33 -14Z", 1.6), ("M6 26C24 24 38 10 38 -8C38 -18 39 -27 34 -35C26 -28 22 -18 21 -7Z", 1.6), ("M4 24C16 20 26 8 26 -4C26 -12 26 -18 22 -24C15 -18 12 -10 12 -2Z", 1.6)))
-    nervures = ligne("M18 27C44 22 56 2 59 -36M16 24C36 18 45 2 46 -30M12 21C26 14 33 2 33 -20", b[0], 1.1, .75)
-    une = f'<g class="aile">{plumes}{nervures}</g>'
-    return f'<g transform="translate({dx} {dy}) scale({k})"><g transform="scale(-1 1)">{une}</g>{une}</g>'
+# ---------- La famille : l'emblème du deck, avec un visage, des bras et l'accessoire de son symbole ----------
+DORE, DORE_OMBRE, CLAIR, CLAIR_OMBRE = "#ffd268", "#e09a34", "#fff8e8", "#e3cfa8"
+CORPS = "M0 -53L37 -32V12L0 33L-37 12V-32Z"
 
 
-# ---------- La famille : une même souris, huit caractères ----------
-# pelage : (clair, base, ombre)
-PELAGES = {"perle": ("#f1ece6", "#cfc7c0", "#8f8681"), "brun": ("#dcc0a2", "#b08c6b", "#6e5039"), "creme": ("#fffaf0", "#f0dfc4", "#b99a73"), "ardoise": ("#b9b5bf", "#85808f", "#4a4555")}
+def disque(x: float, y: float, r: float, c: str, t: float = 1.7) -> str:
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{NUIT}" stroke-width="{t}"/>'
 
 
-def patte(d: str, F: str) -> str:
-    """Un bras : un trait épais et cerné, couleur du pelage."""
-    return ligne(d, "#4a3a48", 10.4) + ligne(d, F, 8)
+def cerne(d: str, t: float, c: str) -> str:
+    """Un trait cerné de nuit : bras, jambes, manches."""
+    return ligne(d, NUIT, t + 3) + ligne(d, c, t)
 
 
-def cape(fond: str, doublure: str) -> str:
-    return forme("M-14 -14C-30 2 -37 32 -36 54Q0 62 36 54C37 32 30 2 14 -14Z", fond) + f'<path d="M-24 53C-24 30 -18 8 -10 -8H10C18 8 24 30 24 53Q0 59 -24 53Z" fill="{doublure}"/>'
+# Chaque accessoire rend (derrière le corps, sur la tête, dans la main) ; la main tenue est en (-46, 14).
+def vigie(a, b):                                                # Detectives : chapeau, loupe
+    chapeau = (forme("M-25 -45C-28 -66 -15 -75 0 -70C15 -75 28 -66 25 -45Z", CLAIR) + forme("M-25.500 -53Q0 -46 25.500 -53V-44H-25.500Z", b[1]) + forme("M-43 -43C-32 -52 32 -52 43 -43C41 -34 24 -38 0 -38C-24 -38 -41 -34 -43 -43Z", CLAIR))
+    loupe = cerne("M-46 14V2", 4, DORE_OMBRE) + disque(-46, -11, 12.500, DORE) + disque(-46, -11, 8.500, "#d8f0ff", 1.300) + ligne("M-51 -11Q-51 -16 -46 -17", "#fff", 1.800)
+    return "", chapeau, loupe
 
 
-def vigie(a, b, A, B, F):                                       # Detectives : chapeau, loupe
-    chapeau = forme("M-34 -52C-20 -60 20 -60 34 -52C22 -45 -22 -45 -34 -52Z", A) + forme("M-19 -54C-20 -70 -13 -77 -5 -74Q0 -71 5 -74C13 -77 20 -70 19 -54Q0 -49 -19 -54Z", A) + f'<path d="M-19.300 -59Q0 -54 19.300 -59L19 -54Q0 -49 -19 -54Z" fill="{b[1]}"/>'
-    col = forme("M-15 -13L0 -4L15 -13L20 -2L7 8L0 0L-7 8L-20 -2Z", A, 1.5) + forme("M-3 0H3L5 18L0 24L-5 18Z", B, 1.2)
-    loupe = ligne("M-31 17L-26 30", OR, 5) + f'<circle cx="-35" cy="5" r="12" fill="#fff" fill-opacity=".9" stroke="{OR}" stroke-width="3.400"/>' + ligne("M-42 3Q-40 -3 -34 -4", "#fff", 2)
-    return "", col, chapeau, loupe
+def abysse(a, b):                                               # Leviathan Retro : la crête de la machine, un cristal
+    crete = "".join(forme(d, a[1]) for d in ("M-22 -40L-31 -62L-8 -50Z", "M22 -40L31 -62L8 -50Z", "M-12 -46L0 -76L12 -46Z", "M34 -28L52 -34L36 -10Z", "M-34 -28L-52 -34L-36 -10Z"))
+    return crete, "", ligne("M-46 14V4", NUIT, 3) + forme("M-46 -20L-37 -8L-42 6H-50L-55 -8Z", b[0]) + ligne("M-55 -8H-37M-46 -20V6", b[1], 1.200)
 
 
-def abysse(a, b, A, B, F):                                      # Leviathan Retro : l'exploratrice des cités englouties
-    lunettes = ligne("M-25 -47Q0 -56 25 -47", "#5a4030", 5) + "".join(f'<circle cx="{x}" cy="-54" r="8.500" fill="{b[0]}" stroke="{OR}" stroke-width="3"/>' + ligne(f"M{x - 4} -55q1 -4 4 -4", "#fff", 1.6) for x in (-10, 10))
-    foulard = forme("M-18 -14Q0 -4 18 -14L20 -5Q0 7 -20 -5Z", A, 1.5) + forme("M8 -1L20 18L10 17L4 24L0 2Z", A, 1.4)
-    cristal = f'<circle cx="-33" cy="6" r="17" fill="{b[0]}" opacity=".35"/>' + forme("M-33 -11L-26 0L-29 19H-37L-40 0Z", B, 1.4) + ligne("M-33 -11V19M-40 0H-26", b[0], 1, .8)
-    return "", foulard, lunettes, cristal
+def zenith(a, b):                                               # Circle of Life : le soleil et la fleur
+    rayons = "".join(forme(f"M{p(*polaire(38, t - 9, 0, -12))}L{p(*polaire(60, t, 0, -12))}L{p(*polaire(38, t + 9, 0, -12))}Z", DORE, 1.900) for t in range(-190, 20, 20))
+    fleur = cerne("M-46 14C-44 6 -48 2 -46 -8", 2, b[1]) + feuille(-45, 4, 60, b[1], .7) + "".join(disque(*polaire(6.500, t, -46, -13), 4.800, CLAIR, 1.300) for t in range(0, 360, 60)) + disque(-46, -13, 4, DORE, 1.300)
+    return rayons, "", fleur
 
 
-def zenith(a, b, A, B, F):                                      # Circle of Life : ce qui fane refleurit
-    couronne = "".join(feuille(x, y, t, b[1], .8) for x, y, t in ((-22, -48, -70), (-13, -54, -40), (0, -57, 0), (13, -54, 40), (22, -48, 70)))
-    def fleur(x, y, r):
-        return "".join(f'<circle cx="{polaire(r, k * 72 - 90, x, y)[0]:.1f}" cy="{polaire(r, k * 72 - 90, x, y)[1]:.1f}" r="{r * .78:.1f}" fill="{a[0]}" stroke="{a[1]}" stroke-width=".8"/>' for k in range(5)) + f'<circle cx="{x}" cy="{y}" r="{r * .6:.1f}" fill="{a[1]}"/>'
-    tige = ligne("M-28 32C-32 18 -30 6 -34 -4", b[1], 2.4) + feuille(-30, 14, 60, b[1], .8) + fleur(-34, -9, 6)
-    return "", "", couronne + fleur(-17, -52, 4) + fleur(0, -56, 5) + fleur(17, -52, 4), tige
+def rafale(a, b):                                               # Émeraude/Acier évasif : ailes et écharpe de vent
+    B = "#cbd6e1"
+    une = '<g class="aile">' + forme("M30 6C38 -24 56 -44 78 -54C82 -46 80 -40 76 -37C81 -33 79 -26 73 -23C77 -18 73 -11 66 -10C68 -4 61 2 54 1C48 8 36 12 30 6Z", B) + ligne("M76 -37Q60 -30 48 -18M73 -23Q60 -18 50 -9M66 -10Q56 -8 50 -3", NUIT, 1.300) + "</g>"
+    bandeau = forme("M-37 -33L0 -54L37 -33V-25L0 -45L-37 -25Z", a[2]) + forme("M0 -58L6 -49L0 -40L-6 -49Z", CLAIR)
+    return miroir(une), bandeau, ligne("M-60 6H-48M-64 14H-50M-60 22H-48", CLAIR, 2.400)
 
 
-def rafale(a, b, A, B, F):                                      # Émeraude/Acier évasif : on la voit passer
-    echarpe = forme("M-18 -14Q0 -4 18 -14L20 -5Q0 7 -20 -5Z", A, 1.5) + forme("M14 -8C28 -12 34 0 50 -8C48 -1 47 3 51 8C36 14 28 2 14 1Z", A, 1.4)
-    return ailes(b, B, 0, 2, .82), echarpe, "", ""
+def augure(a, b):                                               # Améthyste/Acier : ailes de gargouille, grimoire
+    une = forme("M30 4C32 -20 44 -40 66 -54C66 -42 70 -34 80 -30C72 -24 70 -14 73 -4C63 -8 57 -3 56 6C48 0 38 0 30 6Z", melange(a[0], b[0], .5)) + ligne("M34 0C42 -18 52 -34 64 -46M38 2C50 -12 62 -22 74 -27", NUIT, 1.300)
+    cornes = miroir(forme("M14 -46C15 -58 22 -66 32 -70C30 -60 31 -50 27 -38Z", CLAIR))
+    livre = '<g transform="translate(-46 5)">' + forme("M-17 -10L0 -6L17 -10V12L0 16L-17 12Z", DORE_OMBRE) + forme("M0 -6C-5 -10 -10 -10 -14 -9V8C-10 7 -5 8 0 11C5 8 10 7 14 8V-9C10 -10 5 -10 0 -6Z", CLAIR, 1.500) + ligne("M0 -6V11M-10 -4q4 -1 7 1M-10 1q4 -1 7 1M10 -4q-4 -1 -7 1M10 1q-4 -1 -7 1", a[1], 1.300) + "</g>"
+    return miroir(une) + cornes, "", livre
 
 
-def augure(a, b, A, B, F):                                      # Améthyste/Acier : le grimoire et la lune
-    lune = ligne("M-23 -49Q0 -58 23 -49", b[1], 2.6) + f'<path d="M5 -66A9 9 0 1 0 5 -50A7 7 0 1 1 5 -66Z" fill="{b[0]}" stroke="{b[2]}" stroke-width="1"/>'
-    agrafe = forme("M-17 -14Q0 -5 17 -14L19 -6Q0 5 -19 -6Z", A, 1.4) + f'<circle cx="0" cy="-3" r="4" fill="{b[0]}" stroke="{b[2]}" stroke-width="1.100"/>'
-    livre = forme("M-46 12L-24 17L-2 12V34L-24 39L-46 34Z", A, 1.5) + forme("M-43 9Q-33 7 -24 13Q-15 7 -5 9V30Q-15 28 -24 34Q-33 28 -43 30Z", "#fffaf0", 1) + ligne("M-24 13V34M-39 15q6 -1 11 2M-39 21q6 -1 11 2M-20 17q5 -3 11 -2M-20 23q5 -3 11 -2", a[1], 1, .7)
-    return cape(A, b[1]), agrafe, lune, f'<g transform="translate(6 -13)">{livre}</g>'
+def muse(a, b):                                                 # Ambre/Améthyste : la flamme qui chante
+    flammes = forme("M-30 -34C-40 -52 -26 -60 -24 -72C-14 -68 -12 -60 -12 -54C-6 -64 -2 -74 4 -84C8 -70 16 -66 18 -56C22 -60 24 -64 24 -70C36 -60 38 -46 30 -32Z", CLAIR, 1.900) + forme("M-20 -38C-26 -50 -18 -54 -17 -60C-10 -56 -8 -50 -8 -46C-3 -52 0 -58 3 -66C8 -56 13 -52 14 -44C18 -46 20 -50 21 -54C28 -48 27 -42 22 -36Z", DORE, 1)
+    note = ligne("M-50 8V-16L-36 -20V4M-50 -10L-36 -14", NUIT, 6) + ligne("M-50 8V-16L-36 -20V4M-50 -10L-36 -14", DORE, 3) + "".join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="3.800" transform="rotate(-18 {x} {y})" fill="{DORE}" stroke="{NUIT}" stroke-width="1.500"/>' for x, y in ((-53, 9), (-39, 5)))
+    return flammes, "", note
 
 
-def muse(a, b, A, B, F):                                        # Ambre/Améthyste : elle chante et la main se vide
-    noeud = f'<g transform="translate(17 -56) rotate(24)">{forme("M0 0C-6 -9 -15 -9 -15 0C-15 9 -6 9 0 0C6 -9 15 -9 15 0C15 9 6 9 0 0Z", B, 1.3)}<circle r="3.400" fill="{a[1]}"/></g>'
-    robe = forme("M-14 -10Q0 -3 14 -10C18 8 27 30 28 47Q0 57 -28 47C-27 30 -18 8 -14 -10Z", B) + ligne("M-28 44Q0 54 28 44", a[1], 2.4) + ligne("M-14 -9Q0 -2 14 -9", a[0], 2.4)
-    lyre = ligne("M-42 -8C-48 8 -44 24 -34 26C-24 24 -20 8 -26 -8", OR, 3.6) + ligne("M-42 -3H-26", OR, 2.6) + ligne("M-38 -3V23M-34 -3V24M-30 -3V23", OR_CLAIR, 1)
-    return "", robe, noeud, lyre
+def chronarque(a, b):                                           # Rétro vert-violet : la montre qui recule
+    remontoir = cerne("M0 -52V-62", 7, DORE) + f'<circle cy="-69" r="6.500" fill="none" stroke="{NUIT}" stroke-width="7"/><circle cy="-69" r="6.500" fill="none" stroke="{DORE}" stroke-width="3.800"/>'
+    montre = disque(-46, -5, 15.500, DORE) + disque(-46, -5, 11.500, CLAIR, 1.300) + ligne("M-46 -5L-42 1M-46 -5H-51", NUIT, 2) + ligne("M-39 -6A7.500 7.500 0 0 0 -47 -13", b[1], 2.200) + f'<path d="M-46 -17V-9L-52 -13Z" fill="{b[1]}"/>'
+    return remontoir, "", montre
 
 
-def chronarque(a, b, A, B, F):                                  # Rétro vert-violet : on rejoue l'instant
-    gilet = forme("M-17 -10L0 10L17 -10C22 8 24 24 22 38Q0 47 -22 38C-24 24 -22 8 -17 -10Z", A) + "".join(f'<circle cx="0" cy="{y}" r="1.700" fill="{OR_CLAIR}"/>' for y in (18, 26, 34)) + forme("M0 -4L-12 -10V4ZM0 -4L12 -10V4Z", B, 1.2) + f'<circle cx="0" cy="-3.500" r="2.800" fill="{b[0]}"/>'
-    monocle = f'<circle cx="10" cy="-37.500" r="8.600" fill="#fff" fill-opacity=".14" stroke="{OR}" stroke-width="2"/>' + ligne("M18 -34C25 -26 24 -12 18 2", OR, 1)
-    montre = f'<circle cx="-35" cy="4" r="13" fill="#fffaf0" stroke="{OR}" stroke-width="3.200"/>' + ligne("M-35 -10v-4", OR, 4) + ligne("M-35 4V-4M-35 4L-29 7", NUIT, 1.8) + "".join(ligne(f"M{p(*polaire(9.5, t, -35, 4))}L{p(*polaire(8, t, -35, 4))}", a[1], 1.2) for t in range(0, 360, 90))
-    return "", gilet, monocle, montre
+def regente(a, b):                                              # Princesses aggro : couronne, sceptre
+    couronne = (forme("M-27 -39L-34 -68L-15 -56L0 -78L15 -56L34 -68L27 -39Q0 -31 -27 -39Z", DORE) + "".join(disque(x, y, 3.800, CLAIR, 1.400) for x, y in ((-34, -69), (0, -79), (34, -69)))
+                + forme("M0 -62L5.500 -53L0 -44L-5.500 -53Z", b[1], 1.300) + disque(-16, -46, 3, a[1], 1.200) + disque(16, -46, 3, a[1], 1.200))
+    return "", couronne, cerne("M-46 32V-8", 3.400, DORE) + forme("M-46 -28L-37 -16L-46 -3L-55 -16Z", b[1]) + ligne("M-51 -17L-46 -24", b[0], 1.800)
 
 
-def regente(a, b, A, B, F):                                     # Princesses aggro : la couronne au quatrième tour
-    couronne = forme("M-15 -53L-18 -70L-8 -62L0 -76L8 -62L18 -70L15 -53Q0 -48 -15 -53Z", OR_CLAIR, 1.5) + f'<circle cx="0" cy="-58" r="2.800" fill="{b[1]}"/>'
-    hermine = forme("M-19 -14Q0 -4 19 -14C25 -8 26 0 23 5Q0 15 -23 5C-26 0 -25 -8 -19 -14Z", "#fffaf0", 1.4) + "".join(ligne(f"M{x} {y}v3", NUIT, 1.6) for x, y in ((-15, -4), (-7, 3), (7, 3), (15, -4))) + f'<circle cx="0" cy="-3" r="3.600" fill="{b[1]}" stroke="{OR}" stroke-width="1.300"/>'
-    sceptre = ligne("M-33 -8L-27 44", OR, 3) + f'<circle cx="-34" cy="-13" r="6" fill="{b[1]}" stroke="{OR}" stroke-width="1.800"/>' + etoile(-34, -22, 5, OR)
-    return cape(A, b[1]), hermine, couronne, sceptre
-
-
-SOURIS = {"vigie": (vigie, "brun"), "abysse": (abysse, "ardoise"), "zenith": (zenith, "creme"), "rafale": (rafale, "perle"), "augure": (augure, "ardoise"), "muse": (muse, "creme"), "chronarque": (chronarque, "brun"), "regente": (regente, "perle")}
+ACCESSOIRES = {"vigie": vigie, "abysse": abysse, "zenith": zenith, "rafale": rafale, "augure": augure, "muse": muse, "chronarque": chronarque, "regente": regente}
 
 
 def gardien(qui: str, ident: str, visages: list | None = None, bras: tuple = (False, False), objet: bool = True) -> str:
-    """Un gardien en (0, 0). visages : [(classe, humeur)], le premier visible. ident : unique dans la page (dégradés). bras : un côté levé = la patte libre se lève. objet=False : pattes vides."""
+    """Un gardien en (0, 0) : l'emblème de son deck, vivant. visages : [(classe, humeur)], le premier visible. ident : unique dans la page (dégradés). bras : un côté levé = la main libre se lève. objet=False : mains vides."""
     encres, humeur = GARDIENS[qui][2], GARDIENS[qui][4]
     a, b = TEINTES[encres[0]], TEINTES[encres[1]]
-    dessin, pelage = SOURIS[qui]
-    f = PELAGES[pelage]
-    degrade = lambda nom, c, m: f'<linearGradient id="{nom}-{ident}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="{m}"/></linearGradient>'
-    defs = degrade("a", melange(a[1], a[0], .3), melange(a[1], a[2], .3)) + degrade("b", melange(b[1], b[0], .3), melange(b[1], b[2], .3)) + degrade("f", f[0], f[1])
-    A, B, F = (f"url(#{x}-{ident})" for x in "abf")
-    derriere, tenue, coiffe, tenu = dessin(a, b, A, B, F)
-    queue = ligne("M14 48C40 58 58 44 50 28C45 18 34 24 39 32", "#4a3a48", 6) + ligne("M14 48C40 58 58 44 50 28C45 18 34 24 39 32", melange(f[1], "#d99a94", .45), 3.8)
-    # une oreille par encre : c'est là que se lit le deck
-    oreilles = "".join(f'<circle cx="{x}" cy="-60" r="17.500" fill="{F}" stroke="{NUIT}" stroke-width="1.400"/><circle cx="{x * .98:.1f}" cy="-58.500" r="11.500" fill="{melange(t[1], f[0], .34)}"/>' for x, t in ((-25, a), (25, b)))
-    corps = (miroir(forme("M-4 54C-6 48 -22 46 -24 54C-24 58 -6 58 -4 54Z", F, 1.5)) + forme("M0 -18C-16 -16 -25 14 -23 36C-21 52 -10 54 0 54C10 54 21 52 23 36C25 14 16 -16 0 -18Z", F)
-             + f'<path d="M0 0C-9 4 -14 20 -13 34C-11 46 -5 49 0 49C5 49 11 46 13 34C14 20 9 4 0 0Z" fill="{f[0]}" opacity=".8"/>')
-    leve = any(bras)
-    libre = patte("M18 0C30 -2 36 -14 38 -26" if leve else "M17 0C26 8 27 18 20 27", f[1])
-    tete = (forme("M0 -62C-18 -62 -29 -50 -28 -36C-27 -24 -12 -14 0 -13C12 -14 27 -24 28 -36C29 -50 18 -62 0 -62Z", F)
-            + f'<path d="M0 -33C-10 -33 -16 -27 -14 -22C-10 -16 -4 -14 0 -14C4 -14 10 -16 14 -22C16 -27 10 -33 0 -33Z" fill="{f[0]}"/>'
-            + miroir(ligne("M13 -24L31 -28M13 -21L31 -20", f[2], .9, .8)))
+    degrade = lambda nom, c: f'<linearGradient id="{nom}-{ident}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{melange(c[1], c[0], .34)}"/><stop offset="1" stop-color="{melange(c[1], c[0], .04)}"/></linearGradient>'
+    derriere, coiffe, tenu = ACCESSOIRES[qui](a, b)
+    ma, mb = melange(a[1], a[0], .45), melange(b[1], b[0], .45)    # mains aux encres : jamais de gants blancs (Mickey)
+    jambes = cerne("M-13 26V49", 6, a[1]) + cerne("M13 26V49", 6, b[1]) + forme("M-9 55H-25C-26 47 -17 45 -9 48Z", DORE_OMBRE) + forme("M9 55H25C26 47 17 45 9 48Z", DORE_OMBRE)
+    corps = (f'<path d="{CORPS}" fill="{OR}" stroke="{NUIT}" stroke-width="9" stroke-linejoin="round"/><path d="{CORPS}" fill="{OR}" stroke="{OR}" stroke-width="6" stroke-linejoin="round"/>'
+             f'<path d="M0 -53L-37 -32V12L0 33Z" fill="url(#a-{ident})"/><path d="M0 -53L37 -32V12L0 33Z" fill="url(#b-{ident})"/><path d="{CORPS}" fill="none" stroke="{NUIT}" stroke-width="1.600" stroke-linejoin="round"/>')
+    libre = cerne("M39 0C48 -4 52 -14 53 -24" if any(bras) else "M39 2C48 6 51 13 48 21", 6, b[1]) + (disque(53, -27, 6, mb) if any(bras) else disque(47, 24, 6, mb))
 
     def visage(h, k):
-        return (oeil(-10, -38, 5.6, -1, h, ("#b98a5a", "#5a3a2a", "#2a1810"), k + "g") + oeil(10, -38, 5.6, 1, h, ("#b98a5a", "#5a3a2a", "#2a1810"), k + "d")
-                + f'<path d="M-4.200 -29.500Q0 -32 4.200 -29.500Q3.200 -25 0 -24.500Q-3.200 -25 -4.200 -29.500Z" fill="#8e4a55"/><circle cx="-1.200" cy="-28.800" r="1" fill="#fff" opacity=".8"/>' + ligne("M0 -24.500V-22", "#4a3a48", 1.2) + bouche(0, -21.5, 5, h))
+        return (oeil(-13.5, -14, 8.6, -1, h, ("#b98a5a", "#5a3a2a", "#2a1810"), k + "g") + oeil(13.5, -14, 8.6, 1, h, ("#b98a5a", "#5a3a2a", "#2a1810"), k + "d")
+                + "".join(f'<ellipse cx="{x}" cy="1" rx="5" ry="3" fill="#ff9f8f" opacity=".6"/>' for x in (-25, 25)) + f'<g transform="translate(0 6) scale(1.35)">{bouche(0, 0, 5.500, h)}</g>')
     faces = "".join(f'<g class="{c}"{"" if n == 0 else " opacity=\"0\""}>{visage(h, f"y{n}-{ident}")}</g>' for n, (c, h) in enumerate(visages or [("", humeur)]))
-    bras_objet = patte("M-17 0C-25 4 -33 12 -36 21", f[1])
-    poing = f'<circle cx="-36" cy="22" r="5.200" fill="{f[1]}" stroke="#4a3a48" stroke-width="1.300"/>'
-    monocle = qui == "chronarque"                               # le monocle passe devant l'œil, les coiffes derrière les expressions
-    s = f'{queue}{derriere}{corps}{tenue}{libre}{oreilles}{tete}{"" if monocle else coiffe}{faces}{coiffe if monocle else ""}'
-    s += bras_objet + (f'<g transform="translate(-5 0)">{tenu}</g>' if objet else "") + poing
-    for lettre, teinte in (("a", a[2]), ("b", b[2]), ("f", f[2])):   # contour dans la couleur de la pièce, jamais noir
-        s = s.replace(f'fill="url(#{lettre}-{ident})" stroke="{NUIT}"', f'fill="url(#{lettre}-{ident})" stroke="{melange(teinte, NUIT, .4)}"')
-    return f'<defs>{defs}</defs><ellipse cx="0" cy="56" rx="34" ry="4.500" fill="{NUIT}" opacity=".18"/>{s}'
+    main = cerne("M-39 2C-46 4 -48 8 -46 14", 6, a[1])
+    return (f'<defs>{degrade("a", a)}{degrade("b", b)}</defs><ellipse cx="0" cy="56" rx="34" ry="4.500" fill="{NUIT}" opacity=".18"/>{derriere}{jambes}{libre}{corps}{coiffe}{faces}{main}'
+            f'{tenu if objet else ""}{disque(-46, 15, 6, ma)}')
 
 
 # ---------- Le portrait, pour la galerie de l'Atelier ----------
 def portrait(qui: str) -> str:
-    """Portrait : la souris sur un parchemin uni, sous une étoile filante. Les deux encres ne reviennent qu'en bas du cadre, d'un trait."""
+    """Le personnage seul, sur fond transparent."""
     nom, _, encres, _, humeur, pose, espece = GARDIENS[qui]
-    a, b = TEINTES[encres[0]][1], TEINTES[encres[1]][1]
-    i = "p-" + qui
-    arche = "M14 246V104C14 50 54 14 110 14C166 14 206 50 206 104V246Z"
-    return (f'<svg viewBox="0 0 220 262" role="img" aria-label="{nom}, {espece}, aux encres {encres[0]} et {encres[1]}"><defs><clipPath id="ar-{i}"><path d="{arche}"/></clipPath>'
-            f'<linearGradient id="fo-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e2c6"/></linearGradient>'
-            f'<linearGradient id="fi-{i}"><stop offset="0" stop-color="{OR}" stop-opacity="0"/><stop offset="1" stop-color="{OR}"/></linearGradient></defs>'
-            f'<path d="{arche}" fill="url(#fo-{i})"/><g clip-path="url(#ar-{i})"><path d="M14 224Q110 212 206 224V246H14Z" fill="#e6d3b1"/><path d="M14 241H110V246H14Z" fill="{a}"/><path d="M110 241H206V246H110Z" fill="{b}"/></g>'
-            f'<path d="M40 112C44 60 84 32 128 34C148 35 162 42 172 52" fill="none" stroke="url(#fi-{i})" stroke-width="1.800" stroke-linecap="round"/>{etoile(174, 54, 9, OR)}'
-            f'<g transform="translate(110 153) scale(1.28)">{gardien(qui, i, [("", humeur)], pose)}</g>'
-            f'<path d="{arche}" fill="none" stroke="{OR}" stroke-width="2"/></svg>')
+    return f'<svg viewBox="0 0 220 200" role="img" aria-label="{nom}, {espece}, aux encres {encres[0]} et {encres[1]}"><g transform="translate(110 116) scale(1.32)">{gardien(qui, "p-" + qui, [("", humeur)], pose)}</g></svg>'
 
 
 # ---------- Le décor : la nuit d'encre, son observatoire et ses six aurores ----------

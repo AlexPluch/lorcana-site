@@ -24,7 +24,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Calendrier : `assets/calendrier.json` (dates et champ `verifie`). Sous-menus : `SOUS_MENUS` dans `site.py`.
 - Sources : `assets/sources.json` → `sources.html`, avec les liens cités relevés dans les pages. Une nouvelle source de données y a sa ligne ; `utilise` = le script qui la lit, impossible à supprimer tant qu'il s'en sert.
 - Emblèmes des decks : `emblemes.py` (un hexagone coupé en deux aux encres du deck, un seul symbole clair tiré de ses cartes clés) : accueil, guides, decks, tier list, images de partage. Un deck doit se reconnaître au premier coup d'œil, même en petit.
-- Gardiens et logo : `gardiens.py` (huit petites souris originales, une par archétype, avec visage : seulement pour l'Atelier, strips, animations et films ; jamais la silhouette ni le costume de Mickey) et `LOGO` dans `strips.py` (« 19 » sur un hexagone de nuit, un côté par encre : jamais la paire d'un seul deck). Après un changement : `visuel_partage.py`, puis les films (`video_*.py --site`).
+- Gardiens et logo : `gardiens.py` (les emblèmes avec un visage, des bras et leur accessoire : seulement pour l'Atelier, strips, animations et films ; ni gants blancs ni oreilles rondes) et `LOGO` dans `strips.py` (« 19 » sur un hexagone de nuit, un côté par encre : jamais la paire d'un seul deck). Après un changement : `visuel_partage.py`, puis les films (`video_*.py --site`).
 - « En bref » en haut des guides : `EN_BREF` dans `site.py` (plan, clé, liste) ; meilleur et pire duel calculés depuis `duels.json`.
 - Chapitres : `chapitre-N.html` créées toutes seules depuis `cartes.json`.
 - Ressources : `assets/ressources.json`. Rien qui révèle une équipe, une boutique ou un lieu de jeu.

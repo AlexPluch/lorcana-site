@@ -1802,7 +1802,7 @@ def page_strips() -> str:
         episodes_animes.append(f'<article class="episode-anime"><h3>{e(titre)}</h3><style>{css}</style><figure class="anime" id="anim-{ident}">{svg}</figure>'
                                f'<p class="actions"><button type="button" class="lancer-anime" aria-controls="anim-{ident}">Lancer l\'épisode</button></p>'
                                f'<details><summary>Le texte de l\'épisode</summary><ol>{"".join(f"<li>{e(t)}</li>" for t in texte)}</ol></details></article>')
-    galerie = "".join(f'<li><figure><img src="gardien-{q}.svg" alt="" width="220" height="262" loading="lazy" decoding="async"><figcaption><strong>{e(v[0])}</strong> <span>{e(v[6][0].upper() + v[6][1:])}</span> <span class="info">{pastilles(list(v[2]))}</span><span>{e(v[3])}</span><a href="{GUIDES[v[1]]}">Le guide de son deck</a></figcaption></figure></li>'
+    galerie = "".join(f'<li><figure><img src="gardien-{q}.svg" alt="" width="220" height="200" loading="lazy" decoding="async"><figcaption><strong>{e(v[0])}</strong> <span>{e(v[6][0].upper() + v[6][1:])}</span> <span class="info">{pastilles(list(v[2]))}</span><span>{e(v[3])}</span><a href="{GUIDES[v[1]]}">Le guide de son deck</a></figcaption></figure></li>'
                       for q, v in STRIPS.GARDIENS.items())
     return f"""<h1>L'Atelier d'encre</h1>
 <p class="chapo">Huit gardiens d'encre jouent les règles et les petites misères des joueurs de Lorcana, en moins de trente secondes.</p>
@@ -3298,7 +3298,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
     sorties["style.css"] = alleger_css(sorties["style.css"])
     ouvre = '<svg xmlns="http://www.w3.org/2000/svg" '
-    for q, v in STRIPS.GARDIENS.items():                            # l'emblème de chaque deck (partout) et la souris de l'Atelier, gardés en cache par le navigateur
+    for q, v in STRIPS.GARDIENS.items():                            # l'emblème de chaque deck (partout) et le personnage de l'Atelier, gardés en cache par le navigateur
         sorties[f"embleme-{v[1]}.svg"] = STRIPS.embleme(v[1]).replace("<svg ", ouvre, 1)
         sorties[f"gardien-{q}.svg"] = STRIPS.portrait_esprit(q).replace("<svg ", ouvre, 1)
     sorties["paysage.svg"] = f'{ouvre}viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">{STRIPS.gardiens.nuit("p", 1600, 620, 520, (1010, 1.55), .3)}</svg>'

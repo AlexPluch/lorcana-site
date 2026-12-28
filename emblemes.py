@@ -7,7 +7,6 @@ import math
 
 NUIT, OR, CLAIR = "#1d1638", "#c9a35a", "#fff8e8"
 HEXAGONE = "M110 10L197 60V160L110 210L23 160V60Z"
-C, N = CLAIR, NUIT
 
 
 def polaire(r: float, a: float, cx: float = 110, cy: float = 110) -> tuple:
@@ -27,83 +26,99 @@ def melange(c: str, d: str, k: float) -> str:
     return "#" + "".join(f"{round(int(c[n:n + 2], 16) * (1 - k) + int(d[n:n + 2], 16) * k):02x}" for n in (1, 3, 5))
 
 
-# ---------- Outils : f = forme pleine, l = trait, o = disque ----------
-def f(d: str, c: str = CLAIR, plus: str = "") -> str:
-    return f'<path d="{d}" fill="{c}" {plus}/>'
+# ---------- Outils : f = pièce cernée de nuit, l = trait, o = disque cerné ; le cerne détache le symbole des deux encres ----------
+DORE, DORE_OMBRE, CLAIR_OMBRE, CERNE = "#ffd268", "#e09a34", "#e3cfa8", 7
+
+
+def f(d: str, c: str = CLAIR, t: float = CERNE) -> str:
+    return f'<path d="{d}" fill="{c}"' + (f' stroke="{NUIT}" stroke-width="{t}" stroke-linejoin="round"/>' if t else "/>")
 
 
 def l(d: str, t: float, c: str = CLAIR) -> str:
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
-def o(x: float, y: float, r: float, c: str = CLAIR, plus: str = "") -> str:
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {plus}/>'
+def cerne(d: str, t: float, c: str = CLAIR) -> str:
+    """Un trait épais, cerné de nuit."""
+    return l(d, t + CERNE, NUIT) + l(d, t, c)
 
 
-def membre(points: list, largeurs: list, filet: bool = False, couleur: str = CLAIR) -> str:
-    """Un membre effilé : une courbe qui passe par les points, avec une largeur à chacun. filet : un fin liseré clair, pour le détacher du corps."""
-    pts = [points[0], *points, points[-1]]
-    axe = []
-    for n in range(len(points) - 1):
-        (ax, ay), (bx, by), (cx, cy), (dx, dy) = pts[n:n + 4]
-        for i in range(8 + (n == len(points) - 2)):
-            t = i / 8
-            f = lambda a, b, c, d: .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
-            axe.append((f(ax, bx, cx, dx), f(ay, by, cy, dy), largeurs[n] + (largeurs[n + 1] - largeurs[n]) * t))
-    g, d = [], []
-    for i, (x, y, l) in enumerate(axe):
-        (x0, y0, _), (x1, y1, _) = axe[max(0, i - 1)], axe[min(len(axe) - 1, i + 1)]
-        k = math.hypot(x1 - x0, y1 - y0) or 1
-        nx, ny = -(y1 - y0) / k * l / 2, (x1 - x0) / k * l / 2
-        g.append((x + nx, y + ny)); d.append((x - nx, y - ny))
-    r0, r1 = largeurs[0] / 2, largeurs[-1] / 2
-    chemin = f"M{'L'.join(p(*q) for q in g)}A{r1:.1f} {r1:.1f} 0 0 0 {p(*d[-1])}L{'L'.join(p(*q) for q in d[::-1])}A{r0:.1f} {r0:.1f} 0 0 0 {p(*g[0])}Z"
-    return f'<path d="{chemin}" fill="{couleur}"{f" stroke=\"{NUIT}\" stroke-width=\"1.300\"" if filet else ""}/>'
+def o(x: float, y: float, r: float, c: str = CLAIR, t: float = CERNE) -> str:
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"' + (f' stroke="{NUIT}" stroke-width="{t}"/>' if t else "/>")
+
+
+def dedans(s: str) -> str:
+    """Le sol ou l'eau, coupés au bord de l'hexagone."""
+    return f'<g clip-path="url(#eh)">{s}</g>'
+
+
+def miroir(s: str) -> str:
+    return f'{s}<g transform="translate(220 0) scale(-1 1)">{s}</g>'
 
 
 # ---------- Les huit symboles ----------
-def detective() -> str: # chapeau, et la loupe dessous
-    return (f("M67 78C65 50 84 42 104 50C110 53 114 53 120 50C140 42 157 50 155 78Z")+f("M66 70H156L157 82H65Z",N)+f("M44 88C64 74 158 74 178 88C182 94 172 99 160 97C130 91 92 91 62 97C50 99 40 94 44 88Z")
-            +l("M128 150L150 174",13)+o(110,132,27,"none",f'stroke="{C}" stroke-width="10"')+l("M97 128Q100 117 111 116",5))
+def detective(a: tuple, b: tuple) -> str:
+    """Le chapeau posé sur une grande loupe."""
+    return (cerne("M141 153L166 180", 15, DORE_OMBRE) + o(112, 126, 41, DORE) + o(112, 126, 29, "#d8f0ff", 5) + l("M94 128Q95 111 110 107", 6, "#fff")
+            + f("M66 86C62 52 82 36 104 45C110 48 114 48 120 45C142 36 162 52 158 86Z") + f("M136 43C152 44 160 60 158 86H138C144 70 144 54 136 43Z", CLAIR_OMBRE, 0) + f("M65 72Q112 82 159 72L160 88H64Z", b[1], 5)
+            + f("M37 90C54 74 170 74 187 90C184 106 150 101 112 101C74 101 40 106 37 90Z"))
 
 
-def leviathan() -> str: # le serpent-machine sort des vagues
-    return (f("M148 150C158 134 158 116 146 102C138 94 126 96 112 100L70 106C60 107 54 102 56 95L64 92L58 84C64 64 84 50 108 48L118 30L128 48L144 38L146 58L166 56L160 74L182 82L170 96C180 116 180 134 174 152L148 150Z")
-            +o(104,72,9,N)+o(104,72,3.6,C)+l("M66 93L112 87",4,N)+f("M76 92l4 9l5 -10zM92 90l4 9l5 -10z",N)+l("M160 108L172 104M163 123L176 121M160 138L175 139",4,N)
-            +l("M52 168Q62 157 72 168T92 168T112 168T132 168T152 168T168 166",9)+l("M80 187Q90 177 100 187T120 187T140 187",8))
+def leviathan(a: tuple, b: tuple) -> str:
+    """La machine des profondeurs : gueule ouverte, œil allumé, deux anneaux qui sortent de l'eau."""
+    acier, sombre = "#d9efe0", "#8fbfa3"
+    return (f("M150 172C150 134 182 134 182 176Z", sombre) + f("M124 40L146 22L148 50ZM150 56L176 48L166 74ZM160 84L184 84L168 104Z", a[1])
+            + f("M112 176C118 150 128 132 122 116C116 106 100 108 88 116L52 128C46 120 48 114 54 110L78 100L40 98C34 82 44 62 66 52C92 38 128 36 148 56C174 82 166 130 154 176Z", acier)
+            + f("M148 56C174 82 166 130 154 176H136C150 134 156 92 148 56Z", sombre, 0) + l("M136 120Q150 122 160 116M132 140Q146 144 157 138M126 158Q140 162 152 158", 4.500, NUIT)
+            + f("M46 98L54 110L62 99ZM66 99.500L73 108L80 100Z", CLAIR, 0) + l("M42 98L84 100", 5, NUIT) + o(96, 72, 14, a[1], 6) + o(96, 72, 6, DORE, 0) + dedans(f("M0 170Q14 154 28 168T56 168T84 168T112 168T140 168T168 168T196 168T224 168V220H0Z", CLAIR) + l("M58 188Q70 178 82 188T106 188T130 188T154 188", 6, sombre)))
 
 
-def cercle() -> str: # le soleil se lève sur la savane
-    return (f'<path d="M63 120A47 47 0 1 1 157 120Z" fill="{C}"/>'+''.join(f(f"M{P(55,t-6.5,110,118)}L{P(75,t,110,118)}L{P(55,t+6.5,110,118)}Z") for t in(-172,-149,-126,-103,-77,-54,-31,-8))
-            +f("M44 132C70 122 150 122 176 132C180 138 176 142 168 141C140 136 80 136 52 141C44 142 40 138 44 132Z")+f("M106 142C104 124 100 112 88 102L93 98C101 104 105 110 108 116C111 106 118 98 127 93L131 98C119 108 114 124 114 142Z",N)
-            +f("M66 101C70 86 88 80 104 83C118 74 144 80 150 97C136 93 122 100 110 97C96 103 80 96 66 101Z",N)+l("M72 160Q110 151 148 160",8))
+def cercle(a: tuple, b: tuple) -> str:
+    """Le grand soleil derrière l'arbre de la savane."""
+    rayons = "".join(f"M{P(66, t - 8, 110, 104)}L{P(88, t, 110, 104)}L{P(66, t + 8, 110, 104)}Z" for t in range(-198, 20, 24))
+    return (f(rayons, CLAIR, 5) + o(110, 104, 56, DORE) + o(110, 104, 42, "#ffe9a8", 0)
+            + dedans(f("M0 168Q110 138 220 168V220H0Z", CLAIR) + l("M70 176Q110 166 150 176", 5, CLAIR_OMBRE))
+            + f("M98 162C104 140 102 128 82 112L91 106C101 113 106 119 110 128C114 117 122 110 133 105L139 112C122 122 118 138 124 162Z", NUIT, 0)
+            + f("M56 112C50 94 70 82 88 88C96 72 126 70 136 84C156 80 172 94 164 110C148 104 134 112 118 107C100 115 76 106 56 112Z", NUIT, 0))
 
 
-def aile() -> str: # une aile déployée, le vent dessous
-    pl=[((62,132),(96,72),(172,46),17),((66,138),(108,92),(178,74),16),((72,144),(116,110),(172,100),15),((80,149),(120,126),(158,123),14),((88,152),(116,142),(138,142),12)]
-    return ''.join(membre([p0,p1,p2],[10,w+5,8],False,C) for p0,p1,p2,w in pl)+f("M52 126C56 108 74 92 92 88C88 112 92 134 104 152C84 160 48 156 52 126Z")+l("M68 170H128M88 187H132",8)
+def aile(a: tuple, b: tuple) -> str:
+    """Une aile déployée, lancée dans le vent."""
+    return (cerne("M58 178H108", 7) + cerne("M86 194H132", 7)
+            + f("M48 146C42 100 84 62 186 34C192 50 187 62 177 69C189 73 188 88 173 97C183 103 178 118 161 122C168 131 159 145 143 146C142 158 126 164 110 158C94 172 54 172 48 146Z", "#cbd6e1")
+            + l("M177 69Q146 78 122 94M173 97Q144 104 118 116M161 122Q138 126 116 134", 5, NUIT)
+            + f("M48 146C44 108 70 80 112 64C122 76 117 88 108 95C119 101 114 115 103 119C110 128 102 140 92 142C92 154 80 164 66 163C54 162 50 156 48 146Z", CLAIR) + l("M62 140C61 118 72 102 90 90", 5, CLAIR_OMBRE))
 
 
-def gargouille() -> str: # le grimoire aux ailes de gargouille, sous la lune
-    w="M110 112C120 84 138 66 164 56C164 70 170 80 180 86C170 90 167 98 169 110C158 106 151 111 149 122C138 116 124 116 110 124Z"
-    return (f(w)+f'<g transform="translate(220 0) scale(-1 1)">{f(w)}</g>'+l("M118 108C132 86 146 74 162 62M122 114C138 100 156 92 174 88",3.6,N)+l("M102 108C88 86 74 74 58 62M98 114C82 100 64 92 46 88",3.6,N)
-            +f("M110 122C94 108 74 108 58 114V168C76 162 94 164 110 178C126 164 144 162 162 168V114C146 108 126 108 110 122Z",C,f'stroke="{N}" stroke-width="5" stroke-linejoin="round"')+l("M110 124V174M72 126q14 -4 26 5M72 141q14 -4 26 5M148 126q-14 -4 -26 5M148 141q-14 -4 -26 5",4.4,N)
-            +f("M116 34A20 20 0 1 0 128 66A17 17 0 1 1 116 34Z"))
+def gargouille(a: tuple, b: tuple) -> str:
+    """Le grimoire aux ailes de gargouille, devant la pleine lune."""
+    une = f("M110 122C114 92 130 66 160 46C160 62 168 74 188 80C176 88 174 100 178 116C164 112 156 118 154 132C142 124 126 122 110 132Z", mele(a, b)) + l("M118 112C128 88 142 68 158 54M126 118C142 100 160 90 178 84", 4, NUIT)
+    page = f("M110 128C94 114 74 114 56 120V174C74 168 94 170 110 184Z", CLAIR, 6) + l("M70 134q14 -4 27 5M70 148q14 -4 27 5", 4.500, melange(a[1], NUIT, .2))
+    return o(110, 72, 40, "#ffe9a8") + o(96, 58, 6, "#f0cf80", 0) + o(126, 50, 4.500, "#f0cf80", 0) + miroir(une) + f("M48 124L110 138L172 124V182L110 198L48 182Z", DORE_OMBRE) + miroir(page)
 
 
-def flamme() -> str: # la flamme qui chante
-    return (f("M114 28C120 62 164 78 160 128C157 164 134 182 110 182C84 182 62 164 60 130C58 104 74 92 80 64C94 70 98 80 98 92C110 78 116 56 114 28Z")
-            +f'<ellipse cx="98" cy="152" rx="13" ry="10" transform="rotate(-18 98 152)" fill="{N}"/><ellipse cx="132" cy="144" rx="13" ry="10" transform="rotate(-18 132 144)" fill="{N}"/>'+l("M108 148V108L142 100V140",7,N)+l("M108 118L142 110",7,N))
+def mele(a: tuple, b: tuple) -> str:
+    return melange(a[0], b[0], .5)
 
 
-def horloge() -> str: # l'heure repart en arrière
-    return (l(f"M{P(62,-28)}A62 62 0 1 1 {P(62,-122)}",12)+f(f"M{P(84,-116)}L{P(40,-116)}L{P(63,-82)}Z")
-            +''.join(l(f"M{P(44,t)}L{P(38,t)}",5) for t in(0,90,180))+l("M110 112V82M110 112L90 126",9)+o(110,112,7))
+def flamme(a: tuple, b: tuple) -> str:
+    """La flamme qui chante."""
+    return (f("M116 18C124 54 172 76 168 130C165 168 140 190 110 190C80 190 54 168 52 132C50 104 68 88 74 58C90 64 96 76 96 88C108 72 116 48 116 18Z", CLAIR)
+            + f("M118 60C124 84 152 96 150 134C148 162 130 178 110 178C88 178 72 162 70 138C69 122 78 110 82 98C90 104 96 110 98 118C108 104 118 86 118 60Z", DORE, 0)
+            + cerne("M94 156V116L134 106V146", 0, NUIT) + l("M94 156V114L134 104V146M94 126L134 116", 8, NUIT) + o(84, 157, 12, NUIT, 0) + o(124, 148, 12, NUIT, 0))
 
 
-def couronne() -> str:
-    return (f("M56 146L42 78L78 106L110 54L142 106L178 78L164 146Q110 158 56 146Z")+o(42,72,9)+o(110,46,10)+o(178,72,9)+f("M57 156Q110 168 163 156L161 172Q110 184 59 172Z")
-            +f("M110 106L122 124L110 142L98 124Z",N)+o(76,130,6,N)+o(144,130,6,N))
+def horloge(a: tuple, b: tuple) -> str:
+    """Une montre dont l'aiguille repart en arrière."""
+    return (cerne("M110 42V30", 12, DORE) + f'<circle cx="110" cy="22" r="10" fill="none" stroke="{NUIT}" stroke-width="13"/><circle cx="110" cy="22" r="10" fill="none" stroke="{DORE}" stroke-width="6"/>' + o(110, 116, 70, DORE) + o(110, 116, 56, CLAIR, 5)
+            + "".join(l(f"M{P(48, t, 110, 116)}L{P(42, t, 110, 116)}", 6, NUIT) for t in (0, 90, 180)) + l(f"M{P(34, -10, 110, 116)}A34 34 0 1 0 {P(34, -100, 110, 116)}".replace("1 0", "0 0", 1), 9, b[1])
+            + f(f"M{P(50, -98, 110, 116)}L{P(17, -98, 110, 116)}L{P(39, -138, 110, 116)}Z", b[1], 0) + l("M110 116L128 142M110 116H86", 9, NUIT) + o(110, 116, 8, NUIT, 0))
+
+
+def couronne(a: tuple, b: tuple) -> str:
+    """La couronne des Princesses, ses joyaux aux deux encres."""
+    return (f("M52 150L36 78L76 106L110 46L144 106L184 78L168 150Z", DORE) + f("M144 106L184 78L168 150H140Z", DORE_OMBRE, 0) + o(36, 74, 11, CLAIR) + o(110, 42, 13, CLAIR) + o(184, 74, 11, CLAIR)
+            + f("M50 144Q110 160 170 144L166 176Q110 192 54 176Z", CLAIR) + f("M110 88L126 112L110 136L94 112Z", b[1], 5) + o(78, 163, 7, a[1], 4) + o(110, 168, 7, b[1], 4) + o(142, 163, 7, a[1], 4))
 
 
 # archétype de meta.json : symbole
@@ -115,7 +130,8 @@ def embleme(archetype: str, a: tuple, b: tuple) -> str:
     def fondu(cle: str, c: tuple) -> str:
         return (f'<linearGradient id="{cle}-{archetype}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{melange(c[1], c[0], .2)}"/>'
                 f'<stop offset="1" stop-color="{melange(c[1], c[2], .35)}"/></linearGradient>')
+    symbole = SYMBOLES[archetype](a, b).replace("url(#eh)", f"url(#eh-{archetype})")
     moities = "".join(f'<path d="{d}" fill="url(#{cle}-{archetype})" stroke="url(#{cle}-{archetype})" stroke-width="3" stroke-linejoin="round"/>'
                       for cle, d in (("ea", "M110 10L23 60V160L110 210Z"), ("eb", "M110 10L197 60V160L110 210Z")))
-    return (f'<svg viewBox="0 0 220 220"><defs>{fondu("ea", a)}{fondu("eb", b)}</defs><path d="{HEXAGONE}" fill="{OR}" stroke="{OR}" stroke-width="16" stroke-linejoin="round"/>'
-            f'<path d="{HEXAGONE}" fill="{NUIT}" stroke="{NUIT}" stroke-width="8" stroke-linejoin="round"/>{moities}{SYMBOLES[archetype]()}</svg>')
+    return (f'<svg viewBox="0 0 220 220"><defs>{fondu("ea", a)}{fondu("eb", b)}<clipPath id="eh-{archetype}"><path d="{HEXAGONE}"/></clipPath></defs><path d="{HEXAGONE}" fill="{OR}" stroke="{OR}" stroke-width="16" stroke-linejoin="round"/>'
+            f'<path d="{HEXAGONE}" fill="{NUIT}" stroke="{NUIT}" stroke-width="8" stroke-linejoin="round"/>{moities}{symbole}</svg>')
