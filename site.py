@@ -3501,6 +3501,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             f = f'chapitre-{c["code"]}.html'
             RUBRIQUES[f] = RUBRIQUES["cartes.html"]
             google[f] = f'{c["nom"]} : liste des cartes Lorcana du chapitre {c["code"]}'
+            if len(google[f]) > 65:             # Google coupe au-delà
+                google[f] = f'{c["nom"]} : cartes Lorcana du chapitre {c["code"]}'
             ajouter(f, f'Chapitre {c["code"]}, {c["nom"]}', corps_, desc)
     ajouter("sources.html", "Les sources", page_sources(sorties), "D'où viennent les cartes, les prix, les règles et les statistiques Disney Lorcana de 19 Lore, avec tous les liens cités, page par page.")
     for f, (vers, titre) in DEPLACEES.items():
