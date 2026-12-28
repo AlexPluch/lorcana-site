@@ -16,6 +16,7 @@
     history.replaceState(null, '', u);
   }
 
+  document.querySelector('.choix-antiseche').classList.add('pret');   // avant ce script, style.css ne montre que Leviathan
   boutons.forEach(b => b.addEventListener('click', () => choisir(b.dataset.deck)));
   let depart = new URLSearchParams(location.search).get('deck');
   try { depart = depart || localStorage.getItem(CLE); } catch { /* rien */ }

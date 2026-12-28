@@ -856,7 +856,7 @@ def page_a_revoir(base: dict) -> str:
     corps, citees = rendre(base, "moments.json", "\n".join(blocs))
     moments, duree = doc["moments"], sum(x["fin"] - x["debut"] for x in doc["moments"])
     chapitres = "".join(f'<li><button type="button" data-moment="{e(x["id"])}"><strong>{e(x["titre"])}</strong><span>{e(x["tournoi"])}</span></button></li>' for x in moments)
-    best_of = f"""<section class="best-of" id="best-of" aria-labelledby="best-of-titre" hidden>
+    best_of = f"""<section class="best-of" id="best-of" aria-labelledby="best-of-titre" data-js>
 <div class="ecran" id="ecran"><img src="https://i.ytimg.com/vi/{moments[0]["video"]}/hqdefault.jpg" alt="" width="480" height="360"><button type="button" id="lancer">{picto("play-circle")}<span>Lancer le best of</span></button></div>
 <div class="regie"><h2 id="best-of-titre">Le best of</h2>
 <p id="best-of-texte">{len(moments)} moments à la suite, {round(duree / 60)} minutes. Le lecteur YouTube se charge quand tu appuies.</p>
@@ -1474,7 +1474,7 @@ def page_actus(actus: dict) -> str:
     derniere, *avant = actus["editions"]
     archives = "".join(f'<details><summary>Semaine du {date_fr(x["date"])}</summary>{edition(x)}</details>' for x in avant)
     return f"""<h1>Actualités Disney Lorcana</h1>
-<p class="chapo">Ce qu'il faut retenir de la semaine du {date_age(derniere["date"], 10)}.</p>
+<p class="chapo">Ce qu'il faut retenir de la semaine du {date_fr(derniere["date"])}.</p>
 <h2>À retenir</h2>
 {edition(derniere)}
 {archives}
@@ -1741,9 +1741,9 @@ def page_puzzles(base: dict) -> str:
 </article>""")
     return f"""<h1>Puzzles Disney Lorcana</h1>
 <p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
-<p class="defi-jour" id="puzzle-du-jour" aria-live="polite" hidden></p>
+<p class="defi-jour" id="puzzle-du-jour" aria-live="polite" data-js><strong>Puzzle du jour : </strong> un nouveau chaque jour, le même pour tout le monde.</p>
 <p class="info" id="score-puzzles" aria-live="polite"></p>
-<div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" hidden><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
+<div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" data-js><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
 {"".join(articles)}
 <p class="note">Les situations sont inventées pour l'exercice ; les cartes et leurs chiffres sont ceux du jeu. Un doute sur une règle : <a href="regles.html">les règles</a> et <a href="encyclopedie.html">l'encyclopédie</a>.</p>
 <!--proposer:Une situation vécue ferait un bon puzzle ?-->
@@ -2015,7 +2015,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
     return f"""<h1>Antisèche de tournoi</h1>
 <p class="chapo">Le guide d'un deck en une page : la main à garder et le plan contre chaque adversaire, à relire entre deux rondes.</p>
 <div class="choix-antiseche" role="group" aria-label="Choisir le deck">{choix}</div>
-<p class="actions"><button type="button" class="second" id="imprimer" hidden>Imprimer cette fiche</button></p>
+<p class="actions"><button type="button" class="second" id="imprimer" data-js>Imprimer cette fiche</button></p>
 {fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(matchups["meta"]["source"])}, relevée le {date_fr(matchups["meta"]["releve"])}.</p>
 {LEGENDE_PREUVE}"""
 

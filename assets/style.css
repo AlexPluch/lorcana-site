@@ -466,7 +466,7 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 #deviner > div { display: flex; gap: 8px; } #deviner label { display: block; font-weight: 600; margin-bottom: 4px; }
 .message { font: 700 20px/1.3 var(--titre); min-height: 1.3em; margin: 14px 0 8px; }
 .indices { padding-left: 22px; } .indices li { margin: 3px 0; } .indices li::marker { color: var(--accent); }
-@media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { max-width: 340px; margin-inline: auto; } }
+@media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { width: 100%; max-width: 340px; margin-inline: auto; } }
 
 /* Fenêtre de carte : toutes les cartes du personnage, lien direct */
 .famille { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
@@ -1234,3 +1234,7 @@ body.accueil { --al: #7d2a63; }
 #resultats > li { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 #resultats:not([data-pret]) { padding-bottom: 60vh; }
 @media (max-width: 420px) { .entete-deck h2 { font-size: 24px; } } .entete-deck > div { min-width: 0; }
+/* Blocs qui ont besoin de JavaScript : affichés dès le départ, pour que la page ne saute pas au chargement */
+@media (scripting: none) { [data-js] { display: none !important; } }
+@media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
+@media (max-width: 700px) { .defi-jour { min-height: 6.6em; } }
