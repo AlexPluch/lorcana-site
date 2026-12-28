@@ -1,7 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
-  {"date": "2026-12-28", "titre": "Les huit gardiens d'encre", "texte": "Chaque deck du méta a sa petite souris, inspirée de ses cartes et reconnaissable à ses oreilles, une par encre : une détective et sa loupe, une horlogère et sa montre, une chanteuse et sa lyre… Choisis le tien sur l'accueil : il ouvre son guide, qui commence maintenant par l'essentiel en bref.", "lien": "decks.html"},
+  {"date": "2026-12-28", "titre": "Les huit gardiens d'encre", "texte": "Chaque deck du méta a sa petite souris, inspirée de ses cartes et reconnaissable à ses oreilles, une par encre : une détective et sa loupe, une horlogère et sa montre, une chanteuse et ses notes… Choisis le tien sur l'accueil : il ouvre son guide, qui commence maintenant par l'essentiel en bref.", "lien": "decks.html"},
   {"date": "2026-12-28", "titre": "Toutes les cartes, chapitre par chapitre", "texte": "Quatorze listes à lire d'une traite : coût, rareté, prix, et les cartes les plus jouées et les plus chères de chaque chapitre.", "lien": "chapitre-14.html"},
   {"date": "2026-12-28", "titre": "Nos sources, toutes au même endroit", "texte": "D'où viennent les cartes, les prix, les règles et les chiffres, avec chaque lien cité, page par page.", "lien": "sources.html"},
   {"date": "2026-12-26", "titre": "Commencer ou pas ?", "texte": "Cinq guides disent quoi choisir quand tu gagnes le dé et quoi garder quand tu le perds. L'entraîneur de mulligan s'ouvre sur une règle simple pour débuter.", "lien": "mulligan.html"},
