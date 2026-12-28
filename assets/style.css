@@ -1163,16 +1163,16 @@ main :is(ul, ol) + p { margin-top: 1em; }
 .rangee-films, .rangee-animes { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 760px) { .rangee-films { grid-template-columns: repeat(3, minmax(0, 340px)); } .rangee-animes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; } .rangee-films .episode-anime, .rangee-animes .episode-anime { margin: 0; } }
 
-/* ---------- Les gardiens d'encre (accueil, decks, tier list, Atelier) ---------- */
+/* ---------- Les emblèmes des decks (accueil, decks, tier list, guides) et les gardiens de l'Atelier ---------- */
 .vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
 .vitrail { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; padding: 0 0 6px; border-radius: 14px; }
 .vitrail img, .gardiens img { display: block; width: 100%; height: auto; }
 .vitrail img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .5s; transform-origin: 50% 100%; }
 .vitrail strong { font: 700 17px/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
 .vitrail:is(:hover, :focus-visible) strong { text-decoration: underline; }
-/* Au survol, une poussière d'étoiles monte dans le vitrail (une fois, magie allumée) */
+/* Au survol, une poussière d'étoiles monte devant l'emblème (une fois, magie allumée) */
 .vitrail { position: relative; }
-.vitrail::before { content: ""; position: absolute; z-index: 1; inset: 0 8% auto; aspect-ratio: 200 / 262; opacity: 0; pointer-events: none;
+.vitrail::before { content: ""; position: absolute; z-index: 1; inset: 0 8% auto; aspect-ratio: 1; opacity: 0; pointer-events: none;
   background: radial-gradient(circle at 18% 82%, #fff 0 1.6px, #0000 2.4px), radial-gradient(circle at 34% 64%, #ffe9b8 0 2px, #0000 3px), radial-gradient(circle at 52% 88%, #fff 0 1.8px, #0000 2.6px), radial-gradient(circle at 66% 58%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 82% 76%, #fff 0 2px, #0000 3px), radial-gradient(circle at 74% 92%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 26% 94%, #ffe9b8 0 1.8px, #0000 2.6px); }
 @media (hover: hover) { [data-magie="on"] .vitrail:is(:hover, :focus-visible)::before { animation: poussiere 1.5s ease-out; } }
 @keyframes poussiere { 0% { opacity: 0; transform: translateY(14%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46%); } }
@@ -1185,9 +1185,9 @@ main :is(ul, ol) + p { margin-top: 1em; }
 .gardiens { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 26px 20px; }
 .gardiens figure { margin: 0; } .gardiens figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; display: grid; gap: 4px; justify-items: start; } .gardiens strong { font: 700 21px/1.1 var(--titre); }
 @media (min-width: 1000px) { .gardiens { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.gardien { flex: none; height: auto; }
+.embleme { flex: none; height: auto; }
 .entete-deck { display: flex; gap: 18px; align-items: end; margin: 48px 0 16px; } .entete-deck h2 { margin-top: 0; } .entete-deck p { margin: 0; }
-.fiche-tier .gardien { float: right; margin: -4px -4px 8px 16px; }
+.fiche-tier .embleme { float: right; margin: -4px -4px 8px 16px; }
 
 /* L'accueil s'ouvre sur la nuit d'encre et son observatoire (paysage.svg, dessiné par gardiens.py) */
 body.accueil .tete { background: #130d2a url(paysage.svg) 50% 100% / cover no-repeat; }
@@ -1208,11 +1208,11 @@ body.accueil { --al: #7d2a63; }
 .citations { max-width: 760px; } .citations details { border-bottom: 1px solid var(--trait); margin: 0; } .citations summary { padding: 10px 0; cursor: pointer; } .citations li { overflow-wrap: anywhere; }
 .ressources small { display: block; color: var(--doux); font-size: 14px; margin-top: 2px; }
 
-/* « En bref » : le gardien du deck et l'essentiel, avant le détail */
+/* « En bref » : l'emblème du deck et l'essentiel, avant le détail */
 .en-bref { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; align-items: center; margin: 24px 0 8px; padding: 22px 26px; max-width: 860px; border-radius: 20px; background: linear-gradient(120deg, #17112e, #2d1f55 75%, #4d2c5e); color: #f6efe0; border: 1px solid #c9a35a; }
 .en-bref .plan { font-size: 20px; line-height: 1.4; margin: 0 0 14px; max-width: 52ch; text-wrap: pretty; } .en-bref dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; } .en-bref dt { font-size: 14px; color: #e9cf95; } .en-bref dd { margin: 0; font-weight: 600; }
-.en-bref a { color: #ffe9b8; } .en-bref .note { color: #cfc4e2; margin: 12px 0 0; } .en-bref .gardien { width: 150px; height: auto; }
-@media (max-width: 640px) { .en-bref { grid-template-columns: 84px minmax(0, 1fr); padding: 18px 16px; gap: 8px 16px; align-items: start; } .en-bref .gardien { width: 84px; } .en-bref > div { display: contents; } .en-bref .plan { font-size: 17px; margin: 0; align-self: center; } .en-bref dl, .en-bref .note { grid-column: 1 / -1; } }
+.en-bref a { color: #ffe9b8; } .en-bref .note { color: #cfc4e2; margin: 12px 0 0; } .en-bref .embleme { width: 150px; height: auto; }
+@media (max-width: 640px) { .en-bref { grid-template-columns: 84px minmax(0, 1fr); padding: 18px 16px; gap: 8px 16px; align-items: start; } .en-bref .embleme { width: 84px; } .en-bref > div { display: contents; } .en-bref .plan { font-size: 17px; margin: 0; align-self: center; } .en-bref dl, .en-bref .note { grid-column: 1 / -1; } }
 @media (max-width: 380px) { .en-bref dl { grid-template-columns: 1fr; } }
 
 /* Une page par chapitre : la liste écrite des cartes */

@@ -28,25 +28,30 @@ DECKS = {
 G = S.gardiens
 
 
-def rangee(y: float, k: float) -> str:
-    """Les huit gardiens côte à côte."""
-    return "".join(f'<g transform="translate({88 + 146.5 * i:.0f} {y}) scale({k})">{G.gardien(q, "e-" + q, None, v[5])}</g>' for i, (q, v) in enumerate(G.GARDIENS.items()))
+def embleme(archetype: str, x: float, y: float, cote: float) -> str:
+    """L'emblème d'un deck, posé par son coin haut gauche."""
+    return S.embleme(archetype).replace("<svg ", f'<svg x="{x}" y="{y}" width="{cote}" height="{cote}" ', 1)
+
+
+def rangee(y: float, cote: float) -> str:
+    """Les huit emblèmes côte à côte."""
+    return "".join(embleme(q, 24 + 146 * i + (130 - cote) / 2, y, cote) for i, q in enumerate(S.EMBLEMES))
 
 
 def page(nom: str = "") -> str:
     police = (ICI / "assets/polices/manjari-bold.woff2").as_uri()
     milieu = 'text-anchor="middle"'
-    if nom and DECKS[nom][2]:                                   # un deck : son gardien à droite, sur ses deux encres
+    if nom and DECKS[nom][2]:                                   # un deck : son emblème à droite, sur ses deux encres
         titre, sous, qui = DECKS[nom]
         (_, a, ao), (_, b, bo) = (G.TEINTES[x] for x in G.GARDIENS[qui][2])
         fond = (G.nuit("p", 1200, 630, 520, None, .2) + f'<path d="M800 0H1010L930 630H720Z" fill="{a}"/><path d="M1010 0H1200V630H930Z" fill="{b}"/><path d="M800 0L720 630M1010 0L930 630" stroke="{G.OR}" stroke-width="4"/>'
-                f'<g transform="translate(965 372) scale(3.15)">{G.gardien(qui, "e", None, G.GARDIENS[qui][5])}</g>')
+                f'{embleme(G.GARDIENS[qui][1], 770, 120, 390)}')
         n = min(104, int(1180 / len(titre)))
         haut = f'''{S.signature(190, 116, 48, "#ffe9a8")}<text x="64" y="318" font-size="{n}" fill="#fffaf0">{titre}</text>
 <text x="66" y="384" font-size="42" fill="#ffe9a8">{sous}</text><text x="66" y="440" font-size="32" fill="#e9d9ef">Le guide Disney Lorcana en français</text>'''
         pied = '<text x="66" y="590" font-size="22" fill="#fffaf0">Site de fan gratuit et non officiel</text>'
     else:
-        fond = G.nuit("p", 1200, 630, 500, (600, 1.25), .26) + rangee(492, 1.12)
+        fond = G.nuit("p", 1200, 630, 500, (600, 1.25), .26) + rangee(384, 134)
         if nom:
             haut = f'''{S.signature(600, 84, 46, "#ffe9a8")}<text x="600" y="206" {milieu} font-size="116" fill="#fffaf0">{DECKS[nom][0]}</text><text x="600" y="266" {milieu} font-size="40" fill="#ffe9a8">Disney Lorcana : {DECKS[nom][1].lower()}</text>'''
         else:

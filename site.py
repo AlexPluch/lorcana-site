@@ -734,16 +734,15 @@ def ligne_maj(jour: str, tournoi: str, chiffres: bool) -> str:
 
 
 def en_bref(a: str, base: dict) -> str:
-    """Le haut d'un guide : le gardien, le plan, et les deux duels à connaître, tirés de duels.json (jamais écrits à la main)."""
+    """Le haut d'un guide : l'emblème, le plan, et les deux duels à connaître, tirés de duels.json (jamais écrits à la main)."""
     plan, cle_, liste = EN_BREF[a]
     fiches = {frozenset((f["a"], f["b"])): f'duel-{f["a"]}-{f["b"]}.html' for f in lire_fiches()}
     duels = sorted((round(v[0]), b) for (d, b), v in DUELS["mesures"].items() if d == a and frozenset((a, b)) in fiches)
     lien = lambda x: f'<a href="{fiches[frozenset((a, x[1]))]}">{e(DUELS["noms"][x[1]])}</a>, {x[0]} % en ligne'
-    qui = next(q for q, v in STRIPS.GARDIENS.items() if v[1] == a)
-    return (f'<aside class="en-bref" aria-label="Le deck en bref">{gardien_du_deck(a, 150)}<div><p class="plan">{e(plan)}</p>'
+    return (f'<aside class="en-bref" aria-label="Le deck en bref">{embleme_du_deck(a, 150)}<div><p class="plan">{e(plan)}</p>'
             f'<dl><div><dt>La clé</dt><dd>{e(cle_)}</dd></div><div><dt>Meilleur duel</dt><dd>{lien(duels[-1])}</dd></div><div><dt>Pire duel</dt><dd>{lien(duels[0])}</dd></div>'
             f'<div><dt>Pour commencer</dt><dd><a href="{liste}.html">{e(re.sub("^l", "L", charger_deck(liste, base)["titre"].split(", ", 1)[-1]))}</a></dd></div></dl>'
-            f'<p class="note">Son gardien : {e(STRIPS.GARDIENS[qui][0])}, {e(STRIPS.GARDIENS[qui][6])}.</p></div></aside>\n')
+            f'</div></aside>\n')
 
 
 def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = "") -> str:
@@ -1204,19 +1203,17 @@ def alleger_css(t: str) -> str:
 
 
 def vitraux(m: dict, matchups: dict) -> str:
-    """Accueil : un vitrail par deck qui a un guide, du plus joué au moins joué. Le gardien (gardiens.py) porte les deux encres du deck."""
+    """Accueil : un emblème par deck qui a un guide, du plus joué au moins joué."""
     parts, blocs = parts_decks(m, matchups), ""
-    qui = {v[1]: q for q, v in STRIPS.GARDIENS.items()}
     for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
-        blocs += (f'<li><a class="vitrail" href="{f}"><img src="gardien-{qui[a["id"]]}.svg" alt="" width="220" height="262" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
+        blocs += (f'<li><a class="vitrail" href="{f}"><img src="embleme-{a["id"]}.svg" alt="" width="220" height="220" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
                   f'{pastilles(a["encres"])}<span class="info">{nombre(parts[a["id"]])} % à Tampa</span></a></li>')
     return f'<ul class="vitraux">{blocs}</ul>'
 
 
-def gardien_du_deck(archetype: str, cote: int = 120) -> str:
-    """Le vitrail du deck, en décoration à côté de son nom."""
-    qui = next(q for q, v in STRIPS.GARDIENS.items() if v[1] == archetype)
-    return f'<img class="gardien" src="gardien-{qui}.svg" alt="" width="{cote}" height="{round(cote * 262 / 220)}" loading="lazy" decoding="async">'
+def embleme_du_deck(archetype: str, cote: int = 120) -> str:
+    """L'emblème d'un deck (emblemes.py) : ses deux encres et son symbole. Décoratif : le nom du deck est toujours écrit à côté."""
+    return f'<img class="embleme" src="embleme-{archetype}.svg" alt="" width="{cote}" height="{cote}" loading="lazy" decoding="async">'
 
 
 def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) -> str:
@@ -1267,8 +1264,8 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <p class="chapo">Bienvenue chez les Illumineurs ! À 19 Lore, il ne manque qu'un point pour gagner. Ici, les decks, les règles et les cartes de Disney Lorcana, en français, pour aller le chercher.</p>
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
-<section class="galerie" aria-labelledby="gardiens"><h2 id="gardiens">Choisis ton gardien</h2>
-<p class="texte-libre">Huit grands decks, huit petites souris inspirées de leurs cartes, du plus joué au moins joué au Challenge de Tampa. Chacune ouvre son guide.</p>
+<section class="galerie" aria-labelledby="choisir"><h2 id="choisir">Choisis ton deck</h2>
+<p class="texte-libre">Huit grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
 {vitraux(m, matchups)}
 <p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}
@@ -1295,7 +1292,7 @@ def page_decks(decks: list, base: dict) -> str:
         ancre = f"d-{cle(nom)}"
         sauts.append(f'<a href="#{ancre}">{e(nom)}</a>')
         arche = next(a for a, g in GUIDES.items() if g == pages[0][0])
-        dossiers += f"<div class=\"entete-deck\">{gardien_du_deck(arche, 96)}<div><h2 id=\"{ancre}\">{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p></div></div>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
+        dossiers += f"<div class=\"entete-deck\">{embleme_du_deck(arche, 96)}<div><h2 id=\"{ancre}\">{e(nom)}</h2>\n<p>{pastilles(listes[0]['encres'])}</p></div></div>\n{blocs_decks(listes, base)}\n<ul class=\"texte outils\">{outils}</ul>"
     return f"""<h1>Decks Disney Lorcana</h1>
 <p class="chapo">Les decks travaillés ici, avec leurs listes et de quoi les jouer.</p>
 <p class="actions">{"".join(sauts)}<a href="#d-outils">Pour n'importe quel deck</a></p>
@@ -1922,7 +1919,7 @@ def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
                          f'<b>{len(rangee) - pour - contre}</b> équilibré{s_(len(rangee) - pour - contre)} ou incertain{s_(len(rangee) - pour - contre)}, <b>{contre}</b> défavorable{s_(contre)}.</li>')
             liens = [f'<a href="{e(f)}">Son guide</a>'] if f else []
             liens.append(f'<a href="meta.html#{e(a["id"])}">Sa fiche du méta</a>')
-            fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}">{gardien_du_deck(a["id"], 104) if a["id"] in GUIDES else ""}<h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
+            fiches.append(f'<article class="fiche-tier" id="{e(a["id"])}">{embleme_du_deck(a["id"], 104) if a["id"] in GUIDES else ""}<h3>{e(a["nom"])} {pastilles(a["encres"])}</h3>'
                           f'<p>{d["pourquoi"]}</p><ul class="chiffres-tier">'
                           + (f'<li><b>{nombre(part)} %</b> des decks à Tampa.</li>' if part else "")
                           + f'{bilan}</ul><p class="liens-fiche">{" · ".join(liens)}</p></article>')
@@ -3301,7 +3298,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     sorties = {f: (ASSETS / f).read_text(encoding="utf-8") for f in STATIQUES}
     sorties["style.css"] = alleger_css(sorties["style.css"])
     ouvre = '<svg xmlns="http://www.w3.org/2000/svg" '
-    for q in STRIPS.GARDIENS:                                       # les vitraux des gardiens, dessinés une fois et gardés en cache par le navigateur
+    for q, v in STRIPS.GARDIENS.items():                            # l'emblème de chaque deck (partout) et la souris de l'Atelier, gardés en cache par le navigateur
+        sorties[f"embleme-{v[1]}.svg"] = STRIPS.embleme(v[1]).replace("<svg ", ouvre, 1)
         sorties[f"gardien-{q}.svg"] = STRIPS.portrait_esprit(q).replace("<svg ", ouvre, 1)
     sorties["paysage.svg"] = f'{ouvre}viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">{STRIPS.gardiens.nuit("p", 1600, 620, 520, (1010, 1.55), .3)}</svg>'
     # Dans quelles listes du site chaque carte est jouée : la fiche d'une carte le montre (site.js, chargé à la demande)
@@ -3630,7 +3628,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
-                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"gardien-{q}.svg" for q in STRIPS.GARDIENS])
+                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))

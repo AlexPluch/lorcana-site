@@ -11,6 +11,9 @@ from pathlib import Path
 _spec = importlib.util.spec_from_file_location("gardiens", Path(__file__).resolve().parent / "gardiens.py")   # python -I n'ajoute pas ce dossier au chemin d'import
 gardiens = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gardiens)
+_spec = importlib.util.spec_from_file_location("emblemes", Path(__file__).resolve().parent / "emblemes.py")
+emblemes = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(emblemes)
 
 # Logo 32 × 32 : un disque coupé en deux, la nuit et le parchemin, cerclé d'or. Aucune des six encres : le site ne porte les couleurs d'aucun deck (28/12/2026).
 # Chiffres en tracés : aucune police à charger.
@@ -137,6 +140,11 @@ def episode(ep: dict) -> list:
 T = "#241a3d"                                                   # encre du trait
 CLAIR = "#fff1d2"                                               # textes posés sur la nuit
 GARDIENS, esprit, portrait_esprit = gardiens.GARDIENS, gardiens.gardien, gardiens.portrait
+EMBLEMES = {v[1]: v[2] for v in GARDIENS.values()}              # archétype : ses deux encres
+
+
+def embleme(archetype: str) -> str:
+    return emblemes.embleme(archetype, *(gardiens.TEINTES[x] for x in EMBLEMES[archetype]))
 FILTRES = ('<filter id="tremble"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>'
            '<filter id="aqua" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9" result="n"/>'
            '<feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>'

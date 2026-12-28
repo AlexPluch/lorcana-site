@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-c19a9bdd4f';
+const CACHE = 'lorcana-f361d0c4e4';
 const FICHIERS = [
  "./",
  "404.html",
@@ -131,7 +131,7 @@ const FICHIERS = [
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=fc7417e9",
+ "style.css?v=a0dcc8bf",
  "site.js?v=19dafe63",
  "magie.js?v=a0a75ab5",
  "chroniques.js?v=d36c1933",
@@ -177,14 +177,14 @@ const FICHIERS = [
  "paysage.svg",
  "icone-192.png",
  "icone-512.png",
- "gardien-vigie.svg",
- "gardien-abysse.svg",
- "gardien-zenith.svg",
- "gardien-rafale.svg",
- "gardien-augure.svg",
- "gardien-muse.svg",
- "gardien-chronarque.svg",
- "gardien-regente.svg"
+ "embleme-detectives.svg",
+ "embleme-leviathan.svg",
+ "embleme-circle.svg",
+ "embleme-green-steel.svg",
+ "embleme-purple-steel.svg",
+ "embleme-yurple.svg",
+ "embleme-retro.svg",
+ "embleme-princesses.svg"
 ];
 const ATTENTE = 4000;   // au-delà, une page est servie depuis la copie (réseau de salle de tournoi)
 
