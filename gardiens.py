@@ -5,6 +5,7 @@ Dessin en SVG pur (dégradés, sans filtre) : le même code sert aux pages, aux 
 Repère d'un gardien : (0, 0) au milieu de la cape, capuche vers -70, ourlet vers 56.
 """
 import math
+import random
 
 NUIT, OR, OR_CLAIR = "#120d24", "#c9a35a", "#f6dc9a"
 # encre : (clair, base, ombre)
@@ -24,7 +25,10 @@ GARDIENS = {
     "regente": ("La Régente", "princesses", ("Ambre", "Émeraude"), "Elle ne court pas : on s'écarte. Au quatrième tour, la couronne est déjà posée.", "fier", (False, False)),
 }
 
-CAPE = "M-19 -22C-32 -8 -38 22 -43 50C-36 57 -31 47 -24 53C-17 59 -12 49 -4 55C4 61 9 50 17 54C25 58 31 48 43 50C38 22 32 -8 19 -22Z"
+CAPE = ("M-19 -22C-30 -8 -34 16 -43 36C-47 46 -55 50 -62 45C-59 57 -47 61 -38 55C-31 51 -27 52 -21 56C-14 60 -8 54 -1 56C7 60 14 54 21 56C28 52 32 51 39 55"
+        "C48 61 60 57 63 45C56 50 48 46 44 36C34 16 30 -8 19 -22Z")          # l'ourlet s'envole en deux volutes
+BRODERIE = "M-41 40C-33 50 -26 45 -19 48C-12 52 -7 47 -1 49C6 52 13 47 20 48C27 45 34 50 42 40"
+PELERINE = "M-19 -19C-27 -11 -31 -2 -32 7C-25 5 -23 13 -16 9C-11 7 -7 15 0 11C7 15 11 7 16 9C23 13 25 5 32 7C31 -2 27 -11 19 -19Z"
 CAPUCHE = "M5 -72C-7 -65 -27 -51 -28 -29C-28 -15 -20 -7 -12 -3C-5 1 5 1 12 -3C20 -7 28 -15 28 -29C28 -44 19 -55 12 -61C9 -64 8 -68 5 -72Z"
 OUVERTURE = "M1 -51C-11 -47 -17 -37 -16 -26C-15 -14 -7 -8 0 -7C7 -8 15 -14 16 -26C17 -37 12 -47 1 -51Z"
 MOITIE = "M9 -90L80 -90L80 80L-9 80Z"                             # moitié droite, coupée en biais comme le logo
@@ -61,8 +65,8 @@ def regard(humeur: str, g: str, d: str) -> str:
             pente = {"colere": 3.4, "malin": 1.8, "clin": 1.2, "fier": .8, "triste": -3}.get(humeur, 1)
             haut = {"colere": 2, "malin": 2.4, "fier": 2.6, "triste": 2.8}.get(humeur, 3)
             xi, xe = x - 4.6 * cote, x + 4.6 * cote
-            forme = f'<path d="M{p(xi, y + pente / 2)}Q{p(x, y - haut - pente / 3)} {p(xe, y - pente / 2)}Q{p(x + cote, y + 3)} {p(xi, y + pente / 2)}Z" fill="{c}"/>'
-        o.append(f'<ellipse cx="{x}" cy="{y}" rx="8" ry="6" fill="{c}" opacity=".16"/>{forme}')
+            forme = f'<path d="M{p(xi, y + pente / 2)}Q{p(x, y - haut - pente / 3)} {p(xe, y - pente / 2)}Q{p(x + cote, y + 3)} {p(xi, y + pente / 2)}Z" fill="{c}"/><circle cx="{x + .8}" cy="{y - .4}" r="1.1" fill="#fff"/>'
+        o.append(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="7" fill="{c}" opacity=".13"/><ellipse cx="{x}" cy="{y}" rx="6" ry="4.4" fill="{c}" opacity=".2"/>{forme}')
     if humeur == "chante":
         o.append(f'<ellipse cx="0" cy="-16" rx="2.6" ry="3.4" fill="{g}" opacity=".85"/>')
     if humeur == "surpris":
@@ -79,7 +83,7 @@ def manche(cote: int, leve: bool, teinte: str, clair: str) -> tuple:
     else:
         d = f"M{19 * c} -14C{33 * c} -7 {42 * c} 8 {48 * c} 25L{33 * c} 32C{29 * c} 18 {25 * c} 8 {19 * c} 3Z"
         x, y, ourlet = 43 * c, 33, f"M{48 * c} 25L{33 * c} 32"
-    return (f'<circle cx="{x}" cy="{y}" r="4.6" fill="{clair}" stroke="{NUIT}" stroke-width="1.4"/><path d="{d}" fill="{teinte}" stroke="{NUIT}" stroke-width="1.6" stroke-linejoin="round"/>'
+    return (f'<circle cx="{x}" cy="{y}" r="10" fill="{clair}" opacity=".22"/><circle cx="{x}" cy="{y}" r="4.8" fill="{clair}"/><circle cx="{x}" cy="{y}" r="2.4" fill="#fff"/><path d="{d}" fill="{teinte}" stroke="{NUIT}" stroke-width="1.6" stroke-linejoin="round"/>'
             f'<path d="{ourlet}" stroke="{OR}" stroke-width="2.4" stroke-linecap="round"/>', x, y)
 
 
@@ -194,6 +198,17 @@ def devant(qui: str, ident: str, mains: tuple, objet: bool = True) -> str:
     return ""
 
 
+def semis(a: str, b: str) -> str:
+    """Le ciel cousu dans la cape : de plus en plus d'étoiles vers l'ourlet."""
+    r, o = random.Random(7), []
+    for i in range(34):
+        y = 52 - 44 * r.random() ** 1.7
+        x = r.uniform(-1, 1) * (24 + (y + 10) * .42)
+        c = "#fff" if i % 3 else (a if x < 0 else b)
+        o.append(etoile(x, y, r.uniform(2.4, 4), c) if i % 6 == 0 else f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.4, .95):.1f}" fill="{c}" opacity="{r.uniform(.6, 1):.1f}"/>')
+    return "".join(o)
+
+
 def gardien(qui: str, ident: str, visages: list | None = None, bras: tuple = (False, False), objet: bool = True) -> str:
     """Un gardien en (0, 0). visages : [(classe, humeur)], le premier visible. ident : unique dans la page (dégradés). objet=False : sans ce qu'il tient à la main."""
     _, _, encres, _, humeur, _ = GARDIENS[qui]
@@ -205,12 +220,18 @@ def gardien(qui: str, ident: str, visages: list | None = None, bras: tuple = (Fa
     defs = (degrade("a", ac, ab, ao) + degrade("b", bc, bb, bo) + (degrade("ac", *TEINTES["Acier"]) if qui == "augure" else "")
             + f'<radialGradient id="lu-{ident}"><stop offset="0" stop-color="{ac}" stop-opacity=".75"/><stop offset="1" stop-color="{bb}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="vi-{ident}" cy=".62"><stop offset="0" stop-color="#2a1f4d"/><stop offset="1" stop-color="{NUIT}"/></radialGradient>'
+            f'<linearGradient id="ou-{ident}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NUIT}" stop-opacity="0"/><stop offset="1" stop-color="{NUIT}" stop-opacity=".5"/></linearGradient>'
             f'<clipPath id="mo-{ident}"><path d="{MOITIE}"/></clipPath><clipPath id="ca-{ident}"><path d="{CAPE}"/></clipPath>')
     mg, gx, gy = manche(-1, bras[0], f"url(#a-{ident})", ac)
     md, dx, dy = manche(1, bras[1], f"url(#b-{ident})", bc)
     plis = ('<g fill="none" stroke-linecap="round"><path d="M-14 -6C-20 14 -24 34 -26 52M-5 2C-7 20 -8 38 -9 54M13 -6C19 14 24 34 27 52M5 2C7 20 10 38 12 54" stroke="#0a0618" stroke-width="2.6" opacity=".32"/>'
             '<path d="M-18 -8C-26 12 -31 32 -34 50M-9 2C-12 20 -14 36 -16 52M9 0C12 18 16 36 19 53M18 -8C25 10 31 30 35 49" stroke="#fff" stroke-width="1.1" opacity=".38"/></g>')
-    corps = (f'<path d="{CAPE}" fill="url(#a-{ident})"/><g clip-path="url(#mo-{ident})"><path d="{CAPE}" fill="url(#b-{ident})"/></g><g clip-path="url(#ca-{ident})">{plis}<path d="M-46 44C-20 60 20 60 46 44V70H-46Z" fill="{NUIT}" opacity=".35"/></g>'
+    contour = f'<path d="{CAPE}{CAPUCHE}" stroke-linejoin="round" fill="none" stroke='
+    aura = f'{contour}"{ac}" stroke-width="13" opacity=".1"/>{contour}"{bc}" stroke-width="7" opacity=".16"/>{contour}"#fff3d0" stroke-width="3.6" opacity=".5"/>'
+    pelerine = "" if qui == "augure" else (f'<path d="{PELERINE}" fill="url(#a-{ident})"/><g clip-path="url(#mo-{ident})"><path d="{PELERINE}" fill="url(#b-{ident})"/></g>'
+                f'<path d="{PELERINE}" fill="none" stroke="{NUIT}" stroke-width="3"/><path d="{PELERINE}" fill="none" stroke="{OR_CLAIR}" stroke-width="1.3" stroke-linejoin="round"/>'
+                + "".join(etoile(x, y, 2.6, "#fff6dc") for x, y in ((-24, -1), (-13, 1), (13, 1), (24, -1))))
+    corps = (f'<path d="{CAPE}" fill="url(#a-{ident})"/><g clip-path="url(#mo-{ident})"><path d="{CAPE}" fill="url(#b-{ident})"/></g><g clip-path="url(#ca-{ident})">{plis}<rect x="-66" y="10" width="132" height="56" fill="url(#ou-{ident})"/>{semis(ac, bc)}<path d="{BRODERIE}" fill="none" stroke="{OR_CLAIR}" stroke-width="1.3" opacity=".9"/></g>'
              f'<path d="M1.5 -4L-5.8 55" stroke="{OR}" stroke-width="1.8"/><path d="{CAPE}" fill="none" stroke="{NUIT}" stroke-width="1.8" stroke-linejoin="round"/>')
     tete = (f'<path d="{CAPUCHE}" fill="url(#a-{ident})"/><g clip-path="url(#mo-{ident})"><path d="{CAPUCHE}" fill="url(#b-{ident})"/></g>'
             f'<path d="M5 -72C-3 -62 -20 -50 -22 -30M8 -66C16 -56 23 -46 23 -30" fill="none" stroke="#fff" stroke-width="1.2" opacity=".45" stroke-linecap="round"/><path d="{CAPUCHE}" fill="none" stroke="{NUIT}" stroke-width="1.8" stroke-linejoin="round"/>'
@@ -218,22 +239,104 @@ def gardien(qui: str, ident: str, visages: list | None = None, bras: tuple = (Fa
     faces = "".join(f'<g class="{c}"{"" if i == 0 else " opacity=\"0\""}>{regard(h, ac, bc)}</g>' for i, (c, h) in enumerate(visages))
     fermoir = f'<path d="M0 -8L6 -1L0 7L-6 -1Z" fill="{OR_CLAIR}" stroke="{NUIT}" stroke-width="1.4"/><path d="M0 -4.6L2.8 -1L0 3L-2.8 -1Z" fill="{NUIT}" opacity=".55"/>'
     sol = f'<ellipse cx="-14" cy="56" rx="34" ry="6" fill="{ab}" opacity=".3"/><ellipse cx="16" cy="57" rx="34" ry="6" fill="{bb}" opacity=".3"/><ellipse cx="0" cy="56" rx="36" ry="5" fill="{NUIT}" opacity=".45"/>'
-    return f'<defs>{defs}</defs>{sol}{derriere(qui, ident)}{corps}{mg}{md}{tete}{faces}{fermoir}{devant(qui, ident, ((gx, gy), (dx, dy)), objet)}'
+    return f'<defs>{defs}</defs>{sol}{derriere(qui, ident)}{aura}{corps}{mg}{md}{pelerine}{tete}{faces}{fermoir}{devant(qui, ident, ((gx, gy), (dx, dy)), objet)}'
+
+
+def tour(x: float, sol: float, l: float, h: float, toit: float, feux: int = 2) -> str:
+    """Une tour de conte : mur, toit pointu bordé d'or, fenêtres allumées. Dessin maison, aucun château existant."""
+    feu = "".join(f'<path d="M{x - 1.6:.1f} {sol - h + 9 + 11 * k:.1f}v-3.4a1.6 1.6 0 0 1 3.2 0v3.4z" fill="#ffd98a"/>' for k in range(feux))
+    return (f'<path d="M{x - l / 2:.1f} {sol}V{sol - h}h-2L{x:.1f} {sol - h - toit}L{x + l / 2 + 2:.1f} {sol - h}h-2V{sol}Z" fill="#1a1236"/>'
+            f'<path d="M{x - l / 2 - 2:.1f} {sol - h}L{x:.1f} {sol - h - toit}L{x + l / 2 + 2:.1f} {sol - h}" fill="none" stroke="{OR}" stroke-width=".9" opacity=".85"/>{feu}')
+
+
+def scene(qui: str, a: tuple, b: tuple) -> str:
+    """Le lieu du gardien, dans l'arche (220 × 260). a, b : teintes de ses deux encres."""
+    (ac, ab, ao), (bc, bb, bo) = a, b
+    if qui == "vigie":                                          # les toits de la ville, sous la lune
+        toits = "".join(tour(*t) for t in ((30, 214, 20, 34, 16, 2), (52, 214, 22, 56, 24, 3), (170, 214, 22, 64, 28, 4), (192, 214, 20, 40, 18, 2)))
+        return f'<circle cx="164" cy="66" r="27" fill="#fff0c4" opacity=".16"/><circle cx="164" cy="66" r="18" fill="#fff0c4"/><circle cx="158" cy="61" r="3.4" fill="{OR}" opacity=".4"/><circle cx="169" cy="72" r="2.4" fill="{OR}" opacity=".4"/>{toits}'
+    if qui == "abysse":                                         # le fond de l'eau : bulles, algues, corail
+        algues = "".join(f'<path d="M{x} 236C{x - 12} {236 - h * .35:.0f} {x + 12} {236 - h * .65:.0f} {x + d} {236 - h}C{x + 17} {236 - h * .6:.0f} {x - 5} {236 - h * .35:.0f} {x + 8} 236Z" fill="{c}" opacity=".85"/>'
+                         for x, h, d, c in ((22, 84, 4, bb), (38, 54, -4, bo), (54, 34, 3, ab), (186, 90, -2, ab), (170, 56, 5, ao), (156, 34, -3, bb)))
+        bulles = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity=".1" stroke="{bc}" stroke-width=".9"/><circle cx="{x - r * .3:.1f}" cy="{y - r * .3:.1f}" r="{r * .22:.1f}" fill="#fff"/>'
+                         for x, y, r in ((36, 104, 5), (46, 82, 3), (32, 132, 3.4), (186, 96, 4.4), (178, 74, 2.8), (192, 128, 6), (60, 56, 2.4), (158, 48, 3.6)))
+        return algues + bulles
+    if qui == "zenith":                                         # l'aube sur un pré en fleurs
+        fleurs = "".join(f'<path d="M{x} 236Q{x + 3} {y + 14} {x} {y}" stroke="{bb}" stroke-width="1.6" fill="none"/>' + "".join(f'<circle cx="{polaire(4.2, k * 72 - 90, x, y)[0]:.1f}" cy="{polaire(4.2, k * 72 - 90, x, y)[1]:.1f}" r="3" fill="{c}"/>' for k in range(5)) + f'<circle cx="{x}" cy="{y}" r="2.4" fill="#fff6dc"/>'
+                         for x, y, c in ((28, 198, ac), (44, 212, bc), (58, 222, ac), (192, 196, bc), (177, 212, ac), (163, 222, bc)))
+        return f'<ellipse cx="110" cy="206" rx="120" ry="46" fill="{ac}" opacity=".28"/><ellipse cx="110" cy="210" rx="84" ry="26" fill="#fff0c4" opacity=".3"/>{fleurs}'
+    if qui == "rafale":                                         # au-dessus des nuages, dans le vent
+        nuage = lambda x, y, k, o: f'<path transform="translate({x} {y}) scale({k})" d="M-34 8C-46 8 -46 -8 -32 -7C-32 -20 -12 -24 -6 -13C2 -24 22 -18 20 -5C34 -8 38 8 26 8Z" fill="#dfeaf2" opacity="{o}"/>'
+        vents = "".join(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>' for d, c in (("M18 84C48 70 66 92 84 78C94 70 86 58 77 64", bc), ("M204 122C182 132 178 112 160 118", ac), ("M24 142C38 134 46 146 58 138", ac), ("M146 40C166 28 186 48 176 56C169 61 163 53 169 49", bc)))
+        return nuage(44, 206, 1, .34) + nuage(180, 200, .9, .3) + nuage(40, 60, .5, .22) + nuage(186, 84, .45, .22) + nuage(110, 222, 1.7, .26) + vents
+    if qui == "augure":                                         # la grotte aux cristaux
+        def cristal(x, h, l, d, c, o):
+            return (f'<path d="M{x - l} 238L{x - l + d} {238 - h * .78:.0f}L{x + d} {238 - h}L{x + l + d} {238 - h * .74:.0f}L{x + l} 238Z" fill="{c}" opacity="{o}"/><path d="M{x + d} {238 - h}L{x + d * .6:.1f} {238 - h * .66:.0f}L{x} 238H{x + l}L{x + l + d} {238 - h * .74:.0f}Z" fill="#fff" opacity=".2"/>'
+                    f'<path d="M{x - l + d} {238 - h * .78:.0f}L{x + d} {238 - h}L{x + l + d} {238 - h * .74:.0f}" fill="none" stroke="#fff" stroke-width=".9" opacity=".7"/>')
+        return "".join(cristal(*c) for c in ((26, 92, 8, -5, ab, .9), (44, 58, 7, -2, bb, .8), (60, 34, 6, -3, ab, .8), (194, 98, 8, 5, bb, .85), (176, 62, 7, 3, ab, .9), (160, 34, 6, 3, bb, .8)))
+    if qui == "muse":                                           # la scène, ses rideaux et sa rampe
+        rideau = lambda c, t, k: (f'<g transform="translate({0 if c > 0 else 220} 0) scale({c} 1)"><path d="M0 0H92C86 46 62 74 46 96C54 140 44 196 50 240H0Z" fill="{t}"/><path d="M14 0C16 80 14 170 16 240M32 0C36 50 30 90 28 100C34 150 28 200 32 240M58 0C54 40 44 66 36 82" stroke="{NUIT}" stroke-width="2.6" fill="none" opacity=".34"/>'
+                                  f'<path d="M24 0C26 80 22 170 25 240M72 0C66 38 54 62 42 84" stroke="{k}" stroke-width="1.2" fill="none" opacity=".5"/><path d="M92 0C86 46 62 74 46 96" stroke="{OR}" stroke-width="2.4" fill="none"/><path d="M18 100Q34 106 47 95" stroke="{OR_CLAIR}" stroke-width="3.6" fill="none"/></g>')
+        rampe = "".join(f'<circle cx="{x}" cy="{237 - abs(x - 110) * .03:.1f}" r="7" fill="#ffe6a8" opacity=".25"/><circle cx="{x}" cy="{237 - abs(x - 110) * .03:.1f}" r="2.6" fill="#fff0c4"/>' for x in range(30, 200, 20))
+        return rideau(1, ao, ac) + rideau(-1, bo, bc) + rampe
+    if qui == "chronarque":                                     # la tour de l'horloge et les cadrans qui flottent
+        def montre(x, y, r, a1, a2):
+            return (f'<circle cx="{x}" cy="{y}" r="{r + 3}" fill="{ac}" opacity=".16"/><circle cx="{x}" cy="{y}" r="{r}" fill="#f7e8c4" stroke="{OR}" stroke-width="1.8"/><path d="M{x} {y}L{p(*polaire(r * .72, a1, x, y))}M{x} {y}L{p(*polaire(r * .5, a2, x, y))}" stroke="{NUIT}" stroke-width="1.3" stroke-linecap="round"/>'
+                    f'<path d="M{x} {y - r}v-3.4" stroke="{OR}" stroke-width="2.6"/>')
+        return (tour(32, 214, 20, 48, 24, 3) + tour(188, 214, 24, 76, 34, 1) + montre(188, 158, 8, -90, 10) + montre(38, 92, 9, -60, 60) + montre(56, 52, 6, 180, -70) + montre(178, 72, 7.5, -120, -10))
+    if qui == "regente":                                        # le palais au bout de la roseraie
+        palais = "".join(tour(*t) for t in ((28, 212, 15, 40, 22, 2), (46, 212, 17, 66, 32, 3), (64, 212, 14, 36, 18, 1), (156, 212, 14, 36, 18, 1), (174, 212, 17, 74, 34, 4), (192, 212, 15, 44, 22, 2)))
+        roses = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/><path d="M{x - r * .5:.1f} {y}a{r * .5:.1f} {r * .5:.1f} 0 1 1 {r * .8:.1f} {r * .3:.1f}" fill="none" stroke="{NUIT}" stroke-width=".9" opacity=".6"/>'
+                        for x, y, r, c in ((24, 222, 6, ab), (38, 229, 5, ac), (52, 235, 5, ab), (196, 222, 6, ac), (182, 229, 5, ab), (168, 235, 5, ac)))
+        return palais + f'<path d="M0 236C20 206 44 220 66 240H0ZM220 236C200 206 176 220 154 240H220Z" fill="{bo}"/>' + roses
+    return ""
+
+
+def trainee(a: str, b: str, avant: bool) -> str:
+    """La poussière d'étoiles qui s'enroule autour du gardien : la moitié derrière lui, l'autre devant."""
+    pts = []
+    for i in range(121):
+        t = i / 120
+        ang, ray = 8 + t * 345, 88 - 14 * t                     # un tour : devant la robe, puis derrière les épaules
+        pts.append((110 + ray * math.cos(math.radians(ang)), 222 - 128 * t ** 1.5 + ray * .2 * math.sin(math.radians(ang)), math.sin(math.radians(ang)) > 0, t))
+    r, o, bout = random.Random(19 if avant else 5), [], []
+    for x, y, d, t in pts + [(0, 0, not avant, 1)]:
+        if d == avant:
+            bout.append((x, y, t))
+        elif bout:
+            haut = [(x, y - 2.6 * math.sin(math.pi * k / max(1, len(bout) - 1)) * (1.2 - t)) for k, (x, y, t) in enumerate(bout)]
+            bas = [(x, y + 2.6 * math.sin(math.pi * k / max(1, len(bout) - 1)) * (1.2 - t)) for k, (x, y, t) in enumerate(bout)][::-1]
+            o.append(f'<path d="M{"L".join(p(*q) for q in haut[::3] + bas[::3])}Z" fill="#fff3d0" opacity="{.85 if avant else .5}"/>')
+            for x, y, _ in bout[::4]:
+                c = r.choice((a, b, "#fff", OR_CLAIR))
+                x, y = x + r.uniform(-5, 5), y + r.uniform(-7, 7)
+                o.append(etoile(x, y, r.uniform(3, 5.4), c) if r.random() < .3 else f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.6, 1.5):.1f}" fill="{c}"/>')
+            bout = []
+    return "".join(o)
 
 
 def portrait(qui: str) -> str:
-    """Portrait en vitrail : fond de nuit, arche d'or, le gardien devant."""
+    """Portrait en vitrail : le gardien chez lui, sous les aurores de ses deux encres, dans une arche d'or."""
     nom, _, encres, _, humeur, pose = GARDIENS[qui]
-    (_, ab, ao), (_, bb, bo) = TEINTES[encres[0]], TEINTES[encres[1]]
-    i = "p-" + qui
-    ciel = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity="{o}"/>' for x, y, r, o in ((38, 60, 1, .7), (60, 34, .8, .5), (182, 52, 1.1, .8), (160, 28, .8, .5), (30, 120, .9, .5), (192, 116, 1, .6), (110, 20, 1, .7)))
+    a, b = TEINTES[encres[0]], TEINTES[encres[1]]
+    (ac, ab, ao), (bc, bb, bo) = a, b
+    i, r = "p-" + qui, random.Random(qui)
+    ciel = "".join(f'<circle cx="{r.uniform(18, 202):.0f}" cy="{r.uniform(18, 150):.0f}" r="{r.choice((.5, .7, .9, 1.2))}" fill="#fff" opacity="{r.uniform(.45, 1):.1f}"/>' for _ in range(38))
+    ciel += "".join(etoile(x, y, k, "#fff6dc", .9) for x, y, k in ((74, 38, 4), (143, 30, 5), (28, 112, 3.6), (195, 112, 4)))
+    voile = lambda x, l, c: f'<path d="M{x} 214C{x + l * .7:.0f} 150 {x - l * .5:.0f} 90 {x + l * .5:.0f} 0H{x + l * 1.5:.0f}C{x + l * .6:.0f} 90 {x + l * 1.7:.0f} 150 {x + l} 214Z" fill="url(#{c}-{i})"/>'
+    rayons = "".join(f'<path d="M110 -20L{x} 260H{x + l}Z" fill="url(#ra-{i})"/>' for x, l in ((-40, 30), (18, 22), (70, 26), (124, 26), (180, 24), (226, 34)))
     arche = "M14 246V104C14 50 54 14 110 14C166 14 206 50 206 104V246Z"
-    return (f'<svg viewBox="0 0 220 260" role="img" aria-label="{nom}, aux encres {encres[0]} et {encres[1]}"><defs><clipPath id="ar-{i}"><path d="{arche}"/></clipPath>'
-            f'<radialGradient id="ci-{i}" cy=".42"><stop offset="0" stop-color="#3a2c69"/><stop offset="1" stop-color="{NUIT}"/></radialGradient></defs>'
-            f'<g clip-path="url(#ar-{i})"><rect width="220" height="260" fill="url(#ci-{i})"/><path d="M0 200Q55 168 110 196V260H0Z" fill="{ao}" opacity=".75"/><path d="M110 196Q165 168 220 200V260H110Z" fill="{bo}" opacity=".75"/>'
-            f'<path d="M0 226Q110 200 220 226V260H0Z" fill="{NUIT}" opacity=".65"/>{ciel}<g transform="translate(110 160) scale(1.22)">{gardien(qui, i, [("", humeur)], pose)}</g></g>'
+    vertical = lambda n, c, o: f'<linearGradient id="{n}-{i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{c}" stop-opacity="0"/><stop offset=".45" stop-color="{c}" stop-opacity="{o}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient>'
+    return (f'<svg viewBox="0 0 220 260" role="img" aria-label="{nom}, aux encres {encres[0]} et {encres[1]}"><defs><clipPath id="ar-{i}"><path d="{arche}"/></clipPath>{vertical("va", ab, .55)}{vertical("vb", bb, .55)}'
+            f'<linearGradient id="ci-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150e30"/><stop offset=".55" stop-color="#3a2768"/><stop offset="1" stop-color="#7a4a86"/></linearGradient>'
+            f'<linearGradient id="ra-{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0" stop-opacity=".26"/><stop offset=".8" stop-color="#fff3d0" stop-opacity="0"/></linearGradient>'
+            f'<radialGradient id="gl-{i}"><stop offset="0" stop-color="#fff3d0" stop-opacity=".62"/><stop offset=".45" stop-color="{ac}" stop-opacity=".25"/><stop offset="1" stop-color="{bc}" stop-opacity="0"/></radialGradient></defs>'
+            f'<g clip-path="url(#ar-{i})"><rect width="220" height="260" fill="url(#ci-{i})"/>{voile(-16, 62, "va")}{voile(48, 58, "va")}{voile(104, 58, "vb")}{voile(164, 62, "vb")}{ciel}{rayons}'
+            f'<path d="M0 206Q55 184 110 204V260H0Z" fill="{ao}"/><path d="M110 204Q165 184 220 206V260H110Z" fill="{bo}"/>{scene(qui, a, b)}'
+            f'<path d="M0 238Q110 214 220 238V260H0Z" fill="{NUIT}" opacity=".55"/><ellipse cx="110" cy="134" rx="98" ry="104" fill="url(#gl-{i})"/><ellipse cx="110" cy="230" rx="74" ry="11" fill="#fff3d0" opacity=".28"/>'
+            f'{trainee(ac, bc, False)}<g transform="translate(110 162) scale(1.14)">{gardien(qui, i, [("", humeur)], pose)}</g>{trainee(ac, bc, True)}</g>'
             f'<path d="{arche}" fill="none" stroke="{OR}" stroke-width="3"/><path d="M20 241V105C20 54 58 20 110 20C162 20 200 54 200 105V241Z" fill="none" stroke="{OR_CLAIR}" stroke-width=".8" opacity=".7"/>'
-            f'<path d="M14 246h96" stroke="{ab}" stroke-width="5"/><path d="M110 246h96" stroke="{bb}" stroke-width="5"/></svg>')
+            f'<path d="M14 246h96" stroke="{ab}" stroke-width="5"/><path d="M110 246h96" stroke="{bb}" stroke-width="5"/>{etoile(110, 14, 9, "#fff0c4")}</svg>')
 
 
 # ---------- Le décor : la nuit d'encre, son observatoire et ses six aurores ----------
@@ -253,7 +356,6 @@ def observatoire(x: float, sol: float, k: float = 1) -> str:
 
 def nuit(ident: str, l: float, h: float, sol: float, tour: tuple | None = None, voiles: float = .22, table: bool = True) -> str:
     """Ciel étoilé, aurores aux six encres, collines, sol. tour : (x, échelle) de l'observatoire. sol : hauteur de l'horizon."""
-    import random
     r = random.Random(19)
     etoiles = "".join(f'<circle cx="{r.uniform(0, l):.0f}" cy="{r.uniform(0, sol * .85):.0f}" r="{r.choice((.7, .9, 1.3, 1.7)) * h / 400:.1f}" fill="#fff" opacity="{r.uniform(.35, .95):.2f}"/>' for _ in range(int(46 + l / 30)))
     rubans = []

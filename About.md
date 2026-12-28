@@ -167,7 +167,7 @@
 
 - **2026-12-28, grande passe (publiée le 28/12, commit `43fb1de`) :**
   - **Logo nuit et parchemin, anneau doré.** L'ancien, ambre et améthyste, était la paire d'un deck existant. Aucune des six encres n'y figure plus.
-  - **Huit gardiens d'encre** à la place des esprits en goutte, jugés trop enfantins : un par archétype du méta, dans ses deux encres. Ils jouent aussi les films et les bandes dessinées. Rejeté : des gouttes et toute forme proche.
+  - **Huit gardiens d'encre** à la place des esprits en goutte, jugés trop enfantins : un par archétype du méta, dans ses deux encres. Ils jouent aussi les films et les bandes dessinées. Rejeté : des gouttes et toute forme proche. Rendus plus féeriques le 28/12, à la demande d'Alexandre : cape brodée d'étoiles, liseré d'or, aura, et un décor propre à chaque deck dans le vitrail (aurores à ses deux encres, rayons, traînée d'étoiles). Rejeté : une animation dans les SVG, que le bouton Magie ne pourrait pas couper ; la poussière d'étoiles vient de la feuille de style, au survol.
   - **Sources réunies** (`assets/sources.json`, page `sources.html`) et gérées par une page locale, `sources.py`. Rejeté : une administration en ligne. Il faudrait un compte, un serveur et une clé d'écriture sur le dépôt, pour un seul utilisateur.
   - **Une page par chapitre** (14) : la recherche de cartes dépend de JavaScript, donc un moteur n'y lisait aucune carte. Toujours rejeté : une page par carte (2 784 pages presque vides).
   - **Vitesse** : première série de cartes écrite dans la page, texte de recherche préparé à la première recherche, CSS allégé, particules après le chargement. Mesuré avec Lighthouse sur un serveur local, profil téléphone : page Cartes de 69 à 95, accueil de 443 à 225 Ko.

@@ -1170,6 +1170,12 @@ main :is(ul, ol) + p { margin-top: 1em; }
 .vitrail img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .5s; transform-origin: 50% 100%; }
 .vitrail strong { font: 700 17px/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
 .vitrail:is(:hover, :focus-visible) strong { text-decoration: underline; }
+/* Au survol, une poussière d'étoiles monte dans le vitrail (une fois, magie allumée) */
+.vitrail { position: relative; }
+.vitrail::before { content: ""; position: absolute; z-index: 1; inset: 0 8% auto; aspect-ratio: 200 / 260; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at 18% 82%, #fff 0 1.6px, #0000 2.4px), radial-gradient(circle at 34% 64%, #ffe9b8 0 2px, #0000 3px), radial-gradient(circle at 52% 88%, #fff 0 1.8px, #0000 2.6px), radial-gradient(circle at 66% 58%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 82% 76%, #fff 0 2px, #0000 3px), radial-gradient(circle at 74% 92%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 26% 94%, #ffe9b8 0 1.8px, #0000 2.6px); }
+@media (hover: hover) { [data-magie="on"] .vitrail:is(:hover, :focus-visible)::before { animation: poussiere 1.5s ease-out; } }
+@keyframes poussiere { 0% { opacity: 0; transform: translateY(14%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46%); } }
 @media (hover: hover) { [data-magie="on"] .vitrail:hover img { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 14px 18px #1a0f3a66) brightness(1.12); } }
 @media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; } }
 @media (max-width: 640px) {   /* téléphone : la galerie défile sous le pouce, un vitrail dépasse pour le montrer */
