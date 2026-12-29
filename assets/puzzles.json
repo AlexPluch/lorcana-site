@@ -7,7 +7,7 @@
       "theme": "Leviathan Retro",
       "niveau": 2,
       "toi": "11 éclats de Lore. 7 encres disponibles (ta carte d'encre du tour est déjà posée).",
-      "adversaire": "15 éclats de Lore. Quatre personnages en jeu, de force 3, 3, 2 et 2 (10 en tout).",
+      "adversaire": "15 éclats de Lore. Quatre personnages en jeu, de force 3, 2, 2 et 2 (9 en tout).",
       "jeu": [
         "Retro Evolution Device"
       ],
@@ -28,7 +28,7 @@
         {
           "texte": "Joue {Improvise|Improviser}, puis Olaf, active le Rétro-fusil sur Olaf et joue le Léviathan.",
           "juste": true,
-          "explication": "Improviser (1 encre) part en défausse : c'est la première carte du tour, et ta défausse compte maintenant 4 actions. Olaf coûte 9 − 4 = 5, et leur fait perdre 2 éclats de Lore (15 → 13). Le Rétro-fusil (1 encre) bannit Olaf : deuxième carte en défausse. Total : 1 + 5 + 1 = 7 encres. Olaf coûtait 9, le Rétro-fusil appelle gratuitement un personnage jusqu'à 11 : le Léviathan arrive et bannit les quatre personnages (3 + 3 + 2 + 2 = 10)."
+          "explication": "Improviser (1 encre) part en défausse : c'est la première carte du tour, et ta défausse compte maintenant 4 actions. Attention à son +1 de force : tu n'as aucun personnage en jeu, il va donc forcément sur un adverse, et leur total passe de 9 à 10. Olaf coûte 9 − 4 = 5, et leur fait perdre 2 éclats de Lore (15 → 13). Le Rétro-fusil (1 encre) bannit Olaf : deuxième carte en défausse. Total : 1 + 5 + 1 = 7 encres. Olaf coûtait 9, le Rétro-fusil appelle gratuitement un personnage jusqu'à 11 : le Léviathan arrive et bannit les quatre personnages (9 + 1 = 10, pile sa limite)."
         },
         {
           "texte": "Joue Olaf, puis Improviser, active le Rétro-fusil sur Olaf et joue le Léviathan.",
@@ -36,7 +36,7 @@
           "explication": "Joué avant Improviser, Olaf coûte 9 − 3 = 6. Avec Improviser (1) et le Rétro-fusil (1), il faut 8 encres : tu n'en as que 7."
         }
       ],
-      "lecon": "Avant Olaf, mets une action en défausse : elle baisse son prix et compte déjà pour le Léviathan."
+      "lecon": "Avant Olaf, mets une action en défausse : elle baisse son prix et compte déjà pour le Léviathan. Mais compte aussi son effet : le +1 d'Improviser peut faire dépasser la limite de 10."
     },
     {
       "id": "playlist-de-max",
@@ -593,21 +593,20 @@
       "jeu_note": "",
       "main": [
         "Demona - Scourge of the Wyvern Clan",
-        "Shere Khan - Khan Industries CEO",
-        "Peter Pan's Shadow - Elusive Prankster"
+        "Shere Khan - Khan Industries CEO"
       ],
       "defausse": "",
       "objectif": "Bannir les deux personnages adverses ce tour.",
       "choix": [
         {
-          "texte": "Joue {Peter Pan's Shadow - Elusive Prankster|l'Ombre de Peter Pan} (3 encres) pour épuiser Elinor, puis Francine la défie.",
+          "texte": "{Francine - Eyeing the Evidence|Francine} défie Elinor et {Pepita - Watchful Alebrije|Pepita} défie Rox, tout de suite.",
           "juste": false,
-          "explication": "Elinor est bannie, mais Rox reste redressé, et les 3 encres restantes ne paient pas Shere Khan (4). Un seul personnage banni."
+          "explication": "Leur force suffirait, mais Elinor et Rox sont redressés : on ne peut défier qu'un personnage épuisé. Aucun personnage banni."
         },
         {
           "texte": "Joue {Shere Khan - Khan Industries CEO|Shere Khan} (4 encres) : Francine peut défier les personnages redressés, et bannit Elinor.",
           "juste": false,
-          "explication": "Shere Khan ne choisit qu'un personnage : Pepita ne peut pas défier Rox, qui est redressé. Un seul personnage banni."
+          "explication": "Shere Khan ne choisit qu'un personnage : Pepita ne peut pas défier Rox, qui est redressé. Le défi gagné par Francine te donne 1 goutte d'encre : avec tes 2 encres restantes, cela fait 3, trop peu pour Démona (6). Un seul personnage banni."
         },
         {
           "texte": "Joue {Demona - Scourge of the Wyvern Clan|Démona, fléau du Clan de Wyvern} (6 encres), puis Francine défie Elinor et Pepita défie Rox.",

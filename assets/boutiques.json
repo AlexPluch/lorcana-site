@@ -1,7 +1,7 @@
 {
  "_note": "Boutiques rattachées aux Local Qualifiers Nord et Sud, d'après une liste communautaire (feuille Google). Recopiée telle quelle ; à relever de nouveau quand la feuille change. Exception à la règle « aucune boutique dans le dépôt », décidée par Alexandre le 22/12/2026 : liste nationale complète. Champs `playhub` (identifiant de la boutique sur Ravensburger Play Hub) et `ville` relus à la main le 22/12 ; sans eux, la boutique n'est pas reliée à ses championnats.",
  "source": "https://docs.google.com/spreadsheets/d/1zhAHfQFRgY6l9pZ4kL2T1ZAplINdR0yTpAA4QoHfGsI/edit?gid=0#gid=0",
- "releve": "2026-12-22",
+ "releve": "2026-12-28",
  "boutiques": [
   {
    "nom": "Le Domaine des jeux",

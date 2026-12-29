@@ -1,7 +1,7 @@
 // Suivi de collection : une quantité par version de carte, gardée dans ce navigateur.
 // Copié de assets/ vers docs/ par site.py : modifier la version de assets/.
 (async () => {
-  const { creer, euros, plat, collection, souhaits } = Lorcana, PAR_PAGE = 250;
+  const { creer, euros, plat, collection, souhaits } = Lorcana, PAR_PAGE = innerWidth < 700 ? 60 : 250;
   const $ = id => document.getElementById(id);
   const form = $('classeur'), grille = $('cartes');
   const entier = n => n.toLocaleString('fr-FR');
@@ -11,7 +11,7 @@
     return;
   }
   const numero = i => parseInt(i.num) || 0;
-  const versions = base.cartes.flatMap(c => c.imp.map((i, n) => ({ c, i, n, cle: collection.cle(i), groupe: i.promo ?? i.set, noms: plat(`${c.nom} ${c.en}`) })))
+  const versions = base.cartes.flatMap(c => c.imp.map((i, n) => ({ c, i, n, cle: collection.cle(i), groupe: i.promo ?? i.set, get noms() { return this.texte ??= plat(`${c.nom} ${c.en}`); } })))
     .sort((a, b) => numero(a.i) - numero(b.i) || !!a.i.vo - !!b.i.vo);
   const parCle = new Map(versions.map(v => [v.cle, v])), parNumero = new Map();
   for (const v of versions) if (v.i.num != null && !parNumero.has(`${v.groupe}-${v.i.num}`)) parNumero.set(`${v.groupe}-${v.i.num}`, v.cle);
@@ -132,7 +132,7 @@
   function troquer() {
     const tout = collection.lire(), veux = souhaits.lire(), garder = Number($('garder').value), mini = Number($('mini').value);
     const prix = v => v.i.prix ?? v.i.foil, cher = (a, b) => (prix(b) ?? 0) - (prix(a) ?? 0) || ordre(a, b);
-    const ou = v => `${Lorcana.numero(v.i) || 'sans numéro'}${v.i.promo ? v.i.vo ? ', en anglais' : '' : `, ${/^\d/.test(v.groupe) ? `chapitre ${v.groupe}` : v.groupe}`}`;
+    const ou = v => `${Lorcana.numero(v.i) || 'sans numéro'}${v.i.promo ? v.i.vo ? `, ${Lorcana.enVo(v.i)}` : '' : `, ${/^\d/.test(v.groupe) ? `chapitre ${v.groupe}` : v.groupe}`}`;
     const ligne = (v, q) => `- ${q ? `${q}x ` : ''}${v.c.nom} (${ou(v)})${$('prix').checked && prix(v) != null ? ` : ${euros(prix(v))}` : ''}`;
     const doubles = versions.filter(v => (tout[v.cle] ?? 0) > garder && (!mini || (prix(v) ?? 0) >= mini)).sort(cher);
     const voulues = versions.filter(v => v.cle in veux).sort(cher);
@@ -181,7 +181,7 @@
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + v.i.mini })),
         creer('span', { className: 'nom', textContent: v.c.nom }),
-        creer('span', { className: 'info', textContent: `${v.i.promo ? `${Lorcana.numero(v.i)}${v.i.vo ? ' en anglais' : ''}` : `${v.i.num == null ? '' : `${Lorcana.numero(v.i)}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
+        creer('span', { className: 'info', textContent: `${v.i.promo ? `${Lorcana.numero(v.i)}${v.i.vo ? ` ${Lorcana.enVo(v.i)}` : ''}` : `${v.i.num == null ? '' : `${Lorcana.numero(v.i)}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
       b.addEventListener('click', () => Lorcana.ouvrir(montrees.map(x => x.c), montrees.indexOf(v), v.n));
       const nom = `${v.c.nom}, n° ${v.i.num ?? ''}`;
       return creer('li', {}, b, creer('span', { className: 'outils-carte' }, Lorcana.quantite(v.i, nom), Lorcana.souhait(v.i, nom)));

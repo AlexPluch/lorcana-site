@@ -1,7 +1,61 @@
 {
- "releve": "2026-12-27",
- "chaines": 71,
+ "releve": "2026-12-29",
+ "chaines": 75,
  "videos": [
+  {
+   "id": "kErpmU6ZW0g",
+   "date": "2026-12-28",
+   "titre": "Yurple Masterclass with DKP: The Deck That Won DLC Tampa | Lorcana Meta Talk",
+   "chaine": "UC_T0wv6ubYiAtOe-jHEyv9g",
+   "nom": "Prashaun Plays Lorcana",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "XhjVO12Dwzc",
+   "date": "2026-12-28",
+   "titre": "Set 14 Lorcana - Emerald steel - Touch the sky",
+   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "XS3mAe_Yc9Y",
+   "date": "2026-12-28",
+   "titre": "Emerald Amethyst R.E.D vs Emerald Amber CoL | Lorcana Hyperia City casual gameplay",
+   "chaine": "UCiNBhm518Y0tg8qrVnrF6QQ",
+   "nom": "Bao Plays Lorcana",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "DZuij2Ij0AU",
+   "date": "2026-12-28",
+   "titre": "We Don't Talk About Bruno! 26 Puppies?! | Disney Lorcana Budget Deck Tech",
+   "chaine": "UClYDV4Mh9oU_Is2YzDR5rVQ",
+   "nom": "CastingFireball",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "3awciCq1t-w",
+   "date": "2026-12-28",
+   "titre": "LORCANA : Le BILAN de l'année 2026 - LE TALK",
+   "chaine": "UC0CMYIOFF2uBqV_EXqAHfxw",
+   "nom": "Val'",
+   "langue": "fr",
+   "type": "parler"
+  },
+  {
+   "id": "zvBvj8hel-I",
+   "date": "2026-12-27",
+   "titre": "AO VIVO! Lore Awards: Retrospectiva 2026 de Lorcana no Brasil",
+   "chaine": "UCS8avJXowgnMG-jLso0fRPw",
+   "nom": "Roda de Lore",
+   "langue": "en",
+   "type": "deck"
+  },
   {
    "id": "uOvMp6IarXA",
    "date": "2026-12-27",
@@ -9,6 +63,51 @@
    "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
    "nom": "Dragonjonz",
    "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "HA8bEBvggjg",
+   "date": "2026-12-27",
+   "titre": "Stitch & Friends! Budget Amber Steel Deck Tech | Disney Lorcana Infinity",
+   "chaine": "UClYDV4Mh9oU_Is2YzDR5rVQ",
+   "nom": "CastingFireball",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "BWcDjBBzpKQ",
+   "date": "2026-12-27",
+   "titre": "LORCANA : PréShow des Worlds Championship 2026 ! - Jour 2",
+   "chaine": "UC0CMYIOFF2uBqV_EXqAHfxw",
+   "nom": "Val'",
+   "langue": "fr",
+   "type": "tournoi"
+  },
+  {
+   "id": "AvX-wm6QOXA",
+   "date": "2026-12-27",
+   "titre": "The 7 Best Decks to Play at your Set Champs in 2027!",
+   "chaine": "UC4BjrV318h0d7pELBpN07eA",
+   "nom": "Dan Arnold Lorcana",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "6d25PPRCFFM",
+   "date": "2026-12-27",
+   "titre": "Into the Unknown! FROZEN movie deck for Disney Lorcana",
+   "chaine": "UCb_RM2oJVhYUT0wzDlT4pVA",
+   "nom": "Inkwell Remix",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "2rnKDkNNZSs",
+   "date": "2026-12-27",
+   "titre": "Disney Lorcana | Tier list des 162 légendaires (et ma LOAT) – Réveillon du 24 décembre",
+   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
+   "nom": "Baguich",
+   "langue": "fr",
    "type": "deck"
   },
   {
@@ -30,6 +129,15 @@
    "type": "deck"
   },
   {
+   "id": "buLrHnSW2E8",
+   "date": "2026-12-25",
+   "titre": "\"How To Play...\" Toy Story Aggro Deck! 🟡🔴 | Lorcana Decktech",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
    "id": "T_-yB1_vPlo",
    "date": "2026-12-25",
    "titre": "Lorcana: Christmas Control 🔴🟢 Deck Guide",
@@ -41,7 +149,7 @@
   {
    "id": "LTj-UfybIis",
    "date": "2026-12-25",
-   "titre": "🏆 Best Decks to WIN Hyperia City Set Champs | Disney Lorcana",
+   "titre": "🎄 Don't Take the WRONG Deck to Set Champs! | Disney Lorcana",
    "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
    "nom": "Uninkable Dads",
    "langue": "en",
@@ -82,6 +190,24 @@
    "nom": "TheLorcanaCookout",
    "langue": "en",
    "type": "tournoi"
+  },
+  {
+   "id": "1jXzDDHqZMU",
+   "date": "2026-12-24",
+   "titre": "Toy Story Aggro Deck! 🟡🔴 | Lorcana Gameplay",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "vk1gVAT-ZOY",
+   "date": "2026-12-23",
+   "titre": "Monigotes TCG vs. JP | Quest for Lore Charity Cup Match 6 | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
   },
   {
    "id": "vcMvf4coeJc",
@@ -233,6 +359,15 @@
    "titre": "Lorcana Best of Ruby Steel Deck Profile/Guide feat SnakeChips!!",
    "chaine": "UCwGXJ8hxD8chaJI9PmcNcQg",
    "nom": "24k Lorcana",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "qDatuakUDY8",
+   "date": "2026-12-22",
+   "titre": "Monigotes TCG vs. Ian from Camp Quest | Quest for Lore Charity Cup Match 5 | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
    "langue": "en",
    "type": "deck"
   },
@@ -390,6 +525,15 @@
    "type": "tournoi"
   },
   {
+   "id": "4IbhhviaQBk",
+   "date": "2026-12-21",
+   "titre": "Monigotes TCG vs. Michael | Quest for Lore Charity Cup Match 4 | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
    "id": "0GokEbhnCfc",
    "date": "2026-12-21",
    "titre": "Disney Lorcana Challenge Tampa Top 4 Restream (DLC Tampa Day 3)",
@@ -460,6 +604,15 @@
    "nom": "Bao Plays Lorcana",
    "langue": "en",
    "type": "tournoi"
+  },
+  {
+   "id": "T3XKQ5CsjfI",
+   "date": "2026-12-20",
+   "titre": "Monigotes TCG vs. Xenulous | Quest for Lore Charity Cup Match 3 | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
   },
   {
    "id": "OdIypwMCMQ4",
@@ -588,6 +741,24 @@
    "type": "tournoi"
   },
   {
+   "id": "caQjCJhwIJ0",
+   "date": "2026-12-19",
+   "titre": "Super effective AND themed!?! Powerful new decks for Disney Lorcana The Bare Necessities",
+   "chaine": "UCb_RM2oJVhYUT0wzDlT4pVA",
+   "nom": "Inkwell Remix",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "agHtg2KenNE",
+   "date": "2026-12-19",
+   "titre": "Monigotes TCG vs. Obimis Inks | Quest for Lore Charity Cup Match 2 | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
    "id": "XVbYeXcFvBQ",
    "date": "2026-12-19",
    "titre": "DLC Tampa - R7 - Ruby Steel Locations vs Emerald Amber Aggro",
@@ -640,6 +811,15 @@
    "nom": "Meyer_Madness",
    "langue": "en",
    "type": "tournoi"
+  },
+  {
+   "id": "yZPa-SPWtao",
+   "date": "2026-12-18",
+   "titre": "Monigotes TCG vs. JT Lost In Lore | Quest for Lore Charity Cup | Disney Lorcana",
+   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "langue": "en",
+   "type": "deck"
   },
   {
    "id": "u0CTZDBu-7Y",
@@ -840,6 +1020,15 @@
    "type": "deck"
   },
   {
+   "id": "tXwKdZLRWQU",
+   "date": "2026-12-15",
+   "titre": "Dogtectives 🔵🟡 || Disney Lorcana Core Constructed DECK TECH",
+   "chaine": "UCB8nhny2lviMmfLIeU5AdAw",
+   "nom": "hobbies + happiness",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
    "id": "efNPGD67XVY",
    "date": "2026-12-15",
    "titre": "Sky Top 8s Worlds! Complete Meta & Event Breakdown | Podcana 165 | Disney Lorcana",
@@ -901,105 +1090,6 @@
    "nom": "Zan Syed",
    "langue": "en",
    "type": "parler"
-  },
-  {
-   "id": "tpVepDyKbws",
-   "date": "2026-12-14",
-   "titre": "Lorcana Compétitif Worlds / DLC Tampa / Tournoi Boutique / ChampSet Qualificatif ?",
-   "chaine": "UCBgEcfmkoY4jr9qLi9hmCeA",
-   "nom": "Boba Fett Lorcana",
-   "langue": "fr",
-   "type": "tournoi"
-  },
-  {
-   "id": "gEbScHfHLtU",
-   "date": "2026-12-14",
-   "titre": "NON META Decks You Need To Try  - Meta Watch Monday / Disney Lorcana",
-   "chaine": "UCqVv7rq9PGTJC5GbEbtgodA",
-   "nom": "Lorcana Goons",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "VlI5CNRi5yg",
-   "date": "2026-12-14",
-   "titre": "Alter Academy 76 (Featuring Joseph Quigley on WORLDS A/S!!)",
-   "chaine": "UCL6iljGfp0B1TVWkB_NUEWg",
-   "nom": "JBaum",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "LGSYfg4xLPE",
-   "date": "2026-12-14",
-   "titre": "The Worst Decks in Disney Lorcana That Might Win You Over $1,000",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "JeqOPeyTYMM",
-   "date": "2026-12-14",
-   "titre": "Meta Roundup: What Can Answer Aggro Decks?",
-   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
-   "nom": "HarlanSweete",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "95zvLbcirp4",
-   "date": "2026-12-14",
-   "titre": "Set 14 lorcana - Amber Emerald Aggro - The deck to beat",
-   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
-   "nom": "Dragonjonz",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "tPNmc3MgyaI",
-   "date": "2026-12-13",
-   "titre": "🔴 LIVE | Disney Lorcana Hyperia City | Trials of the Illumineer Qualifier @ Grail and Grade",
-   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
-   "nom": "TheLorcanaCookout",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "krnQT_JVRRA",
-   "date": "2026-12-13",
-   "titre": "Lorcana Season 2 World Championship! w/ Ed, Dave & Shane! - Disney Lorcana Podcast - Ep 24",
-   "chaine": "UC7NPBERT1Q0Kg6s0VLVC2_Q",
-   "nom": "Sharks After Dark Podcast",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "eh5NAXou9Eg",
-   "date": "2026-12-13",
-   "titre": "J'ai testé le Deck Rouge Violet : Est-ce viable ? Lorcana Set 14 !",
-   "chaine": "UCltCUdM0DfWDkKOIrmBcFVQ",
-   "nom": "Stygiian",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "_cQeONFjXXQ",
-   "date": "2026-12-13",
-   "titre": "2nd Place at the Disney Lorcana World Championship | Player Interview with Wojciech",
-   "chaine": "UCU_QCY4c_k9WEw-uA6kw35g",
-   "nom": "Lorcana Villain",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "8jVJ269Nrzs",
-   "date": "2026-12-13",
-   "titre": "Lorcana's Best Deck Just Won a CCQ  Week 10 Meta Report",
-   "chaine": "UC4BjrV318h0d7pELBpN07eA",
-   "nom": "Dan Arnold Lorcana",
-   "langue": "en",
-   "type": "tournoi"
   }
  ]
 }

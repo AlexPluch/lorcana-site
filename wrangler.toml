@@ -1,0 +1,13 @@
+# 19lore.fr chez Cloudflare : fichiers statiques, plus medias.js pour lire les MP3 et MP4 par morceaux.
+name = "site-19lore"
+main = "medias.js"
+compatibility_date = "2026-11-01"
+workers_dev = true          # adresse provisoire, à couper après la bascule
+preview_urls = false
+
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+run_worker_first = ["/podcast/*", "/videos/*"]
+html_handling = "none"      # garde les adresses en .html, comme sur GitHub Pages
+not_found_handling = "404-page"

@@ -19,7 +19,7 @@ SORTIE = ICI / "prive" / "videos"
 VOIX = SORTIE / f"{V.ID}-voix"
 NUIT, OR, CREME = "#1b0f1c", "#ffc24a", "#fffaf0"
 FOND = {"ambre": "#f2aa3d", "amethyste": "#5a2c91", "emeraude": "#1f6e45", "rubis": "#c43d24", "saphir": "#1f5a99", "acier": "#55616d"}
-QUI = {"ambre": "aurore", "amethyste": "mirage", "emeraude": "zephyrine", "rubis": "flammeche", "saphir": "ondin", "acier": "boulon"}
+QUI = {"ambre": "muse", "amethyste": "augure", "emeraude": "rafale", "rubis": "abysse", "saphir": "vigie", "acier": "chronarque"}   # la vidéo publiée le 26/12 montre encore les anciens esprits
 CASE_LORE = "M-30 -46H30A14 14 0 0 1 44 -32V32A14 14 0 0 1 30 46H-30A14 14 0 0 1 -44 32V-32A14 14 0 0 1 -30 -46Z"   # une case de la piste de score, 88 × 92 ; jamais une goutte (décision du 27/12)
 DEPART, PAUSE, ENTRE_SCENES, FIN = .5, .3, 1.1, 2.2
 e = lambda s: html.escape(str(s), quote=True)
@@ -30,16 +30,16 @@ def repliques():
 
 
 def fichier(qui, texte):
-    return VOIX / (hashlib.sha256(f"{qui}|{texte}".encode()).hexdigest()[:14] + ".wav")
+    timbre = podcast.VOIX_POCKET.get(qui, podcast.TIMBRE_PIERRE.name)   # changer de voix refait les répliques
+    return VOIX / (hashlib.sha256(f"{qui}|{timbre}|{texte}".encode()).hexdigest()[:14] + ".wav")
 
 
 def parler():
     VOIX.mkdir(parents=True, exist_ok=True)
-    travail = [{"voix": podcast.VOIX_POCKET[q], "texte": podcast.pour_la_voix(t), "sortie": str(fichier(q, t))} for _, _, q, t, _ in repliques() if not fichier(q, t).exists()]
+    travail = [(q, t, fichier(q, t)) for _, _, q, t, _ in repliques() if not fichier(q, t).exists()]
     print(f"{len(travail)} répliques à lire")
-    parts = [p for k in range(3) if (p := travail[k::3])]
-    with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda p: subprocess.run([str(podcast.POCKET), str(ICI / "podcast_pocket.py")], input=json.dumps(p), text=True, check=True, capture_output=True), parts))
+    if travail:
+        podcast.lire_repliques(travail)
 
 
 def minutage(estime=False):

@@ -12,6 +12,7 @@ const Lorcana = (() => {
   // « Émeraude » et « emeraude », « cœur » et « coeur » doivent se trouver pareil
   const plat = t => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').replaceAll('’', "'").normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
   // Numéro comme sur la carte, en bas à gauche : 82/204, ou 12/P3 pour une promo. Les versions spéciales continuent après le total (209/204).
+  const enVo = i => typeof i.vo === 'string' ? i.vo : 'en anglais';      // langue d'une promo jamais imprimée en français
   const numero = i => { const t = i.promo ?? base.totaux?.[i.set]; return i.num == null ? '' : t ? `${i.num}/${t}` : `N° ${i.num}`; };
   const charges = {};                                        // une seule lecture par page, même si deux scripts la demandent
   const charger = source => charges[source] ??= fetch(source).then(async r => {
@@ -218,10 +219,11 @@ const Lorcana = (() => {
       c.force != null && `force ${c.force}`, c.volonte != null && `volonté ${c.volonte}`,
       c.lore != null && `Lore ${c.lore}`, c.depl != null && `déplacement ${c.depl}`].filter(Boolean).join(', ');
     const versions = creer('ul', { className: 'versions' }, ...c.imp.map((i, n) => {
-      const nom = i.promo ? `Promo ${i.num}/${i.promo}${i.vo ? ', en anglais' : ''}` : `${base.sets[i.set] ?? i.set}${i.num == null ? '' : `, n° ${i.num}`} (${i.rarete})`;
+      const nom = i.promo ? `Promo ${i.num}/${i.promo}${i.vo ? `, ${enVo(i)}` : ''}${i.sansVisuel ? ' (image de la version normale)' : ''}` : `${base.sets[i.set] ?? i.set}${i.num == null ? '' : `, n° ${i.num}`} (${i.rarete})`;
       const b = bouton(nom, '', () => { choix = n; dessiner(); }, 'lien');
       b.setAttribute('aria-pressed', n === choix);
-      const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ') || 'prix inconnu';
+      const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ')
+        || (i.cote?.[0] ? `aucune vente connue, proposée à ${euros(i.cote[0])}` : 'prix inconnu');
       const ligne = creer('li', {}, creer('span', { className: 'version' }, b, creer('span', { className: 'info' }, prix)),
         creer('span', { className: 'mes' }, creer('span', { className: 'nom-compteur', textContent: 'J’en ai' }), quantite(i, `${c.nom}, ${nom}`)),
         creer('label', { className: 'cherche' }, souhait(i, `${c.nom}, ${nom}`), 'Je la cherche'));
@@ -230,7 +232,16 @@ const Lorcana = (() => {
     }));
     const legalite = [c.ban?.Core ? `Bannie en Core depuis le ${jour(c.ban.Core)}` : c.core ? 'Légale en Core' : 'Pas légale en Core',
       c.ban?.Infinity && `Bannie en Infinity depuis le ${jour(c.ban.Infinity)}`, c.univers && `Univers : ${c.univers}`].filter(Boolean).join('. ');
-    const errata = (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
+    // Carte française mal imprimée : le texte en carton, le bon, et ce que ça change (remplace l'errata officiel, plus long)
+    const imprimees = (c.imprime ?? []).map(x => {
+      const ou = c.imp.filter(i => x.ids.includes(i.id)).map(i => `${base.sets[i.set] ?? i.set}, n° ${i.num}`).join(' ; ');
+      return creer('details', { open: true, className: 'mal-imprimee' }, creer('summary', { textContent: 'Carte française mal imprimée' }),
+        creer('p', {}, creer('strong', { textContent: 'Imprimé' }), ` (${ou}) : ${x.imprime}`),
+        creer('p', {}, creer('strong', { textContent: 'À lire' }), ` : ${x.lire}`),
+        creer('p', {}, creer('strong', { textContent: 'Ce que ça change' }), ` : ${x.effet}`),
+        creer('p', { className: 'info' }, x.statut === 'errata' ? 'Errata officiel. ' : 'Erreur de traduction signalée, sans annonce officielle trouvée : en tournoi, l’arbitre tranche. ', ['errata', 'visuel'].includes(x.statut) ? 'Le visuel affiché ici est déjà corrigé : ta carte peut dire autre chose. ' : '', creer('a', { href: 'mal-imprimees.html', textContent: 'Toutes les cartes mal imprimées' })));
+    });
+    const errata = c.imprime?.some(x => x.statut === 'errata') ? [] : (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
     const faq = c.faq ? [creer('details', {}, creer('summary', { textContent: `Questions de règles (${c.faq.length})` }),
       ...c.faq.flatMap(([q, r]) => [creer('p', { className: 'question', textContent: q }), creer('p', { textContent: r })]))] : [];
     // Les autres cartes du même personnage (toutes ses versions), comme sur les grandes bases de cartes
@@ -255,6 +266,7 @@ const Lorcana = (() => {
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
+      ...imprimees,
       creer('p', { className: 'au-deck' }, creer('span', { className: 'nom-compteur' }, 'Dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' }), ' :'), auDeck(c)),
       jouee(c),
       ...errata, ...faq,
@@ -300,7 +312,7 @@ const Lorcana = (() => {
     setTimeout(() => { bouton.textContent = libelle; }, 2500);
   }
 
-  return { creer, euros, plat, numero, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
+  return { creer, euros, plat, numero, enVo, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger
@@ -402,3 +414,14 @@ for (const t of document.querySelectorAll('time.age')) {
 
 // Mode hors ligne (sw.js) : en salle de tournoi, le site reste utilisable sans réseau
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Un tableau plus large que l'écran, sans lien dedans : le clavier doit pouvoir s'y arrêter pour le faire défiler
+const large = new ResizeObserver(vus => {
+  for (const { target: t } of vus) {
+    if (t.tabIndex === 0 || t.scrollWidth <= t.clientWidth || t.querySelector('a, button')) continue;
+    t.tabIndex = 0;
+    t.setAttribute('role', 'region');
+    t.setAttribute('aria-label', `Tableau à faire défiler : ${[...t.querySelectorAll('th')].slice(0, 3).map(x => x.textContent.trim()).filter(Boolean).join(', ')}`);
+  }
+});
+for (const t of document.querySelectorAll('.tableau')) large.observe(t);

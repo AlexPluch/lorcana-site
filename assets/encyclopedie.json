@@ -11,7 +11,7 @@
    {"terme": "Encre", "en": "Ink", "def": "La ressource pour jouer tes cartes. Chaque carte de ta réserve d'encre en paie une, en s'épuisant."},
    {"terme": "Réserve d'encre", "en": "Inkwell", "def": "Les cartes placées face cachée qui te servent d'encre. Elles restent jusqu'à la fin de la partie."},
    {"terme": "Encrer", "en": "Ink a card", "def": "Placer une carte de ta main, face cachée, dans ta réserve d'encre. Une seule fois par tour."},
-   {"terme": "Encrable", "en": "Inkable", "def": "Une carte avec un cadre doré autour de son coût peut aller dans la réserve d'encre. Les autres ne servent qu'à être jouées : un deck en garde rarement plus de 12 à 15."},
+   {"terme": "Encrable", "en": "Inkable", "def": "Une carte avec un cadre doré autour de son coût peut aller dans la réserve d'encre. Les autres ne servent qu'à être jouées : un deck en joue souvent une dizaine, rarement plus de 16."},
    {"terme": "Bannir", "en": "Banish", "def": "Retirer une carte du jeu et la mettre dans la défausse de son propriétaire. Un personnage est banni quand ses dommages atteignent sa volonté."},
    {"terme": "Dommages", "en": "Damage", "def": "Les blessures d'un personnage ou d'un lieu, comptées avec des marqueurs. Ils restent d'un tour à l'autre."},
    {"terme": "Force", "en": "Strength", "def": "Les dommages qu'un personnage inflige quand il défie ou qu'il est défié."},
@@ -21,7 +21,7 @@
    {"terme": "Chanson", "en": "Song", "def": "Une action qu'on peut jouer sans payer d'encre : il suffit d'épuiser un personnage sec dont le coût est au moins celui de la chanson.", "ex": "{Malicious, Mean, and Scary|Malin, méchant, vilain} se chante avec n'importe quel personnage à 3 ou plus."},
    {"terme": "Chanter", "en": "Sing", "def": "Jouer une chanson en épuisant un personnage au lieu de payer son coût. Mélomane fait compter un personnage comme plus cher, À l'unisson permet d'épuiser plusieurs personnages.", "lien": "regles.html#melomane"},
    {"terme": "Objet", "en": "Item", "def": "Une carte qui reste en jeu et dont l'effet dure, ou s'active en l'épuisant.", "ex": "{Retro Evolution Device|Retro} est l'objet au cœur de Leviathan Retro."},
-   {"terme": "Lieu", "en": "Location", "def": "Une carte qui reste en jeu, où tes personnages peuvent se déplacer en payant son coût de déplacement. Un lieu rapporte sa Lore au début de ton tour, et l'adversaire peut le défier.", "lien": "lieux.html"},
+   {"terme": "Lieu", "en": "Location", "def": "Une carte qui reste en jeu, où tes personnages peuvent se déplacer en payant son coût de déplacement. Un lieu rapporte son Lore au début de ton tour, et l'adversaire peut le défier.", "lien": "lieux.html"},
    {"terme": "Coût de déplacement", "en": "Move cost", "def": "L'encre à payer pour envoyer un de tes personnages sur un lieu."},
    {"terme": "Pioche", "en": "Deck", "def": "Ton paquet de cartes face cachée, où tu pioches. Tu perds si elle est vide à la fin de ton tour."},
    {"terme": "Défausse", "en": "Discard", "def": "La pile, face visible, des cartes bannies, jouées ou défaussées. Certaines cartes y vont rechercher des cartes.", "ex": "{Circle of Life|L'histoire de la vie} rejoue un personnage depuis ta défausse."},
@@ -93,7 +93,7 @@
    {"terme": "Enchantée", "en": "Enchanted", "def": "Une version de collection à l'illustration pleine carte, très rare.", "lien": "tresors.html"},
    {"terme": "Promo", "en": "Promo", "def": "Une carte distribuée en tournoi, en boutique ou dans un coffret, hors des boosters.", "lien": "cartes.html"},
    {"terme": "Proxy", "en": "Proxy", "def": "Une copie imprimée qui remplace une carte pour s'entraîner. Interdite en tournoi officiel."},
-   {"terme": "Pochettes", "en": "Sleeves", "def": "Les protections plastiques des cartes, Si tu en utilises en tournoi, toutes celles du deck doivent être identiques."},
+   {"terme": "Pochettes", "en": "Sleeves", "def": "Les protections plastiques des cartes. Si tu en utilises en tournoi, toutes celles du deck doivent être identiques."},
    {"terme": "Tapis de jeu", "en": "Playmat", "def": "Le tapis sur lequel on joue, qui protège les cartes et marque les zones."},
    {"terme": "Cardmarket", "en": "Cardmarket", "def": "Le principal site européen d'achat et de vente de cartes, d'où viennent les prix de ce site.", "lien": "collection.html"}
   ]}

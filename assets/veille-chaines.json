@@ -165,7 +165,8 @@
    "langue": "en",
    "statut": "suivie",
    "depuis": "2026-12-24",
-   "origine": "liste de départ"
+   "origine": "liste de départ",
+   "manuel": true
   },
   {
    "id": "UCRhNRLGYdHpcpr22TI4-K-A",
@@ -408,7 +409,8 @@
    "langue": "en",
    "statut": "suivie",
    "depuis": "2026-12-24",
-   "origine": "liste de départ"
+   "origine": "liste de départ",
+   "manuel": true
   },
   {
    "id": "UC-HP1PcXAqfiNYABjzukD1Q",
@@ -442,8 +444,8 @@
    "nom": "The Quest For Lore",
    "dediee": true,
    "langue": "en",
-   "statut": "suivie",
-   "depuis": "2026-12-24",
+   "statut": "sommeil",
+   "depuis": "2026-12-28",
    "origine": "liste de départ"
   },
   {
@@ -695,8 +697,9 @@
    "origine": "lorcana deck",
    "dediee": false,
    "langue": "en",
-   "statut": "essai",
-   "depuis": "2026-12-24"
+   "statut": "suivie",
+   "depuis": "2026-12-29",
+   "manuel": true
   },
   {
    "id": "UCtNDxUpExHjOFkO9i4nmhKg",
@@ -731,8 +734,9 @@
    "origine": "lorcana tournoi",
    "dediee": true,
    "langue": "en",
-   "statut": "essai",
-   "depuis": "2026-12-24"
+   "statut": "suivie",
+   "depuis": "2026-12-29",
+   "manuel": true
   },
   {
    "id": "UC3ItFzDBt0w3aruXYGeV2QQ",
@@ -1183,7 +1187,187 @@
    "langue": "en",
    "statut": "essai",
    "depuis": "2026-12-24"
+  },
+  {
+   "id": "UCrgxos3tG8rGDbgLdgXAh7A",
+   "nom": "Melad",
+   "origine": "disney lorcana",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCC0MQWvRo979NkidSwOCYvw",
+   "nom": "Brockzilla & Quinn Kong",
+   "origine": "disney lorcana",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCT89hO4Z-m9JeshogOLOyZQ",
+   "nom": "UMCARDGAME",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "pt",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCS8avJXowgnMG-jLso0fRPw",
+   "nom": "Roda de Lore",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UClYDV4Mh9oU_Is2YzDR5rVQ",
+   "nom": "CastingFireball",
+   "origine": "lorcana deck",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCb_RM2oJVhYUT0wzDlT4pVA",
+   "nom": "Inkwell Remix",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCYk2KKpNydIPf_7_SlMJotQ",
+   "nom": "QuillandInkLorcana",
+   "origine": "lorcana deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCIe8O0JhmWu7QFroDuB4CJA",
+   "nom": "Ice.Gamebookr",
+   "origine": "lorcana tournoi",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCWItW6K07LXhaFqsEG7Fycw",
+   "nom": "Monigotes TCG",
+   "origine": "lorcana deck guide",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCB8nhny2lviMmfLIeU5AdAw",
+   "nom": "hobbies + happiness",
+   "origine": "lorcana deck guide",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UC8BaHTHwJnWJQw5oVTuYsKQ",
+   "nom": "Kiko Toshinaki",
+   "origine": "lorcana deck guide",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCZI1O_A-G1y9CQFNA0JzZ9A",
+   "nom": "19 Lore",
+   "origine": "lorcana meta",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UC52TFoFzEzsUsMaC2GY42LA",
+   "nom": "Lorcanomics",
+   "origine": "lorcana meta",
+   "dediee": true,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCKoKZ5jrU6xMiHEWyoBqxOA",
+   "nom": "Lota's Luminary",
+   "origine": "lorcana restream",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCSDqOkWDL1NC96ilLpVtErQ",
+   "nom": "Benji McFly",
+   "origine": "lorcana français deck",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UC8oZ6KYPUMrhgnOJ7kufnsw",
+   "nom": "MrGameDeveloper",
+   "origine": "lorcana debrief",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UC__mBydZIrFHousoefS3r9Q",
+   "nom": "Ballasta",
+   "origine": "lorcana debrief",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCbtk_tpe9YVycPtr8PO3O0A",
+   "nom": "La zone de jeu de Gaëllou Simply et Chico",
+   "origine": "lorcana debrief",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCW1Z-323OZAEpJUnD1yhI5w",
+   "nom": "Voj4k",
+   "origine": "playlist",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
+  },
+  {
+   "id": "UCDbS2FIEvE4sGzTQJwxCT4Q",
+   "nom": "DzenanTCG",
+   "origine": "playlist",
+   "dediee": false,
+   "langue": "",
+   "statut": "ecartee",
+   "depuis": "2026-12-28"
   }
  ],
- "decouverte": "2026-12-24"
+ "decouverte": "2026-12-28"
 }

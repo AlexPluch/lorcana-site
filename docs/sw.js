@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-5768f8b38b';
+const CACHE = 'lorcana-b0fb036ef3';
 const FICHIERS = [
  "./",
  "404.html",
@@ -9,6 +9,7 @@ const FICHIERS = [
  "a-revoir.html",
  "actus.html",
  "ambre-amethyste-doutor.html",
+ "ambre-amethyste-jsho.html",
  "ambre-amethyste-zubrin.html",
  "amethyste-acier-lovetrain.html",
  "amethyste-acier-moxjeremy.html",
@@ -19,13 +20,29 @@ const FICHIERS = [
  "budget.html",
  "carnet.html",
  "cartes.html",
+ "chapitre-1.html",
+ "chapitre-10.html",
+ "chapitre-11.html",
+ "chapitre-12.html",
+ "chapitre-13.html",
+ "chapitre-14.html",
+ "chapitre-2.html",
+ "chapitre-3.html",
+ "chapitre-4.html",
+ "chapitre-5.html",
+ "chapitre-6.html",
+ "chapitre-7.html",
+ "chapitre-8.html",
+ "chapitre-9.html",
  "chroniques.html",
  "circle-casemind.html",
+ "circle-frank.html",
  "circle-haymak3r.html",
  "collection.html",
  "comparer.html",
  "competition.html",
  "compteur.html",
+ "deck-demarrage.html",
  "decks.html",
  "detectives-doug.html",
  "detectives-scott.html",
@@ -86,6 +103,7 @@ const FICHIERS = [
  "leviathan-standard.html",
  "leviathan-tampa.html",
  "lieux.html",
+ "mal-imprimees.html",
  "matchups.html",
  "mentions.html",
  "meta.html",
@@ -110,26 +128,27 @@ const FICHIERS = [
  "ressources.html",
  "retro-blazinazn.html",
  "retro-jordenjorden.html",
+ "sources.html",
  "strips.html",
  "tendances.html",
  "testeur.html",
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=19208e79",
- "site.js?v=675ed478",
- "magie.js?v=5f15d721",
+ "style.css?v=3ace8a83",
+ "site.js?v=f88bd90c",
+ "magie.js?v=9b557afb",
  "chroniques.js?v=d36c1933",
  "jeu.js?v=b6dc7835",
  "quiz.js?v=ed57574f",
- "cartes.js?v=764f9419",
+ "cartes.js?v=640c7065",
  "pioche.js?v=580bd0ff",
  "guide.js?v=d5721be2",
  "tournois.js?v=6722ac67",
  "tirage.js?v=5733e4b4",
  "compteur.js?v=0a4c0325",
  "testeur.js?v=425ab949",
- "collection.js?v=64820543",
+ "collection.js?v=3d3f5500",
  "encyclopedie.js?v=4377bcb4",
  "comparer.js?v=b3405b62",
  "essai.js?v=7fa64cf1",
@@ -137,14 +156,14 @@ const FICHIERS = [
  "nouvelles.js?v=63c625fa",
  "meta.js?v=e6b5f3a6",
  "podcast.js?v=bbe28861",
- "antiseche.js?v=21478032",
+ "antiseche.js?v=ea066865",
  "mulligan.js?v=d16fe899",
  "suggestions.js?v=d9539236",
  "recherche.js?v=e6540a4d",
  "puzzles.js?v=46c66597",
  "accueil.js?v=6ccaa5af",
  "boutiques.js?v=358e566c",
- "strips.js?v=7b239285",
+ "strips.js?v=db69188d",
  "arbitre.js?v=83944810",
  "simulation.js?v=eb72f677",
  "quel-deck.js?v=188bada8",
@@ -155,12 +174,22 @@ const FICHIERS = [
  "sons.js?v=2de45a93",
  "a-revoir.js?v=cbe15bc9",
  "tendances.js?v=78bc3402",
- "cartes.json?v=8d5320f7",
- "jouees.json?v=e0c6cd84",
+ "nuance.js?v=317bade7",
+ "cartes.json?v=8b75552e",
+ "jouees.json?v=6db4b6c0",
  "manjari-bold.woff2",
  "manifest.webmanifest",
+ "paysage.svg",
  "icone-192.png",
- "icone-512.png"
+ "icone-512.png",
+ "embleme-detectives.svg",
+ "embleme-leviathan.svg",
+ "embleme-circle.svg",
+ "embleme-green-steel.svg",
+ "embleme-purple-steel.svg",
+ "embleme-yurple.svg",
+ "embleme-retro.svg",
+ "embleme-princesses.svg"
 ];
 const ATTENTE = 4000;   // au-delà, une page est servie depuis la copie (réseau de salle de tournoi)
 
@@ -188,7 +217,8 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // Podcast et vidéos : le lecteur demande le MP3 ou le MP4 par morceaux (réponses 206, qu'un cache ne garde pas) ; le navigateur s'en charge seul
-  if (/\/(podcast(\/|\.xml)|videos\/)/.test(new URL(req.url).pathname)) return;
+  // Calendriers .ics : toujours lus sur le réseau, une vieille copie donnerait de fausses dates
+  if (/\/(podcast(\/|\.xml)|videos\/)|\.ics$/.test(new URL(req.url).pathname)) return;
   if (req.mode === 'navigate') {
     // Pages : le réseau d'abord, pour voir la dernière version ; la copie s'il est lent ou absent
     ev.respondWith(new Promise(servir => {

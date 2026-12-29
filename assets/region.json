@@ -1,6 +1,6 @@
 {
  "nom": "Alpes et Suisse romande",
- "releve": "2026-12-24",
+ "releve": "2026-12-28",
  "evenements": [
   {
    "id": "1327232",
@@ -59,6 +59,14 @@
    "championnat": true
   },
   {
+   "id": "1287035",
+   "debut": "2027-01-10",
+   "nom": "Championnat de set",
+   "boutique": "Birchler Cards and Collectibles (TCG League Valaisanne)",
+   "ville": "Fully",
+   "championnat": true
+  },
+  {
    "id": "1287200",
    "debut": "2027-01-10",
    "nom": "Championnat de set",
@@ -96,14 +104,6 @@
    "nom": "Championnat de set",
    "boutique": "TERRE _DE_JEUX",
    "ville": "Sallanches",
-   "championnat": true
-  },
-  {
-   "id": "1287035",
-   "debut": "2027-01-17",
-   "nom": "Championnat de set",
-   "boutique": "Birchler Cards and Collectibles (TCG League Valaisanne)",
-   "ville": "Fully",
    "championnat": true
   },
   {
