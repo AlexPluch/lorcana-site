@@ -35,7 +35,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Lot 4 : reflet brillant, construction de deck, promos et souhaits, « Apprendre à jouer », compteur à 4 (2026-12-18)
 - [ ] Essayer le compteur, le reflet brillant et l'import de collection sur mon téléphone
 - [x] Base technique pour Google (21/12) : `sitemap.xml`, adresse canonique, titres précis, données structurées (étude : `files/etude-referencement.md`, hors Git)
-- [ ] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` (compte Google d'Alexandre) : **en attente**, l'adresse du site peut changer (21/12)
+- [x] Déclarer le site dans la Search Console de Google et y envoyer `sitemap.xml` : fait le 26/12 (domaine validé par un TXT chez OVH, 109 pages découvertes)
 - [x] Nom du site : « 19 Lore » (23/12, remplace « En quête de Lore »)
 - [x] Domaine `19lore.fr` acheté chez OVH et relié à GitHub Pages (24/12)
 - [ ] Boutiques des Local Qualifiers : relever de nouveau la feuille communautaire quand elle change (`assets/boutiques.json`, `releve`)

@@ -10,6 +10,7 @@ Ni compte, ni clé, ni abonnement. Le registre des chaînes est assets/veille-ch
   suivie   essai confirmé au bout de 30 jours, ou chaîne choisie à la main
   sommeil  rien d'utile depuis 120 jours ; relue à chaque découverte, réveillée si elle repart
   ecartee  hors sujet ; réexaminée au bout de 60 jours si la recherche la retrouve. « "manuel": true » : décision d'Alexandre, jamais changée
+Les playlists de prive/playlists.tsv (hors de Git : identifiant<TAB>nom) sont lues aussi : une chaîne inconnue qui y apparaît est examinée comme les autres.
 Les recherches fixes sont dans « requetes » ; celles des grands tournois se déduisent de calendrier.json.
 """
 import argparse
@@ -34,7 +35,7 @@ JOURS, SEUIL, PART = 14, 2, .25       # jours affichés ; vidéos utiles et part
 AUJ = datetime.date.today()
 LORCANA = re.compile(r"lorcana|illumineer|illumineur", re.I)
 # Hors sujet pour un site de compétition : ouvertures, collection, prix, concours, autres jeux
-HORS = re.compile(r"advent|calendrier de l|pack ?opening|unbox|opening|ouverture|\bouvre|giveaway|rip ?'?n'? ?ship|pok[eé]mon|one piece|riftbound|flesh and blood|"
+HORS = re.compile(r"advent|calendrier de l|pack ?opening|unbox|opening|ouverture|\bouvre|giveaway|rip ?'?n'? ?ship|pok[eé]mon|one piece|riftbound|star wars|\bswu\b|flesh and blood|"
                   r"market|buyout|cheap|\bbuy(ing)?\b|\bdeals?\b|undervalued|collect|enchant|iconic|\bpsa\b|graded|\bprix\b|price|invest|booster|display|\bbox\b|\btroves?\b|spoiler|reveal|#shorts", re.I)
 _liste = RACINE / "prive" / "mots-interdits.txt"
 INTERDITS = [m.strip().lower().lstrip("~") for m in _liste.read_text(encoding="utf-8").splitlines() if m.strip() and not m.startswith("#")] if _liste.exists() else []
@@ -119,6 +120,17 @@ def decouvrir(doc: dict) -> bool:
                 cid, _, nom = li.partition("\t")
                 if cid.startswith("UC"):
                     vues.setdefault(cid, (nom, q))
+    liste = RACINE / "prive" / "playlists.tsv"
+    for li in liste.read_text(encoding="utf-8").splitlines() if liste.exists() else []:
+        if not li.strip() or li.startswith("#"):
+            continue
+        pid, _, nom = li.partition("\t")
+        lignes = ytdlp("--flat-playlist", "--print", "%(channel_id)s\t%(channel)s", "https://www.youtube.com/playlist?list=" + pid.strip())
+        print(f"  playlist « {nom.strip()} » : {len(lignes)} vidéos")
+        for x in lignes:
+            cid, _, chaine = x.partition("\t")
+            if cid.startswith("UC"):
+                vues.setdefault(cid, (chaine, "playlist"))
     if not vues:
         print("  aucune réponse de la recherche : registre inchangé")
         return False

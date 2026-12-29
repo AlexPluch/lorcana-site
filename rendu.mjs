@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'; import { mkdtempSync, writeFileSync 
 const [page, dossier, L, H, ips, quand] = process.argv.slice(2);
 const temps = quand.includes(',') ? quand.split(',').map(Number) : Array.from({ length: Math.round(quand * ips) }, (_, i) => i / ips);
 const profil = mkdtempSync(join(process.env.TMPDIR || tmpdir(), 'rendu-'));
-const chrome = spawn('google-chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--hide-scrollbars', '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const chrome = spawn('google-chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--hide-scrollbars', '--no-first-run', '--allow-file-access-from-files', '--disable-checker-imaging', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const adresse = await new Promise((ok, non) => { let s = ''; chrome.stderr.on('data', d => { s += d; const m = s.match(/ws:\/\/\S+/); if (m) ok(m[0]); }); chrome.on('exit', () => non(new Error(s))); });
 const ws = new WebSocket(adresse); await new Promise(r => ws.onopen = r);
 let n = 0; const att = new Map();

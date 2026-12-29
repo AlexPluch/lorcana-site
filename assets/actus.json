@@ -1,6 +1,31 @@
 {
  "editions": [
   {
+   "date": "2026-12-28",
+   "retenir": [
+    {
+     "titre": "La liste qui a gagné Tampa, en version officielle",
+     "texte": "Ravensburger a publié son bilan : Jared Shorter, alias Jsho, gagne avec Ambre/Améthyste. Il a changé de deck après un CCQ décevant avec Améthyste/Acier. Sa liste complète est sur ce site, avec son prix.",
+     "source": "Disney Lorcana",
+     "url": "https://disneylorcana.com/en/news/2026/12/holder-tampa-challenge-recap/"
+    },
+    {
+     "titre": "Un tournoi belge pour Améthyste/Acier",
+     "texte": "CHNORD_Kelyscha gagne le Conflux Ink Clash (120 joueurs, 20 décembre). Dans le top 8 : deux Émeraude/Acier et six autres decks différents. Detectives était le plus joué, avec 15 % des listes.",
+     "source": "InkDecks",
+     "url": "https://inkdecks.com/lorcana-tournaments/conflux-ink-clash-hyperia-city-tournament-decks-364662"
+    },
+    {
+     "titre": "La semaine de Noël sur Duels.ink",
+     "texte": "24 230 matchs du 20 au 26 décembre. Ambre/Améthyste passe de 5 à 10 % des decks après sa victoire à Tampa, et gagne 53 % de ses matchs.",
+     "source": "Tendances",
+     "url": "tendances.html"
+    }
+   ],
+   "videos": [],
+   "guides": []
+  },
+  {
    "date": "2026-12-24",
    "retenir": [
     {

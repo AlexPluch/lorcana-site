@@ -40,9 +40,10 @@
   const creer = (balise, props = {}, ...enfants) => { const x = Object.assign(document.createElement(balise), props); x.append(...enfants); return x; };
   const nomDans = (noms, i) => noms[i] || NOMS[i];
   // Tableau d'une feuille : une colonne par joueur, une ligne par ajout ou retrait
-  function tableau(lignes, joueurs, noms) {
+  function tableau(lignes, joueurs, noms, recent = false) {   // recent : la dernière ligne en haut
+    if (recent) lignes = lignes.toReversed?.() ?? [...lignes].reverse();
     const cols = Array.from({ length: joueurs }, (_, i) => i);
-    return creer('div', { className: 'tableau' }, creer('table', { className: 'comparatif feuille' },
+    return creer('div', { className: 'tableau' }, creer('table', { className: `comparatif feuille${recent ? ' recent' : ''}` },
       creer('thead', {}, creer('tr', {}, ...cols.map(i => creer('th', { scope: 'col', textContent: nomDans(noms, i) })))),
       creer('tbody', {}, ...lignes.filter(x => x.j < joueurs).map(x => creer('tr', {}, ...cols.map(i => i !== x.j ? creer('td')
         : creer('td', { className: x.d > 0 ? 'gain' : 'perte' }, creer('strong', { textContent: signe(x.d) }), ` → ${x.t}`)))))));
@@ -69,7 +70,7 @@
     if (e.lore.some(Boolean)) {                              // partie en cours : comptée si un seul joueur a atteint le but
       const finis = e.lore.flatMap((n, i) => n >= e.but && i < e.joueurs ? [i] : []), g = finis.length === 1 ? finis[0] : null;
       if (g !== null) gagnees[g]++;
-      manches.push({ g, lore: [...e.lore], feuille: e.feuille });
+      manches.push({ g, p: e.premier, lore: [...e.lore], feuille: e.feuille });
     }
     if (!manches.length && !gagnees.some(Boolean)) return;   // rien n'a été joué
     rondes = [{ d: Date.now(), joueurs: e.joueurs, noms: [...e.noms], encres: e.encres.map(x => [...x]), parties: gagnees, manches }, ...rondes].slice(0, GARDEES);
@@ -94,7 +95,8 @@
   function ouvrirFeuille() {
     const bloc = (titre, ...contenu) => contenu.length ? [creer('h3', { textContent: titre }), ...contenu] : [];
     $('feuille-jeu-corps').replaceChildren(
-      ...bloc('Partie en cours', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
+      creer('p', { className: 'score-actuel' }, ...Array.from({ length: e.joueurs }, (_, i) => creer('span', {}, creer('strong', { textContent: e.lore[i] }), nom(i)))),
+      ...bloc('Partie en cours, du plus récent au plus ancien', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms, true) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
       ...bloc('Parties finies de cette ronde', ...parties(e.manches, e.joueurs, e.noms)),
       ...bloc('Dernières rondes', ...rondes.length ? [creer('ul', { className: 'rondes' }, ...listeRondes())] : []));
     $('feuille-jeu').showModal(); $('feuille-jeu').scrollTop = 0;
@@ -181,7 +183,7 @@
         e.lore[i] = Math.max(0, e.lore[i] + Number(b.dataset.pas));
         if (e.lore[i] !== avant) { inscrire(i, e.lore[i] - avant); document.dispatchEvent(new CustomEvent('son', { detail: e.lore[i] >= e.but && avant < e.but ? 'victoire' : e.lore[i] > avant ? 'lore' : 'moins' })); }
       }
-      else { e.parties[i]++; e.manches.push({ g: i, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
+      else { e.parties[i]++; e.manches.push({ g: i, p: e.premier, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = []; e.premier = null; }
     } else if (b.id === 'marche') {
       if (e.fin === null) e.fin = Date.now() + e.reste; else { e.reste = restant(); e.fin = null; }
       veiller();
@@ -199,7 +201,7 @@
       $('table').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     else if (ev.target.id === 'sort') {
-      tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encre: e.encres[i][0] })), i => { e.premier = i; dessiner(); });
+      tirage(Array.from({ length: e.joueurs }, (_, i) => ({ nom: nom(i), encres: e.encres[i] })), i => { e.premier = i; dessiner(); });
       return;
     }
     else if (ev.target.id === 'ronde') {

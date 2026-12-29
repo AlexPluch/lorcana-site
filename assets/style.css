@@ -43,7 +43,7 @@ nav a[aria-current] { background: #0003; font-weight: 650; }
 .intro { padding: 26px 0 30px; align-self: center; }
 .sous { margin: 18px 0 0 -4px; font-size: 15px; }
 .sous a { border: 1px solid color-mix(in srgb, var(--sb) 40%, transparent); } .sous a[aria-current] { background: var(--sb); border-color: var(--sb); color: var(--b); }
-.ambre .sous a[aria-current] { color: #ffd98c; }
+body.ambre:not(.bicolore) .sous a[aria-current] { color: #ffd98c; } .bicolore .sous a[aria-current] { color: #1b0f1c; }
 /* Onglets d'une entrée regroupée : posés au bas du bandeau, l'onglet ouvert a la couleur de la page */
 .onglets { position: relative; z-index: 1; max-width: 1200px; margin-inline: auto; padding: 0 20px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .onglets::-webkit-scrollbar { display: none; }
@@ -84,6 +84,7 @@ input, select, textarea { font: inherit; color: inherit; background: var(--surfa
 input[type=checkbox] { width: 18px; height: 18px; min-height: 0; margin: 0; }
 
 .encre { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+.encre.double { gap: 0; } .encre.double::before { display: none; } .encre.double i { width: 8px; height: 16px; background: var(--c); border: 1px solid #0004; border-width: 1px 0 1px 1px; border-radius: 8px 0 0 8px; } .encre.double i + i { border-width: 1px 1px 1px 0; border-radius: 0 8px 8px 0; margin-right: 6px; }
 .encre::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: var(--c); border: 1px solid #0004; }
 .ambre { --c: #f4b223; } .amethyste { --c: #8a4b9e; } .emeraude { --c: #2d9140; } .rubis { --c: #d3203f; } .saphir { --c: #0f8fc9; } .acier { --c: #94a0ab; }
 .etiquette { border: 1px solid var(--trait); border-radius: 6px; padding: 2px 8px; font-size: 14px; }
@@ -142,10 +143,6 @@ details { margin-top: 10px; font-size: 14px; } summary { cursor: pointer; color:
 @media (max-width: 980px) { .chemins { grid-template-columns: 1fr 1fr; } .chemin.tournoi { grid-column: 1 / -1; } .chemin.tournoi .paire { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .chemins { grid-template-columns: minmax(0, 1fr); } .chemin.tournoi .paire { grid-template-columns: minmax(0, 1fr); } }
 /* Accueil : une tuile compacte par deck, vers son guide */
-.tuiles-decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; margin: 16px 0; }
-.tuile-deck { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 14px; background: var(--surface); color: inherit; text-decoration: none; }
-.tuile-deck img { width: 62px; height: auto; border-radius: 4px; } .tuile-deck > span { display: grid; gap: 5px; } .tuile-deck strong { font: 700 18px/1.2 var(--titre); } .tuile-deck .encre { font-size: 14px; }
-.tuile-deck:hover { border-color: var(--accent); } .tuile-deck:hover strong { text-decoration: underline; }
 .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
 .deck { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; padding: 18px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); color: inherit; text-decoration: none; }
 .deck:hover strong { text-decoration: underline; } .deck strong { font-size: 21px; line-height: 1.2; } .deck > span:last-child { display: grid; gap: 8px; }
@@ -324,7 +321,7 @@ h2[id] { scroll-margin-top: 12px; }
 /* Apprendre à jouer */
 .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; } .etapes > li { counter-increment: etape; padding-left: 68px; position: relative; } .etapes > li + li { margin-top: 52px; }
 .etapes > li::before { content: counter(etape); position: absolute; left: 0; top: -6px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--b); color: var(--sb); font: 700 24px/1 var(--titre); }
-.etapes h2 { margin-top: 0; } .etapes p { max-width: 68ch; }
+.etapes > li, .legende-carte li { max-width: none; } .etapes h2 { margin-top: 0; } .etapes p { max-width: 68ch; }
 .anatomie { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 20px; } .planche { position: relative; } .planche img { display: block; width: 100%; height: auto; border-radius: 4.5% / 3.2%; box-shadow: var(--ombre); }
 .repere, .legende-carte li::before { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ffc24a; color: #2e1a2c; font: 700 17px/1 var(--titre); } .repere { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 2px #2e1a2c, 0 3px 8px #0007; }
 .legende-carte { list-style: none; counter-reset: zone; margin: 0; padding: 0; display: grid; gap: 12px; } .legende-carte li { counter-increment: zone; display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; } .legende-carte li::before { content: counter(zone); grid-row: span 2; } .legende-carte strong { font-family: var(--titre); font-size: 18px; }
@@ -338,17 +335,36 @@ h2[id] { scroll-margin-top: 12px; }
 #table:is([data-joueurs="3"], [data-joueurs="4"]) { & .minuteur { grid-area: barre; } & #joueur0 { grid-area: j0; } & #joueur1 { grid-area: j1; } & #joueur2 { grid-area: j2; } & #joueur3 { grid-area: j3; } & .joueur { border-radius: 22px; } & .retour { rotate: 180deg; } & .parties { display: none; } & .compter { top: auto; bottom: 14px; } & .joueur output { font-size: min(40cqw, 50cqh); } }
 @container (max-width: 260px) { #table .joueur .compter { bottom: 62px; padding-inline: 10px; font-size: 15px; } .joueur [data-pas] { position: absolute; inset: 0 0 50%; height: 50%; align-items: flex-end; justify-content: center !important; } .joueur [data-pas="-1"] { inset: 50% 0 0; align-items: flex-start; } .joueur [data-pas] span { width: 44px; height: 44px; margin: 0; } .joueur [data-pas="1"] { align-items: flex-start; padding-top: 48px; } .joueur [data-pas="-1"] { align-items: flex-end; padding-bottom: 18px; } }
 
+/* Cartes du prochain chapitre montrées par Ravensburger */
+.officiel { margin: 18px 0 10px; } .montrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 260px)); gap: 26px; margin: 0; padding: 0; list-style: none; }
+.montrees img { display: block; width: 100%; height: auto; border-radius: 5%; } .montrees h4 { margin: 12px 0 4px; font-size: 18px; } .montrees p { margin: 0; font-size: 16px; }
+@media (max-width: 640px) { .montrees { grid-template-columns: 1fr 1fr; gap: 14px; } }
+/* Cartes qui ont fuité : la bulle donne le texte rapporté et une carte déjà publiée du même personnage */
+.noms-fuite { margin: 4px 0 10px; padding: 0; list-style: none; } .nom-fuite { position: relative; }
+.nom-fuite button { display: block; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: help; } .nom-fuite button b { text-decoration: underline dotted; text-underline-offset: 4px; } .nom-fuite button span { color: var(--doux); }
+.nom-fuite:hover button, .nom-fuite button:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
+.bulle-carte { display: none; position: absolute; z-index: 20; top: 100%; left: 10px; width: min(460px, 100%); gap: 16px; padding: 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); box-shadow: 0 14px 34px rgb(0 0 0 / .28); }
+.bulle-carte img { flex: 0 0 150px; width: 150px; height: auto; align-self: flex-start; border-radius: 5%; } .bulle-carte p { margin: 0 0 10px; font-size: 16px; } .bulle-carte .note { font-size: 14px; }
+.nom-fuite:hover .bulle-carte, .nom-fuite:focus-within .bulle-carte { display: flex; }
+@media (max-width: 640px), (hover: none) { .bulle-carte { position: static; width: 100%; box-shadow: none; } .bulle-carte img { flex-basis: 110px; width: 110px; } }
+.aide-fuites { margin-top: 16px; }
+/* Fuites et rumeurs : l'avertissement d'abord, puis une fiche repliée par fuite */
+.alerte { max-width: 820px; padding: 18px 22px; border: 2px solid #b3261e; border-radius: 14px; background: color-mix(in srgb, #b3261e 9%, var(--surface)); } .alerte h2 { margin: 0; font-size: 22px; color: #8f1d17; } main .alerte h2::after { display: none; } .alerte p { margin: 6px 0 0; }
+.fuite { max-width: 820px; margin: 12px 0; padding: 6px 18px; border: 1px solid var(--trait); border-radius: 12px; background: var(--surface); } .fuite summary { padding: 8px 0; min-height: 44px; font-weight: 650; cursor: pointer; }
+.etat-fuite { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 6px; background: #8a4a00; color: #fff; font-size: 14px; font-weight: 650; } .etat-fuite.confirmee { background: #1d6b3a; } .etat-fuite.fausse { background: #5e5672; }
+@media (prefers-color-scheme: dark) { .alerte { border-color: #ff8f7a; } .alerte h2 { color: #ffb3a4; } }
+
 /* Tirage au sort du premier joueur */
 #tirage { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: radial-gradient(circle at 50% 40%, #4a2750, #1b0f1c 70%); color: #fff; user-select: none; -webkit-touch-callout: none; }
 .arene { position: absolute; inset: 0; touch-action: none; } .flaque { position: absolute; inset: 0; clip-path: circle(0 at var(--px, 50%) var(--py, 50%)); } .flaque.monte { clip-path: circle(150% at var(--px) var(--py)); transition: clip-path .9s cubic-bezier(.3, 0, .2, 1); }
 .annonce { position: absolute; left: 20px; right: 20px; top: max(36px, env(safe-area-inset-top)); margin: 0; text-align: center; font: 700 clamp(26px, 6vw, 44px)/1.15 var(--titre); text-wrap: balance; pointer-events: none; }
 #tirage .actions { position: absolute; left: 12px; right: 12px; bottom: max(22px, env(safe-area-inset-bottom)); margin: 0; justify-content: center; } #tirage button { background: #fff; border-color: #fff; color: #2e1a2c; } #tirage button:focus-visible { outline: 3px solid #ffd463; outline-offset: 3px; }
 #tirage svg { display: block; fill: none; } #tirage .hexa { fill: var(--e); stroke: #fff; stroke-width: 2; } #tirage .p { fill: #fff; } #tirage .t { stroke: #fff; } #tirage .f { stroke: var(--e); } #tirage .e { fill: var(--e); }
-.rond { position: absolute; translate: -50% -50%; width: 168px; height: 168px; display: grid; place-items: center; pointer-events: none; } .rond svg { width: 112px; height: 112px; }
-.rond::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--e) var(--tour), #fff3 0); mask: radial-gradient(closest-side, #0000 86%, #000 87%); }
+.rond { position: absolute; translate: -50% -50%; width: 168px; height: 168px; display: grid; place-items: center; pointer-events: none; } .rond svg { width: 128px; height: auto; }
+.rond::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0000 var(--tour), #4a3850 0), linear-gradient(90deg, var(--e) 50%, var(--e2) 50%); mask: radial-gradient(closest-side, #0000 86%, #000 87%); }
 @property --tour { syntax: "<percentage>"; inherits: false; initial-value: 0%; } @keyframes tour { to { --tour: 100%; } } .compte .rond::before { animation: tour 2.5s linear forwards; }
 .elu::before { background: #ffd463 !important; } .perdu { opacity: 0; transition: opacity .3s; }
-#tirage .ligne { position: absolute; inset: 120px 16px 100px; display: flex; flex-wrap: wrap; gap: 28px 40px; place-content: center; } .jeton { display: grid; justify-items: center; gap: 12px; width: 140px; opacity: .35; font: 700 22px/1.2 var(--titre); text-align: center; } .jeton svg { width: 116px; height: 116px; } .jeton:is(.vise, .elu) { opacity: 1; } .jeton.vise .hexa { stroke: #ffd463; stroke-width: 4; } .jeton.perdu { opacity: 0; }
+#tirage .ligne { position: absolute; inset: 120px 16px 100px; display: flex; flex-wrap: wrap; gap: 28px 40px; place-content: center; } .jeton { display: grid; justify-items: center; gap: 12px; width: 140px; opacity: .35; font: 700 22px/1.2 var(--titre); text-align: center; } .jeton svg { height: 92px; width: auto; } .jeton:is(.vise, .elu) { opacity: 1; } .jeton.vise .hexa { stroke: #ffd463; stroke-width: 4; } .jeton.perdu { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) { @keyframes pose { from { scale: .4; } } .rond { animation: pose .35s cubic-bezier(.16, 1, .3, 1); } @keyframes battre { 50% { scale: 1.08; } } .compte .rond svg { animation: battre .8s ease-in-out infinite; } .jeton { transition: scale .1s; } .jeton.vise { scale: 1.12; } :is(.rond, .jeton).elu svg { animation: battre .9s ease-in-out infinite; } }
 @media (prefers-reduced-motion: reduce) { .flaque.monte { transition: none; } }
 td.nombre { white-space: nowrap; }
@@ -367,11 +383,11 @@ button.magie { margin-left: auto; display: inline-flex; align-items: center; gap
   background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 button.magie:hover { background: #0002; filter: none; }
 button.magie[aria-pressed="true"] { background: #0003; } button.magie[aria-pressed="true"] svg { color: #ffc24a; filter: drop-shadow(0 0 4px #ffc24a); }
-.ambre button.magie[aria-pressed="true"] svg { color: #4a1a3c; filter: none; }
+body.ambre:not(.bicolore) button.magie[aria-pressed="true"] svg { color: #4a1a3c; filter: none; }
 
-/* Le titre d'accueil s'illumine : un éclat doré traverse le texte de temps en temps */
+/* Le titre d'accueil s'illumine : un éclat doré traverse le texte deux fois à l'arrivée (en boucle, il occupait le processeur du téléphone) */
 [data-magie="on"] .accueil h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 38%, #fff 50%, #ffe7a6 52%, #fff3d0 62%) 0 0 / 300% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s infinite; }
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: illumine 7s ease-in-out 1s 2 both; }
 @keyframes illumine { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0 0; } }
 
 /* Changer de page : le bandeau reste, le contenu se dépose comme de l'encre (navigateurs récents seulement) */
@@ -450,7 +466,7 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 #deviner > div { display: flex; gap: 8px; } #deviner label { display: block; font-weight: 600; margin-bottom: 4px; }
 .message { font: 700 20px/1.3 var(--titre); min-height: 1.3em; margin: 14px 0 8px; }
 .indices { padding-left: 22px; } .indices li { margin: 3px 0; } .indices li::marker { color: var(--accent); }
-@media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { max-width: 340px; margin-inline: auto; } }
+@media (max-width: 700px) { .jeu { grid-template-columns: 1fr; } .mystere { width: 100%; max-width: 340px; margin-inline: auto; } }
 
 /* Fenêtre de carte : toutes les cartes du personnage, lien direct */
 .famille { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
@@ -495,11 +511,18 @@ body { background: transparent; }
   background-size: 240px 200px, 240px 200px, 240px 200px, 240px 200px, auto, auto; }
 /* Le bandeau ambre garde sa lumière : texte foncé dessus */
 body.ambre .tete { background: radial-gradient(ellipse 50% 120% at 85% -15%, #fff6, transparent 60%), linear-gradient(105deg, var(--b) 30%, var(--b2)); }
+/* Page de deck : nuit derrière le texte, les deux encres du deck derrière les cartes (quatre bandes pour un duel) */
+body.bicolore { --sb: #fff; }
+body.bicolore .tete { background: radial-gradient(1.3px 1.3px at 30px 40px, #fff9 50%, transparent 52%) 0 0 / 240px 200px, radial-gradient(1px 1px at 140px 110px, #fff7 50%, transparent 52%) 0 0 / 240px 200px, #1b0f1c; }
+.bandes { --f-ambre: #f2aa3d; --f-amethyste: #5a2c91; --f-emeraude: #1f6e45; --f-rubis: #c43d24; --f-saphir: #1f5a99; --f-acier: #55616d; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw - 40px) 0 auto; width: calc(50vw - 100px); display: flex; transform: skewX(-9deg); }
+.bandes i { flex: 1; } .bandes i:nth-child(3) { margin-left: 12px; } .bandes .ambre { background: var(--f-ambre); } .bandes .amethyste { background: var(--f-amethyste); } .bandes .emeraude { background: var(--f-emeraude); } .bandes .rubis { background: var(--f-rubis); } .bandes .saphir { background: var(--f-saphir); } .bandes .acier { background: var(--f-acier); }
+.bicolore .bandeau { position: relative; z-index: 1; }
+@media (max-width: 760px) { .bandes { inset: auto calc(50% - 50vw) 0; width: auto; height: 10px; transform: none; } .bicolore .bandeau { padding-bottom: 10px; } }
 /* Grands titres : encre ivoire et or */
 .tete h1 { background: linear-gradient(100deg, #fff 30%, #ffe7a6 70%, #fff3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* Le dégradé ne peint que la boîte du titre : 0.2em de plus en bas, repris par la marge, pour ne pas rogner ç, g et p */
 .tete h1 { padding-bottom: .2em; margin-bottom: calc(12px - .2em); }
-body.ambre .tete h1 { background: none; color: var(--sb); }
+body.ambre:not(.bicolore) .tete h1 { background: none; color: var(--sb); }
 .tete::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--or-clair) 30%, #fff6d8 50%, var(--or-clair) 70%, transparent); opacity: .85; }
 
@@ -608,7 +631,8 @@ kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding:
 #feuille { margin-top: 28px; } #feuille h2 { margin-bottom: 4px; } #feuille > p { margin: 0 0 12px; }
 .feuille { min-width: 0; width: 100%; max-width: 560px; table-layout: fixed; font-variant-numeric: tabular-nums; } .feuille :is(th, td) { padding-right: 16px; overflow-wrap: anywhere; }
 .feuille td.gain strong { color: var(--accent); } .feuille td.perte strong { color: var(--doux); }
-.feuille tbody tr:last-child td:not(:empty) { font-weight: 650; }
+.feuille:not(.recent) tbody tr:last-child td:not(:empty), .feuille.recent tbody tr:first-child td:not(:empty) { font-weight: 650; }
+.score-actuel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; max-width: 560px; margin: 4px 0 0; } .score-actuel span { overflow-wrap: anywhere; } .score-actuel strong { display: block; font: 700 40px/1.1 var(--titre); font-variant-numeric: tabular-nums; }
 /* Dernières rondes, et la feuille par-dessus le plein écran */
 table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: left; } .rondes details > p { margin: 0 0 4px; }
 #voir-feuille { display: none; } #table.jeu #voir-feuille { display: inline-block; }
@@ -634,6 +658,7 @@ table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: l
 /* Compteur : « Annuler » dit ce qu'il défait ; boîte de nouvelle ronde au style du site */
 #annuler { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid #fff6; background: none; }
 #annuler span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+#voir-feuille svg { width: 18px; height: 18px; margin: -4px 7px -4px 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler:disabled { opacity: .45; }
 #consigne { color: #ffe6a6; }
@@ -830,6 +855,19 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
   .correction .alerte { color: #ffc27a; }
 }
 
+/* Lu par les lecteurs d'écran seulement */
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* ---------- Suggestions de cartes avec leur visuel (suggestions.js) ---------- */
+.suggestions { position: absolute; z-index: 20; margin: 0; padding: 6px; list-style: none; max-height: min(62svh, 560px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--texte); box-shadow: 0 18px 40px -12px #0007; }
+.suggestions[hidden] { display: none; }
+.suggestions li { cursor: pointer; border-radius: 10px; } .suggestions .toutes { padding: 12px; min-height: 44px; font-weight: 600; text-align: center; color: var(--accent); }
+.suggestions li:is(:hover, [aria-selected="true"]), .cartes-site button:is(:hover, :focus-visible, .actif) { background: color-mix(in srgb, var(--or) 18%, transparent); }
+.carte-trouvee { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px; text-align: left; }
+.carte-trouvee img { width: 58px; height: auto; aspect-ratio: 367 / 512; border-radius: 4px; background: var(--trait); }
+.quoi { display: grid; gap: 1px; font-weight: 400; } .quoi .titre { font-size: 16px; line-height: 1.3; } .quoi b { font-weight: 800; } .quoi :is(.vo, .infos) { font-size: 14px; color: var(--doux); }
+.cartes-site button { width: 100%; border: 0; border-radius: 10px; background: none; color: var(--texte); box-shadow: none; filter: none; }
+.cartes-site:not(:empty) { margin-top: 10px; }
+
 /* ---------- Recherche dans tout le site (recherche.js) ---------- */
 .recherche-site { width: min(94vw, 620px); max-height: min(80vh, 640px); margin: 9vh auto auto; padding: 18px 20px 12px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); color: var(--texte); box-shadow: var(--ombre); }
 .recherche-site::backdrop { background: #000a; }
@@ -929,14 +967,11 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .liens-fiche { margin: 6px 0 0; font-weight: 650; }
 
 /* ---------- Strips (L'Atelier d'encre) ---------- */
-.persos { list-style: none; margin: 18px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-.persos li { display: flex; gap: 14px; align-items: center; padding: 12px 14px; background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); }
-.persos svg { flex: none; border-radius: 50%; } .persos div { display: grid; gap: 2px; } .persos span { color: var(--doux); font-size: 15px; }
-.strip { margin: 0 0 36px; scroll-margin-top: 16px; } .strip h2 { margin-bottom: 2px; } .strip > .info { margin: 0 0 12px; }
-.cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.cases li { line-height: 0; } .cases svg { width: 100%; height: auto; border: 3px solid #2a1d3a; border-radius: 6px; background: #fff; }
+.strip { margin: 0 0 36px; scroll-margin-top: 16px; } .strip h3 { margin: 0 0 12px; } .strip > .info { margin: 0 0 12px; }
+.planches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.planches li { line-height: 0; } .planches svg { width: 100%; height: auto; border: 3px solid #2a1d3a; border-radius: 6px; background: #fff; }
 .morale { max-width: 80ch; } .morale a { white-space: nowrap; }
-@media (max-width: 760px) { .cases { grid-template-columns: 1fr; max-width: 440px; } }
+@media (max-width: 760px) { .planches { grid-template-columns: 1fr; max-width: 440px; } }
 
 /* ---------- Boutiques des Local Qualifiers ---------- */
 .filtre-boutiques { max-width: 420px; margin: 8px 0 20px; display: grid; gap: 6px; } .filtre-boutiques .info { margin: 0; min-height: 1.4em; }
@@ -951,9 +986,6 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .anime { margin: 12px 0 0; max-width: 720px; } .anime .scene { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: var(--ombre); }
 .en-mouvement details { margin-top: 8px; max-width: 720px; }
 @media (prefers-reduced-motion: reduce) { .anime.joue * { animation: none !important; } }
-.esprits { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
-.esprits figure { margin: 0; } .esprits svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--ombre); }
-.esprits figcaption { margin-top: 8px; font-size: 15px; line-height: 1.45; } .esprits figcaption span:last-child { display: block; color: var(--doux); }
 .episode-anime { margin-top: 28px; } .episode-video video { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin-top: 12px; border-radius: 18px; background: #2b1a45; box-shadow: var(--ombre); } .episode-anime h3 { margin-bottom: 4px; }
 
 /* Compétition : arbitre de poche, quel deck, mon tournoi */
@@ -1002,7 +1034,8 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .chiffres-duel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 36px; margin: 24px 0 8px; }
 .partage p { margin: 0; } .partage .ou { font-weight: 600; } .partage .note { margin-top: 6px; }
 .partage .scores-duel { max-width: none; } .scores-duel { display: flex; justify-content: space-between; gap: 12px; } .scores-duel b { font-size: 1.5rem; }
-.barre-duel { height: 10px; margin-top: 6px; border-radius: 5px; background: var(--non); overflow: hidden; } .barre-duel i { display: block; height: 100%; background: var(--oui); border-right: 2px solid var(--fond); }
+/* Chaque camp en deux raies, une par encre du deck */
+.barre-duel { display: flex; gap: 4px; height: 16px; margin-top: 6px; } .barre-duel span { display: grid; border-radius: 4px; overflow: hidden; } .barre-duel span + span { flex: 1; } .barre-duel i { background: var(--c); }
 .choix-camp { display: none; }
 .camps > section { scroll-margin-top: 12px; }
 @media (max-width: 760px) { .choix-camp { display: flex; flex-wrap: wrap; gap: 8px; } .choix-camp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 22px; font-weight: 600; text-decoration: none; } .camps > section + section { border-top: 1px solid var(--trait); margin-top: 28px; padding-top: 8px; } }
@@ -1037,7 +1070,7 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .defi-carte .picto { grid-row: 1 / span 3; width: 46px; height: 46px; align-self: center; color: var(--or); }
 @media (prefers-color-scheme: dark) { .defi-carte .picto { color: var(--or-clair); } }
 
-/* Titres de section : la goutte étoilée du logo, puis un filet d'or qui s'efface */
+/* Titres de section : une étoile, puis un filet d'or qui s'efface */
 main h2::after { width: min(190px, 60%); height: 11px; margin-top: 6px; border-radius: 0;
   background: linear-gradient(90deg, var(--or), transparent) 16px 50% / calc(100% - 16px) 1.5px no-repeat, var(--etoile-or) 0 50% / 11px 11px no-repeat; }
 :root { --etoile-or: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b8862a' d='M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z'/%3E%3C/svg%3E"); }
@@ -1105,3 +1138,103 @@ main h2::after { width: min(190px, 60%); height: 11px; margin-top: 6px; border-r
 .nouvelles { list-style: none; margin: 0 0 28px; padding: 0; } .nouvelles li { padding: 12px 0; border-top: 1px solid var(--trait); }
 .nouvelles a { display: block; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; } .nouvelles .info { display: block; margin-top: 4px; }
 .nouvelles .neuve { padding: 1px 7px; border-radius: 4px; font-size: .8rem; color: #fff; background: var(--encre, #43204f); }
+
+/* Zones à toucher : 44 px pour les volets sur téléphone, 24 px au moins pour les petits liens */
+@media (max-width: 600px) { details > summary { padding-block: 11px; } }
+a.famille, .recit .liens a, .reglages-podcast a { display: inline-flex; align-items: center; min-height: 28px; }
+.actions > a { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Carnet de parties et mini-tournoi ---------- */
+#ajout-match, #reglages-mini, #filtres-carnet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; } #filtres-carnet { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+:is(#ajout-match, #reglages-mini, #filtres-carnet) :is(select, input:not([type=radio])) { width: 100%; } #ajout-match .large, #reglages-mini .large { grid-column: 1 / -1; } #ajout-match [hidden] { display: none; }
+.partie-carnet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; border: 0; } .partie-carnet legend { font-size: 14px; }
+.bascule { display: flex; border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; background: var(--surface); } .bascule label { --c: var(--accent); position: relative; flex: 1; cursor: pointer; } .bascule .gagne { --c: var(--gagne); } .bascule .perte { --c: var(--perd); }
+.bascule label + label { border-left: 1px solid var(--trait); } #ajout-match .bascule input { position: absolute; inset: 0; width: 100%; min-height: 0; margin: 0; opacity: 0; pointer-events: none; } .bascule span { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; text-align: center; line-height: 1.2; }
+.bascule :checked + span { background: var(--c); color: var(--surface); font-weight: 700; } .bascule :focus-visible + span { outline: 3px solid var(--accent); outline-offset: -4px; }
+.du-compteur { padding: 14px 18px 4px; margin-bottom: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--filet); } .du-compteur h3 { margin: 0; }
+#chiffres-carnet dd.info { font: inherit; font-size: 14px; } .liste-carnet { max-width: 860px; } .liste-carnet .gestes { flex: none !important; display: flex; gap: 6px; } label.bouton.second { cursor: pointer; }
+#importer-carnet:focus-visible { clip-path: none; width: auto; height: auto; }
+.entete-mini, .entete-ronde { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; } .entete-ronde h3 { margin: 0; font-size: 26px; } .chrono-mini { display: flex; align-items: center; gap: 12px; margin: 0; } .chrono-mini strong { font: 700 30px/1 var(--titre); font-variant-numeric: tabular-nums; }
+#ajout-joueur { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; } #ajout-joueur textarea { width: 100%; min-height: 44px; resize: vertical; }
+.liste-inscrits select { max-width: 42%; min-width: 0; }
+.tables { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; }
+.table { max-width: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; min-height: 68px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--filet); }
+.table.exempt { grid-template-columns: 30px minmax(0, 1fr) auto; } .table .no { color: var(--doux); font: 700 18px/1 var(--titre); text-align: center; } .cote-table { overflow-wrap: anywhere; line-height: 1.25; } .cote-table .info { display: block; font-size: 13px; } .score-table ~ .cote-table { text-align: right; }
+.cote-table.gagne strong { color: var(--gagne); } .cote-table.gagne strong::after { content: " ✓"; } b.score-table { white-space: nowrap; } select.score-table { min-width: 92px; font-weight: 700; }
+.classement-mini :is(th, td):nth-child(2) { text-align: left; } .classement-mini .coupe > * { border-bottom: 3px solid var(--accent); }
+.podium h3 { margin: 0; } .podium strong { font: 700 44px/1.1 var(--titre); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .partie-carnet { grid-template-columns: 1fr; } .liste-carnet li { flex-wrap: wrap; } .liste-carnet .gestes { flex-basis: 100% !important; padding-left: 46px; } .liste-inscrits li { flex-wrap: wrap; } .liste-inscrits select { max-width: none; flex: 1; margin-left: 46px; } .liste-inscrits li > span:not(.numero-ronde) { flex-basis: calc(100% - 60px); } }
+.tableau { position: relative; }   /* retient les textes « invisible » de ses cellules, qui élargissaient la page */
+.cote-table .info:empty { display: none; } .classement-mini { min-width: 0; } .classement-mini :is(th, td):nth-child(2) { white-space: normal; overflow-wrap: anywhere; min-width: 92px; }
+@media (max-width: 520px) { .table { grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; padding: 8px 10px; min-height: 60px; } .table.exempt { grid-template-columns: 18px minmax(0, 1fr) auto; } select.score-table { min-width: 0; width: 82px; padding-inline: 8px 4px; } .cote-table { font-size: 15px; } }
+
+.budget :is(th, td) { text-align: left !important; vertical-align: top; } .budget td:nth-child(2) { white-space: nowrap; font-weight: 700; } .budget td:last-child { min-width: 180px; }
+@media (max-width: 640px) { .budget thead { position: absolute; clip-path: inset(50%); } .budget tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; } .budget { min-width: 0; } .budget :is(th, td) { border: 0; } .budget tr { border-bottom: 1px solid var(--ligne, #0002); } .budget td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 0; white-space: normal; } }
+
+main :is(ul, ol) + p { margin-top: 1em; }
+@media (max-width: 360px) { table.tableau { font-size: 14px; } table.tableau :is(th, td) { padding-inline: 4px; } }
+.rangee-films, .rangee-animes { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 760px) { .rangee-films { grid-template-columns: repeat(3, minmax(0, 340px)); } .rangee-animes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; } .rangee-films .episode-anime, .rangee-animes .episode-anime { margin: 0; } }
+
+/* ---------- Les emblèmes des decks (accueil, decks, tier list, guides) et les gardiens de l'Atelier ---------- */
+.vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
+.vitrail { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; padding: 0 0 6px; border-radius: 14px; }
+.vitrail img, .gardiens img { display: block; width: 100%; height: auto; }
+.vitrail img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .5s; transform-origin: 50% 100%; }
+.vitrail strong { font: 700 17px/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
+.vitrail:is(:hover, :focus-visible) strong { text-decoration: underline; }
+/* Au survol, une poussière d'étoiles monte devant l'emblème (une fois, magie allumée) */
+.vitrail { position: relative; }
+.vitrail::before { content: ""; position: absolute; z-index: 1; inset: 0 8% auto; aspect-ratio: 1; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at 18% 82%, #fff 0 1.6px, #0000 2.4px), radial-gradient(circle at 34% 64%, #ffe9b8 0 2px, #0000 3px), radial-gradient(circle at 52% 88%, #fff 0 1.8px, #0000 2.6px), radial-gradient(circle at 66% 58%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 82% 76%, #fff 0 2px, #0000 3px), radial-gradient(circle at 74% 92%, #ffe9b8 0 1.6px, #0000 2.4px), radial-gradient(circle at 26% 94%, #ffe9b8 0 1.8px, #0000 2.6px); }
+@media (hover: hover) { [data-magie="on"] .vitrail:is(:hover, :focus-visible)::before { animation: poussiere 1.5s ease-out; } }
+@keyframes poussiere { 0% { opacity: 0; transform: translateY(14%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46%); } }
+@media (hover: hover) { [data-magie="on"] .vitrail:hover img { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 14px 18px #1a0f3a66) brightness(1.12); } }
+@media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; } }
+@media (max-width: 640px) {   /* téléphone : la galerie défile sous le pouce, un vitrail dépasse pour le montrer */
+  .vitraux { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 14px; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-left: 20px; scrollbar-width: thin; }
+  .vitraux li { flex: 0 0 136px; scroll-snap-align: start; }
+}
+.gardiens { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 26px 20px; }
+.gardiens figure { margin: 0; } .gardiens figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; display: grid; gap: 4px; justify-items: start; } .gardiens strong { font: 700 21px/1.1 var(--titre); }
+@media (min-width: 1000px) { .gardiens { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.embleme { flex: none; height: auto; }
+.entete-deck { display: flex; gap: 18px; align-items: end; margin: 48px 0 16px; } .entete-deck h2 { margin-top: 0; } .entete-deck p { margin: 0; }
+.fiche-tier .embleme { float: right; margin: -4px -4px 8px 16px; }
+
+/* L'accueil s'ouvre sur la nuit d'encre et son observatoire (paysage.svg, dessiné par gardiens.py) */
+body.accueil .tete { background: #130d2a url(paysage.svg) 50% 100% / cover no-repeat; }
+body.accueil { --al: #7d2a63; }
+@media (max-width: 640px) {
+  .accueil .cartes { display: none; }
+  body.accueil .tete { background-size: auto 480px; background-position: 66% 100%; } .accueil .intro { padding-bottom: 176px; }
+}
+
+/* En descendant la page, les fiches se posent une à une (navigateurs récents, magie allumée) ; jamais invisibles */
+@supports (animation-timeline: view()) {
+  [data-magie="on"] :is(.vitraux li, .fiche-tier, .archetype, .entete-deck, .gardiens li, .carte-lecon, .chemin) { animation: se-pose linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes se-pose { from { transform: translateY(26px); } }
+  @media (max-width: 640px) { [data-magie="on"] .vitraux li { animation: none; } }
+}
+
+/* Sources : une page citée par ligne, ses liens au toucher */
+.citations { max-width: 760px; } .citations details { border-bottom: 1px solid var(--trait); margin: 0; } .citations summary { padding: 10px 0; cursor: pointer; } .citations li { overflow-wrap: anywhere; }
+.ressources small { display: block; color: var(--doux); font-size: 14px; margin-top: 2px; }
+
+/* « En bref » : l'emblème du deck et l'essentiel, avant le détail */
+.en-bref { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; align-items: center; margin: 24px 0 8px; padding: 22px 26px; max-width: 860px; border-radius: 20px; background: linear-gradient(120deg, #17112e, #2d1f55 75%, #4d2c5e); color: #f6efe0; border: 1px solid #c9a35a; }
+.en-bref .plan { font-size: 20px; line-height: 1.4; margin: 0 0 14px; max-width: 52ch; text-wrap: pretty; } .en-bref dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; } .en-bref dt { font-size: 14px; color: #e9cf95; } .en-bref dd { margin: 0; font-weight: 600; }
+.en-bref a { color: #ffe9b8; } .en-bref .note { color: #cfc4e2; margin: 12px 0 0; } .en-bref .embleme { width: 150px; height: auto; }
+@media (max-width: 640px) { .en-bref { grid-template-columns: 84px minmax(0, 1fr); padding: 18px 16px; gap: 8px 16px; align-items: start; } .en-bref .embleme { width: 84px; } .en-bref > div { display: contents; } .en-bref .plan { font-size: 17px; margin: 0; align-self: center; } .en-bref dl, .en-bref .note { grid-column: 1 / -1; } }
+@media (max-width: 380px) { .en-bref dl { grid-template-columns: 1fr; } }
+
+/* Une page par chapitre : la liste écrite des cartes */
+.autres-chapitres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; } .autres-chapitres a { padding: 8px 14px; min-height: 40px; border: 1px solid var(--trait); border-radius: 20px; background: var(--surface); text-decoration: none; } .autres-chapitres [aria-current] { font-weight: 700; border-color: currentColor; }
+.liste-chapitre :is(td, th):first-child { width: 3.2em; } .liste-chapitre tbody th { font-weight: 600; } .liste-chapitre tr { content-visibility: auto; }
+#resultats > li { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+#resultats:not([data-pret]) { padding-bottom: 60vh; }
+@media (max-width: 420px) { .entete-deck h2 { font-size: 24px; } } .entete-deck > div { min-width: 0; }
+/* Blocs qui ont besoin de JavaScript : affichés dès le départ, pour que la page ne saute pas au chargement */
+@media (scripting: none) { [data-js] { display: none !important; } }
+@media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
+@media (max-width: 700px) { .defi-jour { min-height: 6.6em; } }

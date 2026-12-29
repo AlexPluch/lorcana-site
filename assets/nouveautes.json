@@ -1,6 +1,22 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-28", "titre": "Les listes des deux champions", "texte": "La liste de Jsho, vainqueur de Tampa, et celle de Jacob Frank, champion du monde, reprises des bilans officiels. Les matchups, les tendances et les prix sont recalés sur les chiffres du 28 décembre.", "lien": "ambre-amethyste-jsho.html"},
+  {"date": "2026-12-28", "titre": "Les spoilers du chapitre 15 en images", "texte": "Les deux premières cartes d'Entrez en Encresombre montrées par Ravensburger, Maléfique et la Reine en version Illustre, s'affichent en grand. Plus bas, passe sur le nom d'une carte qui a fuité : tu verras ce qu'on en dit.", "lien": "fuites.html"},
+  {"date": "2026-12-28", "titre": "Un emblème pour chaque deck", "texte": "Chaque grand deck a son emblème, coupé en deux à ses encres : une loupe pour Detectives, un serpent marin pour Leviathan, une couronne pour les Princesses… Repère le tien sur l'accueil : il ouvre son guide, qui commence maintenant par l'essentiel en bref. Le logo du site prend la même forme, bordé des six encres.", "lien": "index.html#choisir"},
+  {"date": "2026-12-28", "titre": "Toutes les cartes, chapitre par chapitre", "texte": "Quatorze listes à lire d'une traite : coût, rareté, prix, et les cartes les plus jouées et les plus chères de chaque chapitre.", "lien": "chapitre-14.html"},
+  {"date": "2026-12-28", "titre": "Nos sources, toutes au même endroit", "texte": "D'où viennent les cartes, les prix, les règles et les chiffres, avec chaque lien cité, page par page.", "lien": "sources.html"},
+  {"date": "2026-12-26", "titre": "Commencer ou pas ?", "texte": "Cinq guides disent quoi choisir quand tu gagnes le dé et quoi garder quand tu le perds. L'entraîneur de mulligan s'ouvre sur une règle simple pour débuter.", "lien": "mulligan.html"},
+  {"date": "2026-12-27", "titre": "Fuites et rumeurs", "texte": "Les cartes du chapitre 15 qui circulent avant leur annonce, avec leur source. Rien n'est vérifié : à prendre avec des pincettes.", "lien": "fuites.html"},
+  {"date": "2026-12-27", "titre": "Chaque deck dans ses deux encres", "texte": "Guides, listes, duels et tirage au sort montrent maintenant les deux encres du deck. Le site change aussi de logo.", "lien": "duels.html"},
+  {"date": "2026-12-26", "titre": "19 Lore est sur YouTube", "texte": "Quel deck jouer au chapitre 14, en six minutes, et les trois decks à battre après Tampa. Le lien vers la chaîne est sous les vidéos.", "lien": "strips.html"},
+  {"date": "2026-12-26", "titre": "Combien coûte un deck ?", "texte": "Les listes de tournoi du site classées de 38 à 297 €, et les cartes à acheter en premier parce qu'elles servent dans plusieurs decks.", "lien": "budget.html"},
+  {"date": "2026-12-26", "titre": "Les lieux, enfin expliqués", "texte": "Quand un lieu rapporte, comment y déplacer un personnage, et ce qui se passe quand il est défié.", "lien": "lieux.html"},
+  {"date": "2026-12-26", "titre": "Ton carnet de parties", "texte": "Note tes matchs et vois contre quels decks tu gagnes, en commençant ou en second. Les rondes du compteur s'y ajoutent en deux touches.", "lien": "carnet.html"},
+  {"date": "2026-12-26", "titre": "Organise un mini-tournoi", "texte": "De 3 à 64 joueurs sur un seul téléphone : tables, rondes suisses, classement, tableau final et lien de suivi pour les joueurs.", "lien": "mini-tournoi.html"},
+  {"date": "2026-12-26", "titre": "Les cartes s'affichent pendant que tu tapes", "texte": "Deux lettres suffisent : le visuel, le nom français ou anglais et le prix apparaissent sous le champ, sur l'accueil, la page Cartes et la loupe du bandeau.", "lien": "cartes.html"},
+  {"date": "2026-12-26", "titre": "L'historique des scores en plein écran", "texte": "En pleine partie, le bouton « Historique » du compteur montre le score actuel et les derniers changements, les plus récents en haut.", "lien": "compteur.html"},
+  {"date": "2026-12-25", "titre": "Qui fait 19 Lore", "texte": "D'où viennent les règles, les chiffres et les conseils du site, et comment signaler une erreur.", "lien": "a-propos.html"},
   {"date": "2026-12-24", "titre": "Cinq mots-clés expliqués", "texte": "Insaisissable, Hors d'atteinte, Alter, Rempart et Soutien : la règle, les questions qui reviennent, et comment jouer avec ou contre.", "lien": "mot-insaisissable.html"},
   {
    "date": "2026-12-24",
@@ -53,7 +69,7 @@
   {
    "date": "2026-12-23",
    "titre": "Nouvelle vidéo : Hors d'atteinte",
-   "texte": "Flammèche a un arc, quatre flèches et aucune chance. La règle, en 27 secondes.",
+   "texte": "L'Abysse a un arc, quatre flèches et aucune chance. La règle, en 27 secondes.",
    "lien": "strips.html#hors-d-atteinte"
   },
   {
@@ -71,7 +87,7 @@
   {
    "date": "2026-12-23",
    "titre": "Nouvelle vidéo : La pioche parfaite",
-   "texte": "Flammèche n'a plus qu'une chance sur dix. Il va falloir être poli avec sa pioche.",
+   "texte": "L'Abysse n'a plus qu'une chance sur dix. Il va falloir être poli avec sa pioche.",
    "lien": "strips.html#la-pioche-parfaite"
   },
   {
@@ -143,7 +159,7 @@
   {
    "date": "2026-12-22",
    "titre": "Vidéo : la main cachée",
-   "texte": "Mirage jure qu'elle n'a pas de chanson en main. Sa main n'est pas d'accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.",
+   "texte": "La Muse jure qu'elle n'a pas de chanson en main. Sa main n'est pas d'accord. Un épisode de 26 secondes avec le son, et un bon réflexe à prendre.",
    "lien": "strips.html#la-main-cachee"
   },
   {
@@ -161,7 +177,7 @@
   {
    "date": "2026-12-22",
    "titre": "Épisode animé : la course au 20ᵉ point",
-   "texte": "Flammèche défie tout ce qui bouge pendant qu'Ondin part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
+   "texte": "L'Abysse défie tout ce qui bouge pendant que La Vigie part à l'aventure : on gagne dès 20 points de Lore, et les défis n'en rapportent pas.",
    "lien": "strips.html"
   },
   {
@@ -173,13 +189,13 @@
   {
    "date": "2026-12-22",
    "titre": "Épisode animé : Le Léviathan",
-   "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des esprits d'encre explique Le Léviathan.",
+   "texte": "Deux cartes à la défausse, et une vague d'encre rouge bannit 2 + 3 + 5 = 10 de force d'un coup. Le troisième épisode des gardiens d'encre explique Le Léviathan.",
    "lien": "strips.html"
   },
   {
    "date": "2026-12-22",
-   "titre": "Les esprits d'encre en mouvement",
-   "texte": "Six esprits, un par encre, dessinés à la plume et à l'aquarelle, jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
+   "titre": "Les règles en mouvement",
+   "texte": "Des personnages originaux jouent les règles en épisodes animés : « Insaisissable » et « Chanter ».",
    "lien": "strips.html"
   },
   {
@@ -203,7 +219,7 @@
   {
    "date": "2026-12-21",
    "titre": "L'Atelier d'encre, les strips",
-   "texte": "Léo, Margaux et Goutte, la goutte d'encre, racontent les petites misères des joueurs en trois cases, avec la leçon qui va avec.",
+   "texte": "Les petites misères des joueurs en trois cases, avec la leçon qui va avec.",
    "lien": "strips.html"
   },
   {

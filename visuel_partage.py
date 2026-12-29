@@ -13,43 +13,52 @@ import strips as S
 
 ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "assets/icones"
-# nom du fichier : titre, sous-titre, esprits (un par encre du deck) ; mêmes noms que PARTAGES dans site.py
+# nom du fichier : titre, sous-titre, gardien du deck (gardiens.py) ; mêmes noms que PARTAGES dans site.py
 DECKS = {
-    "leviathan": ("Leviathan Retro", "Rubis / Émeraude", ("flammeche", "zephyrine")),
-    "detectives": ("Detectives", "Ambre / Saphir", ("aurore", "ondin")),
-    "circle": ("Circle of Life", "Ambre / Émeraude", ("aurore", "zephyrine")),
-    "evasif": ("Émeraude/Acier", "Évasif", ("zephyrine", "boulon")),
-    "amethyste-acier": ("Améthyste/Acier", "Milieu de gamme", ("mirage", "boulon")),
-    "ambre-amethyste": ("Ambre/Améthyste", "Milieu de gamme", ("aurore", "mirage")),
-    "retro": ("Rétro vert-violet", "Émeraude / Améthyste", ("zephyrine", "mirage")),
-    "princesses": ("Princesses aggro", "Ambre / Émeraude", ("aurore", "zephyrine")),
-    "tier-list": ("Tier list", "Les meilleurs decks du chapitre", ("aurore", "mirage", "zephyrine", "flammeche", "ondin", "boulon")),
+    "leviathan": ("Leviathan Retro", "Rubis / Émeraude", "abysse"),
+    "detectives": ("Detectives", "Ambre / Saphir", "vigie"),
+    "circle": ("Circle of Life", "Ambre / Émeraude", "zenith"),
+    "evasif": ("Émeraude/Acier", "Évasif", "rafale"),
+    "amethyste-acier": ("Améthyste/Acier", "Milieu de gamme", "augure"),
+    "ambre-amethyste": ("Ambre/Améthyste", "Milieu de gamme", "muse"),
+    "retro": ("Rétro vert-violet", "Émeraude / Améthyste", "chronarque"),
+    "princesses": ("Princesses aggro", "Ambre / Émeraude", "regente"),
+    "tier-list": ("Tier list", "Les meilleurs decks du chapitre", ""),
 }
-HUMEURS = {"aurore": "doux", "mirage": "malin", "zephyrine": "clin", "flammeche": "colere", "ondin": "fier", "boulon": "fier"}
+G = S.gardiens
+
+
+def embleme(archetype: str, x: float, y: float, cote: float) -> str:
+    """L'emblème d'un deck, posé par son coin haut gauche."""
+    return S.embleme(archetype).replace("<svg ", f'<svg x="{x}" y="{y}" width="{cote}" height="{cote}" ', 1)
+
+
+def rangee(y: float, cote: float) -> str:
+    """Les huit emblèmes côte à côte."""
+    return "".join(embleme(q, 24 + 146 * i + (130 - cote) / 2, y, cote) for i, q in enumerate(S.EMBLEMES))
 
 
 def page(nom: str = "") -> str:
     police = (ICI / "assets/polices/manjari-bold.woff2").as_uri()
-    esprits = "".join(f'<g transform="translate({150 + 180 * i} 500) scale(1.5)">{S.esprit(q, "e-" + q, [("", h)], b)}</g>' for i, (q, h, b) in enumerate((
-        ("aurore", "doux", (True, False)), ("mirage", "malin", (False, False)), ("zephyrine", "clin", (False, True)),
-        ("flammeche", "colere", (False, False)), ("ondin", "fier", (False, False)), ("boulon", "fier", (False, False)))))
-    haut = f'''{S.signature(600, 160, 130, "#ffe9a8", nom_long=True)}
-<text x="600" y="232" text-anchor="middle" font-size="44" fill="#fffaf0">Disney Lorcana en français</text>
-<text x="600" y="284" text-anchor="middle" font-size="30" fill="#e9d9ef">Decks, méta, règles et cartes</text>'''
-    if nom:
+    milieu = 'text-anchor="middle"'
+    if nom and DECKS[nom][2]:                                   # un deck : son emblème à droite, sur ses deux encres
         titre, sous, qui = DECKS[nom]
-        pas, taille = (180, 1.5) if len(qui) > 2 else (300, 1.9)
-        esprits = "".join(f'<g transform="translate({600 + pas * (i - (len(qui) - 1) / 2):.0f} {500 if len(qui) > 2 else 478}) scale({taille})">{S.esprit(q, "e-" + q, [("", HUMEURS[q])])}</g>' for i, q in enumerate(qui))
-        haut = f'''{S.signature(600, 78, 44, "#ffe9a8")}
-<text x="600" y="192" text-anchor="middle" font-size="98" fill="#fffaf0">{titre}</text>
-<text x="600" y="256" text-anchor="middle" font-size="40" fill="#e9d9ef">{"Disney Lorcana : " + sous.lower() if nom == "tier-list" else "Guide Disney Lorcana, " + sous}</text>'''
+        (_, a, ao), (_, b, bo) = (G.TEINTES[x] for x in G.GARDIENS[qui][2])
+        fond = (G.nuit("p", 1200, 630, 520, None, .2) + f'<path d="M800 0H1010L930 630H720Z" fill="{a}"/><path d="M1010 0H1200V630H930Z" fill="{b}"/><path d="M800 0L720 630M1010 0L930 630" stroke="{G.OR}" stroke-width="4"/>'
+                f'{embleme(G.GARDIENS[qui][1], 770, 120, 390)}')
+        n = min(104, int(1180 / len(titre)))
+        haut = f'''{S.signature(190, 116, 48, "#ffe9a8")}<text x="64" y="318" font-size="{n}" fill="#fffaf0">{titre}</text>
+<text x="66" y="384" font-size="42" fill="#ffe9a8">{sous}</text><text x="66" y="440" font-size="32" fill="#e9d9ef">Le guide Disney Lorcana en français</text>'''
+        pied = '<text x="66" y="590" font-size="22" fill="#fffaf0">Site de fan gratuit et non officiel</text>'
+    else:
+        fond = G.nuit("p", 1200, 630, 500, (600, 1.25), .26) + rangee(384, 134)
+        if nom:
+            haut = f'''{S.signature(600, 84, 46, "#ffe9a8")}<text x="600" y="206" {milieu} font-size="116" fill="#fffaf0">{DECKS[nom][0]}</text><text x="600" y="266" {milieu} font-size="40" fill="#ffe9a8">Disney Lorcana : {DECKS[nom][1].lower()}</text>'''
+        else:
+            haut = f'''{S.signature(600, 164, 132, "#ffe9a8", nom_long=True)}<text x="600" y="236" {milieu} font-size="46" fill="#fffaf0">Disney Lorcana en français</text><text x="600" y="286" {milieu} font-size="30" fill="#e9d9ef">Decks, méta, règles et cartes</text>'''
+        pied = f'<text x="600" y="608" {milieu} font-size="22" fill="#fffaf0">19lore.fr, site de fan gratuit et non officiel</text>'
     return f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:Manjari;src:url({police});font-weight:700}}body{{margin:0}}text{{font-family:Manjari;font-weight:700}}</style>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><defs>{S.FILTRES}
-<linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a45"/><stop offset="1" stop-color="#7a2a48"/></linearGradient>
-<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#fond)"/><ellipse cx="600" cy="600" rx="720" ry="258" fill="#f3dcc0"/><rect y="566" width="1200" height="64" fill="url(#bois)"/>
-{haut}
-{esprits}<text x="600" y="608" text-anchor="middle" font-size="22" fill="#fffaf0">19lore.fr · site de fan gratuit et non officiel</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><defs>{S.FILTRES}</defs>{fond}{haut}{pied}</svg>
 <script>document.fonts.load("700 20px Manjari"); window.rendu = () => {{}};</script>'''
 
 

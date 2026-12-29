@@ -10,10 +10,10 @@ DUREE = 26.0
 PUBLIEE = "2026-12-22T21:01:30+01:00"   # mise en ligne, pour les données lues par Google
 ATTENTE = 10.4   # seconde de l'image affichée avant la lecture
 TITRE = "La main cachée"
-TEXTE = ["Zéphyrine joue une carte : « Montre ta main ! Une chanson dedans ? Tu la défausses. »",
-         "Mirage montre ses cartes : « Une chanson ? Moi ? Aucune ! » Derrière la carte à la fiole, quelque chose fredonne.",
-         "Zéphyrine : « C'est quoi, ce bruit ? » Mirage tousse pour le couvrir : « Je suis enrhumée ! »",
-         "Zéphyrine écarte la fiole. La carte chanson était cachée derrière : « Coucou ! » Mirage : « Elle est timide… » La chanson part à la défausse en chantant.",
+TEXTE = ["La Rafale joue une carte : « Montre ta main ! Une chanson dedans ? Tu la défausses. »",
+         "La Muse montre ses cartes : « Une chanson ? Moi ? Aucune ! » Derrière la carte à la fiole, quelque chose fredonne.",
+         "La Rafale : « C'est quoi, ce bruit ? » La Muse tousse pour le couvrir : « Je suis enrhumée ! »",
+         "La Rafale écarte la fiole. La carte chanson était cachée derrière : « Coucou ! » La Muse : « Elle est timide… » La chanson part à la défausse en chantant.",
          "Le bon réflexe : demande à voir la main posée sur la table, carte par carte."]
 T = S.T
 OUTILS_JS = r'''
@@ -82,7 +82,7 @@ def chanson(p):
 
 
 def note(i):
-    c = ("#b86e16", "#5a2c91", "#1f6e45")[i % 3]
+    c = ("#f6dc9a", "#dcb8fa", "#a9ecb9")[i % 3]
     return (f'<g id="n{i}" opacity="0"><path d="M-4 8v-26l16 -5v25" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<ellipse cx="-9" cy="8" rx="7" ry="5.4" fill="{c}"/><ellipse cx="7" cy="3" rx="7" ry="5.4" fill="{c}"/></g>')
 
@@ -91,25 +91,21 @@ def personnage(qui, p, humeurs, poses):
     """Toutes les poses superposées (une seule visible) ; chaque visage a l'identifiant <p>-<pose>-<humeur>."""
     o = []
     for pose, bras in poses.items():
-        corps = S.esprit(qui, f"{p}{pose}", [(f"v-{p}-{h}", h) for h in humeurs], bras)
+        corps = S.esprit(qui, f"{p}{pose}", [(f"v-{p}-{h}", h) for h in humeurs], bras, objet=False)
         o.append(f'<g id="{p}-{pose}">{corps}</g>')
     return "".join(o)
 
 
 def page(police):
-    z = personnage("zephyrine", "z", ["clin", "malin", "surpris", "colere", "fier", "doux"], {"bas": (False, False), "haut": (False, True)})
-    m = personnage("mirage", "m", ["malin", "doux", "surpris", "chante", "triste", "clin"], {"bas": (False, False), "haut": (True, True)})
+    z = personnage("rafale", "z", ["clin", "malin", "surpris", "colere", "fier", "doux"], {"bas": (False, False), "haut": (False, True)})
+    m = personnage("muse", "m", ["malin", "doux", "surpris", "chante", "triste", "clin"], {"bas": (False, False), "haut": (True, True)})
     main = "".join(f'<g id="c{i}">{carte(s, n)}</g>' for i, (s, n) in enumerate((("epee", 2), ("tour", 4), ("fiole", 3), ("etoile", 6))) if i != 2)
     rangee = "".join(f'<g id="r{i}" opacity="0">{carte(s, n) if s else chanson("rs")}</g>' for i, (s, n) in enumerate((("epee", 2), ("fiole", 3), ("tour", 4), (None, 5), ("etoile", 6))))
     gouttes = "".join(f'<path id="s{i}" opacity="0" d="M0 -11Q8 2 0 7Q-8 2 0 -11z" fill="#8fd0f5" stroke="{T}" stroke-width="2.2"/>' for i in range(3))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="1080" height="1920"><defs>{S.FILTRES}
-<linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc3ea"/><stop offset=".55" stop-color="#f6dfc4"/><stop offset="1" stop-color="#fbeed3"/></linearGradient>
-<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient></defs>
+<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a5c"/><stop offset="1" stop-color="#1a1233"/></linearGradient></defs>
 <g id="camera">
-<rect x="-60" y="-60" width="660" height="1080" fill="url(#ciel)"/>
-<circle cx="270" cy="470" r="225" fill="#fff4d6" opacity=".75" filter="url(#aqua)"/>
-<path d="M-60 560Q80 470 220 530T450 505T600 520V760H-60z" fill="#a9c39a" opacity=".85" filter="url(#aqua)"/>
-<path d="M-60 610Q120 560 300 600T600 585V760H-60z" fill="#7fa67c" filter="url(#aqua)"/>
+<g transform="translate(-60 -60)">{S.gardiens.nuit("film", 660, 780, 640, (330, 1.5), .26, table=False)}</g>
 <g fill="#fffaf0" opacity=".85"><path id="nu1" d="M0 0q-22 -2 -20 -20q3 -16 22 -13q8 -22 32 -17q20 -13 36 4q24 -4 26 18q18 3 13 20q-3 9 -18 8z" filter="url(#aqua)"/><path id="nu2" d="M0 0q-22 -2 -20 -20q3 -16 22 -13q8 -22 32 -17q20 -13 36 4q24 -4 26 18q18 3 13 20q-3 9 -18 8z" filter="url(#aqua)"/></g>
 <g id="zeph">{z}</g><g id="mir">{m}{gouttes}</g>
 <rect x="-60" y="672" width="660" height="360" fill="url(#bois)" filter="url(#aqua)"/>{S.trait("M-60 674Q270 666 600 674", 4)}
@@ -118,7 +114,7 @@ def page(police):
 <g id="eventail">{main}<g id="cs">{chanson("e")}</g><g id="c2">{carte("fiole", 3)}</g></g>
 {rangee}
 {"".join(note(i) for i in range(14))}
-<g id="kof1" opacity="0">{texte(0, 0, "KOF !", 40, "#5a2c91")}</g><g id="kof2" opacity="0">{texte(0, 0, "KOF KOF !", 50, "#5a2c91")}</g>
+<g id="kof1" opacity="0">{texte(0, 0, "KOF !", 40, "#ffe9a8")}</g><g id="kof2" opacity="0">{texte(0, 0, "KOF KOF !", 50, "#ffe9a8")}</g>
 {bulle("b1", 170, 440, 200, ["Montre ta main !"])}
 {bulle("b2", 170, 440, 215, ["Une chanson dedans ?", "Tu la défausses."])}
 {bulle("b3", 385, 440, 330, ["Une chanson ? Moi ?", "Aucune !"])}
@@ -128,12 +124,12 @@ def page(police):
 {bulle("b8", 385, 440, 340, ["Elle est timide…"])}
 </g>
 <g id="coucou" opacity="0">{bulle("b7", 0, 0, -20, ["Coucou !"], 36, True, True)}</g>
-<g id="bandeau">{texte(270, 128, "La main cachée", 34, "#5a2c91")}{S.signature(270, 170, 25, "#5a2c91", sur_clair=True)}</g>
-<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#2b1a45"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
-<g id="titre-t">{texte(270, 400, "La main", 86, "#ffe9a8")}{texte(270, 490, "cachée", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des esprits d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
+<g id="bandeau">{texte(270, 128, "La main cachée", 34, "#ffe9a8")}{S.signature(270, 170, 25, "#fffaf0")}</g>
+<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#17112e"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
+<g id="titre-t">{texte(270, 400, "La main", 86, "#ffe9a8")}{texte(270, 490, "cachée", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des gardiens d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
 <g id="conseil" opacity="0"><rect x="34" y="112" width="472" height="232" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 168, "Le bon réflexe", 30, "#1f6e45")}{texte(270, 222, "Demande à voir la main", 34)}{texte(270, 264, "posée sur la table,", 34)}{texte(270, 306, "carte par carte.", 34)}</g>
-<g id="marque" opacity="0">{S.signature(270, 394, 40, "#3b2416", sur_clair=True)}</g>
+<g id="marque" opacity="0">{S.signature(270, 394, 40, "#fffaf0")}</g>
 </svg>'''
     js = OUTILS_JS + r'''
 const CHANT=9.0, FIN_CHANT=15.75, TEMPS=.45;
@@ -146,7 +142,7 @@ window.rendu=t=>{
   tr('camera',`translate(${270+sec} ${480+sec*.6}) scale(${z}) translate(${-cx} ${-cy})`);
   // titre
   op('titre',K(t,[[1.6,1],[1.95,0]])); tr('titre-t',`translate(0 ${K(t,[[0,24],[.4,0]])})`);
-  // Zéphyrine
+  // La Rafale
   const zs=1+.025*Math.sin(t*5), zsaut=K(t,[[2.6,0],[2.8,-34],[3.0,0]])+K(t,[[15.3,0],[15.5,0]])+K(t,[[20.6,0],[20.8,-26],[21.0,0]]);
   const zp=K(t,[[9.6,0],[10.1,7],[12.6,7],[13.0,12],[14.2,16],[18.6,4],[19,0]]);
   tr('zeph',`translate(${150+K(t,[[14.2,0],[14.8,38],[18.4,38],[18.9,0]])} ${655+zsaut}) rotate(${zp}) scale(${1.75/zs} ${1.75*zs}) translate(0 -55)`);

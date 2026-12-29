@@ -1,4 +1,4 @@
-// Les Gouttes en mouvement : le bouton lance l'épisode ; avec « réduire les animations », il montre la dernière image. Copié de assets/ vers docs/ par site.py.
+// Les gardiens en mouvement : le bouton lance l'épisode ; avec « réduire les animations », il montre la dernière image. Copié de assets/ vers docs/ par site.py.
 for (const bouton of document.querySelectorAll('.lancer-anime')) {
   const scene = document.getElementById(bouton.getAttribute('aria-controls'));
   bouton.addEventListener('click', () => {

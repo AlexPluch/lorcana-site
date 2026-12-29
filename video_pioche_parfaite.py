@@ -1,4 +1,4 @@
-"""Dessin animé vertical « La pioche parfaite » (1080 × 1920) : Flammèche, presque battue, supplie sa pioche.
+"""Dessin animé vertical « La pioche parfaite » (1080 × 1920) : L'Abysse, presque battu, supplie sa pioche.
 
 Chargé par video.py. Situation inventée, personnages de strips.py, aucun visuel Disney, aucune personne réelle.
 """
@@ -11,11 +11,11 @@ PUBLIEE = "2026-12-23T12:48:14+01:00"   # mise en ligne, pour les données lues 
 ATTENTE = 17.4   # seconde de l'image affichée avant la lecture
 TITRE = "La pioche parfaite"
 SUITE = '<p><a href="pioche.html">Calcule tes chances de pioche</a>, ou va voir <a href="a-revoir.html">de vrais retournements de tournoi</a>.</p>'
-TEXTE = ["Ondin a cinq personnages en jeu : « 19 Lore. Plus qu'un ! »",
-         "Flammèche n'a plus rien : « Il me faut LA carte. » Ondin : « Une chance sur dix. J'ai compté. »",
-         "Flammèche se tourne vers sa pioche : « Pioche, s'il te plaît… » La pioche ouvre un œil : « On dit quoi ? »",
-         "« Belle pioche ? » « Plus fort. » Flammèche hurle : « Magnifique pioche ! »",
-         "La carte sort lentement, dans la lumière, puis claque sur la table. Les cinq personnages d'Ondin s'épuisent un par un. « Tous épuisés ?! » La pioche : « De rien. »",
+TEXTE = ["La Vigie a cinq personnages en jeu : « 19 Lore. Plus qu'un ! »",
+         "L'Abysse n'a plus rien : « Il me faut LA carte. » La Vigie : « Une chance sur dix. J'ai compté. »",
+         "L'Abysse se tourne vers sa pioche : « Pioche, s'il te plaît… » La pioche ouvre un œil : « On dit quoi ? »",
+         "« Belle pioche ? » « Plus fort. » L'Abysse hurle : « Magnifique pioche ! »",
+         "La carte sort lentement, dans la lumière, puis claque sur la table. Les cinq personnages de La Vigie s'épuisent un par un. « Tous épuisés ?! » La pioche : « De rien. »",
          "Le vrai calcul : 4 exemplaires dans 40 cartes restantes, c'est 1 chance sur 10 à chaque pioche."]
 T = S.T
 RANGEE = (("epee", 2), ("tour", 4), ("oeil", 3), ("fiole", 5), ("tour", 1))
@@ -36,20 +36,16 @@ def pioche():
 
 
 def page(police):
-    f = personnage("flammeche", "f", ["triste", "colere", "doux", "surpris", "chante", "fier"], {"bas": (False, False), "haut": (True, True)})
-    o = personnage("ondin", "o", ["fier", "malin", "surpris", "triste"], {"bas": (False, False), "haut": (True, True)})
+    f = personnage("abysse", "f", ["triste", "colere", "doux", "surpris", "chante", "fier"], {"bas": (False, False), "haut": (True, True)})
+    o = personnage("vigie", "o", ["fier", "malin", "surpris", "triste"], {"bas": (False, False), "haut": (True, True)})
     rangee = "".join(f'<g id="r{i}">{carte(s, n)}</g>' for i, (s, n) in enumerate(RANGEE))
     rayons = "".join(f'<path d="M0 0L-74 -950L74 -950z" fill="#fff1b8" opacity=".6" transform="rotate({a})"/>' for a in range(0, 360, 30))
     zzz = "".join(f'<g id="z{i}">{texte(0, 0, "z", 20 + 7 * i, "#fffaf0")}</g>' for i in range(3))
     gouttes = "".join(f'<path id="s{i}" opacity="0" d="M0 -11Q8 2 0 7Q-8 2 0 -11z" fill="#d8f0ff" stroke="{T}" stroke-width="2.2"/>' for i in range(3))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="1080" height="1920"><defs>{S.FILTRES}
-<linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b99a"/><stop offset=".55" stop-color="#f9dfb8"/><stop offset="1" stop-color="#fbeed3"/></linearGradient>
-<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5631"/></linearGradient></defs>
+<linearGradient id="bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a5c"/><stop offset="1" stop-color="#1a1233"/></linearGradient></defs>
 <g id="camera">
-<rect x="-60" y="-60" width="660" height="1080" fill="url(#ciel)"/>
-<circle cx="270" cy="470" r="225" fill="#fff4d6" opacity=".75" filter="url(#aqua)"/>
-<path d="M-60 560Q80 480 220 535T450 500T600 525V760H-60z" fill="#d9a06b" opacity=".8" filter="url(#aqua)"/>
-<path d="M-60 612Q120 562 300 602T600 586V760H-60z" fill="#b5764a" filter="url(#aqua)"/>
+<g transform="translate(-60 -60)">{S.gardiens.nuit("film", 660, 780, 640, (330, 1.5), .26, table=False)}</g>
 <g id="flam">{f}</g><g id="ond">{o}{gouttes}</g>
 <rect x="-60" y="672" width="660" height="480" fill="url(#bois)" filter="url(#aqua)"/>{S.trait("M-60 674Q270 666 600 674", 4)}
 <g opacity=".25">{S.trait("M-20 800Q180 792 420 802M330 856Q430 850 580 858M-30 912Q80 904 180 914", 2.4)}{S.trait(S.spirale(470, 892, 13, 1.5), 2)}</g>
@@ -69,12 +65,12 @@ def page(police):
 {bulle("b9", 385, 440, 340, ["Tous épuisés ?!"])}
 {bulle("b10", 285, 806, 330, ["De rien."], 28)}
 </g>
-<g id="bandeau">{texte(270, 128, TITRE, 34, "#8a2b17")}{S.signature(270, 170, 25, "#8a2b17", sur_clair=True)}</g>
-<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#5a1d14"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
-<g id="titre-t">{texte(270, 400, "La pioche", 86, "#ffe9a8")}{texte(270, 490, "parfaite", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des esprits d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
+<g id="bandeau">{texte(270, 128, TITRE, 34, "#ffe9a8")}{S.signature(270, 170, 25, "#fffaf0")}</g>
+<g id="titre"><rect x="-10" y="-10" width="560" height="980" fill="#17112e"/><rect x="-10" y="-10" width="560" height="980" filter="url(#grain)" opacity=".5"/>
+<g id="titre-t">{texte(270, 400, "La pioche", 86, "#ffe9a8")}{texte(270, 490, "parfaite", 86, "#ffe9a8")}{texte(270, 560, "Un épisode des gardiens d'encre", 25, "#fffaf0")}{S.signature(270, 850, 40, "#ffe9a8")}</g></g>
 <g id="conseil" opacity="0"><rect x="34" y="112" width="472" height="232" rx="26" fill="#fffaf0" stroke="{T}" stroke-width="4" filter="url(#tremble)"/>
 {texte(270, 168, "Le vrai calcul", 30, "#1f5a99")}{texte(270, 222, "4 exemplaires dans", 34)}{texte(270, 264, "40 cartes restantes :", 34)}{texte(270, 314, "1 chance sur 10", 42, "#8a2b17")}</g>
-<g id="marque" opacity="0">{S.signature(270, 394, 40, "#3b2416", sur_clair=True)}</g>
+<g id="marque" opacity="0">{S.signature(270, 394, 40, "#fffaf0")}</g>
 </svg>'''
     js = OUTILS_JS + r'''
 const CLAQUE=18.55, PIX=270, PIY=866;
@@ -87,19 +83,19 @@ window.rendu=t=>{
   tr('camera',`translate(${270+sec} ${480+sec*.6}) scale(${1+.75*g}) translate(${-(270+20*g)} ${-(480+336*g)})`);
   op('titre',K(t,[[1.6,1],[1.95,0]])); tr('titre-t',`translate(0 ${K(t,[[0,24],[.4,0]])})`);
   op('bandeau',t<10||entre(t,12.05,13.2)||entre(t,14.55,21.4)?1:0);
-  // Flammèche
+  // L'Abysse
   const cri=entre(t,14.6,15.9), joie=t>=CLAQUE, fs=1+.025*Math.sin(t*5)+(cri?.09*Math.sin((t-14.6)/1.3*Math.PI):0);
   const fsaut=joie&&t<21.4?-Math.abs(Math.sin((t-CLAQUE)*6))*26:0;
   tr('flam',`translate(150 ${655+fsaut}) rotate(${K(t,[[4.4,0],[4.8,-5],[8.6,-5],[8.9,8],[13.6,8],[14.6,-6],[16,0]])}) scale(${1.7/fs} ${1.7*fs}) translate(0 -55)`);
   visage('f',choix(t,[[0,'triste'],[8.8,'doux'],[10.4,'triste'],[12.0,'doux'],[13.4,'triste'],[14.55,'chante'],[16.0,'surpris'],[CLAQUE,'doux'],[21.4,'fier']]));
   pose('f',cri||entre(t,CLAQUE,21.4)?'haut':'bas');
-  // Ondin
+  // La Vigie
   const os=1+.025*Math.sin(t*4.6+1), peur=entre(t,16.4,CLAQUE)?[1.5,-1.5][im%2]:0, choc=K(t,[[CLAQUE,0],[CLAQUE+.15,-40],[CLAQUE+.35,0]]);
   tr('ond',`translate(${392+peur} ${655+choc}) rotate(${K(t,[[2.2,0],[2.5,6],[4.2,0],[6.2,0],[6.5,5],[8.6,0]])}) scale(${1.7/os} ${1.7*os}) translate(0 -55)`);
   visage('o',choix(t,[[0,'fier'],[6.2,'malin'],[14.6,'surpris'],[16.0,'malin'],[16.9,'surpris'],[20.4,'triste']]));
   pose('o',entre(t,2.2,4.2)||entre(t,CLAQUE,19.3)?'haut':'bas');
   for(let i=0;i<3;i++){ const c=(t*1.1+i/3)%1; op('s'+i,entre(t,16.9,23)?1-c:0); tr('s'+i,`translate(${[-44,46,36][i]} ${-30+c*42}) scale(${.7+.2*i})`); }
-  // les cinq personnages d'Ondin : droits, puis épuisés l'un après l'autre
+  // les cinq personnages de La Vigie : droits, puis épuisés l'un après l'autre
   for(let i=0;i<5;i++){ const a=CLAQUE+.12+i*.13, r=K(t,[[a,0],[a+.14,100],[a+.24,90]]), h=K(t,[[a,0],[a+.08,-16],[a+.2,0]]);
     tr('r'+i,`translate(${110+i*80} ${735+h}) rotate(${r+[-2,1,-1,2,-1][i]}) scale(.86)`); }
   // la pioche

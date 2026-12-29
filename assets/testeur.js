@@ -163,7 +163,7 @@
     const encres = ENCRES.filter(x => liste.some(([, c]) => c.encres.includes(x)));
     bilan.replaceChildren(
       verdict('Core', verifier(liste, 'Core')), verdict('Infinity', verifier(liste, 'Infinity')),
-      creer('p', {}, ...encres.map(x => creer('span', { className: `encre ${classe(x)}`, textContent: x }))),
+      creer('p', {}, ...(encres.length === 2 ? [creer('span', { className: 'encre double' }, ...encres.map(x => creer('i', { className: classe(x) })), encres.join('/'))] : encres.map(x => creer('span', { className: `encre ${classe(x)}`, textContent: x })))),
       creer('dl', { className: 'chiffres' }, chiffre('Cartes', total), chiffre('Encrables', `${encrables} (${nombre(encrables / total * 100, 0)} %)`), chiffre('Coût moyen', nombre(cout)), chiffre('Prix du deck', euros(prixDe(liste))),
         ...(aDeja ? [chiffre('Reste à acheter', euros(prixDe(trous)))] : [])),
       ...(sansPrix ? [creer('p', { className: 'info', textContent: `${pluriel(sansPrix, 'carte')} sans prix connu, non comptée${sansPrix > 1 ? 's' : ''}.` })] : []), ...soucis);
