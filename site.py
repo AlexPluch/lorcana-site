@@ -3004,7 +3004,7 @@ def page_tresors(base: dict) -> str:
     connu = lambda x: x if x else None   # un prix à 0 veut dire « inconnu »
 
     def nom_version(i):
-        return f'Promo {i["num"]}/{i["promo"]}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
+        return f'Promo {i["num"]}/{i["promo"]}{" (image de la version normale)" if i.get("sansVisuel") else ""}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
 
     def cote(i):
         """Les deux chiffres derrière le prix d'une brillante : offre la moins chère et moyenne des ventes sur 30 jours."""

@@ -1,5 +1,5 @@
 {
- "_note": "Ce que LorcanaJSON n'a pas encore (relevé le 29/12/2026). promos : cartes présentes à la fois chez Dreamborn et LorcaHub ; donnees.py copie la carte de base (« carte », nom anglais) et l'ignore dès que LorcanaJSON la contient. id : celui de LorcanaJSON, pour ne pas perdre les collections ; négatif si inconnu. Sans img : aucun visuel officiel trouvé, celui de la carte de base est montré avec une mention. cardmarket : identifiant du produit dans le fichier public de Cardmarket. liens : produit Cardmarket d'une carte que LorcanaJSON ne relie pas (clé = id de la carte).",
+ "_note": "Ce que LorcanaJSON n'a pas encore (relevé le 29/12/2026). promos : cartes présentes chez Dreamborn et LorcaHub, ou chez LorcaHub seul avec le numéro et la langue lus sur le scan ; donnees.py copie la carte de base (« carte », nom anglais) et l'ignore dès que LorcanaJSON la contient. id : celui de LorcanaJSON, pour ne pas perdre les collections ; négatif si inconnu. langue : celle imprimée sur la carte (fr, en, ja, zh). Sans img : aucun visuel officiel trouvé, celui de la carte de base est montré avec une mention. cardmarket : identifiant du produit dans le fichier public de Cardmarket, null s'il n'y en a pas. liens : produit Cardmarket d'une carte que LorcanaJSON ne relie pas (clé = id de la carte).",
  "promos": [
   {"id": 3561, "carte": "Stand Out", "promo": "C2", "num": 11, "set": "9", "langue": "en", "brillante": true, "cardmarket": 906559, "img": "en/challenge2/11_c52a38885d96a3bb9a7b650f96d67cf8cf862c66.jpg", "mini": "en/challenge2/11_64f1abf517656b9e44dee027fe74c511e5ff2405.jpg"},
   {"id": 3562, "carte": "Down in New Orleans", "promo": "C2", "num": 12, "set": "8", "langue": "en", "brillante": true, "cardmarket": 906560, "img": "en/challenge2/12_67a233e75a5354f303ced4a6c1ebc1d64673fa39.jpg", "mini": "en/challenge2/12_6f8d5e12713b3d5908fc968478985e832e1a1228.jpg"},
@@ -25,7 +25,16 @@
   {"id": 3256, "carte": "Stitch - Little Trickster", "promo": "DIS", "num": 13, "set": "6", "langue": "en", "brillante": true, "cardmarket": 927297, "img": "en/dis/13_afddb38542d30a1745ec4d489f57a99f7016f082.jpg", "mini": "en/dis/13_6575b636eb2353cd53fd9bece5b95771308a4d24.jpg"},
   {"id": 3552, "carte": "Donald Duck - Taxi Driver", "promo": "P4", "num": 1, "set": "14", "langue": "fr", "brillante": true, "cardmarket": 917177, "img": "fr/promo4/1_33f7a3bfce64e7f7cfbc9d5db58707c140d326f6.jpg", "mini": "fr/promo4/1_64fb89fccc335e96542201818a42dd5bb421a228.jpg"},
   {"id": -125, "carte": "Mickey Mouse - True Friend", "promo": "P1", "num": 25, "set": "1", "langue": "ja", "brillante": true, "cardmarket": 791307},
-  {"id": -215, "carte": "Mickey Mouse - True Friend", "promo": "P2", "num": 15, "set": "1", "langue": "en", "brillante": false, "cardmarket": 801861}
+  {"id": -215, "carte": "Mickey Mouse - True Friend", "promo": "P2", "num": 15, "set": "1", "langue": "en", "brillante": false, "cardmarket": 801861},
+  {"id": -505, "carte": "Mickey Mouse - Brave Little Tailor", "promo": "C1", "num": 5, "set": "1", "langue": "en", "brillante": true, "cardmarket": 777483},
+  {"id": -925, "carte": "Mickey Mouse - True Friend", "promo": "P1", "num": 25, "set": "1", "langue": "zh", "brillante": true, "cardmarket": 791307},
+  {"id": -141, "carte": "Snow White - Unexpected Houseguest", "promo": "P1", "num": 41, "set": "2", "langue": "ja", "brillante": true, "cardmarket": 830054},
+  {"id": -216, "carte": "Elsa - Queen Regent", "promo": "P2", "num": 16, "set": "1", "langue": "en", "brillante": false, "cardmarket": 829794},
+  {"id": -217, "carte": "Anna - Braving the Storm", "promo": "P2", "num": 17, "set": "4", "langue": "en", "brillante": false, "cardmarket": 826583},
+  {"id": -238, "carte": "Elsa - Snow Queen", "promo": "P2", "num": 38, "set": "1", "langue": "zh", "brillante": true, "cardmarket": null},
+  {"id": -242, "carte": "Snow White - Unexpected Houseguest", "promo": "P2", "num": 42, "set": "2", "langue": "zh", "brillante": true, "cardmarket": 895480},
+  {"id": -243, "carte": "Stitch - Little Rocket", "promo": "P2", "num": 43, "set": "3", "langue": "zh", "brillante": true, "cardmarket": 835454},
+  {"id": -363, "carte": "Buzz Lightyear - Space Ranger", "promo": "P3", "num": 63, "set": "12", "langue": "ja", "brillante": true, "cardmarket": 897532}
  ],
  "liens": {"3570": 915837, "3571": 915838, "3573": 915840, "3572": 915839, "3551": 915880, "3236": 891470}
 }

@@ -33,6 +33,7 @@ UA = {"User-Agent": "Mozilla/5.0 (mini-site de fan, donnees.py)"}
 AGE_MAX = 20 * 3600
 IMAGES = "https://api.lorcana.ravensburger.com/images/"       # préfixe commun, retiré pour alléger
 SPECIALES = {"Enchantée", "Épique", "Iconique", "Spécial"}    # versions alternatives : jamais l'image par défaut
+ASIE = {"ja": "en japonais", "zh": "en chinois"}              # promos imprimées seulement dans ces langues
 SYMBOLES = {"⬡": "encre", "¤": "force", "⛉": "volonté", "◊": "Lore"}
 
 
@@ -91,7 +92,10 @@ def bannie(versions: list) -> dict:
 
 def prix(p: dict | None, suffixe: str = "") -> float | None:
     """Tendance Cardmarket. 0 ou null veut dire « pas de vente connue », pas « gratuit »."""
-    return (p or {}).get(f"trend{suffixe}") or (p or {}).get(f"avg30{suffixe}") or None
+    tendance, moyenne, offre = ((p or {}).get(k + suffixe) or None for k in ("trend", "avg30", "low"))
+    if tendance and moyenne and offre and tendance < offre / 10 and tendance < moyenne / 10:
+        return min(moyenne, offre)                           # tendance absurde (Anna 17/P2 : 0,02 € pour une offre à 10,25 €)
+    return tendance or moyenne
 
 
 def prix_brillante(p: dict | None) -> float | None:
@@ -106,13 +110,15 @@ def prix_brillante(p: dict | None) -> float | None:
 def completer(fr: list, en: list, plus: dict) -> None:
     """Ajoute à fr et en les promos absentes de LorcanaJSON, et le produit Cardmarket qui manque à certaines cartes."""
     ids = {c["id"] for c in fr + en}
-    codes = {(c.get("promoGrouping"), c["number"]) for c in fr + en}
+    def asiatique(langue):                                    # un même numéro peut exister en japonais et en chinois (25/P1)
+        return langue.lower() if langue.lower() in ASIE else ""
+    codes = {(c["promoGrouping"], c["number"], asiatique((c["fullIdentifier"].split(" • ") + [""])[1])) for c in fr + en if c.get("promoGrouping")}
     bases = {"fr": {c["id"]: c for c in fr}, "en": {c["id"]: c for c in en}}
     normales = [c for c in en if c["number"] and not c.get("promoGrouping")]
     par_nom = {cle(c["fullName"]): c["id"] for c in sorted(normales, key=ordre, reverse=True)}   # la dernière écrite gagne : la version normale
     inutiles = []
     for p in plus["promos"]:
-        if p["id"] in ids or (p["promo"], p["num"]) in codes:
+        if p["id"] in ids or (p["promo"], p["num"], asiatique(p["langue"])) in codes:
             inutiles.append(f'{p["num"]}/{p["promo"]}')
             continue
         numero = par_nom.get(cle(p["carte"]))
@@ -131,8 +137,8 @@ def completer(fr: list, en: list, plus: dict) -> None:
             }
             if "img" not in p:
                 neuve["sansVisuel"] = True
-            if p["langue"] == "ja":
-                neuve["japonaise"] = True
+            if p["langue"] in ASIE:
+                neuve["langueVo"] = ASIE[p["langue"]]
             cartes.append(neuve)
     for c in fr + en:
         if (produit := plus["liens"].get(str(c["id"]))) and not c["externalLinks"].get("cardmarketId"):
@@ -158,6 +164,8 @@ def impression(c: dict, guide: dict) -> dict:
             if not prix(p, "-foil"):                         # jamais vendue : une offre seule (125 000 €) n'est pas un prix
                 i["foil"] = None
         i["brillante"] = True
+    elif c.get("foilTypes") == ["None"] and not prix(p, "-foil"):
+        i["foil"] = None                                     # n'existe pas en brillant : une offre jamais vendue est une erreur de vendeur
     if c.get("promoGrouping"):
         i["promo"] = c["promoGrouping"]
     if c.get("sansVisuel"):
@@ -179,7 +187,7 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
     connues, anglaises = {c["id"] for c in fr}, collections.defaultdict(list)
     for c in en:
         if c["id"] not in connues:
-            anglaises[cle(c["fullName"]).replace("vaiana", "moana")].append(impression(c, guide) | {"vo": "en japonais" if c.get("japonaise") else True})
+            anglaises[cle(c["fullName"]).replace("vaiana", "moana")].append(impression(c, guide) | {"vo": c.get("langueVo", True)})
     partages = collections.Counter(c["fullName"] for c in (v[0] for v in groupes.values()))
     cartes = []
     for k, versions in groupes.items():
