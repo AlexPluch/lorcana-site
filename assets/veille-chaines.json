@@ -165,7 +165,8 @@
    "langue": "en",
    "statut": "suivie",
    "depuis": "2026-12-24",
-   "origine": "liste de départ"
+   "origine": "liste de départ",
+   "manuel": true
   },
   {
    "id": "UCRhNRLGYdHpcpr22TI4-K-A",
@@ -408,7 +409,8 @@
    "langue": "en",
    "statut": "suivie",
    "depuis": "2026-12-24",
-   "origine": "liste de départ"
+   "origine": "liste de départ",
+   "manuel": true
   },
   {
    "id": "UC-HP1PcXAqfiNYABjzukD1Q",
@@ -695,8 +697,9 @@
    "origine": "lorcana deck",
    "dediee": false,
    "langue": "en",
-   "statut": "essai",
-   "depuis": "2026-12-24"
+   "statut": "suivie",
+   "depuis": "2026-12-29",
+   "manuel": true
   },
   {
    "id": "UCtNDxUpExHjOFkO9i4nmhKg",
@@ -731,8 +734,9 @@
    "origine": "lorcana tournoi",
    "dediee": true,
    "langue": "en",
-   "statut": "essai",
-   "depuis": "2026-12-24"
+   "statut": "suivie",
+   "depuis": "2026-12-29",
+   "manuel": true
   },
   {
    "id": "UC3ItFzDBt0w3aruXYGeV2QQ",
