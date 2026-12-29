@@ -1291,3 +1291,7 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 .mal-imprimees dd, .texte-carte dd { margin: 0 0 8px; }
 .mal-imprimees mark, .texte-carte mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px; text-underline-offset: 3px; }
 @media (max-width: 600px) { .mal-imprimees li { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; } }
+.combo-calcul { margin-top: 36px; gap: 28px 48px; align-items: start; } .combo-calcul h3, .combo-calcul h3:first-child { margin: 0 0 4px; } .combo-calcul #calcul { margin-top: 12px; }
+.pile { display: grid; gap: 20px; } .pile p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.reperes + .erreurs, .reperes + .mains, .erreurs + .mains { margin-top: 32px; } .cartes-cles + .texte-libre { margin-top: 20px; } .texte-libre + .erreurs { margin-top: 28px; } .erreurs + h3 { margin-top: 36px; }
+@media (min-width: 1001px) { .erreurs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }

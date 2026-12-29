@@ -174,6 +174,7 @@
 - **2026-12-29 (« Quoi encrer », les huit guides) :** même demande d'Alexandre (cartes, schémas). Règle en tête, schéma de la réserve (un hexagone par carte, calculé depuis la liste), cartes jamais encrables en images, conseils illustrés. Publié le jour même (accord d'Alexandre).
 - **2026-12-29 (« Moteur » et « Main de départ », les sept autres guides) :** modèle de Detectives étendu, accord d'Alexandre. Leviathan Retro n'a pas de « Moteur » (son combo a sa propre section) : seule la main de départ change. Retro affiche la chaîne 3-5-7-9 (`cartes-cles chaine`). Publié le jour même (accord d'Alexandre).
 - **2026-12-29 (courbe, tours et erreurs, les huit guides) :** suite de la refonte. Courbe et balayage en frise de cartes, conseils de partie en une règle et des repères, une carte par erreur. Leviathan Retro : la vérification du tour devient une question (oui ou non). Pas encore refaits : « Bannir les grosses menaces », les lignes de jeu, le combo, le rythme, la boucle Roller Bob et les matchups. Publié le jour même (accord d'Alexandre).
+- **2026-12-29 (dernières sections de Leviathan et Detectives) :** combo en frise (calculette inchangée), choix de liste, rythme, lignes de jeu, boucle Roller Bob ; « Bannir les grosses menaces » et lignes de jeu. La refonte des guides est complète. Gardés en tableau exprès : matchups, comparatif des listes, résultats de Tampa et des Worlds (ils se consultent, ils ne se lisent pas). Publié le jour même (accord d'Alexandre).
 
 ## Décisions
 
