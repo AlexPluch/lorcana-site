@@ -212,7 +212,7 @@ RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
 PROMOS = {"P4": "Promos, année 4", "P3": "Promos, année 3", "P2": "Promos, année 2", "P1": "Promos, année 1", "PD1": "Promos de produits", "RPH": "Ravensburger Play Hub",
-          "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
+          "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "CC2": "Série CC2", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
 
@@ -3054,7 +3054,7 @@ def page_tresors(base: dict) -> str:
 <h2>Pour les joueurs : le prix d'entrée en Core</h2>
 <p class="texte-libre">Les cartes légales en Core les plus chères, même dans leur version la moins chère : celles qui pèsent sur <a href="budget.html">le prix d'un deck</a>.</p>
 {grille(jeu[:16], lambda i: "")}
-<p class="note">Un prix inconnu chez Cardmarket est ignoré. Les promos d'événement se vendent rarement : leur prix repose sur peu de ventes. Les prix bougent vite à la sortie d'un chapitre.</p>
+<p class="note">Un prix inconnu chez Cardmarket est ignoré, comme une brillante proposée à la vente mais jamais vendue. Les promos d'événement se vendent rarement : leur prix repose sur peu de ventes. Les prix bougent vite à la sortie d'un chapitre.</p>
 {donnees_page(citees, base)}"""
 
 

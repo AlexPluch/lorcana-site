@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-29", "titre": "25 promos de plus", "texte": "Lorcana Challenge, série CC2, parcs Disney… : les promos récentes qui manquaient sont dans la recherche et dans ta collection. Une promo proposée à la vente mais jamais vendue le dit, au lieu d'afficher un prix fantaisiste.", "lien": "collection.html"},
   {"date": "2026-12-29", "titre": "Huit guides : ce qui change dans les listes", "texte": "Les cartes qui montent et celles qui baissent entre Bangkok et Tampa, deck par deck. Et pourquoi une carte populaire n'est pas toujours une carte qui gagne.", "lien": "guide-detectives.html#listes"},
   {"date": "2026-12-29", "titre": "Tu joues un passage autrement ?", "texte": "Dans un guide, une leçon ou une fiche de duel, sélectionne une phrase et touche « Suggérer une nuance ». Le site prépare le message avec la page et le passage : à toi de le coller sur Discord ou de l'envoyer par e-mail.", "lien": "guide.html#nuance"},
   {"date": "2026-12-29", "titre": "Faut-il ajouter une carte tech ?", "texte": "Trois questions à te poser avant d'ajouter une carte contre un seul deck, et pourquoi revoir tes parties passe souvent avant. Dans la leçon « Construire un deck ».", "lien": "ecole-construire.html#tech"},

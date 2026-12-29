@@ -3,6 +3,8 @@
  "familles": [
   {"titre": "Les cartes et les prix", "sources": [
    {"nom": "LorcanaJSON", "url": "https://lorcanajson.org/", "quoi": "Le texte français et anglais de chaque carte, son coût, ses encres et sa légalité.", "langue": "en", "rythme": "à chaque nouveau chapitre", "pages": ["cartes.html", "decks.html"], "utilise": "donnees.py"},
+   {"nom": "Dreamborn", "url": "https://dreamborn.ink/", "quoi": "Pour repérer les promos que LorcanaJSON n'a pas encore, relevées à la main.", "langue": "en", "rythme": "de temps en temps", "pages": ["cartes.html", "collection.html"], "utilise": "assets/complements.json"},
+   {"nom": "LorcaHub", "url": "https://lorcahub.com/", "quoi": "Pour confirmer ces promos et retrouver leur numéro et leur image officielle, relevés à la main.", "langue": "en", "rythme": "de temps en temps", "pages": ["cartes.html", "collection.html"], "utilise": "assets/complements.json"},
    {"nom": "Ravensburger, images des cartes", "url": "https://disneylorcana.com/fr/", "quoi": "Les visuels officiels, affichés depuis les serveurs de Ravensburger et jamais copiés ici.", "langue": "fr", "rythme": "en direct", "pages": ["cartes.html"], "utilise": "donnees.py"},
    {"nom": "Cardmarket", "url": "https://www.cardmarket.com/fr/Lorcana", "quoi": "Le guide de prix public, en euros : c'est lui qui chiffre les decks et ta collection.", "langue": "fr", "rythme": "chaque semaine", "pages": ["budget.html", "tresors.html", "collection.html"], "utilise": "donnees.py"}]},
   {"titre": "Les règles", "sources": [

@@ -12,6 +12,7 @@ const Lorcana = (() => {
   // « Émeraude » et « emeraude », « cœur » et « coeur » doivent se trouver pareil
   const plat = t => t.toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae').replaceAll('’', "'").normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ');
   // Numéro comme sur la carte, en bas à gauche : 82/204, ou 12/P3 pour une promo. Les versions spéciales continuent après le total (209/204).
+  const enVo = i => typeof i.vo === 'string' ? i.vo : 'en anglais';      // langue d'une promo jamais imprimée en français
   const numero = i => { const t = i.promo ?? base.totaux?.[i.set]; return i.num == null ? '' : t ? `${i.num}/${t}` : `N° ${i.num}`; };
   const charges = {};                                        // une seule lecture par page, même si deux scripts la demandent
   const charger = source => charges[source] ??= fetch(source).then(async r => {
@@ -218,10 +219,11 @@ const Lorcana = (() => {
       c.force != null && `force ${c.force}`, c.volonte != null && `volonté ${c.volonte}`,
       c.lore != null && `Lore ${c.lore}`, c.depl != null && `déplacement ${c.depl}`].filter(Boolean).join(', ');
     const versions = creer('ul', { className: 'versions' }, ...c.imp.map((i, n) => {
-      const nom = i.promo ? `Promo ${i.num}/${i.promo}${i.vo ? ', en anglais' : ''}` : `${base.sets[i.set] ?? i.set}${i.num == null ? '' : `, n° ${i.num}`} (${i.rarete})`;
+      const nom = i.promo ? `Promo ${i.num}/${i.promo}${i.vo ? `, ${enVo(i)}` : ''}${i.sansVisuel ? ' (image de la version normale)' : ''}` : `${base.sets[i.set] ?? i.set}${i.num == null ? '' : `, n° ${i.num}`} (${i.rarete})`;
       const b = bouton(nom, '', () => { choix = n; dessiner(); }, 'lien');
       b.setAttribute('aria-pressed', n === choix);
-      const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ') || 'prix inconnu';
+      const prix = [i.prix != null && euros(i.prix), i.foil != null && `${euros(i.foil)} en brillant`].filter(Boolean).join(', ')
+        || (i.cote?.[0] ? `aucune vente connue, proposée à ${euros(i.cote[0])}` : 'prix inconnu');
       const ligne = creer('li', {}, creer('span', { className: 'version' }, b, creer('span', { className: 'info' }, prix)),
         creer('span', { className: 'mes' }, creer('span', { className: 'nom-compteur', textContent: 'J’en ai' }), quantite(i, `${c.nom}, ${nom}`)),
         creer('label', { className: 'cherche' }, souhait(i, `${c.nom}, ${nom}`), 'Je la cherche'));
@@ -300,7 +302,7 @@ const Lorcana = (() => {
     setTimeout(() => { bouton.textContent = libelle; }, 2500);
   }
 
-  return { creer, euros, plat, numero, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
+  return { creer, euros, plat, numero, enVo, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger

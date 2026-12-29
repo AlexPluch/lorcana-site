@@ -16,12 +16,14 @@ import os
 import re
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
 CACHE = RACINE / "assets" / "cache"
 SORTIE = RACINE / "docs" / "cartes.json"
+COMPLEMENTS = RACINE / "assets" / "complements.json"           # promos et liens que LorcanaJSON n'a pas encore
 SOURCES = {
     "fr.json": "https://lorcanajson.org/files/current/fr/allCards.json",
     "en.json": "https://lorcanajson.org/files/current/en/allCards.json",
@@ -101,6 +103,43 @@ def prix_brillante(p: dict | None) -> float | None:
     return min(connus) if connus else prix(p, "-foil")
 
 
+def completer(fr: list, en: list, plus: dict) -> None:
+    """Ajoute à fr et en les promos absentes de LorcanaJSON, et le produit Cardmarket qui manque à certaines cartes."""
+    ids = {c["id"] for c in fr + en}
+    codes = {(c.get("promoGrouping"), c["number"]) for c in fr + en}
+    bases = {"fr": {c["id"]: c for c in fr}, "en": {c["id"]: c for c in en}}
+    normales = [c for c in en if c["number"] and not c.get("promoGrouping")]
+    par_nom = {cle(c["fullName"]): c["id"] for c in sorted(normales, key=ordre, reverse=True)}   # la dernière écrite gagne : la version normale
+    inutiles = []
+    for p in plus["promos"]:
+        if p["id"] in ids or (p["promo"], p["num"]) in codes:
+            inutiles.append(f'{p["num"]}/{p["promo"]}')
+            continue
+        numero = par_nom.get(cle(p["carte"]))
+        if numero is None:
+            raise SystemExit(f'complements.json : carte inconnue « {p["carte"]} »')
+        lien = "https://www.cardmarket.com/fr/Lorcana/Products/Search?" + urllib.parse.urlencode({"searchString": p["carte"].replace(" - ", " ")})
+        for langue, cartes in (("en", en), ("fr", fr)):
+            if langue == "fr" and p["langue"] != "fr":
+                continue
+            base = bases[langue][numero]
+            neuve = base | {
+                "id": p["id"], "number": p["num"], "setCode": p["set"], "rarity": "Special", "promoGrouping": p["promo"],
+                "fullIdentifier": f'{p["num"]}/{p["promo"]}', "foilTypes": ["Promo"] if p["brillante"] else ["None"],
+                "images": {"full": p["img"], "thumbnail": p["mini"]} if "img" in p else {k: base["images"][k] for k in ("full", "thumbnail")},
+                "externalLinks": {"cardmarketId": p["cardmarket"], "cardmarketUrl": lien},
+            }
+            if "img" not in p:
+                neuve["sansVisuel"] = True
+            if p["langue"] == "ja":
+                neuve["japonaise"] = True
+            cartes.append(neuve)
+    for c in fr + en:
+        if (produit := plus["liens"].get(str(c["id"]))) and not c["externalLinks"].get("cardmarketId"):
+            c["externalLinks"]["cardmarketId"] = produit
+    print(f'compléments : {len(plus["promos"]) - len(inutiles)} promos ajoutées' + (f', déjà dans LorcanaJSON, à retirer de complements.json : {", ".join(inutiles)}' if inutiles else ""))
+
+
 def impression(c: dict, guide: dict) -> dict:
     liens, p = c["externalLinks"], guide.get(c["externalLinks"].get("cardmarketId"))
     i = {
@@ -116,9 +155,13 @@ def impression(c: dict, guide: dict) -> dict:
         if i["foil"]:                                        # brillante seulement : le prix « normal » de Cardmarket ne veut rien dire
             i["prix"] = None
             i["cote"] = [p.get("low-foil") or None, p.get("avg30-foil") or None]   # offre la moins chère, moyenne sur 30 jours
+            if not prix(p, "-foil"):                         # jamais vendue : une offre seule (125 000 €) n'est pas un prix
+                i["foil"] = None
         i["brillante"] = True
     if c.get("promoGrouping"):
         i["promo"] = c["promoGrouping"]
+    if c.get("sansVisuel"):
+        i["sansVisuel"] = True                               # l'image est celle de la version normale
     return i
 
 
@@ -136,7 +179,7 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
     connues, anglaises = {c["id"] for c in fr}, collections.defaultdict(list)
     for c in en:
         if c["id"] not in connues:
-            anglaises[cle(c["fullName"]).replace("vaiana", "moana")].append(impression(c, guide) | {"vo": True})
+            anglaises[cle(c["fullName"]).replace("vaiana", "moana")].append(impression(c, guide) | {"vo": "en japonais" if c.get("japonaise") else True})
     partages = collections.Counter(c["fullName"] for c in (v[0] for v in groupes.values()))
     cartes = []
     for k, versions in groupes.items():
@@ -195,6 +238,7 @@ def main() -> None:
         telecharger(u, CACHE / n)
 
     fr, en, guide = (json.loads((CACHE / n).read_text(encoding="utf-8")) for n in SOURCES)
+    completer(fr["cards"], en["cards"], json.loads(COMPLEMENTS.read_text(encoding="utf-8")))
     cartes = regrouper(fr["cards"], en["cards"], {x["idProduct"]: x for x in guide["priceGuides"]})
     sortie = {
         "cartes_du": fr["metadata"]["generatedOn"][:10], "prix_du": guide["createdAt"][:10],
