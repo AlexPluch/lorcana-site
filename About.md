@@ -163,6 +163,9 @@
   - Vérifié dans le navigateur : 375 px et 1280 px, clair et sombre ; moteur testé avec node de 3 à 64 joueurs.
   - Non testé : vrai téléphone, vrai tournoi, import d'un export Duels.ink (format inconnu).
 
+- **2026-12-29 (étincelles figées corrigées) :** vu par Alexandre sur le quiz, sur téléphone : une boule blanche restait au milieu des réponses. Dans `magie.js`, `lancer()` remettait `avant` à 0 à chaque image, donc `dt` valait toujours 0 : aucune particule ne bougeait ni ne s'éteignait, et l'animation tournait sans fin (depuis le 19/12, toutes les gerbes). `avant` n'est plus remis à 0 qu'à l'arrêt de la boucle. La poussière du bandeau dérive donc enfin.
+  - Vérifié : simulation node, puis quiz en 375 px, cinq bonnes réponses de suite (0 pixel restant 2,2 s après chacune, animation cadencée à la main car le volet du navigateur était caché). Non testé : vrai téléphone.
+
 - **2026-12-29 (puzzle « Le bon ordre du combo » corrigé) :** erreur vue par Alexandre. Sans personnage à soi en jeu, le +1 de force d'Improviser va sur un adverse : 10 devenait 11, et le Léviathan ne pouvait plus tout bannir. Forces adverses passées de 3, 3, 2, 2 à 3, 2, 2, 2 (9 + 1 = 10) ; explication et leçon complétées. Rejeté : garder 3, 3, 2, 2 et viser trois personnages sur quatre (l'objectif « vider le plateau » est plus clair).
 
 ## Décisions
