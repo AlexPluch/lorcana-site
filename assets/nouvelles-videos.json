@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-28",
+ "releve": "2026-12-29",
  "chaines": 75,
  "videos": [
   {
@@ -1090,60 +1090,6 @@
    "nom": "Zan Syed",
    "langue": "en",
    "type": "parler"
-  },
-  {
-   "id": "tpVepDyKbws",
-   "date": "2026-12-14",
-   "titre": "Lorcana Compétitif Worlds / DLC Tampa / Tournoi Boutique / ChampSet Qualificatif ?",
-   "chaine": "UCBgEcfmkoY4jr9qLi9hmCeA",
-   "nom": "Boba Fett Lorcana",
-   "langue": "fr",
-   "type": "tournoi"
-  },
-  {
-   "id": "gEbScHfHLtU",
-   "date": "2026-12-14",
-   "titre": "NON META Decks You Need To Try  - Meta Watch Monday / Disney Lorcana",
-   "chaine": "UCqVv7rq9PGTJC5GbEbtgodA",
-   "nom": "Lorcana Goons",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "VlI5CNRi5yg",
-   "date": "2026-12-14",
-   "titre": "Alter Academy 76 (Featuring Joseph Quigley on WORLDS A/S!!)",
-   "chaine": "UCL6iljGfp0B1TVWkB_NUEWg",
-   "nom": "JBaum",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "LGSYfg4xLPE",
-   "date": "2026-12-14",
-   "titre": "The Worst Decks in Disney Lorcana That Might Win You Over $1,000",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "JeqOPeyTYMM",
-   "date": "2026-12-14",
-   "titre": "Meta Roundup: What Can Answer Aggro Decks?",
-   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
-   "nom": "HarlanSweete",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "95zvLbcirp4",
-   "date": "2026-12-14",
-   "titre": "Set 14 lorcana - Amber Emerald Aggro - The deck to beat",
-   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
-   "nom": "Dragonjonz",
-   "langue": "en",
-   "type": "deck"
   }
  ]
 }
