@@ -41,8 +41,9 @@
   const fermer = creer('button', { type: 'button', className: 'second', textContent: 'Fermer' });
   const secours = creer('textarea', { rows: 6, readOnly: true, hidden: true });
   secours.setAttribute('aria-label', 'Le message à copier');
+  const choix = creer('div', { className: 'choix-mail', hidden: true });
   const form = creer('form', {}, creer('h2', { id: 'titre-nuance', textContent: 'Suggérer une nuance' }), ou, lignePassage, ligneVersion, ligneRaison, lignePseudo,
-    creer('p', { className: 'actions' }, copier, mail, fermer), etat, secours,
+    creer('p', { className: 'actions' }, copier, mail, fermer), etat, secours, choix,
     creer('p', { className: 'note', textContent: 'Le site n’envoie et ne garde rien : c’est toi qui colles le message sur Discord ou qui envoies l’e-mail.' }));
   const fenetre = creer('dialog', { id: 'fenetre-nuance', className: 'confirmer nuance' }, form);
   fenetre.setAttribute('aria-labelledby', 'titre-nuance');
@@ -60,7 +61,7 @@
     lieu = x ?? { nom: '', lien: page };
     passage.value = x?.texte ?? '';
     ou.textContent = lieu.nom ? `${titre}, partie « ${lieu.nom} »` : titre;
-    etat.textContent = ''; secours.hidden = true;
+    etat.textContent = ''; secours.hidden = true; choix.hidden = true;
     pastille.hidden = true;
     fenetre.showModal();
     (x ? version : passage).focus();
@@ -68,6 +69,7 @@
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const texte = message();
+    choix.hidden = true;
     try {
       await navigator.clipboard.writeText(texte);
       etat.textContent = 'Message copié : colle-le dans Discord.';
@@ -77,13 +79,23 @@
       secours.value = texte; secours.hidden = false; secours.focus(); secours.select();
     }
   });
+  // Un lien mailto: n'ouvre rien si aucune application d'e-mail n'est réglée : le lecteur choisit donc sa messagerie, et l'adresse reste visible.
   mail.addEventListener('click', () => {
-    if (!form.reportValidity()) return;
-    location.href = `mailto:${adresse}?subject=${encodeURIComponent(`Nuance : ${titre}`)}&body=${encodeURIComponent(message().replaceAll('\n', '\r\n'))}`;
-    etat.textContent = 'Ton application d’e-mail s’ouvre. Si rien ne se passe, utilise « Copier le message ».';
+    if (!form.reportValidity()) { etat.textContent = 'Écris d’abord ce que tu dirais.'; return; }
+    const objet = encodeURIComponent(`Nuance : ${titre}`), corps = encodeURIComponent(message().replaceAll('\n', '\r\n')), a = encodeURIComponent(adresse);
+    const lien = (nom, href, dehors) => creer('a', { className: 'bouton', textContent: nom, href, ...(dehors ? { target: '_blank', rel: 'noopener' } : {}) });
+    choix.replaceChildren(
+      creer('p', {}, 'Avec quelle messagerie ? Le message sera déjà rempli, il te restera à l’envoyer.'),
+      creer('p', { className: 'actions' },
+        lien('Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${a}&su=${objet}&body=${corps}`, true),
+        lien('Outlook', `https://outlook.live.com/mail/0/deeplink/compose?to=${a}&subject=${objet}&body=${corps}`, true),
+        lien('Application e-mail', `mailto:${adresse}?subject=${objet}&body=${corps}`)),
+      creer('p', { className: 'note' }, `Une autre messagerie ? Copie le message et envoie-le à ${adresse}.`));
+    choix.hidden = false; etat.textContent = ''; secours.hidden = true;
+    choix.querySelector('a').focus();
   });
   fermer.addEventListener('click', () => fenetre.close());
-  form.addEventListener('input', () => { etat.textContent = ''; secours.hidden = true; });
+  form.addEventListener('input', () => { etat.textContent = ''; secours.hidden = true; choix.hidden = true; });
 
   // Le bouton du bas de page, toujours là : au clavier, ou sans rien sélectionner
   const fixe = creer('button', { type: 'button', className: 'second', textContent: 'Suggérer une nuance' });
