@@ -163,6 +163,8 @@
   - Vérifié dans le navigateur : 375 px et 1280 px, clair et sombre ; moteur testé avec node de 3 à 64 joueurs.
   - Non testé : vrai téléphone, vrai tournoi, import d'un export Duels.ink (format inconnu).
 
+- **2026-12-29 (puzzle « Le bon ordre du combo » corrigé) :** erreur vue par Alexandre. Sans personnage à soi en jeu, le +1 de force d'Improviser va sur un adverse : 10 devenait 11, et le Léviathan ne pouvait plus tout bannir. Forces adverses passées de 3, 3, 2, 2 à 3, 2, 2, 2 (9 + 1 = 10) ; explication et leçon complétées. Rejeté : garder 3, 3, 2, 2 et viser trois personnages sur quatre (l'objectif « vider le plateau » est plus clair).
+
 ## Décisions
 
 - **2026-12-28, avant le partage à l'équipe :**
