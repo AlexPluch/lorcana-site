@@ -1253,7 +1253,7 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 /* Guides : cartes clés en images, main de départ illustrée, repères courts */
 .regle-guide { margin: 18px 0 28px; font-size: 18px; line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
 .regle-guide strong { display: block; margin-bottom: 4px; font: 700 22px/1.25 var(--titre); }
-.cartes-cles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+.cartes-cles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px 24px; }
 .cartes-cles .carte { max-width: 190px; }
 :is(.cartes-cles, .mains) .carte { cursor: zoom-in; box-shadow: none; }
 :is(.cartes-cles, .mains) .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
@@ -1273,6 +1273,14 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 @media (max-width: 760px) { .encrables { grid-template-columns: minmax(0, 1fr); } .schema-encre { max-width: 340px; } .jamais-encre { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px; } }
 .duo.reperes { row-gap: 26px; } .reperes > [id] { scroll-margin-top: 80px; }
 @media (min-width: 1001px) { .chaine li { position: relative; } .chaine li + li::before { content: ""; position: absolute; left: -34px; top: 118px; width: 11px; height: 11px; border: solid var(--accent); border-width: 3px 3px 0 0; transform: rotate(45deg); } }
+.reperes + .regle-guide { margin-top: 32px; }
+@media (min-width: 1001px) { .reperes.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cartes-cles[style*="5"] .carte { max-width: 150px; } .cartes-cles.chaine[style*="5"] li + li::before { top: 98px; } }
+.erreurs { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } .erreurs li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; align-items: start; }
+.erreurs h3 { margin: 0 0 4px; text-wrap: balance; } .erreurs p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.erreurs .carte { cursor: zoom-in; box-shadow: none; } .erreurs .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
+@media (max-width: 760px) { .erreurs { grid-template-columns: minmax(0, 1fr); gap: 22px; } .erreurs li { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } }
+.erreurs li.sans-image { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .erreurs li.sans-image { grid-template-columns: minmax(0, 1fr); } }
 
 /* Cartes françaises mal imprimées : la conséquence d'abord, puis les deux textes ; les mots qui diffèrent sont soulignés, pas seulement colorés */
 .mal-imprimees { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 32px; }
