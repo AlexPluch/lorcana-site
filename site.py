@@ -2819,6 +2819,32 @@ def matrice_avis(m: dict, matchups: dict) -> list:
     return [[valeur(a, b) for b in ids] for a in ids]
 
 
+# Conseils de deux joueurs de Podcana (épisode 166, 29/12/2026) : ce que tu croises, qui sont ces adversaires, puis (deck conseillé, par qui)
+SALLES = [
+    ("Beaucoup de Detectives", ["detectives"], [("princesses", "les deux")]),
+    ("Beaucoup d'Améthyste ou d'Acier au milieu de gamme", ["purple-steel", "yurple", "green-steel"], [("leviathan", "les deux")]),
+    ("Beaucoup d'aggro Ambre", ["princesses", "amber-steel"], [("leviathan", "l'un"), ("purple-steel", "l'autre")]),
+    ("Beaucoup de contrôle", ["circle", "leviathan", "retro"], [("amber-steel", "l'un"), ("retro", "l'autre, si tu connais bien le deck")]),
+    ("Un peu de tout", None, [("detectives", "l'un"), ("yurple", "l'autre")]),
+]
+
+
+def table_salles(decks: list, avis: list) -> str:
+    """« Selon ta salle » : le conseil des joueurs, et ce qu'en disent les avis de matchups du site (moyenne pondérée par la part de chaque adversaire)."""
+    rang = {d["id"]: i for i, d in enumerate(decks)}
+    lignes = ""
+    for salle, adversaires, choix in SALLES:
+        for n, (deck, qui) in enumerate(choix):
+            i = rang[deck]
+            notes = [(avis[i][rang[a]], decks[rang[a]]["part"]) for a in (adversaires or rang) if a != deck and avis[i][rang[a]] is not None]
+            moyenne = sum(v * p for v, p in notes) / sum(p for _, p in notes)
+            accord = "Favorables" if moyenne >= 0.5 else "Défavorables" if moyenne <= -0.5 else "Partagés"
+            tete = f'<th scope="rowgroup" rowspan="{len(choix)}">{e(salle)}</th>' if n == 0 else ""
+            lignes += f'<tr>{tete}<td><a href="{e(decks[i]["guide"])}">{e(decks[i]["nom"])}</a><br><span class="info">{e(qui)}</span></td><td>{accord}</td></tr>'
+    return ('<div class="tableau"><table class="comparatif gauche"><thead><tr><th scope="col">Dans ta salle</th><th scope="col">Leur choix</th>'
+            f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
+
+
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
     parts = parts_decks(m, matchups)
@@ -2843,6 +2869,10 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p id="resume-terrain" class="texte-libre" role="status"></p>
 <ol id="classement-decks" class="classement-decks"></ol>
 <p class="note">Le pourcentage est la part des matchs gagnés à niveau égal. Un deck que tu connais par cœur vaut souvent plus que deux ou trois points ici.</p></section></div>
+<h2 id="salle">Tu connais ta salle ? L'avis de deux joueurs</h2>
+<p class="texte-libre">En boutique, on recroise souvent les mêmes decks. Voici ce que choisiraient les deux joueurs de <a href="https://youtu.be/j0o6h-tWiXw" target="_blank" rel="noopener">How to ATTACK Your Local Meta</a> (Podcana 166, 29/12/2026), à côté de ce que disent nos propres matchups.</p>
+{table_salles(decks, avis)}
+<p class="note">Ce sont des avis, pas des mesures, et l'un des deux est un spécialiste de Leviathan Retro. Quand la dernière colonne dit « Défavorables », nos matchups les contredisent : essaie quelques parties avant de choisir.</p>
 <h2 id="preparation">Avec mon deck, que travailler d'abord ?</h2>
 <div class="champ choix-deck"><label for="mon-choix">Mon deck</label><select id="mon-choix">{"".join(f'<option value="{e(d["id"])}">{e(d["nom"])}</option>' for d in decks if d["guide"])}</select></div>
 <p id="phrase-preparation" class="texte-libre" role="status"></p>
