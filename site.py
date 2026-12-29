@@ -1212,13 +1212,16 @@ def page_duel(f: dict, base: dict, m: dict) -> tuple:
     if g + d >= 50:
         chiffres += partage(e(DUELS["tournoi"][0]), 100 * g / (g + d), f'{g + d} matchs, par paire d\'encres (<a href="{e(DUELS["tournoi"][1])}" target="_blank" rel="noopener">Lorcanahunter</a>)')
 
+    entraines = json.loads((ASSETS / "mulligan.json").read_text(encoding="utf-8"))["decks"]   # pas de lien vers l'entraîneur pour un deck qu'il ne connaît pas
+    entrainer = ' · <a href="mulligan.html">S\'entraîner au mulligan</a>'
+
     def camp(i, autre):
         c, x = f["camps"][i], archetypes[i]
         blocs = "".join(f'<h3>{t}</h3><ul>{"".join(f"<li>{p}</li>" for p in c[k])}</ul>' for k, t in (("garder", "Garde en main de départ"), ("renvoyer", "Renvoie"), ("plan", "Ton plan"), ("craindre", "Ce qui te menace")))
         guide = "guide.html" if i == "leviathan" else x["lien"]
         return (f'<section id="{i}"><h2>Tu joues {e(court[i])}</h2><p class="situation">{pastilles(x["encres"])} {verdict(verdict_mesure(i, [autre]))}</p>'
                 f'<p class="texte-libre"><strong>{c["resume"]}</strong></p>{blocs}'
-                f'<p><a href="{e(guide)}">Le guide du deck</a> · <a href="mulligan.html">S\'entraîner au mulligan</a></p></section>')
+                f'<p><a href="{e(guide)}">Le guide du deck</a>{entrainer if i in entraines else ""}</p></section>')
 
     titre = f"{court[a]} contre {court[b]}"
     texte = f"""<h1>{e(titre)}</h1>
@@ -3685,7 +3688,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
-        "duels.html": "Matchups Disney Lorcana : 28 duels, main de départ et plan",
+        "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
         "nouvelles.html": "Nouvelles vidéos Disney Lorcana : tournois, decks, podcasts",
         "illumineurs.html": "Chaînes YouTube Disney Lorcana en français à suivre",
@@ -3728,7 +3731,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("regles.html", "Règles", page_regles(mots, base), "Les règles de Disney Lorcana en français : chaque mot-clé expliqué avec une carte en exemple, les formats, les cartes bannies et les errata.")
     ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Le méta Disney Lorcana du chapitre 14 : les decks les plus joués, les résultats des grands tournois et l'avis des joueurs, sources à l'appui.")
     ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
-    ajouter("duels.html", "Les fiches de duel", page_duels(meta), "Les 28 duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
+    ajouter("duels.html", "Les fiches de duel", page_duels(meta), f"Les {len(lire_fiches())} duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
     ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube qui parlent de Disney Lorcana en français, avec leur dernière vidéo : tournois, guides de decks et découverte du jeu.")
     ajouter("nouvelles.html", "Nouvelles vidéos", page_nouvelles(), "Les dernières vidéos de tournoi, guides de decks et podcasts Disney Lorcana, en français et en anglais.")
     for f in lire_fiches():
