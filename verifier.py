@@ -42,6 +42,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Chiffres Duels.ink", lire("tendances.json")["releve"], 9, "relevé à la main dans assets/tendances.json (voir sa _note)"),
         ("Part du méta des matchups", matchups["meta"]["releve"], 30, "assets/matchups.json → meta, après un grand tournoi"),
         ("Méta du chapitre", meta["releve"], 21, "assets/meta.json (palmarès, archétypes)"),
+        ("Comparaison des listes", lire("listes.json")["releve"], 7, "python3 -I comparer_listes.py --dry-run, puis sans, puis site.py"),
         ("Tournois de la région", lire("region.json")["releve"], 9, "python3 -I tournois.py"),
         ("Calendrier officiel", lire("calendrier.json")["verifie"], 30, "assets/calendrier.json, d'après la page officielle"),
         ("Fuites et rumeurs", lire("fuites.json")["releve"], 14, "assets/fuites.json : relire chaque état ; une carte montrée par Ravensburger devient « confirmee »"),

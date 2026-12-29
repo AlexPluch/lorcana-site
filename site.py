@@ -720,6 +720,59 @@ def bloc_encrables(slug: str, base: dict) -> str:
             + (f'Ne peuvent jamais aller en encre : {noms}.' if jamais else 'Toutes peuvent aller en encre.'))
 
 
+LISTES_NOMS = {"detectives": "Detectives", "circle": "Circle of Life", "evasif": "Émeraude/Acier", "princesses": "Ambre/Émeraude aggro",
+               "amethyste-acier": "Améthyste/Acier", "ambre-amethyste": "Ambre/Améthyste", "leviathan": "Rubis/Émeraude", "retro": "Rétro"}
+
+
+def en_liste(x: list) -> str:
+    return " et ".join([", ".join(x[:-1]), x[-1]] if len(x) > 1 else x)
+
+
+def bloc_listes(slug: str, base: dict) -> str:
+    """<!--listes:<deck>--> d'un guide : cartes qui montent et qui baissent entre deux tournois, et résultats par carte (assets/listes.json,
+    écrit par comparer_listes.py). Tout est calculé : un nouveau relevé ne laisse aucune phrase périmée."""
+    releve = json.loads((ASSETS / "listes.json").read_text(encoding="utf-8"))
+    d, (a, b) = releve["decks"][slug], releve["tournois"]
+    if "cartes" not in d:
+        return '<p class="texte-libre">Pas assez de listes publiées aux deux derniers grands tournois pour comparer sans se tromper.</p>'
+    noms = {c["en"]: c["nom"] for c in base["cartes"]}
+    lien = lambda c: f"{{{c}|{noms[c]}}}"
+    (na, nb), total = d["listes"], lambda v: (v[0] or 0, v[1] or 0)
+    ecart = lambda x: total(x[1])[1] - total(x[1])[0]
+    tri = sorted(d["cartes"].items(), key=lambda x: (-ecart(x), x[0]))
+    montent, baissent = [x for x in tri if ecart(x) >= 10][:6], [x for x in tri[::-1] if ecart(x) <= -10][:4]
+    choix = montent + baissent
+    inconnu = any(None in v for _, v in choix)
+
+    def case(v, autre):
+        if v is None:
+            return "<td>hors top 150</td>"
+        return f"<td><strong>{v} %</strong></td>" if autre is not None and v > autre else f"<td>{v} %</td>"
+    lignes = "".join(f'<tr><th scope="row">{lien(c)}</th>{case(v[0], v[1])}{case(v[1], v[0])}</tr>\n' for c, v in choix)
+    socle = [c for c, v in d["cartes"].items() if None not in v and min(v) >= 90]
+    n, k = d["listes30"], d["finales30"]
+    assez = [(c, p, t) for c, (p, t) in d["resultats"].items() if 10 <= p <= 80 and c in noms]
+    fortes = sorted([x for x in assez if x[2] >= 1.4 and k * x[1] * x[2] / 100 >= 4.95], key=lambda x: -x[2])[:3]
+    faibles = sorted([x for x in assez if x[2] <= .7 and k * x[1] / 100 >= 5], key=lambda x: x[2])[:2]
+    taux = lambda x: f"{lien(x[0])} ({100 * k / n * x[2]:.0f} %)"
+    moyenne = f"{100 * k / n:.1f}".replace(".", ",")
+    if fortes or faibles:
+        resultat = (f"sur {n} listes des 30 derniers jours, {moyenne} % atteignent une phase finale."
+                    + (f" C'est plus avec {en_liste([taux(x) for x in fortes])}." if fortes else "") + (f" C'est moins avec {en_liste([taux(x) for x in faibles])}." if faibles else ""))
+    else:
+        resultat = f"sur {n} listes des 30 derniers jours, {moyenne} % atteignent une phase finale, et aucune carte ne s'en écarte assez nettement pour conclure."
+    petit = f" {a['nom']} ne compte que {na} listes : une seule de plus déplace un chiffre d'environ {100 / na:.0f} points." if na < 50 else ""
+    puces = ([f"<li><strong>Ce qui ne bouge pas</strong> : {'une carte est' if len(socle) == 1 else f'{len(socle)} cartes sont'} dans au moins neuf listes sur dix aux deux tournois : {en_liste([lien(c) for c in socle])}.</li>"] if socle else [])
+    puces += [f"<li><strong>Populaire ne veut pas dire gagnant</strong> : {resultat}</li>",
+              f"<li><strong>Une piste, pas une preuve</strong> : ces résultats ne comptent que {k} phases finales, et les joueurs des deux tournois ne sont pas les mêmes.{petit}</li>"]
+    return (f'<p class="texte-libre">{na} listes {LISTES_NOMS[slug]} au DLC de {a["nom"]} ({date_fr(a["date"])}), {nb} à {b["nom"]} ({date_fr(b["date"])}) : la part de celles qui jouent chaque carte, au moins en un exemplaire.</p>\n'
+            f'<div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th>{a["nom"]}</th><th>{b["nom"]}</th></tr></thead><tbody>\n{lignes}</tbody></table></div>\n'
+            f'<ul class="texte">\n{chr(10).join(puces)}\n</ul>\n<p class="note">'
+            + ("« Hors top 150 » : la carte n'est pas parmi les 150 plus jouées du tournoi, tous decks confondus. Sa part exacte n'est pas connue. " if inconnu else "")
+            + f'Listes publiées sur Lorcanahunter pour <a href="{a["url"]}" target="_blank" rel="noopener">{a["nom"]}</a> et <a href="{b["url"]}" target="_blank" rel="noopener">{b["nom"]}</a> ; '
+            f'résultats par carte sur la <a href="https://lorcanahunter.com/archetype/{d["archetype"]}" target="_blank" rel="noopener">page du deck</a>. Relevé du {date_fr(releve["releve"])}.</p>')
+
+
 MAJ = re.compile(r"\A<!--maj:(\d{4}-\d{2}-\d{2})\|([^>]+)-->\n")   # 1re ligne d'un guide : jour où ses conseils ont changé, dernier grand tournoi pris en compte
 
 
@@ -755,6 +808,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), MAJ.sub("", (ASSETS / source).read_text(encoding="utf-8")))
     actions = re.search(r'<p class="actions">.*?</p>\n', texte, re.S) or sys.exit(f"{source} : barre d'ancres absente")
     texte = texte[:actions.end()] + ligne_maj(*date_guide(source), archetype in EN_BREF) + "\n" + (en_bref(archetype, base) if archetype in EN_BREF else "") + texte[actions.end():]
+    texte = re.sub(r"<!--listes:([a-z-]+)-->", lambda x: bloc_listes(x[1], base), texte)
     texte = re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte)
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
