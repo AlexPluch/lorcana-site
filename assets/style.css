@@ -1249,3 +1249,18 @@ ol.texte-libre + p.texte-libre { margin-top: 1rem; }
 @media print { #nuance, #pastille-nuance { display: none; } }
 p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 .tableau + ul.texte { margin-top: 16px; }
+
+/* Guides : cartes clés en images, main de départ illustrée, repères courts */
+.regle-guide { margin: 18px 0 28px; font-size: 18px; line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
+.regle-guide strong { display: block; margin-bottom: 4px; font: 700 22px/1.25 var(--titre); }
+.cartes-cles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+.cartes-cles .carte { max-width: 190px; }
+:is(.cartes-cles, .mains) .carte { cursor: zoom-in; box-shadow: none; }
+:is(.cartes-cles, .mains) .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
+.cartes-cles h3 { margin: 14px 0 4px; } .cartes-cles p, .reperes p { margin: 0; text-wrap: pretty; }
+.reperes { margin-top: 32px; } .reperes p { max-width: 56ch; } .reperes h3, .reperes h3:first-child { margin: 0 0 4px; }
+.mains ul { list-style: none; padding: 0; } .mains li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
+.mains .sans-image { grid-template-columns: minmax(0, 1fr); margin-top: 18px; } .cartes-cles .nom-carte { font-size: 15px; margin-bottom: 4px; }
+.reperes + .actions { margin-top: 22px; }
+@media (max-width: 1000px) and (min-width: 601px) { .cartes-cles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cartes-cles li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; } .cartes-cles h3 { margin-top: 0; } }
+@media (max-width: 600px) { .cartes-cles { grid-template-columns: minmax(0, 1fr); gap: 18px; } .cartes-cles li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; } .cartes-cles h3 { margin-top: 0; } .reperes { gap: 20px; } }

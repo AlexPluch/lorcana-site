@@ -705,9 +705,17 @@ def liens_termes(fichier: str):
 
 
 def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
-    """(HTML, cartes citées) : {Nom anglais|libellé} devient un lien vers la carte, [[terme]] un lien vers l'encyclopédie."""
+    """(HTML, cartes citées) : {Nom anglais|libellé} devient un lien vers la carte, <!--image:Nom anglais--> son visuel, [[terme]] un lien vers l'encyclopédie."""
     lien, citees = liens_cartes(base, source)
     corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), texte if texte is not None else (ASSETS / source).read_text(encoding="utf-8"))
+    images = {c["cle"]: base["images"] + c["imp"][0]["mini"] for c in base["cartes"]}
+
+    def image(x):   # le nom de la carte, juste à côté, ouvre la même fiche : l'image ne se répète ni au clavier ni au lecteur d'écran
+        bouton = lien(x)
+        return (bouton[:bouton.index(">")].replace('class="lien"', 'class="carte" tabindex="-1" aria-hidden="true"')
+                + f'><img src="{e(images[cle(x[1])])}" alt="" width="367" height="512" loading="lazy" decoding="async"></button>')
+
+    corps = re.sub(r"<!--image:([^>]+?)-->", image, corps)
     return re.sub(r"\{([^}]+)\}", lien, corps), citees
 
 
@@ -2039,7 +2047,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         corps = (ASSETS / source).read_text(encoding="utf-8")
         i = corps.index('id="depart"')
         depart = corps[i:corps.index("<h2", i + 5)]
-        listes = {h: re.findall(r"<li>(.*?)</li>", ul, re.S) for h, ul in re.findall(r"<h3>(.*?)</h3><ul>(.*?)</ul>", depart, re.S)}
+        listes = {h: re.findall(r"<li(?: class=\"sans-image\")?>(.*?)</li>", ul, re.S) for h, ul in re.findall(r"<h3>(.*?)</h3><ul>(.*?)</ul>", depart, re.S)}
         if set(listes) != {"À garder", "À renvoyer"}:
             raise SystemExit(f"{source} : la section #depart doit avoir « À garder » et « À renvoyer »")
         main = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{e(en_texte(x, base))}</li>" for x in listes[h])}</ul></div>' for h in ("À garder", "À renvoyer"))
