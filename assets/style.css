@@ -1246,3 +1246,4 @@ ol.texte-libre + p.texte-libre { margin-top: 1rem; }
 .nuance { width: min(94vw, 560px); max-height: 92dvh; overflow: auto; }
 .nuance .champ { margin-top: 12px; } .nuance textarea { min-height: 0; line-height: 1.45; } .nuance .actions { flex-wrap: wrap; }
 @media print { #nuance, #pastille-nuance { display: none; } }
+p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
