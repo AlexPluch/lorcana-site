@@ -167,6 +167,7 @@
   - Vérifié : simulation node, puis quiz en 375 px, cinq bonnes réponses de suite (0 pixel restant 2,2 s après chacune, animation cadencée à la main car le volet du navigateur était caché). Non testé : vrai téléphone.
 
 - **2026-12-29 (puzzle « Le bon ordre du combo » corrigé) :** erreur vue par Alexandre. Sans personnage à soi en jeu, le +1 de force d'Improviser va sur un adverse : 10 devenait 11, et le Léviathan ne pouvait plus tout bannir. Forces adverses passées de 3, 3, 2, 2 à 3, 2, 2, 2 (9 + 1 = 10) ; explication et leçon complétées. Rejeté : garder 3, 3, 2, 2 et viser trois personnages sur quatre (l'objectif « vider le plateau » est plus clair).
+- **2026-12-29 (relecture des 23 puzzles) :** chaque option comparée au texte des cartes, à la main ; 22 justes. « Ouvrir le plateau adverse » avait une deuxième solution : Shere Khan (4 encres), la goutte d'encre de son défi gagné, puis l'Ombre de Peter Pan (3). Ombre retirée de la main, son option remplacée par un défi immédiat contre des personnages redressés, goutte d'encre expliquée. À retenir : chercher aussi les solutions possibles avec toute la main, pas seulement les options écrites.
 
 ## Décisions
 

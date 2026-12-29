@@ -593,21 +593,20 @@
       "jeu_note": "",
       "main": [
         "Demona - Scourge of the Wyvern Clan",
-        "Shere Khan - Khan Industries CEO",
-        "Peter Pan's Shadow - Elusive Prankster"
+        "Shere Khan - Khan Industries CEO"
       ],
       "defausse": "",
       "objectif": "Bannir les deux personnages adverses ce tour.",
       "choix": [
         {
-          "texte": "Joue {Peter Pan's Shadow - Elusive Prankster|l'Ombre de Peter Pan} (3 encres) pour épuiser Elinor, puis Francine la défie.",
+          "texte": "{Francine - Eyeing the Evidence|Francine} défie Elinor et {Pepita - Watchful Alebrije|Pepita} défie Rox, tout de suite.",
           "juste": false,
-          "explication": "Elinor est bannie, mais Rox reste redressé, et les 3 encres restantes ne paient pas Shere Khan (4). Un seul personnage banni."
+          "explication": "Leur force suffirait, mais Elinor et Rox sont redressés : on ne peut défier qu'un personnage épuisé. Aucun personnage banni."
         },
         {
           "texte": "Joue {Shere Khan - Khan Industries CEO|Shere Khan} (4 encres) : Francine peut défier les personnages redressés, et bannit Elinor.",
           "juste": false,
-          "explication": "Shere Khan ne choisit qu'un personnage : Pepita ne peut pas défier Rox, qui est redressé. Un seul personnage banni."
+          "explication": "Shere Khan ne choisit qu'un personnage : Pepita ne peut pas défier Rox, qui est redressé. Le défi gagné par Francine te donne 1 goutte d'encre : avec tes 2 encres restantes, cela fait 3, trop peu pour Démona (6). Un seul personnage banni."
         },
         {
           "texte": "Joue {Demona - Scourge of the Wyvern Clan|Démona, fléau du Clan de Wyvern} (6 encres), puis Francine défie Elinor et Pepita défie Rox.",
