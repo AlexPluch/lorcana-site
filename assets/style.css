@@ -1271,3 +1271,5 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 .jamais-encre .carte { cursor: zoom-in; box-shadow: none; } .jamais-encre .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); } .jamais-encre span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
 .mains + .actions { margin-top: 18px; }
 @media (max-width: 760px) { .encrables { grid-template-columns: minmax(0, 1fr); } .schema-encre { max-width: 340px; } .jamais-encre { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px; } }
+.duo.reperes { row-gap: 26px; } .reperes > [id] { scroll-margin-top: 80px; }
+@media (min-width: 1001px) { .chaine li { position: relative; } .chaine li + li::before { content: ""; position: absolute; left: -34px; top: 118px; width: 11px; height: 11px; border: solid var(--accent); border-width: 3px 3px 0 0; transform: rotate(45deg); } }
