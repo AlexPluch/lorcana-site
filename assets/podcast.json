@@ -2,6 +2,131 @@
   "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »). Duo : chaque paragraphe commence par « Jessica : » ou « Pierre : » (voix Piper upmc), en dialogue : l'un expose, l'autre relance par une question courte ou réagit.",
   "episodes": [
     {
+      "id": "2026-12-29",
+      "date": "2026-12-29",
+      "titre": "Championnats de set : qui bat qui ?",
+      "resume": "Les championnats de set commencent : la boucle des quatre decks qui se battent entre eux, les conseils de DKP sur Ambre Améthyste, Detectives réglé pour ta salle, le combo de lieu d'Émeraude Acier et la bonne façon de se préparer.",
+      "chapitres": [
+        {
+          "titre": "Bienvenue",
+          "texte": [
+            "Jessica : Bonjour à toi, Illumineur, et bienvenue dans l'Encre du lundi, le résumé audio des dernières vidéos Lorcana. Je suis Jessica.",
+            "Pierre : Et moi, c'est Pierre. Dernier épisode de l'année, et les championnats de set arrivent.",
+            "Jessica : Aujourd'hui, on a écouté Dan Arnold, Prashaun, vingt-quatre K Lorcana, Dragonjonz et les Lorcana Goons.",
+            "Pierre : Au programme : qui bat qui, les secrets du deck gagnant de Tampa, Detectives réglé pour ta salle, et comment arriver prêt le jour du tournoi."
+          ]
+        },
+        {
+          "titre": "La boucle du méta",
+          "texte": [
+            "Jessica : Dan Arnold a comparé deux sources : les matchs de Tampa, et les parties classées en ligne sur Duels, du vingt-neuf novembre au vingt-six décembre.",
+            "Pierre : Et qu'est-ce qu'il en sort ?",
+            "Jessica : Une boucle. Rubis Émeraude bat Ambre Améthyste. Detectives bat Rubis Émeraude. Et les princesses agressives, en Ambre Émeraude, battent Detectives. Sur ces trois duels, Tampa et le jeu en ligne sont d'accord.",
+            "Pierre : Donc aucun deck ne bat tout le monde. Il en conseille un quand même ?",
+            "Jessica : Oui, Ambre Améthyste. À Tampa, il gagne presque cinquante-neuf pour cent de ses matchs, le meilleur résultat du tournoi. Detectives est deuxième de son classement, et c'est le deck que tu croiseras le plus.",
+            "Pierre : Et une surprise à sortir du classeur ?",
+            "Jessica : Le Rétro, en Améthyste Émeraude. Deuxième meilleur résultat à Tampa, et pourtant presque personne ne le joue."
+          ]
+        },
+        {
+          "titre": "Ambre Améthyste, par DKP",
+          "texte": [
+            "Pierre : Prashaun a invité DKP, ancien champion du monde, qui a travaillé la liste gagnante de Tampa. Et DKP surprend : sa liste se passe de Tigrou et du Stitch surfeur.",
+            "Jessica : Pourquoi s'en priver ?",
+            "Pierre : Le Stitch fait piocher, mais beaucoup de decks détruisent tout le plateau d'un coup. Lionheart, lui, accélère : grâce à lui, même tes petits personnages rapportent du Lore. Ton deck peut finir avant la catastrophe.",
+            "Jessica : Et contre Detectives ?",
+            "Pierre : Garde toujours la Demona à six d'encre. Évite les échanges un contre un, pose beaucoup de petits personnages, et attends-la. Avec ce plan, DKP juge le duel légèrement favorable.",
+            "Jessica : Dragonjonz n'est pas de cet avis ! Pour cette chaîne, c'est plutôt quarante pour cent de chances.",
+            "Pierre : Et Dan Arnold tranche au milieu : gagné de peu à Tampa, perdu de peu en ligne. À considérer comme équilibré.",
+            "Jessica : Le dernier conseil de DKP ?",
+            "Pierre : Joue la liste telle quelle. Apprends-la d'abord, change des cartes ensuite."
+          ]
+        },
+        {
+          "titre": "Detectives, à régler selon ta salle",
+          "texte": [
+            "Jessica : Sur vingt-quatre K Lorcana, Hector raconte son week-end à Tampa avec Detectives. Cinq victoires et trois défaites le vendredi, cinq et deux le dimanche, et un sans-faute en six matchs dans un tournoi annexe.",
+            "Pierre : Avec une carte à retenir ?",
+            "Jessica : Tac, Prêt à tenter sa chance. En défi, tes personnages frappent avec leur volonté au lieu de leur force. Et là, le petit Ruzor, qui coûte une seule encre, frappe à quatre !",
+            "Pierre : Joli piège contre les decks agressifs.",
+            "Jessica : Exactement. Hector voit Detectives comme une boîte à outils. Beaucoup d'agressif chez toi ? Plus de Tac et de Ruzor. Du Circle of Life ou du Rétro ? Plus de Priscilla et de Mowgli. De l'Améthyste partout ? Agustín Madrigal, et peut-être Lionheart."
+          ]
+        },
+        {
+          "titre": "Émeraude Acier touche le ciel",
+          "texte": [
+            "Pierre : Dragonjonz a essayé la version d'Émeraude Acier arrivée dans le top huit de Tampa. L'idée : poser le lieu Chutes du Paradis, puis chanter Vers le ciel.",
+            "Jessica : Et ça donne quoi ?",
+            "Pierre : La chanson déplace un personnage sur le lieu, puis tu pioches autant de cartes que le lieu a de Lore. Dans sa vidéo, quatre cartes d'un coup, plusieurs fois.",
+            "Jessica : Quatre cartes pour une chanson !",
+            "Pierre : Oui, mais le deck reste fragile. S'il n'y a plus personne sur le plateau, piocher ne suffit pas. Dragonjonz perd d'ailleurs sa dernière partie contre Améthyste Acier. Et Dan Arnold prévient : ne le choisis que si tu le connais bien."
+          ]
+        },
+        {
+          "titre": "Et pour Rubis Émeraude ?",
+          "texte": [
+            "Jessica : Et notre Léviathan ? Dan Arnold le classe troisième. À Tampa, il gagne soixante-seize pour cent de ses matchs contre Ambre Améthyste.",
+            "Pierre : DKP le confirme : c'est son pire duel, de très loin. Son seul plan, c'est d'aller le plus vite possible.",
+            "Jessica : Parce que Léviathan peut détruire tout le plateau dès le tour cinq, au plus tôt. Si tu le joues, attends-toi donc à des adversaires très pressés.",
+            "Pierre : Et les points faibles ?",
+            "Jessica : Detectives, avec environ un match gagné sur trois, et le Rétro, à peu près un sur quatre à Tampa. Les Lorcana Goons ajoutent une astuce adverse : poser Demona et Goliath ensemble, car Léviathan ne peut pas s'occuper des deux.",
+            "Pierre : Donc, un choix de salle.",
+            "Jessica : Voilà. Beaucoup d'Ambre Améthyste et peu de Detectives chez toi ? Fonce. Dragonjonz le conseille aussi, à condition de bien maîtriser le deck."
+          ]
+        },
+        {
+          "titre": "Arriver prêt",
+          "texte": [
+            "Pierre : Les Lorcana Goons terminent l'année avec des conseils de préparation. Le premier : regarde les autres jouer en ligne, et revois tes propres parties. Demande-toi toujours pourquoi tu as gagné.",
+            "Jessica : Et le jour du tournoi ?",
+            "Pierre : Envoie tes personnages à l'aventure un par un, pas tous en même temps. Si tu fais une erreur, dis-le tout de suite. Et prends de l'eau et de quoi manger, car il n'y a pas toujours de pause.",
+            "Jessica : Dan Arnold rappelle aussi que certains championnats de set sont qualificatifs, avec une invitation pour les deux premiers. Vérifie auprès de ta boutique lequel elle organise."
+          ]
+        },
+        {
+          "titre": "Ce qu'on retient",
+          "texte": [
+            "Jessica : Alors, Pierre, trois idées ?",
+            "Pierre : Un : le méta est une boucle, alors observe ta salle avant de choisir. Deux : apprends une liste avant de la modifier. Trois : un tournoi se prépare aussi avec une bouteille d'eau !",
+            "Jessica : Les liens de toutes les vidéos sont sur la page du podcast. Merci de nous avoir écoutés cette année, c'était Jessica.",
+            "Pierre : Et Pierre. Bonne année, Illumineur, et que ton encre ne sèche jamais."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "AvX-wm6QOXA",
+          "titre": "The 7 Best Decks to Play at your Set Champs in 2027!",
+          "chaine": "Dan Arnold Lorcana"
+        },
+        {
+          "id": "kErpmU6ZW0g",
+          "titre": "Yurple Masterclass with DKP: The Deck That Won DLC Tampa | Lorcana Meta Talk",
+          "chaine": "Prashaun Plays Lorcana"
+        },
+        {
+          "id": "QymcVLtomTc",
+          "titre": "Tampa DLC Update. Detectives Deck Profile/Guide!!",
+          "chaine": "24k Lorcana"
+        },
+        {
+          "id": "XhjVO12Dwzc",
+          "titre": "Set 14 Lorcana - Emerald steel - Touch the sky",
+          "chaine": "Dragonjonz"
+        },
+        {
+          "id": "uOvMp6IarXA",
+          "titre": "Set 14 Lorcana - Amber amethyst is the Tampa winner",
+          "chaine": "Dragonjonz"
+        },
+        {
+          "id": "LEWwjwzg0mo",
+          "titre": "Prepare For Set Champs Qualifiers! - Meta Watch Monday / Disney Lorcana",
+          "chaine": "Lorcana Goons"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25",
       "date": "2026-12-25",
       "titre": "Quel deck pour les championnats de set ?",

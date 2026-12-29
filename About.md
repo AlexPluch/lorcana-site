@@ -162,6 +162,7 @@
 - **2026-12-26 (carnet de parties et mini-tournoi) :** `carnet.html` (matchs saisis ou repris du compteur, bilan par adversaire, en premier et en second, export et import CSV) et `mini-tournoi.html` (3 à 64 joueurs, rondes suisses, top 2/4/8, lien de suivi). Le compteur retient qui commence chaque partie.
   - Vérifié dans le navigateur : 375 px et 1280 px, clair et sombre ; moteur testé avec node de 3 à 64 joueurs.
   - Non testé : vrai téléphone, vrai tournoi, import d'un export Duels.ink (format inconnu).
+- **2026-12-29 (podcast « Championnats de set : qui bat qui ? ») :** quatrième épisode (6 min 44 s, Pocket TTS et Chatterbox), tiré de six vidéos du 26 au 29/12 (Dan Arnold, Prashaun avec DKP, 24k Lorcana, Dragonjonz deux fois, Lorcana Goons sans leur partie sur les fuites), sur `a-valider`, à écouter avant publication. 20 chaînes sur 75 en erreur 503 ce matin-là. Phrases de Pierre calculées par trois processus en parallèle, reprises depuis le cache par `podcast.py`.
 
 ## Décisions
 
