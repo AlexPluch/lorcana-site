@@ -1248,3 +1248,4 @@ ol.texte-libre + p.texte-libre { margin-top: 1rem; }
 .choix-mail { margin-top: 14px; } .choix-mail p { margin: 0 0 10px; } .nuance .choix-mail .actions { margin: 0 0 10px; }
 @media print { #nuance, #pastille-nuance { display: none; } }
 p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
+.tableau + ul.texte { margin-top: 16px; }
