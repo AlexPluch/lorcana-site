@@ -2199,7 +2199,7 @@ def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
             if r["conseil"] not in ("garder", "renvoyer", "libre"):
                 raise SystemExit(f"mulligan.json ({aid}) : conseil inconnu : {r['conseil']}")
             regles.append({k: v for k, v in r.items() if k != "cartes"} | {"cles": cles(r["cartes"])}
-                          | ({"contre": adversaires(r["contre"])} if "contre" in r else {}) | ({"sauf_contre": adversaires(r["sauf_contre"])} if "sauf_contre" in r else {}))
+                          | ({"contre": adversaires(r["contre"])} if "contre" in r else {}) | ({"sauf_contre": adversaires(r["sauf_contre"])} if "sauf_contre" in r else {}) | ({"avec": cles(r["avec"])} if "avec" in r else {}))
         mains = [{k: v for k, v in h.items() if k != "cartes"} | ({"cles": cles(h["cartes"])} if "cartes" in h else {}) for h in x["mains"]]
         a = archetypes[aid]
         donnees[aid] = {"nom": a["nom"], "guide": "guide.html" if aid == "leviathan" else a.get("lien", ""), "listes": listes, "regles": regles, "mains": mains}
