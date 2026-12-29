@@ -2952,6 +2952,12 @@ def page_tresors(base: dict) -> str:
     def nom_version(i):
         return f'Promo {i["num"]}/{i["promo"]}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
 
+    def cote(i):
+        """Les deux chiffres derrière le prix d'une brillante : offre la moins chère et moyenne des ventes sur 30 jours."""
+        offre, vendue = i.get("cote") or (None, None)
+        morceaux = [f"dès {euros(offre)}" if offre else "", f"vendue environ {euros(vendue)}" if vendue else ""]
+        return f'<span class="info">{", ".join(m for m in morceaux if m)}</span>' if any(morceaux) else ""
+
     def grille(lignes, legende):
         html = ""
         for rang, (c, i, prix) in enumerate(lignes, 1):
@@ -2960,7 +2966,7 @@ def page_tresors(base: dict) -> str:
             html += (f'<li><button type="button" class="vignette" data-i="{n}" data-v="{v}" aria-label="{e(c["nom"])}, {e(nom_version(i))}">'
                      f'<img src="{e(base["images"] + i["mini"])}" alt="" width="367" height="512" loading="lazy"></button>'
                      f'<span class="rang">{rang}</span><strong>{e(c["nom"])}</strong><span class="info">{e(nom_version(i))}</span>'
-                     f'<span class="prix">{euros(prix)}{legende(i)}</span></li>')
+                     f'<span class="prix">{euros(prix)}{legende(i)}</span>{cote(i)}</li>')
         return f'<ol class="tresors">{html}</ol>'
 
     # 1. Collection : la version la plus chère de chaque carte (brillante ou non)
@@ -2987,9 +2993,9 @@ def page_tresors(base: dict) -> str:
 
     return f"""<h1>Les trésors du royaume</h1>
 <p class="chapo">Les cartes les plus recherchées, au prix de Cardmarket. De quoi rêver… ou prévoir son budget.</p>
-<p class="info">Prix du {date_age(base["prix_du"], 10)}, tendance Cardmarket, toutes langues confondues. Touche une carte pour voir toutes ses versions.</p>
+<p class="info">Prix du {date_age(base["prix_du"], 10)}, chez Cardmarket, toutes langues et tous états confondus. Touche une carte pour voir toutes ses versions.</p>
 <h2>Pour les collectionneurs</h2>
-<p class="texte-libre">La version la plus chère de chaque carte, souvent une Enchantée ou une Iconique.</p>
+<p class="texte-libre">La version la plus chère de chaque carte, souvent une Enchantée ou une Iconique. Pour une brillante, le prix est le plus bas entre l'offre la moins chère (« dès ») et la moyenne des ventes sur 30 jours (« vendue environ »).</p>
 {grille(collec[:24], brillant)}
 <h2>Pour les joueurs : le prix d'entrée en Core</h2>
 <p class="texte-libre">Les cartes légales en Core les plus chères, même dans leur version la moins chère : celles qui pèsent sur <a href="budget.html">le prix d'un deck</a>.</p>

@@ -92,13 +92,22 @@ def prix(p: dict | None, suffixe: str = "") -> float | None:
     return (p or {}).get(f"trend{suffixe}") or (p or {}).get(f"avg30{suffixe}") or None
 
 
+def prix_brillante(p: dict | None) -> float | None:
+    """Le plus bas entre l'offre la moins chère et la moyenne des ventes sur 30 jours.
+
+    La tendance s'emballe sur une carte peu vendue (Mickey iconique, 29/12/2026 : 7 433 € pour une offre à 1 300 €).
+    Elle ne sert plus que si les deux autres chiffres manquent."""
+    connus = [x for x in ((p or {}).get("low-foil"), (p or {}).get("avg30-foil")) if x]
+    return min(connus) if connus else prix(p, "-foil")
+
+
 def impression(c: dict, guide: dict) -> dict:
     liens, p = c["externalLinks"], guide.get(c["externalLinks"].get("cardmarketId"))
     i = {
         "id": c["id"], "set": c["setCode"], "num": c["number"], "rarete": c["rarity"].replace("Special", "Spécial"),
         "img": c["images"]["full"].removeprefix(IMAGES),
         "mini": c["images"]["thumbnail"].removeprefix(IMAGES),
-        "prix": prix(p), "foil": prix(p, "-foil"), "cm": liens.get("cardmarketUrl"),
+        "prix": prix(p), "foil": prix_brillante(p), "cm": liens.get("cardmarketUrl"),
     }
     # Champs rares : masque (en blanc, les zones qui brillent), brillante (pas de version normale), code de la série promo
     if "foilMask" in c["images"]:
@@ -106,6 +115,7 @@ def impression(c: dict, guide: dict) -> dict:
     if c.get("foilTypes") and "None" not in c["foilTypes"]:
         if i["foil"]:                                        # brillante seulement : le prix « normal » de Cardmarket ne veut rien dire
             i["prix"] = None
+            i["cote"] = [p.get("low-foil") or None, p.get("avg30-foil") or None]   # offre la moins chère, moyenne sur 30 jours
         i["brillante"] = True
     if c.get("promoGrouping"):
         i["promo"] = c["promoGrouping"]
@@ -133,7 +143,10 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
         versions.sort(key=ordre)
         c = versions[0]
         imp = [impression(v, guide) for v in versions]
-        connus = [x for i in imp for x in (i["prix"], i["foil"]) if x]
+        # Prix de la carte (budget des decks) : une version normale aussi vendue en brillant y garde sa tendance,
+        # sinon une brillante abîmée à quelques centimes ferait baisser le prix des decks
+        connus = [x for v, i in zip(versions, imp)
+                  for x in (i["prix"], i["foil"] if i.get("brillante") else prix(guide.get(v["externalLinks"].get("cardmarketId")), "-foil")) if x]
         imp += sorted(anglaises.pop(k, []), key=lambda i: (i.get("promo", ""), i["num"] or 0))
         cartes.append({
             "cle": k, "nom": c["fullName"], "en": noms_en.get(c["id"], c["fullName"]),
