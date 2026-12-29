@@ -1,13 +1,15 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-acef02a7ed';
+const CACHE = 'lorcana-75a8cab23d';
 const FICHIERS = [
  "./",
  "404.html",
  "a-propos.html",
  "a-revoir.html",
  "actus.html",
+ "ambre-acier-michaelw788.html",
+ "ambre-acier-quigley.html",
  "ambre-amethyste-doutor.html",
  "ambre-amethyste-jsho.html",
  "ambre-amethyste-zubrin.html",
@@ -88,6 +90,7 @@ const FICHIERS = [
  "evasif-ajarete.html",
  "evasif-anatidae.html",
  "fuites.html",
+ "guide-ambre-acier.html",
  "guide-ambre-amethyste.html",
  "guide-amethyste-acier.html",
  "guide-circle.html",
@@ -176,7 +179,7 @@ const FICHIERS = [
  "tendances.js?v=78bc3402",
  "nuance.js?v=317bade7",
  "cartes.json?v=8b75552e",
- "jouees.json?v=6db4b6c0",
+ "jouees.json?v=e754e54e",
  "manjari-bold.woff2",
  "manifest.webmanifest",
  "paysage.svg",
@@ -189,7 +192,8 @@ const FICHIERS = [
  "embleme-purple-steel.svg",
  "embleme-yurple.svg",
  "embleme-retro.svg",
- "embleme-princesses.svg"
+ "embleme-princesses.svg",
+ "embleme-amber-steel.svg"
 ];
 const ATTENTE = 4000;   // au-delà, une page est servie depuis la copie (réseau de salle de tournoi)
 

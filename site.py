@@ -36,7 +36,7 @@ VIDEO_DECKS = "https://youtu.be/UbCsipCyiv0"                       # « Quel dec
 NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoire
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie", "ambre-acier-quigley", "ambre-acier-michaelw788"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("tournois.html", "Tournois"), ("a-revoir.html", "À voir"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
@@ -103,6 +103,12 @@ DOSSIERS = {"Leviathan Retro": [
     ("princesses-nguyen.html", "Liste de Justin Nguyen", ""),
     ("princesses-pidgeypotpie.html", "Liste de Pidgeypotpie", ""),
     ("comparer.html?a=princesses-nguyen&b=princesses-pidgeypotpie", "Comparer", ""),
+], "Ambre/Acier aggro": [
+    ("guide-ambre-acier.html", "Jouer le deck", "Le départ avec Lilo et Stitch, Toulouse, la main de départ et les matchups."),
+    ("guide-ambre-acier.html#matchups", "Matchups", ""),
+    ("ambre-acier-quigley.html", "Liste de Joseph Quigley", ""),
+    ("ambre-acier-michaelw788.html", "Liste de MichaelW788", ""),
+    ("comparer.html?a=ambre-acier-quigley&b=ambre-acier-michaelw788", "Comparer", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -136,7 +142,7 @@ STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "qui
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
-PARTAGES = ["leviathan", "detectives", "circle", "evasif", "amethyste-acier", "ambre-amethyste", "retro", "princesses", "tier-list"]   # un aperçu par deck : partage-<nom>.jpg
+PARTAGES = ["leviathan", "detectives", "circle", "evasif", "amethyste-acier", "ambre-amethyste", "retro", "princesses", "ambre-acier", "tier-list"]   # un aperçu par deck : partage-<nom>.jpg
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PUBLICATIONS = json.loads((Path(__file__).resolve().parent / "assets/publications.json").read_text(encoding="utf-8"))   # première mise en ligne des articles (datePublished) : ajouter une ligne par nouveau guide
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -183,6 +189,9 @@ RUBRIQUES = {
     "guide-princesses.html": ("ambre", ["Pocahontas - Peacekeeper", "Elinor - Renowned Diplomat", "Dale - Ready for His Shot"]),
     "princesses-nguyen.html": ("ambre", ["Pocahontas - Guiding the Tribe", "Mike Wazowski - Heroic Climber", "Mickey Mouse - Amber Champion"]),
     "princesses-pidgeypotpie.html": ("ambre", ["Aurora - Holding Court", "Mickey Mouse - Expedition Leader", "Rapunzel - Tower Defender"]),
+    "guide-ambre-acier.html": ("acier", ["Lilo & Stitch - Fun-Loving Friends", "Toulouse - Rough and Tumble", "Mike Wazowski - Heroic Climber"]),
+    "ambre-acier-quigley.html": ("acier", ["Mickey Mouse - Expedition Leader", "Lilo - Bundled Up", "Dale - Ready for His Shot"]),
+    "ambre-acier-michaelw788.html": ("acier", ["Lilo - Snow Artist", "Angel - Siren Singer", "Stitch - Protector of Frogs"]),
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
@@ -194,10 +203,10 @@ RUBRIQUES = {
 BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de duel
     "leviathan": ("rubis", ["The Leviathan - Guardian of Atlantis", "Olaf - Snowman of Action"]),
     **{i: RUBRIQUES[f"guide-{g}.html"] for i, g in (("detectives", "detectives"), ("circle", "circle"), ("green-steel", "evasif"), ("purple-steel", "amethyste-acier"),
-                                                  ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
+                                                  ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"), ("amber-steel", "ambre-acier"))},
 }
 GUIDES = {"leviathan": "guide.html", "detectives": "guide-detectives.html", "circle": "guide-circle.html", "green-steel": "guide-evasif.html", "purple-steel": "guide-amethyste-acier.html",
-          "yurple": "guide-ambre-amethyste.html", "retro": "guide-retro.html", "princesses": "guide-princesses.html"}      # archétype de meta.json → son guide
+          "yurple": "guide-ambre-amethyste.html", "retro": "guide-retro.html", "princesses": "guide-princesses.html", "amber-steel": "guide-ambre-acier.html"}      # archétype de meta.json → son guide
 # « En bref » de chaque guide : le plan en une phrase, la carte qui fait tourner le deck, la liste pour commencer
 EN_BREF = {
     "leviathan": ("Bannis Olaf avec le Rétro-fusil pour jouer le Léviathan gratuitement : le plateau adverse disparaît, deux fois s'il le faut.", "Olaf, puis le Rétro-fusil", "leviathan-tampa"),
@@ -207,7 +216,8 @@ EN_BREF = {
     "purple-steel": ("Gagne chaque défi avec des petits personnages qui frappent fort, puis épuise tout le plateau adverse avec Démona.", "Shere Khan, puis Démona", "amethyste-acier-moxjeremy"),
     "yurple": ("Prends deux encres d'avance, puis épuise et défie : un adversaire qui ne part pas à l'aventure ne gagne pas.", "Grand-Mère Feuillage et Bayonne", "ambre-amethyste-jsho"),
     "retro": ("Transforme tes personnages en plus gros avec le Rétro-fusil, de Rox jusqu'à Prince Philippe, qui balaie les blessés.", "Milo, puis le Rétro-fusil", "retro-jordenjorden"),
-    "princesses": ("Remplis le plateau en deux tours, puis envoie tout le monde à l'aventure le même tour qu'Elinor.", "Elinor en premier, Tac en second", "princesses-nguyen")}
+    "princesses": ("Remplis le plateau en deux tours, puis envoie tout le monde à l'aventure le même tour qu'Elinor.", "Elinor en premier, Tac en second", "princesses-nguyen"),
+    "amber-steel": ("Pose deux petits personnages par tour, bloque les actions adverses avec Toulouse, et cours vers les 20 Lore.", "Bob, puis Lilo et Stitch", "ambre-acier-quigley")}
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
 RUBRIQUES["deck-demarrage.html"] = ("saphir", ["Madam Mim - Resourceful Trickster", "Baymax - Amped Up", "Arthur - Jousting Knight"])
@@ -742,7 +752,7 @@ def bloc_encrables(slug: str, base: dict) -> str:
 
 
 LISTES_NOMS = {"detectives": "Detectives", "circle": "Circle of Life", "evasif": "Émeraude/Acier", "princesses": "Ambre/Émeraude aggro",
-               "amethyste-acier": "Améthyste/Acier", "ambre-amethyste": "Ambre/Améthyste", "leviathan": "Rubis/Émeraude", "retro": "Rétro"}
+               "amethyste-acier": "Améthyste/Acier", "ambre-amethyste": "Ambre/Améthyste", "leviathan": "Rubis/Émeraude", "retro": "Rétro", "ambre-acier": "Ambre/Acier"}
 
 
 def en_liste(x: list) -> str:
@@ -816,6 +826,8 @@ def en_bref(a: str, base: dict) -> str:
     plan, cle_, liste = EN_BREF[a]
     fiches = {frozenset((f["a"], f["b"])): f'duel-{f["a"]}-{f["b"]}.html' for f in lire_fiches()}
     duels = sorted((round(v[0]), b) for (d, b), v in DUELS["mesures"].items() if d == a and frozenset((a, b)) in fiches)
+    if not duels:                                               # deck sans fiche de duel : le tableau de son guide
+        duels, fiches = sorted((round(v[0]), b) for (d, b), v in DUELS["mesures"].items() if d == a and b in GUIDES), {frozenset((a, b)): "#matchups" for b in GUIDES}
     lien = lambda x: f'<a href="{fiches[frozenset((a, x[1]))]}">{e(DUELS["noms"][x[1]])}</a>, {x[0]} % en ligne'
     return (f'<aside class="en-bref" aria-label="Le deck en bref">{embleme_du_deck(a, 150)}<div><p class="plan">{e(plan)}</p>'
             f'<dl><div><dt>La clé</dt><dd>{e(cle_)}</dd></div><div><dt>Meilleur duel</dt><dd>{lien(duels[-1])}</dd></div><div><dt>Pire duel</dt><dd>{lien(duels[0])}</dd></div>'
@@ -1390,7 +1402,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 <section class="galerie" aria-labelledby="choisir"><h2 id="choisir">Choisis ton deck</h2>
-<p class="texte-libre">Huit grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
+<p class="texte-libre">Neuf grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
 {vitraux(m, matchups)}
 <p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}
@@ -3626,6 +3638,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     for q, v in STRIPS.GARDIENS.items():                            # l'emblème de chaque deck (partout) et le personnage de l'Atelier, gardés en cache par le navigateur
         sorties[f"embleme-{v[1]}.svg"] = STRIPS.embleme(v[1]).replace("<svg ", ouvre, 1)
         sorties[f"gardien-{q}.svg"] = STRIPS.portrait_esprit(q).replace("<svg ", ouvre, 1)
+    for a in STRIPS.SANS_GARDIEN:                                   # un deck sans personnage dans l'Atelier a quand même son emblème
+        sorties[f"embleme-{a}.svg"] = STRIPS.embleme(a).replace("<svg ", ouvre, 1)
     sorties["paysage.svg"] = f'{ouvre}viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">{STRIPS.gardiens.nuit("p", 1600, 620, 520, (1010, 1.55), .3)}</svg>'
     # Dans quelles listes du site chaque carte est jouée : la fiche d'une carte le montre (site.js, chargé à la demande)
     jouees = {}
@@ -3787,6 +3801,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     ajouter("guide-princesses.html", "Jouer Princesses aggro", page_guide(base, "guide-princesses-corps.html", "princesses"),
             "Princesses aggro (Ambre/Émeraude) : le départ, Elinor, Tac, le tour de Pocahontas, la main de départ et les matchups.")
+    ajouter("guide-ambre-acier.html", "Jouer Ambre/Acier aggro", page_guide(base, "guide-ambre-acier-corps.html", "amber-steel"),
+            "Ambre/Acier aggro : le départ avec Lilo et Stitch, Toulouse contre les actions, la main de départ et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d.get("description", d["resume"]))
     ajouter("comparer.html", "Comparer les listes", page_comparer(decks, base),

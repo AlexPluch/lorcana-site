@@ -4,7 +4,7 @@
     python3 -I comparer_listes.py                       # chaque semaine ; puis : python3 -I site.py
     python3 -I comparer_listes.py --pages /tmp/pages    # garde les pages lues dans ce dossier, et relit celles qui y sont
 
-Source : les pages publiques de Lorcanahunter (deux tournois, huit archétypes), une pause entre deux requêtes. Jamais InkDecks.
+Source : les pages publiques de Lorcanahunter (deux tournois, neuf archétypes), une pause entre deux requêtes. Jamais InkDecks.
 Chaque semaine, seuls les résultats sur 30 jours bougent : le script affiche ce qui change depuis le relevé précédent.
 Après un grand tournoi : changer TOURNOIS (l'ancien « après » devient « avant », s'il a au moins MINI listes par deck).
 
@@ -34,6 +34,7 @@ DECKS = {
     "evasif": (7940, "Émeraude / Acier"), "princesses": (7938, "Aggro (Ambre / Émeraude)"),
     "amethyste-acier": (7945, "Améthyste / Acier"), "ambre-amethyste": (7935, "Améthyste / Ambre"),
     "leviathan": (7942, "Émeraude / Rubis"), "retro": (7941, "Rétro-Fusil (Améthyste / Émeraude)"),
+    "ambre-acier": (7950, "Ambre / Acier"),
 }
 MINI = 20          # listes par tournoi : en dessous, un pourcentage ne veut rien dire
 PAUSE = 2          # secondes entre deux pages

@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-29", "titre": "Un neuvième guide : Ambre/Acier aggro", "texte": "Lilo, Stitch et une foule de petits personnages : le départ, la main à garder, les matchups chiffrés et deux listes de tournoi. Et pourquoi ce deck dépend autant de la salle.", "lien": "guide-ambre-acier.html"},
   {"date": "2026-12-29", "titre": "Quel deck de démarrage acheter ?", "texte": "Le coffret d'Hyperia City carte par carte, comment jouer ses deux decks, et les dix cartes à ajouter ensuite à chacun.", "lien": "deck-demarrage.html"},
   {"date": "2026-12-29", "titre": "Rétro et Princesses : des conseils de joueurs", "texte": "Rétro : le miroir tour par tour, et quand poser le Rétro-fusil contre Detectives. Princesses : quand jouer Tac, Bobby et Mickey, chef d'expédition.", "lien": "guide-retro.html#lignes"},
   {"date": "2026-12-29", "titre": "Les tournois dans ton agenda", "texte": "Abonne ton agenda aux grands tournois et aux sorties de chapitres, dans le monde ou en Europe seulement : les dates se mettent à jour toutes seules.", "lien": "tournois.html#agenda"},

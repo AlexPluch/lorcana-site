@@ -56,7 +56,7 @@ def miroir(s: str) -> str:
     return f'{s}<g transform="translate(220 0) scale(-1 1)">{s}</g>'
 
 
-# ---------- Les huit symboles ----------
+# ---------- Les symboles ----------
 def detective(a: tuple, b: tuple) -> str:
     """Le chapeau posé sur une grande loupe."""
     return (cerne("M141 153L166 180", 15, DORE_OMBRE) + o(112, 126, 41, DORE) + o(112, 126, 29, "#d8f0ff", 5) + l("M94 128Q95 111 110 107", 6, "#fff")
@@ -121,8 +121,15 @@ def couronne(a: tuple, b: tuple) -> str:
             + f("M50 144Q110 160 170 144L166 176Q110 192 54 176Z", CLAIR) + f("M110 88L126 112L110 136L94 112Z", b[1], 5) + o(78, 163, 7, a[1], 4) + o(110, 168, 7, b[1], 4) + o(142, 163, 7, a[1], 4))
 
 
+def boule_de_neige(a: tuple, b: tuple) -> str:
+    """La boule de neige qui dévale la pente et grossit : Ambre/Acier aggro."""
+    flocon = lambda x, y, r: "".join(l(f"M{P(r, t, x, y)}L{P(r, t + 180, x, y)}", 5, CLAIR) for t in (30, 90, 150))
+    return (dedans(f("M0 116L220 212V220H0Z", CLAIR) + l("M34 150L96 177", 5, CLAIR_OMBRE)) + cerne("M40 62L72 76", 8, DORE) + cerne("M34 90L58 100", 8, DORE) + cerne("M66 40L90 51", 8, DORE)
+            + o(128, 112, 50, "#eef6ff") + f("M170 85A50 50 0 0 1 100 153A56 56 0 0 0 170 85Z", "#b9cbdd", 0) + l("M96 108A34 34 0 0 1 122 79", 7, "#fff") + l("M128 136A24 24 0 0 0 150 118", 5, "#9fb4c9") + flocon(160, 44, 11))
+
+
 # archétype de meta.json : symbole
-SYMBOLES = {"detectives": detective, "leviathan": leviathan, "circle": cercle, "green-steel": aile, "purple-steel": gargouille, "yurple": flamme, "retro": horloge, "princesses": couronne}
+SYMBOLES = {"detectives": detective, "leviathan": leviathan, "circle": cercle, "green-steel": aile, "purple-steel": gargouille, "yurple": flamme, "retro": horloge, "princesses": couronne, "amber-steel": boule_de_neige}
 
 
 def embleme(archetype: str, a: tuple, b: tuple) -> str:
