@@ -1238,3 +1238,4 @@ body.accueil { --al: #7d2a63; }
 @media (scripting: none) { [data-js] { display: none !important; } }
 @media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
 @media (max-width: 700px) { .defi-jour { min-height: 6.6em; } }
+ol.texte-libre + p.texte-libre { margin-top: 1rem; }
