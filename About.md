@@ -168,6 +168,7 @@
 
 - **2026-12-29 (puzzle « Le bon ordre du combo » corrigé) :** erreur vue par Alexandre. Sans personnage à soi en jeu, le +1 de force d'Improviser va sur un adverse : 10 devenait 11, et le Léviathan ne pouvait plus tout bannir. Forces adverses passées de 3, 3, 2, 2 à 3, 2, 2, 2 (9 + 1 = 10) ; explication et leçon complétées. Rejeté : garder 3, 3, 2, 2 et viser trois personnages sur quatre (l'objectif « vider le plateau » est plus clair).
 - **2026-12-29 (relecture des 23 puzzles) :** chaque option comparée au texte des cartes, à la main ; 22 justes. « Ouvrir le plateau adverse » avait une deuxième solution : Shere Khan (4 encres), la goutte d'encre de son défi gagné, puis l'Ombre de Peter Pan (3). Ombre retirée de la main, son option remplacée par un défi immédiat contre des personnages redressés, goutte d'encre expliquée. À retenir : chercher aussi les solutions possibles avec toute la main, pas seulement les options écrites.
+- **2026-12-29 (dix matchs dans les Replays) :** 10 vidéos de la liste D du tri des playlists ajoutées à `replays.json` (47 au total), decks vérifiés par les descriptions et les sous-titres ; publiés le jour même (accord d'Alexandre). La finale des Worlds s'ouvre sur le Core (55:40). Écartés : la partie amicale, le match en scellé, le restream de 8 h 30 et les deux matchs « No commentary » (decks inconnus).
 
 ## Décisions
 
