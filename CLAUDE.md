@@ -43,6 +43,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Nouvelle rareté : l'ajouter dans `page_cartes` (`site.py` s'arrête sinon) et dans `RANGS` (`assets/cartes.js`).
 - Un prix à 0 chez Cardmarket veut dire « inconnu », jamais « gratuit ».
 - Promo ou lien Cardmarket absent de LorcanaJSON : `assets/complements.json` (règles dans sa `_note`), puis `donnees.py` et `site.py`. Retirer une entrée quand `donnees.py` la dit déjà présente.
+- Cartes françaises mal imprimées : `assets/mal-imprimees.json` (règles dans sa `_note`), posé sur les cartes par `donnees.py` (champ `imprime`), puis `site.py` → `mal-imprimees.html` et l'encart des fiches. Ne jamais écrire « errata » sans annonce officielle ; comparer au texte anglais et aux règles avant d'ajouter une carte.
 - Hors ligne : `assets/sw.js` est un modèle, `site.py` y écrit la version et la liste des fichiers (pages, `STATIQUES`, `cartes.json`). Rien à faire pour une nouvelle page. Icônes : `ICONES`, `assets/icones/`.
 - Part de chaque deck : `part` par archétype dans `assets/meta.json` (source et date dans `parts`), lue par `parts_decks` ; sans elle, la part de la paire est partagée entre ses archétypes.
 - Part du méta des matchups : `meta` dans `assets/matchups.json`, relevé à la main (paires d'encres d'un grand tournoi), avec source et date.

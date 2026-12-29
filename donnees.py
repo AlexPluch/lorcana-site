@@ -24,6 +24,7 @@ RACINE = Path(__file__).resolve().parent
 CACHE = RACINE / "assets" / "cache"
 SORTIE = RACINE / "docs" / "cartes.json"
 COMPLEMENTS = RACINE / "assets" / "complements.json"           # promos et liens que LorcanaJSON n'a pas encore
+MAL_IMPRIMEES = RACINE / "assets" / "mal-imprimees.json"        # cartes françaises dont le texte en carton change le jeu
 SOURCES = {
     "fr.json": "https://lorcanajson.org/files/current/fr/allCards.json",
     "en.json": "https://lorcanajson.org/files/current/en/allCards.json",
@@ -220,6 +221,18 @@ def regrouper(fr: list, en: list, guide: dict) -> list:
     return sorted(cartes, key=lambda c: (c["cout"], cle(c["nom"])))
 
 
+def signaler(cartes: list, brut: dict) -> None:
+    """Ajoute à chaque carte mal imprimée le champ « imprime » : versions touchées, texte en carton, bon texte, conséquence."""
+    par_numero = {(i["set"], i["num"]): (c, i["id"]) for c in cartes for i in c["imp"] if not i.get("promo")}
+    commun = {k: v for k, v in brut["rempart"].items() if k != "cartes"} | {"groupe": "rempart"}
+    for x in [commun | c for c in brut["rempart"]["cartes"]] + brut["cartes"]:
+        trouvees = [par_numero.get((x["set"], n)) for n in (x["num"], *x.get("aussi", []))]
+        if None in trouvees or len({c["cle"] for c, _ in trouvees}) > 1:
+            raise SystemExit(f'mal-imprimees.json : carte inconnue ou mélangée, n° {x["num"]} du chapitre {x["set"]}')
+        c = trouvees[0][0]
+        c.setdefault("imprime", []).append({"ids": [i for _, i in trouvees]} | {k: x[k] for k in ("imprime", "lire", "effet", "statut", "preuve", "groupe") if k in x})
+
+
 def totaux(cartes: list) -> dict:
     """Le « 204 » de « 82/204 », tel qu'il est imprimé sur les cartes de chaque chapitre ou quête (promos à part)."""
     vus = {}
@@ -248,6 +261,7 @@ def main() -> None:
     fr, en, guide = (json.loads((CACHE / n).read_text(encoding="utf-8")) for n in SOURCES)
     completer(fr["cards"], en["cards"], json.loads(COMPLEMENTS.read_text(encoding="utf-8")))
     cartes = regrouper(fr["cards"], en["cards"], {x["idProduct"]: x for x in guide["priceGuides"]})
+    signaler(cartes, json.loads(MAL_IMPRIMEES.read_text(encoding="utf-8")))
     sortie = {
         "cartes_du": fr["metadata"]["generatedOn"][:10], "prix_du": guide["createdAt"][:10],
         "fait_le": datetime.date.today().isoformat(), "images": IMAGES,

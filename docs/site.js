@@ -232,7 +232,16 @@ const Lorcana = (() => {
     }));
     const legalite = [c.ban?.Core ? `Bannie en Core depuis le ${jour(c.ban.Core)}` : c.core ? 'Légale en Core' : 'Pas légale en Core',
       c.ban?.Infinity && `Bannie en Infinity depuis le ${jour(c.ban.Infinity)}`, c.univers && `Univers : ${c.univers}`].filter(Boolean).join('. ');
-    const errata = (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
+    // Carte française mal imprimée : le texte en carton, le bon, et ce que ça change (remplace l'errata officiel, plus long)
+    const imprimees = (c.imprime ?? []).map(x => {
+      const ou = c.imp.filter(i => x.ids.includes(i.id)).map(i => `${base.sets[i.set] ?? i.set}, n° ${i.num}`).join(' ; ');
+      return creer('details', { open: true, className: 'mal-imprimee' }, creer('summary', { textContent: 'Carte française mal imprimée' }),
+        creer('p', {}, creer('strong', { textContent: 'Imprimé' }), ` (${ou}) : ${x.imprime}`),
+        creer('p', {}, creer('strong', { textContent: 'À lire' }), ` : ${x.lire}`),
+        creer('p', {}, creer('strong', { textContent: 'Ce que ça change' }), ` : ${x.effet}`),
+        creer('p', { className: 'info' }, x.statut === 'errata' ? 'Errata officiel. ' : 'Erreur de traduction signalée, sans annonce officielle trouvée : en tournoi, l’arbitre tranche. ', ['errata', 'visuel'].includes(x.statut) ? 'Le visuel affiché ici est déjà corrigé : ta carte peut dire autre chose. ' : '', creer('a', { href: 'mal-imprimees.html', textContent: 'Toutes les cartes mal imprimées' })));
+    });
+    const errata = c.imprime?.some(x => x.statut === 'errata') ? [] : (c.errata ?? []).map(t => creer('details', { open: true }, creer('summary', { textContent: 'Texte corrigé (errata)' }), creer('p', { className: 'effet', textContent: t })));
     const faq = c.faq ? [creer('details', {}, creer('summary', { textContent: `Questions de règles (${c.faq.length})` }),
       ...c.faq.flatMap(([q, r]) => [creer('p', { className: 'question', textContent: q }), creer('p', { textContent: r })]))] : [];
     // Les autres cartes du même personnage (toutes ses versions), comme sur les grandes bases de cartes
@@ -257,6 +266,7 @@ const Lorcana = (() => {
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
       creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
+      ...imprimees,
       creer('p', { className: 'au-deck' }, creer('span', { className: 'nom-compteur' }, 'Dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' }), ' :'), auDeck(c)),
       jouee(c),
       ...errata, ...faq,

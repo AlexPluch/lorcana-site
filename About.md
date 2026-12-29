@@ -176,6 +176,11 @@
 
 ## Décisions
 
+- **Cartes françaises mal imprimées** (2026-12-29, choix d'Alexandre : seulement les erreurs qui changent le jeu) : `mal-imprimees.html` et un encart dans les fiches, depuis `assets/mal-imprimees.json`. 40 cartes, dont 13 avec le même rappel fautif de Rempart.
+  - Point de départ : le relevé communautaire lorcana-errata (74 cartes, 50 « avec impact »). Sans licence : explications écrites ici, aucune image reprise.
+  - Textes imprimés recoupés avec LorcanaJSON (texte actuel, historique ou errata) pour 31 cartes ; les 9 autres sont marquées « signalé par la communauté ».
+  - Écartées (10) : textes qui se jouent pareil. Règle 6.1.5.1 : « A pour B » = « A. Si vous le faites, B » (deux Hadès, deux Madame Médusa, Mère Gothel) ; règle 1.9.5 (John Silver) ; Clochard, Pantoufle de verre, Féline ; Dolores (aucun effet à deux joueurs). Stitch enchanté (206/204) : erreur non prouvée.
+  - Le mot « errata » est réservé aux annonces officielles. Les visuels de Ravensburger sont souvent corrigés sans annonce : la fiche le dit.
 - **2026-12-28, avant le partage à l'équipe :**
   - **Le Short « Alter » refait devient la référence** de toutes les publications (décision d'Alexandre) : identité partagée dans `da_video.py`, nouvelle voix de Pierre. Une seule source de couleurs et de dessins, pour qu'aucune vidéo ne garde un ancien habillage.
   - **Relecture de fraîcheur** : prix, tournois, vidéos, chiffres de Duels.ink (semaine du 20 au 26/12), calendrier, règlements officiels, boutiques. Trois verdicts de matchup recalés sur trois semaines de parties. Listes de Jsho (Tampa) et de Jacob Frank (Mondiaux) ajoutées depuis les bilans de Ravensburger.

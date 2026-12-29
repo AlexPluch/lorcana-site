@@ -45,6 +45,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Comparaison des listes", lire("listes.json")["releve"], 7, "python3 -I comparer_listes.py --dry-run, puis sans, puis site.py"),
         ("Tournois de la région", lire("region.json")["releve"], 9, "python3 -I tournois.py"),
         ("Calendrier officiel", lire("calendrier.json")["verifie"], 30, "assets/calendrier.json, d'après la page officielle"),
+        ("Cartes mal imprimées", lire("mal-imprimees.json")["verifie"], 90, "assets/mal-imprimees.json : relire lorcana-errata et les statuts, puis changer verifie"),
         ("Fuites et rumeurs", lire("fuites.json")["releve"], 14, "assets/fuites.json : relire chaque état ; une carte montrée par Ravensburger devient « confirmee »"),
         ("Replays de parties", lire("replays.json")["releve"], 14, "assets/replays.json : vidéos des derniers tournois (YouTube, rediffusions Twitch)"),
         ("Nouvelles vidéos", lire("nouvelles-videos.json")["releve"], 9, "python3 -I nouvelles_videos.py --decouvrir, puis site.py"),

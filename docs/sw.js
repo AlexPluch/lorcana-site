@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-9f67727505';
+const CACHE = 'lorcana-fc2fa67d05';
 const FICHIERS = [
  "./",
  "404.html",
@@ -102,6 +102,7 @@ const FICHIERS = [
  "leviathan-standard.html",
  "leviathan-tampa.html",
  "lieux.html",
+ "mal-imprimees.html",
  "matchups.html",
  "mentions.html",
  "meta.html",
@@ -133,8 +134,8 @@ const FICHIERS = [
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=dadc00d8",
- "site.js?v=d00ea76a",
+ "style.css?v=2eb2f487",
+ "site.js?v=f88bd90c",
  "magie.js?v=9b557afb",
  "chroniques.js?v=d36c1933",
  "jeu.js?v=b6dc7835",
@@ -173,7 +174,7 @@ const FICHIERS = [
  "a-revoir.js?v=cbe15bc9",
  "tendances.js?v=78bc3402",
  "nuance.js?v=317bade7",
- "cartes.json?v=cb295cdf",
+ "cartes.json?v=8b75552e",
  "jouees.json?v=6db4b6c0",
  "manjari-bold.woff2",
  "manifest.webmanifest",

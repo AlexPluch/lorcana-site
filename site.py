@@ -8,6 +8,7 @@ Usage : python3 -I site.py [--dry-run]
 Lancer donnees.py avant, pour créer ou rafraîchir docs/cartes.json. Un deck invalide
 (pas 60 cartes, carte inconnue, plus de 2 encres, carte hors format) arrête la génération.
 """
+import difflib
 import argparse
 import base64
 import collections
@@ -115,7 +116,8 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
+ONGLETS = [("Règles", [("regles.html", "Les règles"), ("mal-imprimees.html", "Cartes mal imprimées")]),
+           ("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
            ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
@@ -1669,7 +1671,7 @@ def page_regles(mots: list, base: dict) -> str:
 <h2 id="errata">Errata</h2>
 <p>Ces cartes se jouent avec le nouveau texte, même si la tienne porte l'ancien.</p>
 <ul class="texte corrections">{corrigees}</ul>
-<p class="note">Pour les autres erreurs de traduction : <a href="https://hexastix.github.io/lorcana-errata/" target="_blank" rel="noopener">lorcana-errata</a>.</p>
+<p>D'autres cartes françaises ont une erreur de traduction, sans errata officiel : <a href="mal-imprimees.html">toutes les cartes mal imprimées</a>.</p>
 
 <h2 id="questions">Questions de règles</h2>
 <p>Ces cartes ont des réponses détaillées. Ouvre une carte, puis « Questions de règles ».</p>
@@ -2701,6 +2703,7 @@ def page_arbitre() -> str:
 <p id="droit-reponse" role="status"></p></div>
 <noscript><ul class="texte">{"".join(f"<li><strong>{e(g)}</strong> : {'oui' if ok else 'non'}. {e(p)}</li>" for g, ok, p, _ in d["droit"])}</ul></noscript>
 <script type="application/json" id="donnees-droit">{json_page(d["droit"])}</script>
+<p class="texte-libre">Le texte de ta carte paraît faux ? Regarde les <a href="mal-imprimees.html">cartes françaises mal imprimées</a>.</p>
 <h2 id="a-l-etranger">Jouer à l'étranger</h2>
 <p class="texte-libre">Turin, Zurich, Utrecht, Düsseldorf : touche une phrase pour l'afficher en grand, puis tourne-la vers ton adversaire. À Utrecht, l'anglais suffit.</p>
 <div id="langues" class="choix-antiseche" role="group" aria-label="Langue des phrases" hidden><button type="button" value="en">Anglais</button><button type="button" value="de">Allemand</button><button type="button" value="it">Italien</button></div>
@@ -2934,6 +2937,81 @@ def page_lieux(base: dict, decks: list) -> str:
 <ul class="texte">{figures}</ul>
 <p class="actions"><a href="regles.html">Toutes les règles</a><a href="apprendre.html">Apprendre à jouer</a><a href="mot-insaisissable.html">Insaisissable</a></p>
 <p class="note">Texte comparé aux <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes</a> version 2.3.0 le {date_fr("2026-12-26")}. En tournoi, c'est l'arbitre qui tranche.</p>
+{donnees_page(citees, base)}"""
+
+
+def marquer(avant: str, apres: str) -> tuple:
+    """Les deux textes en HTML, avec <mark> sur les mots qui diffèrent."""
+    a, b = avant.split(" "), apres.split(" ")
+    ha, hb = [], []
+    for op, i, j, k, l in difflib.SequenceMatcher(None, [x.lower().strip(".,") for x in a], [x.lower().strip(".,") for x in b], autojunk=False).get_opcodes():
+        for sortie, mots in ((ha, a[i:j]), (hb, b[k:l])):
+            if mots:
+                sortie.append(e(" ".join(mots)) if op == "equal" else f'<mark>{e(" ".join(mots))}</mark>')
+    return " ".join(ha), " ".join(hb)
+
+
+STATUTS = {"errata": "Errata officiel", "visuel": "Visuel officiel corrigé, sans annonce trouvée",
+           "reedition": "Texte corrigé à la réédition", "aucun": "Aucune correction officielle trouvée"}
+
+
+def page_mal_imprimees(base: dict) -> str:
+    """Les cartes françaises dont le texte en carton change le jeu (assets/mal-imprimees.json, posé sur les cartes par donnees.py)."""
+    d = json.loads((ASSETS / "mal-imprimees.json").read_text(encoding="utf-8"))
+    fautes = [(c, x) for c in base["cartes"] for x in c.get("imprime", [])]
+    attendu = len(d["cartes"]) + len(d["rempart"]["cartes"])
+    if len(fautes) != attendu:
+        raise SystemExit(f"mal-imprimees.json : {attendu} cartes, {len(fautes)} dans cartes.json. Relance donnees.py.")
+    citees = []
+
+    def touchees(c, x):
+        return [i for i in c["imp"] if i["id"] in x["ids"]]
+
+    def rang(cx):
+        i = touchees(*cx)[0]
+        return int(i["set"]), i["num"]
+
+    def bouton(c):
+        citees.append(c)
+        return f'<button type="button" class="lien" data-i="{len(citees) - 1}">{e(c["nom"])}</button>'
+
+    def ou(c, x):
+        return " et ".join(f'n° {i["num"]}' for i in touchees(c, x)) + f', {e(base["sets"][touchees(c, x)[0]["set"]])}'
+
+    def signalee(x):
+        return " · texte imprimé signalé par la communauté" if x.get("preuve") == "signalement" else ""
+
+    def fiche(c, x):
+        avant, apres = marquer(x["imprime"], x["lire"])
+        i = touchees(c, x)[0]
+        return (f'<li><img loading="lazy" width="367" height="512" alt="" src="{e(base["images"] + i["mini"])}"><div><h3>{bouton(c)}</h3><p class="info">{ou(c, x)}</p>'
+                f'<p class="change">{e(x["effet"])}</p><dl><dt>Imprimé</dt><dd>{avant}</dd><dt>À lire</dt><dd>{apres}</dd></dl>'
+                f'<p class="info">{STATUTS[x["statut"]]}{signalee(x)}</p></div></li>')
+
+    seules = sorted((cx for cx in fautes if "groupe" not in cx[1]), key=rang)
+    rempart = sorted((cx for cx in fautes if "groupe" in cx[1]), key=rang)
+    core, autres = [cx for cx in seules if cx[0]["core"]], [cx for cx in seules if not cx[0]["core"]]
+    r = d["rempart"]
+    avant, apres = marquer(r["imprime"], r["lire"])
+    liste = "".join(f'<li>{bouton(c)} <span class="info">{ou(c, x)}{", jouable en Core" if c["core"] else ""}{signalee(x)}</span></li>' for c, x in rempart)
+    return f"""<h1>Ta carte française dit autre chose</h1>
+<p class="chapo">{len(fautes)} cartes françaises portent une erreur qui change le jeu. Voici ce qui est imprimé, et comment les jouer.</p>
+<p class="actions"><a href="#core">En Core ({len(core)})</a><a href="#rempart">Rempart ({len(rempart)})</a><a href="#autres">Les autres ({len(autres)})</a><a href="#en-tournoi">En tournoi</a></p>
+<h2 id="core">Jouables en Core</h2>
+<ul class="mal-imprimees">{"".join(fiche(*cx) for cx in core)}</ul>
+<h2 id="rempart">Rempart : la même erreur sur {len(rempart)} cartes</h2>
+<p class="texte-libre">{e(r["effet"])}</p>
+<dl class="texte-carte"><dt>Imprimé</dt><dd>{avant}</dd><dt>À lire</dt><dd>{apres}</dd></dl>
+<ul class="texte">{liste}</ul>
+<p class="actions"><a href="mot-rempart.html">Rempart en détail</a></p>
+<h2 id="autres">Les autres cartes</h2>
+<p class="texte-libre">Elles ne sont plus jouables en Core, mais elles servent en Infinity et entre amis.</p>
+<ul class="mal-imprimees">{"".join(fiche(*cx) for cx in autres)}</ul>
+<h2 id="en-tournoi">En tournoi</h2>
+<ul class="texte"><li><strong>Errata officiel</strong> : la carte se joue avec le nouveau texte, même si la tienne porte l'ancien.</li>
+<li><strong>Sans annonce officielle</strong> : c'est une erreur de traduction signalée, pas un errata. Montre la carte anglaise ou l'application officielle, et demande à l'arbitre avant la ronde : c'est lui qui tranche.</li>
+<li><strong>Le visuel de nos fiches</strong> vient de Ravensburger. Il est souvent déjà corrigé, donc différent de ta carte.</li></ul>
+<p class="note">Vérifié le {date_age(d["verifie"], 120)}, avec les <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes</a> {d["regles"]} et les textes de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a>. Point de départ : le relevé communautaire <a href="{d["source"]}" target="_blank" rel="noopener">lorcana-errata</a>, qui liste aussi les erreurs sans effet sur le jeu.</p>
 {donnees_page(citees, base)}"""
 
 
@@ -3454,6 +3532,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
+        "mal-imprimees.html": "Cartes Disney Lorcana mal imprimées en français : la liste",
         "lieux.html": "Les lieux à Disney Lorcana : règles, déplacement et défis",
         "budget.html": "Prix d'un deck Disney Lorcana : le budget liste par liste",
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
@@ -3556,6 +3635,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     for i, m in enumerate(MOTS):
         ajouter(f"mot-{m['id']}.html", m["mot"], page_mot(base, mots, decks, i), m["description"])
     ajouter("lieux.html", "Les lieux", page_lieux(base, decks), "Les lieux à Disney Lorcana : quand ils rapportent du Lore, comment y déplacer un personnage, comment les défier, et ceux que jouent les decks de tournoi.")
+    ajouter("mal-imprimees.html", "Cartes mal imprimées", page_mal_imprimees(base), "Les cartes Disney Lorcana françaises dont le texte imprimé change le jeu : ce que dit la carte, comment la jouer, et ce qui est officiel.")
     ajouter("budget.html", "Le prix des decks", page_budget(base, decks), f"Combien coûte un deck Disney Lorcana ? {len(decks)} listes de tournoi chiffrées aux prix de Cardmarket, et les cartes à acheter en premier.")
     ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Connais-tu tous les mots-clés de Disney Lorcana ? Un quiz gratuit en français : une définition, quatre réponses, et la bonne expliquée.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
