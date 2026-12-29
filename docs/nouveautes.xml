@@ -6,6 +6,13 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Tu joues un passage autrement ?</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-29-tujouesunpassageautrement</guid>
+   <pubDate>Tue, 29 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/guide.html#nuance</link>
+   <description>Dans un guide, une leçon ou une fiche de duel, sélectionne une phrase et touche « Suggérer une nuance ». Le site prépare le message avec la page et le passage : à toi de le coller sur Discord ou de l&#x27;envoyer par e-mail.</description>
+  </item>
+  <item>
    <title>Faut-il ajouter une carte tech ?</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-29-fautilajouterunecartetech</guid>
    <pubDate>Tue, 29 Dec 2026 08:00:00 +0100</pubDate>

@@ -129,7 +129,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -3242,6 +3242,18 @@ def ponctuation(corps: str) -> str:
     return "".join(x if i % 2 else re.sub(r"(?<=«) | (?=[:;!?»€%](?:\s|[).,»]|$))", "\u00a0", x) for i, x in enumerate(INSECABLE.split(corps)))
 
 
+def nuancable(fichier: str) -> bool:
+    """Les pages de conseils, où un joueur peut voir les choses autrement : guides, duels, leçons, mots-clés."""
+    return fichier.startswith(("guide", "duel-", "ecole-", "mot-")) or fichier in ("lieux.html", "tier-list.html", "matchups.html")
+
+
+def bloc_nuance(corps: str) -> str:
+    """« Suggérer une nuance » en fin de page, avant les données des cartes. nuance.js remplace le lien par un bouton."""
+    bloc = f'<p class="note" id="nuance">Tu joues un passage autrement ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>\n'
+    i = corps.rfind('<script type="application/json"')
+    return corps + "\n" + bloc if i < 0 else corps[:i] + bloc + corps[i:]
+
+
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
     groupe, onglets = next((o for o in ONGLETS if fichier in {f for f, _ in o[1]}), ("", []))
@@ -3249,6 +3261,8 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     parent, dossier, freres = next((s for s in SOUS_MENUS if entree in {f for f, _, _ in s[2]}), (None, "", []))
     proposer = bool(FORMULAIRE) or prive
     corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
+    if nuancable(fichier):
+        corps = bloc_nuance(corps)
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else " aria-current=true" if f == entree else ""}>{e(n)}</a>' for f, n, _ in freres)
@@ -3256,7 +3270,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     onglets = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n in onglets)
     onglets = f'<nav class="onglets" aria-label="{e(groupe)}">{onglets}</nav>\n' if onglets else ""
     nom_script = fichier.replace(".html", ".js")
-    scripts = ["site.js", "magie.js", "sons.js", "suggestions.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
+    scripts = ["site.js", "magie.js", "sons.js", "suggestions.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script] + (["nuance.js"] if nuancable(fichier) else [])
     corps = ponctuation(corps)
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()

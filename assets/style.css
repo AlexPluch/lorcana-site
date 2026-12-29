@@ -1239,3 +1239,10 @@ body.accueil { --al: #7d2a63; }
 @media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
 @media (max-width: 700px) { .defi-jour { min-height: 6.6em; } }
 ol.texte-libre + p.texte-libre { margin-top: 1rem; }
+/* Suggérer une nuance (nuance.js) */
+#nuance { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; max-width: 70ch; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--trait); }
+#nuance > span { flex: 1 1 260px; }
+#pastille-nuance { position: fixed; z-index: 40; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: 0 4px 18px #0006; }
+.nuance { width: min(94vw, 560px); max-height: 92dvh; overflow: auto; }
+.nuance .champ { margin-top: 12px; } .nuance textarea { min-height: 0; line-height: 1.45; } .nuance .actions { flex-wrap: wrap; }
+@media print { #nuance, #pastille-nuance { display: none; } }

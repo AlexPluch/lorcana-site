@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-29", "titre": "Tu joues un passage autrement ?", "texte": "Dans un guide, une leçon ou une fiche de duel, sélectionne une phrase et touche « Suggérer une nuance ». Le site prépare le message avec la page et le passage : à toi de le coller sur Discord ou de l'envoyer par e-mail.", "lien": "guide.html#nuance"},
   {"date": "2026-12-29", "titre": "Faut-il ajouter une carte tech ?", "texte": "Trois questions à te poser avant d'ajouter une carte contre un seul deck, et pourquoi revoir tes parties passe souvent avant. Dans la leçon « Construire un deck ».", "lien": "ecole-construire.html#tech"},
   {"date": "2026-12-28", "titre": "Les listes des deux champions", "texte": "La liste de Jsho, vainqueur de Tampa, et celle de Jacob Frank, champion du monde, reprises des bilans officiels. Les matchups, les tendances et les prix sont recalés sur les chiffres du 28 décembre.", "lien": "ambre-amethyste-jsho.html"},
   {"date": "2026-12-28", "titre": "Les spoilers du chapitre 15 en images", "texte": "Les deux premières cartes d'Entrez en Encresombre montrées par Ravensburger, Maléfique et la Reine en version Illustre, s'affichent en grand. Plus bas, passe sur le nom d'une carte qui a fuité : tu verras ce qu'on en dit.", "lien": "fuites.html"},
