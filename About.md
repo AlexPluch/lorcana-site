@@ -178,6 +178,8 @@
 
 ## Décisions
 
+- **Agendas à suivre (.ics)** (2026-12-29, choix d'Alexandre : monde et Europe) : deux fichiers statiques refaits par `site.py`, bloc « Dans ton agenda » de `tournois.html`. Date DTSTAMP = `verifie` de `calendrier.json`, donc fichier identique si rien ne change.
+  - Rejeté : les 253 championnats de set (ils rempliraient l'agenda ; plutôt un bouton par championnat, plus tard) ; reprendre le code de `PLsergent/lorcana-calendar` (sans licence) ; des rappels automatiques (chacun règle les siens).
 - **Cartes françaises mal imprimées** (2026-12-29, choix d'Alexandre : seulement les erreurs qui changent le jeu) : `mal-imprimees.html` et un encart dans les fiches, depuis `assets/mal-imprimees.json`. 40 cartes, dont 13 avec le même rappel fautif de Rempart.
   - Point de départ : le relevé communautaire lorcana-errata (74 cartes, 50 « avec impact »). Sans licence : explications écrites ici, aucune image reprise.
   - Textes imprimés recoupés avec LorcanaJSON (texte actuel, historique ou errata) pour 31 cartes ; les 9 autres sont marquées « signalé par la communauté ».

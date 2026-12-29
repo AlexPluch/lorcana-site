@@ -1248,6 +1248,52 @@ def lire_nouveautes() -> list:
     return sorted(entrees, key=lambda x: x["date"], reverse=True)
 
 
+AGENDAS = {"lorcana.ics": ("Toutes les dates", "Lorcana : toutes les dates"), "lorcana-europe.ics": ("Europe seulement", "Lorcana : Europe")}
+
+
+def flux_agenda(agenda: dict, base: dict, fichier: str) -> str:
+    """Calendrier auquel un agenda s'abonne (iCalendar, RFC 5545) : grands tournois et sorties de chapitres.
+    L'UID ne dépend pas de la date : un tournoi décalé est déplacé chez l'abonné, pas ajouté une deuxième fois."""
+    def saison(iso):                                          # d'août à juillet : le Challenge d'une même ville revient l'année suivante
+        return int(iso[:4]) - (iso[5:7] < "08")
+
+    def ligne(champ, valeur):
+        """Une ligne fait 75 octets au plus ; la suite commence par une espace, sans couper un caractère accentué."""
+        sortie, n = "", 0
+        for x in f"{champ}:{valeur}":
+            taille = len(x.encode("utf-8"))
+            if n + taille > 75:
+                sortie, n = sortie + "\r\n ", 1
+            sortie, n = sortie + x, n + taille
+        return sortie + "\r\n"
+
+    def texte(x):
+        return x.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    page = f"{ADRESSE}tournois.html#calendrier"
+    evenements = [(x["debut"], x["fin"], x["nom"], x["lieu"], f'{cle(x["nom"])}-{saison(x["debut"])}',
+                   f'Dates relevées sur la page officielle le {date_fr(agenda["verifie"])}. Vérifie-les avant de réserver : {agenda["source"]}')
+                  for x in agenda["evenements"] if x.get("europe") or fichier == "lorcana.ics"]
+    depuis = min(x["debut"] for x in agenda["evenements"])
+    for c in base["chapitres"]:
+        if c["sortie"] >= depuis:
+            for jour, nom, quand in ((c["avant"], "Avant-première", "avant"), (c["sortie"], "Sortie", "sortie")):
+                if jour:
+                    evenements.append((jour, jour, f'{nom} : {c["nom"]}', "En boutique", f'chapitre-{c["code"]}-{quand}', f'Chapitre {c["code"]} de Disney Lorcana.'))
+    uids = [x[4] for x in evenements]
+    if len(set(uids)) != len(uids):
+        raise SystemExit(f"{fichier} : deux événements ont le même identifiant")
+    corps = ""
+    for debut, fin, nom, lieu, uid, note in sorted(evenements):
+        lendemain = datetime.date.fromisoformat(fin) + datetime.timedelta(days=1)      # DTEND est exclu : le lendemain du dernier jour
+        corps += ("BEGIN:VEVENT\r\n" + ligne("UID", f"{uid}@{DOMAINE}") + ligne("DTSTAMP", agenda["verifie"].replace("-", "") + "T000000Z")
+                  + ligne("DTSTART;VALUE=DATE", debut.replace("-", "")) + ligne("DTEND;VALUE=DATE", lendemain.strftime("%Y%m%d"))
+                  + ligne("SUMMARY", texte(nom)) + ligne("LOCATION", texte(lieu)) + ligne("DESCRIPTION", texte(note)) + ligne("URL", page)
+                  + "TRANSP:TRANSPARENT\r\nEND:VEVENT\r\n")                             # TRANSPARENT : ne marque pas l'abonné comme occupé
+    return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + ligne("PRODID", f"-//{DOMAINE}//Agenda Lorcana//FR") + "CALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n"
+            + ligne("X-WR-CALNAME", texte(AGENDAS[fichier][1])) + "REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n" + corps + "END:VCALENDAR\r\n")
+
+
 def flux_nouveautes() -> str:
     """Flux RSS des nouveautés du site."""
     def rfc(iso):
@@ -2613,11 +2659,15 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
     proches = "".join(map(locale, region["evenements"]))
     europe = [x for x in agenda["evenements"] if x.get("europe")]
     ailleurs = [x for x in agenda["evenements"] if not x.get("europe")]
+    abonnements = "".join(f'''<div><h4>{nom}</h4><p>{detail}</p>
+<p class="actions"><a class="bouton" href="webcal://{DOMAINE}/{f}">S'abonner</a><button type="button" class="copier second" data-texte="{ADRESSE}{f}" data-js>Copier l'adresse</button></p>
+<noscript><p class="info">Adresse : <code>{ADRESSE}{f}</code></p></noscript></div>''' for (f, (nom, _)), detail in
+                          zip(AGENDAS.items(), ("Les grands tournois du monde entier et les sorties de chapitres.", "Les grands tournois européens et les sorties de chapitres.")))
     rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
     tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
     return f"""<h1>Tournois Lorcana</h1>
 <p class="chapo">Les prochaines dates, le chemin jusqu'aux Mondiaux et le score à viser pour passer en top cut.</p>
-<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
+<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#agenda">Dans ton agenda</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
 <h2 id="region">{e(region["nom"])}</h2>
 <ul class="agenda">{proches}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>
 <p class="note">Relevé du {date_age(region["releve"], 30)} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
@@ -2626,6 +2676,13 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
 <details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
 <p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
 Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
+<h3 id="agenda">Dans ton agenda</h3>
+<p class="texte-libre">Abonne-toi une fois : si une date change ici, elle change aussi dans ton agenda.</p>
+<div class="duo">{abonnements}</div>
+<ul class="texte"><li><strong>iPhone, iPad, Mac</strong> : touche « S'abonner », puis confirme.</li>
+<li><strong>Google Agenda</strong> : copie l'adresse, puis ouvre calendar.google.com sur un ordinateur. À côté de « Autres agendas », choisis « + », puis « À partir de l'URL ». Il apparaît ensuite sur ton téléphone.</li>
+<li><strong>Outlook</strong> : copie l'adresse, puis choisis « Ajouter un calendrier » et « S'abonner à partir du web ».</li></ul>
+<p class="note">Ton agenda relit les dates à son rythme : compte plusieurs heures, parfois plus d'un jour. Pour arrêter, supprime le calendrier de ton agenda. Le site ne sait pas qui est abonné.</p>
 
 <h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
 <p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
@@ -3619,6 +3676,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
+    sorties |= {f: flux_agenda(agenda, base, f) for f in AGENDAS}
     ajouter("actus.html", "Actualités", page_actus(actus), "L'actualité Disney Lorcana de la semaine en français : tournois, annonces, cartes, vidéos à voir et guides gratuits, avec leurs sources.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Les decks Disney Lorcana du format Core : listes de tournoi, guide de jeu, matchups et prix de chaque liste.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")

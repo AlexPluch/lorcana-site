@@ -1295,3 +1295,6 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 .pile { display: grid; gap: 20px; } .pile p { margin: 0; max-width: 56ch; text-wrap: pretty; }
 .reperes + .erreurs, .reperes + .mains, .erreurs + .mains { margin-top: 32px; } .cartes-cles + .texte-libre { margin-top: 20px; } .texte-libre + .erreurs { margin-top: 28px; } .erreurs + h3 { margin-top: 36px; }
 @media (min-width: 1001px) { .erreurs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+
+/* Agendas à suivre (tournois.html) */
+#agenda { scroll-margin-top: 80px; } #agenda ~ .duo h4 { margin: 16px 0 4px; } #agenda ~ .duo h4 + p { margin: 0; }
