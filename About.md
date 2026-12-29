@@ -171,6 +171,7 @@
 - **2026-12-29 (dix matchs dans les Replays) :** 10 vidéos de la liste D du tri des playlists ajoutées à `replays.json` (47 au total), decks vérifiés par les descriptions et les sous-titres ; publiés le jour même (accord d'Alexandre). La finale des Worlds s'ouvre sur le Core (55:40). Écartés : la partie amicale, le match en scellé, le restream de 8 h 30 et les deux matchs « No commentary » (decks inconnus).
 - **2026-12-29 (guide Detectives, quatre vidéos) :** 6 ajouts (personnage à 1 gardé, Grand-Mère au tour 3, bannir au tour 3, 8 ou 9 encres, Mickey ou Tac, soin sur l'adversaire) et 2 corrections (Soutien contre 0 de force, Besties à encrer), lignes vérifiées sur le texte des cartes. Verdicts inchangés. Rejeté : Myster Mask (avis contraires), Ruzor et Agustín (un seul joueur), le guide Metafy payant de Flokki. Publié le jour même (accord d'Alexandre).
 - **2026-12-29 (guide Detectives, mise en page) :** demande d'Alexandre : « Moteur » et « Main de départ » trop denses. Règle du deck en tête, cartes clés en images, une idée par ligne, deux repères. Rejeté : une carte clé (Nick) en illustration sous « À renvoyer », trompeur. Les sept autres guides gardent l'ancienne mise en page. Publié le jour même (accord d'Alexandre).
+- **2026-12-29 (« Quoi encrer », les huit guides) :** même demande d'Alexandre (cartes, schémas). Règle en tête, schéma de la réserve (un hexagone par carte, calculé depuis la liste), cartes jamais encrables en images, conseils illustrés. Publié le jour même (accord d'Alexandre).
 
 ## Décisions
 

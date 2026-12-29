@@ -720,12 +720,21 @@ def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
 
 
 def bloc_encrables(slug: str, base: dict) -> str:
-    """<!--encrables:<deck>--> d'un guide : combien de cartes de cette liste vont en encre, et lesquelles ne le peuvent jamais (calculé)."""
+    """<!--encrables:<deck>--> d'un guide : schéma de la réserve d'encre (un hexagone par carte, pleins = encrables) et cartes jamais encrables en images (calculé)."""
     d = charger_deck(slug, base)
     jamais = [(q, c) for q, c in d["liste"] if not c["encrable"]]
-    noms = ", ".join(f'{q} × {{{c["en"]}}}' for q, c in jamais)
-    return (f'Liste de référence, <a href="{slug}.html">{e(d["titre"])}</a> : <strong>{d["encrables"]} cartes encrables sur {d["total"]}</strong>. '
-            + (f'Ne peuvent jamais aller en encre : {noms}.' if jamais else 'Toutes peuvent aller en encre.'))
+    n, total, par_ligne = d["encrables"], d["total"], 16
+    trace = "M8 0 15 4V12L8 16 1 12V4Z"
+    hexas = "".join(f'<path class="{"plein" if k < n else "vide"}" d="{trace}" transform="translate({(k % par_ligne) * 16 + (k // par_ligne % 2) * 8 + 1} {k // par_ligne * 14 + 1})"/>' for k in range(total))
+    haut = (total - 1) // par_ligne * 14 + 18
+    en_main = f"{7 * n / total:.1f}".replace(".", ",")
+    schema = (f'<figure class="schema-encre"><svg viewBox="0 0 {par_ligne * 16 + 10} {haut}" role="img" aria-label="{n} cartes encrables sur {total}">{hexas}</svg>'
+              f'<figcaption><strong>{n} cartes sur {total}</strong> peuvent aller dans l\'encre : {en_main} sur tes 7 cartes de départ, en moyenne. '
+              f'<span class="info">Compté sur <a href="{slug}.html">{e(d["titre"])}</a>.</span></figcaption></figure>')
+    if not jamais:
+        return f'<div class="encrables">{schema}</div>'
+    cartes = "".join(f'<li><!--image:{c["en"]}--><span><b>{q}</b> × {{{c["en"]}|{c["nom"].split(" - ")[0]}}}</span></li>' for q, c in jamais)
+    return f'<div class="encrables">{schema}<div><h3>Jamais dans l\'encre</h3><ul class="jamais-encre">{cartes}</ul></div></div>'
 
 
 LISTES_NOMS = {"detectives": "Detectives", "circle": "Circle of Life", "evasif": "Émeraude/Acier", "princesses": "Ambre/Émeraude aggro",
