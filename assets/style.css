@@ -1330,3 +1330,15 @@ h3 + .cartes-cles { margin-top: 14px; } .cartes-cles p:not(.nom-carte) + p { mar
 
 /* Agendas à suivre (tournois.html) */
 #agenda { scroll-margin-top: 80px; } #agenda ~ .duo h4 { margin: 16px 0 4px; } #agenda ~ .duo h4 + p { margin: 0; }
+
+/* ---------- Se préparer ---------- */
+#reglages-jour { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 560px; margin: 16px 0 24px; } #reglages-jour .champ { align-self: end; }
+.horaires { list-style: none; margin: 0; padding: 0; max-width: 70ch; }
+.horaires li { display: grid; grid-template-columns: 5.2rem 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--trait); } .horaires li[hidden] { display: none; }
+.horaires .heure { font: 700 18px/1.4 var(--titre); color: var(--accent); font-variant-numeric: tabular-nums; } .horaires p { margin: 0; }
+.sac { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 4px 36px; } .sac h3 { margin-top: 20px; } .sac ul { margin: 0; }
+.sac label { min-height: 44px; padding: 6px 0; box-sizing: border-box; } .sac input { width: 20px; height: 20px; margin-top: 2px; }
+.sac .info { display: block; }
+#sac { scroll-margin-top: 80px; } #bilan-sac { font-weight: 600; }
+@media (max-width: 480px) { #reglages-jour { grid-template-columns: 1fr 1fr; } }
+@media print { main:has(#sac) > :not(#sac), #sac .actions, #bilan-sac { display: none !important; } #sac label { min-height: 0; } }
