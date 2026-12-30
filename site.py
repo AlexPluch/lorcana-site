@@ -1884,7 +1884,7 @@ def page_puzzles(base: dict) -> str:
         regle = ""
         if r := p.get("regle"):                          # point de règle : l'encart cite la source, à montrer à un arbitre
             regle = (f'<strong>La règle :</strong> {e(r["texte"])} <span class="info">Règles complètes, <a href="{REGLES_FR}#page={r["page"]}" target="_blank" rel="noopener">'
-                     f'point {e(r["numero"])}</a>, page {r["page"]}, mise à jour du {date_fr(r["date"])}.</span>')
+                     f'point {e(r["numero"])}</a>, page {r["page"]}{f", mise à jour du {date_fr(r['date'])}" if r.get("date") else ""}.</span>')
         articles.append(f"""<article class="puzzle" id="{e(p["id"])}" data-theme="{e(p["theme"])}">
 <h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
 <p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
