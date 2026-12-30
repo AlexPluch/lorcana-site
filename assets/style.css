@@ -1062,6 +1062,10 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 /* Les Illumineurs à suivre */
 .illumineurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px 36px; margin: 16px 0 36px; padding: 0; list-style: none; }
 .illumineurs li { border-top: 1px solid var(--trait); padding-top: 14px; min-width: 0; } .illumineurs h3 { margin: 0 0 4px; } .illumineurs p { margin: 0; } .illumineurs .derniere { margin-top: 8px; font-size: 15px; overflow-wrap: anywhere; }
+.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 12px 0 28px; padding: 0; list-style: none; }
+.team { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; } .team :is(h3, h4) { margin: 0 0 4px; font-size: 18px; } .team p { margin: 8px 0 0; font-size: 16px; } .team .info { display: block; }
+.tag-team { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--trait); border-radius: 12px; color: var(--doux); font: 600 13px/1.7 system-ui, sans-serif; vertical-align: 2px; }
+.team .liens-team { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 15px; } .liens-team a { display: inline-flex; align-items: center; min-height: 44px; } :is(.team, .bloc-teams, .groupe-teams)[hidden] { display: none; }
 /* ---------- À revoir : les grands moments ---------- */
 .moment { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 28px; align-items: start; border-top: 1px solid var(--trait); padding: 24px 0 12px; }
 .moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; }

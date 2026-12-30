@@ -130,7 +130,7 @@ ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarr
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
-           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
+           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques"), ("teams.html", "Teams")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
@@ -138,7 +138,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "se-preparer.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "teams.js", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "se-preparer.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -1990,6 +1990,46 @@ def page_boutiques() -> str:
 {carte}
 {"".join(blocs)}
 <p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+
+
+def page_teams() -> str:
+    """Équipes francophones (assets/teams.json, relevé à la main) : les plus en vue, puis par région, puis les équipes arrêtées.
+    Filtrées par teams.js. Aucun classement : les effectifs et l'activité viennent de Lorcanahunter, à la date du relevé."""
+    doc = json.loads((ASSETS / "teams.json").read_text(encoding="utf-8"))
+    pays = {"Toute la France": 0, "Belgique": 2, "Suisse": 3, "Québec": 4, "À situer": 5}      # les régions françaises : 1
+
+    def team(t: dict) -> str:
+        lieu = (("Joue vers " if t.get("deduit") else "") + t["lieu"]) if t.get("lieu") else t["region"] if t.get("vedette") else ""
+        taille = f'{t["joueurs"]} joueur{"s" if t["joueurs"] > 1 else ""}' if t.get("joueurs") else ""
+        if t.get("tournois"):
+            taille += f', {t["tournois"]} tournoi{"s" if t["tournois"] > 1 else ""} en trois mois'
+        infos = "".join(f'<span class="info bloc">{e(x)}</span>' for x in (lieu, taille) if x)
+        texte = f'<p>{e(t["texte"])}</p>' if t.get("texte") else ""
+        liens = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(n)}, {e(t["nom"])}">{e(n)}</a>' for n, u in t.get("liens", {}).items())
+        liens = f'<p class="liens-team">{liens}</p>' if liens else ""
+        niveau = "h3" if t.get("vedette") or t.get("arretee") else "h4"
+        return (f'<li class="team" data-region="{slug(t["region"])}"><{niveau}>{e(t["nom"])} <span class="tag-team">{e(t["tag"])}</span></{niveau}>{infos}{texte}{liens}</li>')
+
+    teams = doc["teams"]
+    vues = sorted((t for t in teams if t.get("vedette")), key=lambda t: -t["tournois"])
+    fin = [t for t in teams if t.get("arretee")]
+    par = collections.defaultdict(list)
+    for t in teams:
+        if not t.get("vedette") and not t.get("arretee"):
+            par[t["region"]].append(t)
+    ordre = lambda r: (pays.get(r, 1), slug(r))
+    blocs = "".join(f'<section class="bloc-teams"><h3 id="{slug(r)}">{e(r)} <span class="info">({len(par[r])})</span></h3><ul class="teams">{"".join(map(team, sorted(par[r], key=lambda t: slug(t["nom"]))))}</ul></section>' for r in sorted(par, key=ordre))
+    choix = "".join(f'<option value="{slug(r)}">{e(r)}</option>' for r in sorted({t["region"] for t in teams if not t.get("arretee")}, key=ordre))
+    return f"""<h1>Les teams francophones</h1>
+<p class="chapo">{len(teams) - len(fin)} équipes Lorcana de France, de Belgique, de Suisse et du Québec. Trouve celle de ta région, ou celle que tu viens d'affronter.</p>
+<form class="filtre-boutiques" role="search">
+<div class="champ"><label for="filtre-team">Nom, tag ou ville</label><input type="search" id="filtre-team" autocomplete="off"></div>
+<div class="champ"><label for="region-team">Région</label><select id="region-team" autocomplete="off"><option value="">Partout</option>{choix}</select></div>
+<p class="info" id="compte-teams" aria-live="polite"></p></form>
+<section class="bloc-teams"><h2 id="en-vue">Les plus en vue</h2><ul class="teams">{"".join(map(team, vues))}</ul></section>
+<section class="groupe-teams"><h2 id="regions">Région par région</h2>{blocs}</section>
+<section class="bloc-teams"><h2 id="arretees">Elles ont marqué la scène</h2><p class="info">Ces équipes n'existent plus, mais leurs tags reviennent encore dans les résultats.</p><ul class="teams">{"".join(map(team, fin))}</ul></section>
+<p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
 
 
 def lire_strips() -> list:
@@ -3855,6 +3895,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
+        "teams.html": "Teams Disney Lorcana : les équipes françaises et francophones",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
         "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
@@ -3929,6 +3970,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("boutiques.html", "Championnats de set en boutique", page_boutiques(), "Les championnats de set Disney Lorcana à venir dans les boutiques de France, région par région : dates, inscrits, et boutiques rattachées aux Local Qualifiers.")
+    ajouter("teams.html", "Les teams francophones", page_teams(), "Les équipes Disney Lorcana de France, de Belgique, de Suisse et du Québec, région par région : un résumé, leur taille et leurs réseaux.")
     ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par huit gardiens d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
@@ -4077,7 +4119,7 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
-    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
+    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist", "teams.html": "teams"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
         return doc.get("releve") or doc["date"]
