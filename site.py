@@ -1864,6 +1864,10 @@ def page_puzzles(base: dict) -> str:
                         for c in p["choix"])
         solution = "".join(f'<li>{"✔" if c["juste"] else "✘"} {texte(c["texte"])} {texte(c["explication"])}</li>' for c in p["choix"])
         jeu = cartes(p["jeu"]) + (f'<p class="info">{e(p["jeu_note"])}</p>' if p.get("jeu_note") else "")
+        regle = ""
+        if r := p.get("regle"):                          # point de règle : l'encart cite la source, à montrer à un arbitre
+            regle = (f'<strong>La règle :</strong> {e(r["texte"])} <span class="info">Règles complètes, <a href="{REGLES_FR}#page={r["page"]}" target="_blank" rel="noopener">'
+                     f'point {e(r["numero"])}</a>, page {r["page"]}, mise à jour du {date_fr(r["date"])}.</span>')
         articles.append(f"""<article class="puzzle" id="{e(p["id"])}" data-theme="{e(p["theme"])}">
 <h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
 <p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
@@ -1871,13 +1875,13 @@ def page_puzzles(base: dict) -> str:
 {bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""), len(p.get("adverse", [])) >= 3)}
 {bloc("Ton jeu", jeu if p["jeu"] else "", len(p["jeu"]) >= 3)}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{texte(p["defausse"])}</p>' if p["defausse"] else "")}
 </div>
-<p class="objectif"><strong>Objectif :</strong> {texte(p["objectif"])}</p>
+<p class="objectif"><strong>{"Question" if p["objectif"].endswith("?") else "Objectif"} :</strong> {texte(p["objectif"])}</p>
 <ol class="choix-puzzles">{choix}</ol>
-<p class="lecon" hidden><strong>À retenir :</strong> {texte(p["lecon"])}</p>
-<details class="solution-puzzle"><summary>Voir toutes les réponses</summary><ul>{solution}</ul><p><strong>À retenir :</strong> {texte(p["lecon"])}</p></details>
+<p class="lecon" hidden><strong>À retenir :</strong> {texte(p["lecon"])}</p>{f'<p class="lecon regle-puzzle" hidden>{regle}</p>' if regle else ""}
+<details class="solution-puzzle"><summary>Voir toutes les réponses</summary><ul>{solution}</ul><p><strong>À retenir :</strong> {texte(p["lecon"])}</p>{f"<p>{regle}</p>" if regle else ""}</details>
 </article>""")
     return f"""<h1>Puzzles Disney Lorcana</h1>
-<p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
+<p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour, ou ce que dit vraiment la règle. Chaque réponse est expliquée, chiffres à l'appui.</p>
 <p class="defi-jour" id="puzzle-du-jour" aria-live="polite" data-js><strong>Puzzle du jour : </strong> un nouveau chaque jour, le même pour tout le monde.</p>
 <p class="info" id="score-puzzles" aria-live="polite"></p>
 <div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" data-js><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>

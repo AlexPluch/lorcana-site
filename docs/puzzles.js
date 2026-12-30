@@ -14,7 +14,7 @@
 
   function resoudre(article) {
     article.classList.add('resolu');
-    article.querySelector('.lecon').hidden = false;
+    for (const l of article.querySelectorAll('.lecon')) l.hidden = false;   // la leçon et, s'il y en a une, la règle
     for (const b of article.querySelectorAll('.choix-puzzle')) b.disabled = true;
   }
 

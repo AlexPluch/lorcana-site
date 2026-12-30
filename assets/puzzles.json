@@ -1,5 +1,5 @@
 {
-  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets.",
+  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets. « regle » (facultatif) : la question porte sur une règle ; numéro, date d'ajout au journal des règles, page du PDF français et texte reformulé, à relire à chaque nouvelle version.",
   "puzzles": [
     {
       "id": "ordre-du-combo",
@@ -879,6 +879,148 @@
         }
       ],
       "lecon": "Seuls les personnages doivent sécher : un objet peut s'épuiser dès le tour où il arrive."
+    },
+    {
+      "id": "alter-duo-sechage",
+      "titre": "Alter Duo : un sec, un qui sèche",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "1 encre disponible (ta carte d'encre du tour est déjà posée). {Mickey Mouse - True Friend|Mickey, véritable ami} est en jeu depuis ton tour précédent, redressé.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Mickey Mouse - True Friend"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Minnie Mouse - Curious Adventurer",
+        "Mickey Mouse & Minnie Mouse - Adventuring Duo"
+      ],
+      "defausse": "",
+      "objectif": "Tu joues Minnie (1 encre), puis tout de suite le Duo sur Mickey et Minnie avec Alter Duo (0 encre). Peut-il partir à l'aventure ce tour-ci ?",
+      "choix": [
+        {
+          "texte": "Oui, pour 5 éclats de Lore : Mickey était sec, et le Duo est posé dessus.",
+          "juste": false,
+          "explication": "Un seul personnage sec ne suffit pas. Avec Alter Duo, les deux cartes du dessous comptent."
+        },
+        {
+          "texte": "Non : Minnie est en train de sécher, donc le Duo aussi.",
+          "juste": true,
+          "explication": "Un sec et un qui sèche : le Duo entre en train de sécher. Il pourra partir à l'aventure à ton prochain tour, s'il est encore là."
+        },
+        {
+          "texte": "Non : il entre en jeu épuisé.",
+          "juste": false,
+          "explication": "Mickey et Minnie sont tous les deux redressés, donc le Duo entre redressé. Il serait épuisé si l'un des deux l'était. Ce qui le bloque, c'est le séchage."
+        },
+        {
+          "texte": "Non : un personnage joué ce tour-ci ne part jamais à l'aventure, même avec Alter.",
+          "juste": false,
+          "explication": "Si Mickey et Minnie avaient été secs tous les deux, le Duo aurait pu partir tout de suite pour 5 éclats de Lore."
+        }
+      ],
+      "regle": {
+        "numero": "8.10.4.2",
+        "date": "2026-07-09",
+        "page": 49,
+        "texte": "Avec Alter Duo ou Alter Combo sur deux personnages, c'est toujours l'état le moins favorable qui l'emporte : un des deux sèche, le nouveau sèche ; un des deux est épuisé, le nouveau est épuisé."
+      },
+      "lecon": "Pour agir le tour même avec Alter Duo, il faut deux personnages secs et redressés. Prépare Mickey et Minnie un tour à l'avance."
+    },
+    {
+      "id": "alter-temporaire-fin-de-tour",
+      "titre": "Alter temporaire : que reste-t-il en fin de tour ?",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "4 encres disponibles. {Grandma Wu - Wise Grandmother|Grand-mère Wu, grand-mère avisée} est en jeu depuis ton tour précédent, redressée, avec 3 dommages.",
+      "adversaire": "{Merida - Formidable Archer|Merida, archère redoutable} est épuisée, sans dommage.",
+      "adverse": [
+        "Merida - Formidable Archer"
+      ],
+      "jeu": [
+        "Grandma Wu - Wise Grandmother"
+      ],
+      "jeu_note": "3 dommages sur 4 de volonté.",
+      "main": [
+        "Grandma Wu - Fierce Red Panda"
+      ],
+      "defausse": "",
+      "objectif": "Tu joues Panda roux féroce sur Grand-mère avisée avec Alter temporaire (4 encres), tu défies Merida, puis tu finis ton tour. Que te reste-t-il en jeu ?",
+      "choix": [
+        {
+          "texte": "Rien : 6 dommages pour 4 de volonté, Grand-mère avisée est bannie quand le panda s'en va.",
+          "juste": false,
+          "explication": "Les dommages sont retirés avant que le panda quitte le jeu. Grand-mère avisée ne les récupère pas."
+        },
+        {
+          "texte": "Grand-mère avisée, avec ses 3 dommages du début.",
+          "juste": false,
+          "explication": "Le panda garde ces 3 dommages quand il arrive, mais en fin de tour tous ses dommages sont retirés, les anciens comme les nouveaux."
+        },
+        {
+          "texte": "Rien : les deux cartes reviennent dans ta main.",
+          "juste": false,
+          "explication": "D'habitude, toute la pile suit la carte du dessus. Mais Alter temporaire dit de renvoyer « uniquement cette carte » : celle du dessous reste en jeu."
+        },
+        {
+          "texte": "Grand-mère avisée, sans aucun dommage.",
+          "juste": true,
+          "explication": "Le panda a 7 de volonté : 3 dommages gardés et 3 infligés par Merida font 6, il survit. Ses 5 de force bannissent Merida. En fin de tour, ses dommages sont retirés, et lui seul revient dans ta main."
+        }
+      ],
+      "regle": {
+        "numero": "8.10.8.5",
+        "date": "2026-07-09",
+        "page": 49,
+        "texte": "À la fin de ton tour, si la carte jouée avec Alter temporaire est encore en jeu, retire tous ses dommages, puis renvoie seulement cette carte dans ta main."
+      },
+      "lecon": "Alter temporaire soigne aussi le personnage du dessous : joue-le sur un blessé. Mais si le panda est banni avant la fin du tour, toute la pile part avec lui."
+    },
+    {
+      "id": "goutte-gagnee-ce-tour",
+      "titre": "Une goutte d'encre pour réveiller Baloo",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "2 encres disponibles (ta carte d'encre du tour est déjà posée) et 1 goutte d'encre, gagnée au tour précédent. {Baloo - Delivery Pilot|Baloo} est en jeu depuis ton tour précédent, redressé.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Baloo - Delivery Pilot"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Arthur - Novice Blacksmith"
+      ],
+      "defausse": "",
+      "objectif": "Envoyer Baloo à l'aventure ce tour-ci.",
+      "choix": [
+        {
+          "texte": "Pars tout de suite à l'aventure avec Baloo : tu as déjà une goutte d'encre.",
+          "juste": false,
+          "explication": "Baloo demande une goutte gagnée ce tour-ci. La tienne date du tour précédent."
+        },
+        {
+          "texte": "Joue Arthur en payant 1 encre et ta goutte, sans payer sa capacité, puis pars à l'aventure avec Baloo : tu as utilisé une goutte ce tour-ci.",
+          "juste": false,
+          "explication": "Dépenser une goutte n'est pas en gagner une. C'est la capacité d'Arthur qui en donne une, et tu ne l'as pas payée."
+        },
+        {
+          "texte": "Joue Arthur avec tes 2 encres, puis retire ta goutte pour payer sa capacité et en gagner une nouvelle. Pars à l'aventure avec Baloo.",
+          "juste": true,
+          "explication": "Une goutte paie n'importe quel coût en encre, même celui d'une capacité. Tu en retires une et tu en gagnes une : le compte ne change pas, mais Baloo est débloqué, pour 2 éclats de Lore."
+        },
+        {
+          "texte": "Joue Arthur avec tes 2 encres et garde ta goutte, puis pars à l'aventure avec Baloo : jouer Arthur suffit.",
+          "juste": false,
+          "explication": "Arthur ne donne sa goutte que si tu paies 1 encre quand il arrive. Sans ce paiement, tu n'as rien gagné ce tour-ci."
+        }
+      ],
+      "regle": {
+        "numero": "1.13.1.2",
+        "date": "2026-10-16",
+        "page": 10,
+        "texte": "Une goutte d'encre est un jeton de ta réserve d'encre. Retire-la pour payer 1 encre de n'importe quel coût. Elle ne compte pas comme une encre de ta réserve."
+      },
+      "lecon": "« Avoir », « dépenser » et « gagner ce tour-ci » une goutte sont trois choses différentes : relis le verbe de la carte."
     }
   ]
 }
