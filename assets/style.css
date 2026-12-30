@@ -1075,6 +1075,9 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .illumineurs li { border-top: 1px solid var(--trait); padding-top: 14px; min-width: 0; } .illumineurs h3 { margin: 0 0 4px; } .illumineurs p { margin: 0; } .illumineurs .derniere { margin-top: 8px; font-size: 15px; overflow-wrap: anywhere; }
 .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 12px 0 28px; padding: 0; list-style: none; }
 .team { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; } .team :is(h3, h4) { margin: 0 0 4px; font-size: 18px; } .team p { margin: 8px 0 0; font-size: 16px; } .team .info { display: block; }
+.tete-team { display: flex; gap: 14px; align-items: center; } .team .tete-team + p { margin-top: 12px; } .tete-team > div { min-width: 0; }
+.blason { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; box-shadow: 0 0 0 1px var(--filet), 0 4px 12px -4px #1a143366; }
+span.blason { --f: color-mix(in srgb, var(--c) 45%, #1a1433); display: grid; place-items: center; box-sizing: border-box; padding: 4px; border: 2px solid var(--c); background: radial-gradient(circle at 50% 20%, var(--f), #1a1433 85%); color: #fff6df; font: 700 19px/1 var(--titre); text-shadow: 0 1px 3px #0009; overflow-wrap: normal; } span.blason.long { font-size: 14px; }
 .tag-team { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--trait); border-radius: 12px; color: var(--doux); font: 600 13px/1.7 system-ui, sans-serif; vertical-align: 2px; }
 .team .liens-team { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 15px; } .liens-team a { display: inline-flex; align-items: center; min-height: 44px; } :is(.team, .bloc-teams, .groupe-teams)[hidden] { display: none; }
 /* ---------- À revoir : les grands moments ---------- */

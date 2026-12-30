@@ -52,5 +52,8 @@
 !/assets/icones/partage-*.jpg
 !/docs/partage.jpg
 !/docs/partage-*.jpg
+# Logos des teams (outils/logos_teams.py), sans aucun visuel Disney
+!/assets/logos-teams/*.webp
+!/docs/logos-teams/*.webp
 # Images d'attente des vidéos, dessinées par video.py
 !/docs/videos/*.jpg

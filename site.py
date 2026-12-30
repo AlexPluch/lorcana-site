@@ -2026,8 +2026,12 @@ def page_teams() -> str:
         texte = f'<p>{e(t["texte"])}</p>' if t.get("texte") else ""
         liens = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(n)}, {e(t["nom"])}">{e(n)}</a>' for n, u in t.get("liens", {}).items())
         liens = f'<p class="liens-team">{liens}</p>' if liens else ""
+        # Sans logo, un blason au tag de l'équipe ; son encre est tirée du nom, elle ne dit rien des decks joués
+        encre = ("ambre", "amethyste", "emeraude", "rubis", "saphir", "acier")[sum(map(ord, t["nom"])) % 6]
+        blason = (f'<img class="blason" src="logos-teams/{e(t["logo"])}" alt="" width="72" height="72" loading="lazy" decoding="async">' if t.get("logo")
+                  else f'<span class="blason {encre}{" long" if len(t["tag"]) > 4 else ""}" aria-hidden="true">{e(t["tag"].strip(" ~_"))}</span>')
         niveau = "h3" if t.get("vedette") or t.get("arretee") else "h4"
-        return (f'<li class="team" data-region="{slug(t["region"])}"><{niveau}>{e(t["nom"])} <span class="tag-team">{e(t["tag"])}</span></{niveau}>{infos}{texte}{liens}</li>')
+        return (f'<li class="team" data-region="{slug(t["region"])}"><div class="tete-team">{blason}<div><{niveau}>{e(t["nom"])} <span class="tag-team">{e(t["tag"])}</span></{niveau}>{infos}</div></div>{texte}{liens}</li>')
 
     teams = doc["teams"]
     vues = sorted((t for t in teams if t.get("vedette")), key=lambda t: -t["tournois"])
@@ -2048,7 +2052,7 @@ def page_teams() -> str:
 <section class="bloc-teams"><h2 id="en-vue">Les plus en vue</h2><ul class="teams">{"".join(map(team, vues))}</ul></section>
 <section class="groupe-teams"><h2 id="regions">Région par région</h2>{blocs}</section>
 <section class="bloc-teams"><h2 id="arretees">Elles ont marqué la scène</h2><p class="info">Ces équipes n'existent plus, mais leurs tags reviennent encore dans les résultats.</p><ul class="teams">{"".join(map(team, fin))}</ul></section>
-<p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
+<p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. Chaque logo appartient à son équipe ; les autres blasons sont dessinés par le site. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
 
 
 def lire_strips() -> list:
@@ -4247,6 +4251,9 @@ def main() -> None:
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
         (dossier / PDF_SAC).write_bytes((ASSETS / "checklist" / PDF_SAC).read_bytes())
+        (dossier / "logos-teams").mkdir(exist_ok=True)
+        for src in (ASSETS / "logos-teams").glob("*.webp"):
+            (dossier / "logos-teams" / src.name).write_bytes(src.read_bytes())
         for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():
