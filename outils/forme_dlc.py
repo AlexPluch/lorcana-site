@@ -71,8 +71,28 @@ def main():
     visibles = [i for i in res if pseudo[i].casefold() not in masques]
     pire = {i: max(x.get(i, 9999) for x in essais) for i in visibles}
 
+    par_id = {t["id"]: t for t in T}
+    titres = {"Mondiaux": "Titre mondial", "Championnat d'Europe": "Titre européen", "Championnat d'Amérique du Nord": "Titre nord-américain", "Championnat du Brésil": "Titre brésilien"}
+
+    def exploit(i):
+        """[icône, texte] : le fait le plus marquant de tous les résultats du joueur. Mots neutres : on ne connaît pas son genre."""
+        gagnes = [court(par_id[t]) for _, k, t in res[i] if k == 1]
+        titre = next((x for c, x in titres.items() if c in gagnes), None)
+        continents = {"Amérique du Sud" if "Brésil" in court(par_id[t]) else par_id[t]["cont"] for _, _, t in res[i]} - {"Monde"}
+        mieux = min(k for _, k, _ in res[i])
+        if titre:
+            return ["crown", titre + (f" et {len(gagnes) - 1} victoire{'s' * (len(gagnes) > 2)}" if len(gagnes) > 1 else "")]
+        if gagnes:
+            return ["flamme", f"{len(gagnes)} victoires"] if len(gagnes) > 1 else ["trophy", "Une victoire"]
+        if mieux == 2:
+            n = sum(k == 2 for _, k, _ in res[i])
+            return ["medaille", f"{n} finales" if n > 1 else "Une finale"]
+        if len(continents) >= 3:
+            return ["globe", f"{len(continents)} continents"]
+        return ["etoile", f"Un top {mieux}" if len(res[i]) == 1 else f"{len(res[i])} fois dans le top 32"]
+
     def fiche(i, nombre=5):
-        return {"nom": pseudo[i], "resultats": [[k, t] for _, k, t in sorted(res[i], key=lambda x: (-x[0], x[1]))[:nombre]]}
+        return {"nom": pseudo[i], "exploit": exploit(i), "resultats": [[k, t] for _, k, t in sorted(res[i], key=lambda x: (-x[0], x[1]))[:nombre]]}
     alpha = lambda i: re.sub(r"[^a-z0-9]", "", re.sub(r"^\[[^\]]+\]", "", pseudo[i]).lower())
     paliers, bas = [], 0
     for ident, seuil in PALIERS:

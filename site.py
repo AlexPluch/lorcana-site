@@ -2055,6 +2055,21 @@ def page_teams() -> str:
 <p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. Chaque logo appartient à son équipe ; les autres blasons sont dessinés par le site. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
 
 
+# Pictos de la page Joueurs absents de Phosphor : dessinés ici dans le même style (aplat léger et trait de 16)
+_TRAIT = 'fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"'
+PICTOS_DLC = {
+    "medaille": f'<circle cx="128" cy="164" r="60" opacity=".2"/><circle cx="128" cy="164" r="60" {_TRAIT}/><path d="M92,114 52,28H100L128,88 156,28H204L164,114M128,140V188" {_TRAIT}/>',
+    "etoile": f'<polygon points="128,30 155,97 227,102 172,148 189,218 128,180 67,218 84,148 29,102 101,97" opacity=".2"/><polygon points="128,30 155,97 227,102 172,148 189,218 128,180 67,218 84,148 29,102 101,97" {_TRAIT}/>',
+    "globe": f'<circle cx="128" cy="128" r="96" opacity=".2"/><circle cx="128" cy="128" r="96" {_TRAIT}/><ellipse cx="128" cy="128" rx="40" ry="96" {_TRAIT}/><path d="M37,96H219M37,160H219" {_TRAIT}/>',
+    "flamme": f'<path d="M136,24C144,72 204,96 204,156A76,76 0 0 1 52,156C52,124 70,104 86,88 90,108 98,116 108,118 100,84 112,48 136,24Z" opacity=".2"/><path d="M136,24C144,72 204,96 204,156A76,76 0 0 1 52,156C52,124 70,104 86,88 90,108 98,116 108,118 100,84 112,48 136,24Z" {_TRAIT}/><path d="M128,196A36,36 0 0 0 164,160" {_TRAIT}/>',
+    "gemme": f'<path d="M72,44H184L232,104 128,224 24,104Z" opacity=".3"/><path d="M72,44H184L232,104 128,224 24,104ZM24,104H232M96,104 128,44 160,104 128,224Z" {_TRAIT}/>',
+    "point": '<path d="M128,84 172,128 128,172 84,128Z"/>'}
+
+
+def picto_dlc(nom: str, classe: str = "") -> str:
+    return f'<svg class="picto {classe}" viewBox="0 0 256 256" aria-hidden="true">{PICTOS_DLC.get(nom) or PICTOS[nom]}</svg>'
+
+
 def page_forme_dlc() -> str:
     """Joueurs en forme en DLC (assets/forme-dlc.json, écrit par outils/forme_dlc.py) : trois paliers sans rang, dans l'ordre alphabétique."""
     doc = json.loads((ASSETS / "forme-dlc.json").read_text(encoding="utf-8"))
@@ -2062,12 +2077,19 @@ def page_forme_dlc() -> str:
     mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
     quand = lambda t: f'{mois[int(t["date"][5:7]) - 1]} {t["date"][:4]}'
 
+    logos = {t["nom"]: t["logo"] for t in json.loads((ASSETS / "teams.json").read_text(encoding="utf-8"))["teams"] if t.get("logo")}
+    rangs = {1: ("Vainqueur", "trophy"), 2: ("Finaliste", "medaille"), 4: ("Top 4", "medaille"), 8: ("Top 8", "etoile")}
+
     def joueur(j: dict, equipe: str = "") -> str:
-        lignes = "".join(f'<li{" class=tete-dlc" if k <= 2 else ""}><strong>{ {1: "Vainqueur", 2: "Finaliste"}.get(k, f"Top {k}")}</strong> <span>{e(T[i]["nom"])} <span class="info">{quand(T[i])}</span></span></li>' for k, i in j["resultats"])
-        return f'<li class="team"><h3>{e(j["nom"])}</h3>{f'<span class="info">{e(equipe)}</span>' if equipe else ""}<ul class="resultats-dlc">{lignes}</ul></li>'
+        lignes = "".join(f'<li class="place-{k}">{picto_dlc(rangs.get(k, ("", "point"))[1])}<strong>{rangs.get(k, (f"Top {k}",))[0]}</strong> <span>{e(T[i]["nom"])} <span class="info">{quand(T[i])}</span></span></li>' for k, i in j["resultats"])
+        icone, fait = j["exploit"]
+        medaillon = (f'<img class="medaillon" src="logos-teams/{e(logos[equipe])}" alt="" width="52" height="52" loading="lazy" decoding="async">' if equipe in logos
+                     else f'<span class="medaillon">{picto_dlc(icone)}</span>')
+        return (f'<li class="team joueur-dlc"><div class="tete-joueur">{medaillon}<div><h3>{e(j["nom"])}</h3><span class="info">{e(f"{equipe} · {fait}" if equipe else fait)}</span></div></div>'
+                f'<ul class="resultats-dlc">{lignes}</ul></li>')
     textes = {"legendaires": ("Légendaires", "Dans les dix premiers, quel que soit le calcul."), "super-rares": ("Super rares", "Toujours dans les vingt premiers."), "rares": ("Rares", "Toujours dans les quarante premiers.")}
-    paliers = "".join(f'<section><h2 id="{p["id"]}">{textes[p["id"]][0]} <span class="info">({len(p["joueurs"])})</span></h2><p>{textes[p["id"]][1]}</p><ul class="teams">{"".join(map(joueur, p["joueurs"]))}</ul></section>' for p in doc["paliers"])
-    gagnants = "".join(f'<tr><th scope="row"><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["nom"])}</a></th><td>{quand(t)}</td><td>{e(t["vainqueur"]) or "–"}</td><td class="n">{f"{t['n']:,}".replace(",", " ")}</td></tr>' for t in T.values())
+    paliers = "".join(f'<section class="palier-{p["id"]}"><h2 id="{p["id"]}">{picto_dlc("gemme", "gemme")}{textes[p["id"]][0]} <span class="info">({len(p["joueurs"])})</span></h2><p>{textes[p["id"]][1]}</p><ul class="teams">{"".join(map(joueur, p["joueurs"]))}</ul></section>' for p in doc["paliers"])
+    gagnants = "".join(f'<tr><th scope="row"><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["nom"])}</a></th><td>{quand(t)}</td><td>{picto_dlc("trophy") if t["vainqueur"] else ""}{e(t["vainqueur"]) or "–"}</td><td class="n">{f"{t['n']:,}".replace(",", " ")}</td></tr>' for t in T.values())
     equipes = "".join(joueur(j, q["nom"]) for q in doc["equipes"] for j in q["joueurs"])
     dates = sorted(t["date"] for t in T.values())
     return f"""<h1>Joueurs en forme en DLC</h1>

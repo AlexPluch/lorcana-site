@@ -1080,10 +1080,19 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 span.blason { --f: color-mix(in srgb, var(--c) 45%, #1a1433); display: grid; place-items: center; box-sizing: border-box; padding: 4px; border: 2px solid var(--c); background: radial-gradient(circle at 50% 20%, var(--f), #1a1433 85%); color: #fff6df; font: 700 19px/1 var(--titre); text-shadow: 0 1px 3px #0009; overflow-wrap: normal; } span.blason.long { font-size: 14px; }
 .tag-team { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--trait); border-radius: 12px; color: var(--doux); font: 600 13px/1.7 system-ui, sans-serif; vertical-align: 2px; }
 .team .liens-team { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 15px; } .liens-team a { display: inline-flex; align-items: center; min-height: 44px; } :is(.team, .bloc-teams, .groupe-teams)[hidden] { display: none; }
-.resultats-dlc { list-style: none; margin: 8px 0 0; padding: 0; font-size: 16px; } .resultats-dlc li { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 3px 0; } .team .resultats-dlc .info { display: inline; margin-left: 4px; }
-.resultats-dlc strong { font-variant-numeric: tabular-nums; } .resultats-dlc .tete-dlc strong { color: var(--accent); }
+.resultats-dlc { list-style: none; margin: 8px 0 0; padding: 0; font-size: 16px; } .resultats-dlc li { display: grid; grid-template-columns: 20px 78px minmax(0, 1fr); column-gap: 8px; align-items: start; padding: 3px 0; } .team .resultats-dlc .info { display: inline; margin-left: 4px; }
+.resultats-dlc strong { font-variant-numeric: tabular-nums; } .resultats-dlc :is(.place-1, .place-2) strong { color: var(--accent); }
+.joueur-dlc, .vainqueurs-dlc, [class^="palier-"] { --p-or: #a87400; --p-argent: #66738a; --p-bronze: #a45a2a; --p-violet: #7a4fb5; }
+.resultats-dlc .picto { width: 20px; height: 20px; margin-top: 2px; color: var(--doux); } .resultats-dlc .place-1 .picto, .vainqueurs-dlc .picto { color: var(--p-or); } .resultats-dlc .place-2 .picto { color: var(--p-argent); }
+.resultats-dlc .place-4 .picto { color: var(--p-bronze); } .resultats-dlc .place-8 .picto { color: var(--p-violet); } .vainqueurs-dlc .picto { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.tete-joueur { display: flex; align-items: center; gap: 12px; } .tete-joueur > div { min-width: 0; } .tete-joueur h3 { margin: 0; }
+.medaillon { flex: none; width: 52px; height: 52px; } img.medaillon { border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px var(--filet); }
+span.medaillon { --m: #b06a3b; display: grid; place-items: center; color: #fff; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: linear-gradient(160deg, color-mix(in srgb, var(--m) 88%, #fff), color-mix(in srgb, var(--m) 62%, #1a1433)); }
+span.medaillon .picto { width: 28px; height: 28px; } .palier-legendaires span.medaillon { --m: #b98412; } .palier-super-rares span.medaillon { --m: #7d55c0; }
+h2 .gemme { width: 26px; height: 26px; vertical-align: -4px; margin-right: 8px; color: var(--p-bronze); } .palier-legendaires .gemme { color: var(--p-or); } .palier-super-rares .gemme { color: var(--p-violet); }
+@media (prefers-color-scheme: dark) { .joueur-dlc, .vainqueurs-dlc, [class^="palier-"] { --p-or: #f1cf7a; --p-argent: #c3cede; --p-bronze: #e39b6b; --p-violet: #bd9cf0; } }
 .vainqueurs-dlc { width: 100%; max-width: 860px; } .vainqueurs-dlc :is(th, td) { text-align: left; padding: 8px 14px 8px 0; } .vainqueurs-dlc .n { text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .vainqueurs-dlc .n { display: none; } .vainqueurs-dlc :is(th, td) { white-space: normal; overflow-wrap: anywhere; } }
+@media (max-width: 760px) { .vainqueurs-dlc :is(.n, .picto) { display: none; } .vainqueurs-dlc :is(th, td) { white-space: normal; overflow-wrap: anywhere; } }
 /* ---------- À revoir : les grands moments ---------- */
 .moment { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 28px; align-items: start; border-top: 1px solid var(--trait); padding: 24px 0 12px; }
 .moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; }
