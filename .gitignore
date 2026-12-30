@@ -26,6 +26,8 @@
 !/video_longue.py
 !/video_quel_deck.py
 !/video_puzzle_alter.py
+!/video_puzzle_playlist.py
+!/voix_perso.py
 !/video_intro.py
 !/visuel_partage.py
 !/rendu.mjs
