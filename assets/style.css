@@ -178,7 +178,7 @@ footer { margin-top: 20px; padding-block: 20px 28px; border-top: 1px solid var(-
 /* Préparation de tournoi */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; } .duo > * { min-width: 0; } .duo h2 { margin-top: 20px; } .duo h3:first-child { margin-top: 16px; } .courbes { margin-top: 28px; gap: 18px; }
 .duo ul, .texte { margin: 0; padding-left: 20px; max-width: 70ch; } .duo li, .texte li { margin-bottom: 8px; }
-span.lien { color: var(--accent); font-weight: 600; cursor: pointer; padding-block: 2px; text-decoration: underline; text-underline-offset: 2px; }
+span.lien { color: var(--accent); font-weight: 600; cursor: pointer; padding-block: 3px; text-decoration: underline; text-underline-offset: 2px; }
 li button.lien, p button.lien { display: inline; white-space: normal; overflow-wrap: anywhere; padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 2px; }
 .comparatif { min-width: min(100%, 560px); } .comparatif th:first-child, .comparatif.gauche :is(th, td), #resultat th:first-child { text-align: left; } .comparatif tbody th { font-weight: 500; } .comparatif :is(th, td) { padding: 7px 14px 7px 0; }
 .socle { columns: 260px; list-style: none; padding: 0; margin: 0; } .socle li { display: flex; gap: 6px; padding: 3px 0; break-inside: avoid; }
@@ -1374,3 +1374,4 @@ h3 + .cartes-cles { margin-top: 14px; } .cartes-cles p:not(.nom-carte) + p { mar
 .cartes-cles.coconut { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin: 12px 0 30px; } .cartes-cles.coconut li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; } .texte-libre + .encres { margin-top: 24px; } .cartes-cles.coconut h4 { margin: 0 0 6px; font-size: 17px; }
 /* Liens d'une page : toute la largeur sur ordinateur, pour tenir sur une ou deux lignes */
 @media (min-width: 761px) { main > p.actions:first-child { max-width: none; } }
+.champs .quand .agenda { display: block; min-height: 28px; padding: 4px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }

@@ -37,7 +37,12 @@ const Scelle = (() => {
     const reste = tirage.map((c, i) => i).filter(i => !mieux.k.includes(i)).sort((x, y) => notes[y] - notes[x]);
     return [...mieux.k, ...reste.slice(0, 40 - mieux.k.length)];        // trois encres trop courtes : on complète avec les meilleures des autres
   }
-  return { booster, proposer };
+  // Un tirage dans un lien : le numéro de chaque carte dans le chapitre, un octet par carte, en base64 pour adresse web
+  const ecrire = nums => btoa(String.fromCharCode(...nums)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  function lire(code) {
+    try { return [...atob(code.replaceAll('-', '+').replaceAll('_', '/'))].map(x => x.charCodeAt(0)); } catch { return []; }
+  }
+  return { booster, proposer, ecrire, lire };
 })();
 
 if (typeof document !== 'undefined' && document.getElementById('scelle')) (() => {
@@ -51,7 +56,14 @@ if (typeof document !== 'undefined' && document.getElementById('scelle')) (() =>
     if (!base) { base = await Lorcana.charger(document.querySelector('meta[name=cartes]').content); Lorcana.configurer(base); }
     return base;
   }
-  const visuel = c => (c.imp.find(i => i.set === chapitre && RARETES.includes(i.rarete)) ?? c.imp[0]).mini;
+  const version = (c, set) => c.imp.find(i => i.set === set && RARETES.includes(i.rarete)), visuel = c => (version(c, chapitre) ?? c.imp[0]).mini;
+  async function partager(b) {
+    const u = new URL('scelle.html', location.href);
+    u.search = new URLSearchParams({ set: chapitre, tirage: Scelle.ecrire(tirage.map(c => version(c, chapitre).num)) });
+    u.hash = 'entrainement';
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Mon tirage scellé Lorcana', url: u.href }); } catch { /* partage annulé */ } return; }
+    try { await navigator.clipboard.writeText(u.href); b.textContent = 'Lien copié'; setTimeout(() => { b.textContent = 'Partager ce tirage'; }, 2500); } catch { prompt('Lien de ce tirage :', u.href); }
+  }
 
   function compter() {
     const d = [...deck].map(i => tirage[i]), encres = [...new Set(d.flatMap(c => c.encres))], encrables = d.filter(c => c.encrable).length, petites = d.filter(c => c.cout <= 2).length;
@@ -83,7 +95,7 @@ if (typeof document !== 'undefined' && document.getElementById('scelle')) (() =>
         return creer('li', {}, b, lire);
       }))];
     }));
-    zone.querySelector('[data-scelle=aide]').disabled = !tirage.length;
+    zone.querySelector('[data-scelle=aide]').disabled = zone.querySelector('[data-scelle=partager]').disabled = !tirage.length;
     compter();
   }
   async function ouvrir() {
@@ -93,6 +105,7 @@ if (typeof document !== 'undefined' && document.getElementById('scelle')) (() =>
       const d = await donnees(); chapitre = choix.value;
       const par = Object.fromEntries(RARETES.map(r => [r, d.cartes.filter(c => c.imp.some(i => i.set === choix.value && i.rarete === r))]));
       tirage = Array.from({ length: 6 }, () => Scelle.booster(par)).flat(); deck = new Set(); vue = '';
+      if (location.search) history.replaceState(null, '', location.pathname + location.hash);   // le lien reçu ne décrit plus ce tirage
       dessiner(); garder();
     } catch { etat.textContent = 'Les cartes ne se chargent pas. Vérifie ta connexion, puis réessaie.'; }
     b.disabled = false;
@@ -101,6 +114,7 @@ if (typeof document !== 'undefined' && document.getElementById('scelle')) (() =>
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.scelle === 'ouvrir') return ouvrir();
+    if (b.dataset.scelle === 'partager') return partager(b);
     if (b.dataset.scelle === 'vider') { deck = new Set(); dessiner(); return garder(); }
     if (b.dataset.scelle === 'aide') { deck = new Set(Scelle.proposer(tirage)); vue = 'deck'; dessiner(); return garder(); }
     if ('vue' in b.dataset) { vue = b.dataset.vue; dessiner(); return filtres.querySelector('[aria-pressed=true]').focus(); }
@@ -111,6 +125,18 @@ if (typeof document !== 'undefined' && document.getElementById('scelle')) (() =>
       b.classList.toggle('prise', prise); b.setAttribute('aria-pressed', String(prise)); compter(); garder();
     }
   });
+  // Lien reçu : on montre ce tirage. Celui de ce navigateur n'est remplacé qu'à la première carte choisie
+  const recu = new URLSearchParams(location.search), nums = Scelle.lire(recu.get('tirage') ?? '');
+  if (nums.length) {
+    donnees().then(d => {
+      const set = recu.get('set'), par = new Map();
+      for (const c of d.cartes) for (const i of c.imp) if (i.set === set && RARETES.includes(i.rarete) && !par.has(i.num)) par.set(i.num, c);
+      const lus = nums.map(n => par.get(n));
+      if (nums.length !== 72 || lus.some(c => !c) || ![...choix.options].some(o => o.value === set)) { etat.textContent = 'Ce lien de tirage est incomplet. Demande-le à nouveau, ou ouvre tes propres boosters.'; return; }
+      choix.value = chapitre = set; tirage = lus; deck = new Set(); dessiner();
+    }).catch(() => { etat.textContent = 'Les cartes ne se chargent pas. Vérifie ta connexion, puis recharge la page.'; });
+    return;
+  }
   let garde = null;
   try { garde = JSON.parse(localStorage.getItem(CLE)); } catch { /* illisible : on repart de zéro */ }
   if (garde?.tirage?.length) donnees().then(d => {

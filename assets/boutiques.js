@@ -69,6 +69,31 @@
     return ul;
   }
 
+  // Rappel d'agenda : un fichier .ics fait dans le navigateur, avec une alerte la veille. Heure locale, sans fuseau ; Play Hub ne donne pas l'heure de fin
+  for (const { li } of lignes) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lien agenda'; b.textContent = 'Ajouter à l’agenda';
+    b.setAttribute('aria-label', `Ajouter à l’agenda : ${li.querySelector('.ou strong').textContent}, ${li.querySelector('.quand strong').textContent}`);
+    li.querySelector('.quand').append(b);
+  }
+  function agenda(li) {
+    const t = s => li.querySelector(s)?.textContent.trim() ?? '', heure = t('.quand .info').match(/^(\d+) h (\d\d)/), url = li.querySelector('.inscription').href;
+    const echappe = x => x.replace(/[\\;,]/g, '\\$&'), jour = li.dataset.jour.replaceAll('-', ''), genre = t('.lq');
+    const titre = `Lorcana, ${/^LQ|^$/.test(genre) ? 'championnat de set' : genre.toLowerCase()} : ${t('.ou strong')}`;
+    // 75 octets au plus par ligne (RFC 5545) : 35 caractères, accentués ou non, y tiennent toujours
+    const plier = x => x.match(/.{1,35}/gu).join('\r\n ');
+    const texte = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//19 Lore//Boutiques//FR', 'BEGIN:VEVENT', `UID:playhub-${url.split('/').pop()}@19lore.fr`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${jour}T${heure[1].padStart(2, '0')}${heure[2]}00`, `SUMMARY:${echappe(titre)}`,
+      `LOCATION:${echappe([t('.ou strong'), t('.ville')].filter(Boolean).join(', '))}`, `DESCRIPTION:${echappe('Inscription et adresse : ' + url)}`, `URL:${url}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', `DESCRIPTION:${echappe(titre)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(plier).join('\r\n') + '\r\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([texte], { type: 'text/calendar' }));
+    a.download = `lorcana-${li.dataset.jour}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest('.agenda'); if (b) agenda(b.closest('li')); });   // aussi les copies affichées sous la carte
+
   const visibles = () => lignes.filter(l => l.vue);
 
   function filtrer() {

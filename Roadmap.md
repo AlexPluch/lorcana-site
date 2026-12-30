@@ -23,7 +23,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [x] Lot 2 : calendrier, compteur de Lore, minuteur, rondes suisses
 - [x] Publier la page des decks de démarrage (branche `deck-demarrage`, sources seulement) : relire, fusionner dans `main`, ajouter sa date dans `publications.json` et une entrée dans `nouveautes.json`, relancer `site.py`, puis pousser après accord
 - [ ] Relire scellé, Coconut et À venir (écrits dans la nuit du 30 au 31/12), puis les essayer sur mon téléphone
-- [ ] Idées ouvertes (31/12) : tirage du scellé partageable par un lien ; rappel d'agenda par avant-première ; image de partage propre à chaque guide ; bilan d'après avant-première (quelles encres gagnent) ; chapitre 15 dans le scellé dès que ses cartes sont dans `cartes.json`
+- [ ] Idées ouvertes (31/12) : bilan d'après avant-première (quelles encres gagnent) ; chapitre 15 dans le scellé dès que ses cartes sont dans `cartes.json`
 - [ ] Après chaque annonce officielle : mettre à jour `assets/calendrier.json`
 - [ ] Chaque mercredi : `actus.json` depuis la newsletter, `tournois.py`, chiffres Duels.ink ; après un grand tournoi, `meta` de `matchups.json`
 - [x] Comparer les decklists Rubis/Émeraude du DLC de Tampa à mes listes (20/12 : liste hybride ajoutée, `leviathan-tampa`)
