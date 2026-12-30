@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-30", "titre": "Podcast : championnats de set, qui bat qui ?", "texte": "La boucle des decks qui se battent entre eux, les conseils de DKP sur Ambre/Améthyste, Detectives réglé pour ta salle et comment arriver prêt le jour du tournoi.", "lien": "podcast.html#ep-2026-12-29"},
   {"date": "2026-12-29", "titre": "Quel deck jouer dans ta boutique ?", "texte": "Beaucoup de Detectives, d'aggro ou de contrôle dans ta salle : le choix de deux joueurs, comparé à nos matchups. Et des conseils en plus pour Princesses, Améthyste/Acier et Émeraude/Acier.", "lien": "quel-deck.html#salle"},
   {"date": "2026-12-29", "titre": "Un neuvième guide : Ambre/Acier aggro", "texte": "Lilo, Stitch et une foule de petits personnages : le départ, la main à garder, les matchups chiffrés et deux listes de tournoi. Et pourquoi ce deck dépend autant de la salle.", "lien": "guide-ambre-acier.html"},
   {"date": "2026-12-29", "titre": "Quel deck de démarrage acheter ?", "texte": "Le coffret d'Hyperia City carte par carte, comment jouer ses deux decks, et les dix cartes à ajouter ensuite à chacun.", "lien": "deck-demarrage.html"},
