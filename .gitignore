@@ -28,6 +28,7 @@
 !/video_puzzle_alter.py
 !/video_intro.py
 !/visuel_partage.py
+!/pdf_sac.py
 !/rendu.mjs
 !/wrangler.toml
 !/medias.js

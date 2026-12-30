@@ -2806,34 +2806,24 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 {jargon("Core", "DLC", "Top cut", "Bilan")}"""
 
 
-# Le sac de tournoi : (groupe, [(identifiant gardé dans le navigateur, objet, précision)]). Ne pas renommer un identifiant : la case serait décochée.
-SAC = [
-    ("Pour jouer", [
-        ("deck", "Ton deck, compté la veille", "60 cartes, conformes à ta liste."),
-        ("liste", "Ta liste de deck", "Si l'organisateur la demande."),
-        ("proteges", "Des protège-cartes de rechange", "Même modèle, même couleur que les tiens."),
-        ("boite", "Une boîte de deck vidée du reste", "Une carte Lorcana qui y traîne peut être comptée dans ton deck."),
-        ("lore", "De quoi compter le Lore et les dégâts", "Papier et stylo, marqueurs, dé."),
-        ("antiseche", "Ton antisèche imprimée", "À relire entre deux rondes, jamais pendant un match."),
-        ("billet", "Ton inscription et ton compte Play Hub", "Et le billet, pour un grand tournoi.")]),
-    ("Pour boire et manger", [
-        ("eau", "Une bouteille d'eau", "75 cl ou 1 litre, à remplir sur place."),
-        ("encas", "Deux en-cas", "Banane, fruits à coque, barre de céréales peu sucrée."),
-        ("repas", "Ton repas de midi", "Sandwich, ou riz et poulet dans une boîte."),
-        ("secours", "Un en-cas de secours", "Il reste au fond du sac pour les jours où une ronde s'éternise."),
-        ("serviettes", "Des serviettes ou des lingettes", "Mains propres avant de reprendre tes cartes.")]),
-    ("Pour tenir la journée", [
-        ("telephone", "Téléphone chargé et batterie", ""),
-        ("pull", "Un pull ou une veste légère", "On ne choisit pas la température de la salle."),
-        ("sante", "Tes médicaments habituels", "Et tes lunettes, si tu en portes.")]),
-]
+SAC = json.loads((ASSETS / "sac.json").read_text(encoding="utf-8"))["groupes"]   # le sac de tournoi, lu aussi par pdf_sac.py
+PDF_SAC = "19lore-checklist-tournoi.pdf"                      # fabriqué par pdf_sac.py, dans assets/checklist/
+
+
+def version_pdf_sac() -> str:
+    """Empreinte de la liste imprimée dans le PDF ; s'arrête si sac.json a changé depuis."""
+    voulue = hashlib.sha256((ASSETS / "sac.json").read_bytes()).hexdigest()[:8]
+    trace = ASSETS / "checklist/empreinte.txt"
+    if not (ASSETS / "checklist" / PDF_SAC).exists() or not trace.exists() or trace.read_text(encoding="utf-8").strip() != voulue:
+        raise SystemExit("La checklist en PDF ne correspond plus à assets/sac.json : lancer python3 pdf_sac.py")
+    return voulue
 
 
 def page_se_preparer() -> str:
     """« Se préparer » (assets/se-preparer.js) : du deck au sac à dos. Chiffres vérifiés à la source."""
-    sac = "".join(f'<div><h3>{e(groupe)}</h3><ul class="cases-liste">' + "".join(
-        f'<li><label><input type="checkbox" value="{i}" autocomplete="off"><span>{e(nom)}{f"""<span class="info">{e(detail)}</span>""" if detail else ""}</span></label></li>'
-        for i, nom, detail in objets) + "</ul></div>" for groupe, objets in SAC)
+    sac = "".join(f'<div><h3>{e(g["nom"])}</h3><ul class="cases-liste">' + "".join(
+        f'<li><label><input type="checkbox" value="{e(x["id"])}" autocomplete="off"><span>{e(x["nom"])}{f"""<span class="info">{e(x["detail"])}</span>""" if x["detail"] else ""}</span></label></li>'
+        for x in g["objets"]) + "</ul></div>" for g in SAC)
     # (base, minutes, heure par défaut, moment, texte ; « soir » est caché tant que la première ronde est avant midi) : se-preparer.js refait le même calcul avec les réglages du lecteur
     jour = [("debut", -150, "7 h 30", "matin", "<strong>Réveil.</strong> Un grand verre d'eau."),
             ("debut", -120, "8 h", "matin", "<strong>Petit déjeuner.</strong> Des protéines, un peu de gras, des féculents : œufs et pain complet, ou yaourt, flocons d'avoine et fruit. L'estomac noué ? Un yaourt et une banane suffisent."),
@@ -2866,7 +2856,7 @@ def page_se_preparer() -> str:
 <section id="sac" aria-labelledby="titre-sac"><h2 id="titre-sac">Le sac</h2>
 <p id="bilan-sac" role="status" data-js></p>
 <div class="sac">{sac}</div>
-<p class="actions" data-js><button type="button" id="imprimer-sac">Imprimer la liste</button><button type="button" id="vider-sac" class="second">Tout décocher</button></p></section>
+<p class="actions"><a class="bouton" href="{PDF_SAC}?v={version_pdf_sac()}" download="{PDF_SAC}">Télécharger en PDF</a><button type="button" id="imprimer-sac" class="second" data-js>Imprimer avec mes coches</button><button type="button" id="vider-sac" class="second" data-js>Tout décocher</button></p></section>
 <p class="note">Tes cases restent sur cet appareil. Rien n'est envoyé.</p>
 <h2 id="jour">Le jour J, heure par heure</h2>
 <form id="reglages-jour" data-js>
@@ -4179,7 +4169,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
-                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
+                + [POLICES[0], "manifest.webmanifest", "paysage.svg", f"{PDF_SAC}?v={version_pdf_sac()}"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
@@ -4214,6 +4204,7 @@ def main() -> None:
         (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
+        (dossier / PDF_SAC).write_bytes((ASSETS / "checklist" / PDF_SAC).read_bytes())
         for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():

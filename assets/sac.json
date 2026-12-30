@@ -1,0 +1,95 @@
+{
+ "_note": "Le sac de tournoi : la page se-preparer.html et le PDF le lisent ici. Ne pas renommer un identifiant (la case serait décochée chez les lecteurs). Après un changement : python3 pdf_sac.py, puis site.py.",
+ "groupes": [
+  {
+   "nom": "Pour jouer",
+   "objets": [
+    {
+     "id": "deck",
+     "nom": "Ton deck, compté la veille",
+     "detail": "60 cartes, conformes à ta liste."
+    },
+    {
+     "id": "liste",
+     "nom": "Ta liste de deck",
+     "detail": "Si l'organisateur la demande."
+    },
+    {
+     "id": "proteges",
+     "nom": "Des protège-cartes de rechange",
+     "detail": "Même modèle, même couleur que les tiens."
+    },
+    {
+     "id": "boite",
+     "nom": "Une boîte de deck vidée du reste",
+     "detail": "Une carte Lorcana qui y traîne peut être comptée dans ton deck."
+    },
+    {
+     "id": "lore",
+     "nom": "De quoi compter le Lore et les dégâts",
+     "detail": "Papier et stylo, marqueurs, dé."
+    },
+    {
+     "id": "antiseche",
+     "nom": "Ton antisèche imprimée",
+     "detail": "À relire entre deux rondes, jamais pendant un match."
+    },
+    {
+     "id": "billet",
+     "nom": "Ton inscription et ton compte Play Hub",
+     "detail": "Et le billet, pour un grand tournoi."
+    }
+   ]
+  },
+  {
+   "nom": "Pour boire et manger",
+   "objets": [
+    {
+     "id": "eau",
+     "nom": "Une bouteille d'eau",
+     "detail": "75 cl ou 1 litre, à remplir sur place."
+    },
+    {
+     "id": "encas",
+     "nom": "Deux en-cas",
+     "detail": "Banane, fruits à coque, barre de céréales peu sucrée."
+    },
+    {
+     "id": "repas",
+     "nom": "Ton repas de midi",
+     "detail": "Sandwich, ou riz et poulet dans une boîte."
+    },
+    {
+     "id": "secours",
+     "nom": "Un en-cas de secours",
+     "detail": "Il reste au fond du sac pour les jours où une ronde s'éternise."
+    },
+    {
+     "id": "serviettes",
+     "nom": "Des serviettes ou des lingettes",
+     "detail": "Mains propres avant de reprendre tes cartes."
+    }
+   ]
+  },
+  {
+   "nom": "Pour tenir la journée",
+   "objets": [
+    {
+     "id": "telephone",
+     "nom": "Téléphone chargé et batterie",
+     "detail": ""
+    },
+    {
+     "id": "pull",
+     "nom": "Un pull ou une veste légère",
+     "detail": "On ne choisit pas la température de la salle."
+    },
+    {
+     "id": "sante",
+     "nom": "Tes médicaments habituels",
+     "detail": "Et tes lunettes, si tu en portes."
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Chaque matin, `lorcana-videos.timer` (systemd utilisateur, `~/.config/systemd/user/`) lance `maj_videos.py` : vidéos relevées, contrôlées, commitées et poussées sans relecture. Journal : `journalctl --user -u lorcana-videos`. Arrêt : `systemctl --user disable --now lorcana-videos.timer`. Ne pas déplacer ce dossier sans changer le service.
 - Contrôle avant publication automatique : `python3 -I controle_publication.py` (`--commit` crée le commit, ne pousse jamais).
 - Sources : `python3 sources.py` ouvre http://127.0.0.1:8819 (page locale : ajouter, modifier, masquer, supprimer dans `sources.json`, `ressources.json`, `chaines.json`, `veille-chaines.json`) ; `--dry-run`, `--liste`, `--verifier`. Copies de sécurité dans `prive/sources-sauvegardes/`. Ne publie jamais.
+- Checklist de tournoi en PDF : `python3 pdf_sac.py --dry-run`, puis sans l'option, après tout changement de `assets/sac.json` (`site.py` s'arrête sinon). Sans `-I` : importe `strips.py`.
 - Pages : `python3 -I site.py --dry-run`, puis sans `--dry-run`. À relancer après `donnees.py`.
 - Aperçu local complet, avec le journal : `python3 -m http.server 8767 --bind 127.0.0.1 --directory prive/site`, puis http://127.0.0.1:8767/ (ouvrir le fichier directement ne marche pas : la recherche charge `cartes.json`).
 
