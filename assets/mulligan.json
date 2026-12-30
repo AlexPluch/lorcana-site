@@ -100,6 +100,18 @@
     "princesses-pidgeypotpie"
    ],
    "regles": [
+    {"cartes": ["Mike Wazowski - Heroic Climber"], "contre": ["detectives"], "conseil": "renvoyer", "raison": "Contre Detectives, Bob les fait piocher aussi : il vient plus tard."},
+    {"cartes": ["Mike Wazowski - Heroic Climber"], "contre": ["leviathan"], "conseil": "garder", "max": 1, "raison": "Contre Leviathan, tu cherches la vitesse, et Bob t'apporte des personnages."},
+    {"cartes": ["Mike Wazowski - Heroic Climber"], "ordre": "second", "conseil": "garder", "max": 1, "raison": "En jouant second, Bob remplit ta main pour la suite."},
+    {"cartes": ["Mike Wazowski - Heroic Climber"], "conseil": "libre", "raison": "En premier, garde Bob avec un bon début ; renvoie-le si tout le reste part."},
+    {"cartes": ["Mickey Mouse - Expedition Leader"], "contre": ["detectives"], "conseil": "garder", "max": 1, "raison": "Contre Detectives, il affaiblit leurs Soutien."},
+    {"cartes": ["Mickey Mouse - Expedition Leader"], "contre": ["green-steel"], "conseil": "renvoyer", "raison": "Contre Émeraude/Acier, cherche plutôt Elinor et Tac."},
+    {"cartes": ["Ursula - Deceiver"], "contre": ["detectives"], "conseil": "renvoyer", "raison": "Detectives ne joue presque aucune chanson."},
+    {"cartes": ["Mickey Mouse - Best in Town"], "contre": ["circle", "leviathan"], "conseil": "renvoyer", "raison": "L'encre qu'il donne accélère leur plan."},
+    {"cartes": ["Pocahontas - Guiding the Tribe"], "contre": ["circle"], "ordre": "second", "conseil": "libre", "raison": "En second contre Circle of Life, elle craint leur balayage : Thomas et Grand-Mère Feuillage passent avant."},
+    {"cartes": ["Thomas - Wide-Eyed Recruit"], "contre": ["circle"], "conseil": "garder", "raison": "Ses 4 de Volonté survivent à leur balayage."},
+    {"cartes": ["Pluto - Friendly Pooch", "Nani - Stage Manager", "David - Protective Snowboarder"], "contre": ["leviathan"], "conseil": "renvoyer", "raison": "Contre Leviathan, seule la vitesse compte : cherche Aurore, Bob et Elinor."},
+    {"cartes": ["Elinor - Renowned Diplomat"], "contre": ["green-steel", "leviathan"], "conseil": "garder", "max": 1, "raison": "Contre ce deck, Elinor se garde même en jouant second."},
     {
      "cartes": [
       "Aurora - Holding Court",

@@ -1277,6 +1277,7 @@ p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
 :is(.cartes-cles, .mains) .carte { cursor: zoom-in; box-shadow: none; }
 :is(.cartes-cles, .mains) .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
 .cartes-cles h3 { margin: 14px 0 4px; } .cartes-cles p, .reperes p { margin: 0; text-wrap: pretty; }
+h3 + .cartes-cles { margin-top: 14px; } .cartes-cles p:not(.nom-carte) + p { margin-top: 8px; }
 .reperes { margin-top: 32px; } .reperes p { max-width: 56ch; } .reperes h3, .reperes h3:first-child { margin: 0 0 4px; }
 .mains ul { list-style: none; padding: 0; } .mains li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
 .mains .sans-image { grid-template-columns: minmax(0, 1fr); margin-top: 18px; } .cartes-cles .nom-carte { font-size: 15px; margin-bottom: 4px; }
