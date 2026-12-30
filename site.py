@@ -856,7 +856,24 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
                     f'Toutes les vidéos : <a href="replays.html?deck={e(archetype)}">les replays de parties</a>.</p>\n'
                     f'<ul class="replays">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
             corps = corps.replace("<h2>Sources</h2>", bloc + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + bloc
+        if payants := bloc_metafy(archetype):
+            corps = corps.replace("<h2>Sources</h2>", payants + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + payants
     return f"{corps}\n<!--proposer:Une erreur dans ce guide, ou un conseil à ajouter ?-->\n{donnees_page(citees, base)}"
+
+
+def bloc_metafy(archetype: str) -> str:
+    """Guides payants d'autres joueurs (assets/metafy.json) : un lien et ce que leur page publique annonce, jamais leur contenu."""
+    ids = {a["id"] for a in json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))["archetypes"]}
+    liste = json.loads((ASSETS / "metafy.json").read_text(encoding="utf-8"))["guides"]
+    for x in liste:
+        if x["deck"] not in ids:
+            raise SystemExit(f"metafy.json : archétype inconnu {x['deck']} ({x['titre']})")
+        if not re.fullmatch(r"https://metafy\.gg/guides/view/[\w/-]+", x["url"]):      # ni « ? » ni « # » : aucun lien de parrainage
+            raise SystemExit(f"metafy.json : adresse inattendue : {x['url']}")
+    liens = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["titre"])}</a> <span class="info">payant, {"en français" if x["langue"] == "fr" else "en anglais"}</span>'
+                    f'<span>Par {e(x["auteur"])}, mis à jour le {date_fr(x["maj"])}. {e(x["quoi"])}</span></li>' for x in liste if x["deck"] == archetype)
+    return (f'<h2 id="metafy">Aller plus loin avec un guide payant</h2>\n<p class="texte-libre">Des joueurs vendent leur propre guide de ce deck sur Metafy. '
+            f'19 Lore ne touche rien sur ces ventes, et notre guide reste gratuit et complet sans eux.</p>\n<ul class="liens">{liens}</ul>\n') if liens else ""
 
 
 def lire_replays() -> list:
@@ -1543,7 +1560,7 @@ def page_mentions() -> str:
     return f"""<h1>Mentions légales et vie privée</h1>
 <p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
 <h2 id="editeur">L'éditeur</h2>
-<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur. Le site n'a ni publicité, ni lien rémunéré, ni vente.</p>
+<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur. Le site n'a ni publicité, ni lien rémunéré, ni vente. Les liens vers des guides payants d'autres joueurs, sur Metafy, ne lui rapportent rien.</p>
 <h2 id="hebergeur">L'hébergeur</h2>
 <p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
 <p class="texte-libre">Le nom de domaine et la boîte e-mail du site sont chez OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
@@ -1573,7 +1590,7 @@ def page_mentions() -> str:
 <h2 id="fuites">Fuites et demandes de retrait</h2>
 <p class="texte-libre">La page <a href="fuites.html">Spoilers et fuites</a> signale des cartes dont la presse ou les réseaux parlent avant leur annonce. Ces informations ne sont pas vérifiées et peuvent être fausses. Le site n'y montre aucune image de carte non annoncée.</p>
 <p class="texte-libre">Tu as des droits sur un contenu cité ou affiché ici ? Écris à {contact} en indiquant la page et ce qu'il faut retirer. La demande est traitée dès sa lecture.</p>
-<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 28 décembre 2026.</p>"""
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 30 décembre 2026.</p>"""
 
 
 def page_a_propos() -> str:
