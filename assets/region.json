@@ -1,6 +1,6 @@
 {
  "nom": "Alpes et Suisse romande",
- "releve": "2026-12-28",
+ "releve": "2026-12-30",
  "evenements": [
   {
    "id": "1327232",
@@ -188,6 +188,14 @@
    "ville": "Bulle",
    "championnat": true,
    "manuel": true
+  },
+  {
+   "id": "1327241",
+   "debut": "2027-01-29",
+   "nom": "Ligue Lorcana 29/01/27",
+   "boutique": "Mondes Fantastiques",
+   "ville": "Annecy",
+   "format": "Core"
   }
  ]
 }

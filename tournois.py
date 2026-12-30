@@ -29,6 +29,7 @@ NOM = "Alpes et Suisse romande"
 CENTRE, RAYON = (46.2, 6.14), 95                               # Genève ; kilomètres
 VILLES = ["Annecy", "Sallanches", "Bonneville", "Thonon-les-Bains", "Chambéry", "Orbe"]       # pas « Fribourg » : le site désigne ainsi Freiburg, en Allemagne
 PAUSE = 2
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 CHAMPIONNATS = SORTIE.parent / "championnats.json"
 PLAYHUB = "https://api.cloudflare.ravensburgerplay.com/hydraproxy/api/v2/events/"
 PHASE = "Participate in the preliminary rounds for the Disney Lorcana Set Champ"     # phase du modèle « championnat de set »
@@ -68,13 +69,16 @@ def championnats() -> list:
 
 def en_boutique(ville: str) -> list:
     page, trouves = lire("/future-events?" + urllib.parse.urlencode({"city": ville})), []
-    for m in re.finditer(r'(?s)<a href="https://tcg\.ravensburgerplay\.com/events/(\d+)"[^>]*>(.*?)</a>', page):
-        date = re.search(r"(\d\d)/(\d\d)/(\d{4})", m[2])
-        nom, boutique = re.search(r"(?s)<h3[^>]*>(.*?)</h3>", m[2]), re.search(r"(?s)/store/[^>]*>(.*?)</span>", m[2])
-        fmt = re.search(r"(Core|Infinity) Constructed|Sealed|Draft|Pack Rush", m[2])
-        if date and nom and boutique:
-            trouves.append({"id": m[1], "debut": f"{date[3]}-{date[2]}-{date[1]}", "nom": propre(nom[1]), "boutique": propre(boutique[1]), "ville": ville,
-                            "format": (fmt[1] or fmt[0]) if fmt else ""})
+    for x in re.findall(r'(?s)<article class="ev-it[ "].*?</article>', page):          # forme de la page depuis le 30/12/2026
+        lien = re.search(r'(?s)<h3[^>]*>\s*<a href="https://tcg\.ravensburgerplay\.com/events/(\d+)"[^>]*>(.*?)</a>', x)
+        date = re.search(r'(?s)<p class="when">[^<]*?(\d{1,2})(?:er)? (\w+) (\d{4})', x)
+        boutique = re.search(r'(?s)<p>\s*<a href="/store/[^>]*>(.*?)</a>', x)
+        fmt = re.search(r'(?s)class="ev-fmt">(.*?)<', x)
+        if lien and date and boutique and date[2] in MOIS:
+            trouves.append({"id": lien[1], "debut": f"{date[3]}-{MOIS.index(date[2]) + 1:02}-{int(date[1]):02}", "nom": propre(lien[2]), "boutique": propre(boutique[1]),
+                            "ville": ville, "format": propre(fmt[1]) if fmt else ""})
+    if not trouves and "ravensburgerplay.com/events/" in page:
+        raise SystemExit(f"La page des événements de {ville} a changé de forme : rien n'a été écrit.")
     return trouves
 
 
