@@ -1690,6 +1690,17 @@ def page_fuites(base: dict) -> str:
 <p class="note">Page relue le {date_fr(d["releve"])}. Les cartes officielles sont dans <a href="cartes.html">la recherche de cartes</a>, les annonces dans <a href="actus.html">les actualités</a>.</p>"""
 
 
+def puzzles_par_mot(mots: list) -> dict:
+    """{mot-clé: [(identifiant, titre)]} d'après le champ « mots » de puzzles.json."""
+    par_mot = {m["nom"]: [] for m in mots}
+    for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]:
+        for m in p.get("mots", []):
+            if m not in par_mot:
+                raise SystemExit(f"puzzles.json : {p['id']} : mot-clé inconnu : {m}")
+            par_mot[m].append((p["id"], p["titre"]))
+    return par_mot
+
+
 def page_regles(mots: list, base: dict) -> str:
     cartes, cites = base["cartes"], []
 
@@ -1701,12 +1712,16 @@ def page_regles(mots: list, base: dict) -> str:
     if inconnus:
         raise SystemExit(f"mots-cles.json ne correspond pas aux cartes : {', '.join(sorted(inconnus))}")
     lexique, pages = "", {x["mot"]: f' · <a href="mot-{x["id"]}.html">{e(x["mot"])} en détail</a>' for x in MOTS}
+    puzzles = puzzles_par_mot(mots)
     for m in mots:
         n = sum(m["nom"] in c["mots"] for c in cartes if c["core"])
         lien = f'cartes.html?{urllib.parse.urlencode({"mot": m["nom"], "core": 1})}'
         voir = f'<a href="{e(lien)}">{n} carte{"s" if n > 1 else ""} en Core</a>' if n else '<span class="info">aucune carte en Core</span>'
         lexique += (f'<section id="{cle(m["nom"])}"><h3>{e(m["nom"])}{" " + m["valeur"] if "valeur" in m else ""} <span class="compte" lang="en">{e(m["en"])}</span></h3>'
-                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p></section>')
+                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p>'
+                    + (f'<p>S\'entraîner : {", ".join(f"""<a href="puzzles.html#{i}">{e(t)}</a>""" for i, t in puzzles[m["nom"]])}</p>' if puzzles[m["nom"]] else "") + '</section>')
+    situations = "".join(f'<li><a href="puzzles.html#{p["id"]}">{e(p["titre"])}</a>{f""" <span class="info">point {e(p["regle"]["numero"])}</span>""" if p.get("regle") else ""}</li>'
+                         for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"] if p["theme"] == "Règles")
     bannies = "".join(f"<li>{bouton(c)} : bannie en {f} depuis le {date_fr(d)}.</li>" for c in cartes for f, d in c.get("ban", {}).items())
     aujourdhui = base["fait_le"]
     chapitres = "".join(f'<tr><th scope="row"><a href="cartes.html?set={c["code"]}">{c["code"]}. {e(c["nom"])}</a></th><td>{date_fr(c["sortie"])}</td><td>{"Oui" if c["core"] else "Non"}</td></tr>'
@@ -1716,7 +1731,7 @@ def page_regles(mots: list, base: dict) -> str:
     questions = "".join(f"<li>{bouton(c)}</li>" for c in sorted(cartes, key=lambda c: cle(c["nom"])) if "faq" in c)
     return f"""<h1>Règles de Disney Lorcana</h1>
 <p class="chapo">L'essentiel pour jouer, et les points qui font débat à table.</p>
-<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
+<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#situations">En situation</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
 
 <h2 id="essentiel">L'essentiel</h2>
 <div class="duo">
@@ -1740,6 +1755,10 @@ def page_regles(mots: list, base: dict) -> str:
 <div>
 <h2 id="mots">Les {len(mots)} mots-clés</h2>
 <div class="lexique">{lexique}</div>
+
+<h2 id="situations">Les règles en situation</h2>
+<p>Une situation de jeu, plusieurs réponses possibles, et la règle expliquée. À essayer avant un tournoi.</p>
+<ul class="texte">{situations}</ul>
 
 <h2 id="formats">Formats et cartes bannies</h2>
 <ul class="texte"><li><strong>Core</strong> : les chapitres récents seulement. Une ancienne carte reste jouable si elle est rééditée dans un chapitre légal.</li>
@@ -2092,11 +2111,14 @@ def page_mot(base: dict, mots: list, decks: list, i: int) -> str:
     joues = "".join(f'<li><a href="{d["slug"]}.html">{e(d["titre"])}</a> : {q} cartes sur {d["total"]}</li>' for q, d in
                     sorted(((sum(q for q, c in d["liste"] if m["mot"] in c["mots"]), d) for d in decks), key=lambda x: -x[0])[:5] if q > 1)
     autres = "".join(f'<a href="mot-{x["id"]}.html">{e(x["mot"])}</a>' for x in MOTS if x is not m)
+    exercices = "".join(f'<li><a href="puzzles.html#{pid}">{e(t)}</a></li>' for pid, t in puzzles_par_mot(mots)[m["mot"]])
+    if exercices:
+        exercices = f'<h2 id="entrainer">S\'entraîner sur {e(m["mot"])}</h2>\n<ul class="texte">{exercices}</ul>\n'
     return f"""{corps}
 <h2 id="cartes">Des cartes avec {e(m["mot"])}</h2>
 <p class="texte-libre">En anglais, le mot-clé s'appelle <span lang="en">{e(regle["en"])}</span>. <a href="{e("cartes.html?" + urllib.parse.urlencode({"mot": m["mot"], "core": 1}))}">Voir les {n} cartes légales en Core</a>.</p>
 <div class="exemples">{figures}</div>
-<h2 id="decks">Les decks du site qui en jouent le plus</h2>
+{exercices}<h2 id="decks">Les decks du site qui en jouent le plus</h2>
 <ul class="texte">{joues}</ul>
 <h2 id="autres">Les autres mots-clés expliqués</h2>
 <p class="actions">{autres}<a href="regles.html#mots">Les {len(mots)} mots-clés</a><a href="quiz.html">Le quiz</a></p>

@@ -1,5 +1,5 @@
 {
-  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets. « regle » (facultatif) : la question porte sur une règle ; numéro, date d'ajout au journal des règles, page du PDF français et texte reformulé, à relire à chaque nouvelle version.",
+  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets. « regle » (facultatif) : la question porte sur une règle ; numéro, date d'ajout au journal des règles, page du PDF français et texte reformulé, à relire à chaque nouvelle version. « mots » (facultatif) : mots-clés travaillés, noms exacts de mots-cles.json ; crée les liens « S'entraîner » des pages de règles et de mots-clés.",
   "puzzles": [
     {
       "id": "ordre-du-combo",
@@ -84,6 +84,9 @@
       "id": "alter-le-tour-meme",
       "titre": "Alter : partir à l'aventure le tour même",
       "theme": "Règles",
+      "mots": [
+        "Alter"
+      ],
       "niveau": 1,
       "toi": "17 éclats de Lore. 6 encres disponibles.",
       "adversaire": "18 éclats de Lore : il gagnera à son prochain tour.",
@@ -157,6 +160,9 @@
       "id": "insaisissable",
       "titre": "Insaisissable n'arrête que les défis",
       "theme": "Règles",
+      "mots": [
+        "Insaisissable"
+      ],
       "niveau": 1,
       "toi": "2 encres disponibles.",
       "adversaire": "17 éclats de Lore. Son Lapin blanc vient de partir à l'aventure : il est épuisé.",
@@ -196,6 +202,10 @@
       "id": "agilite-de-judy",
       "titre": "Atteindre un personnage Insaisissable",
       "theme": "Detectives",
+      "mots": [
+        "Agilité",
+        "Insaisissable"
+      ],
       "niveau": 2,
       "toi": "4 encres disponibles.",
       "adversaire": "Son Pourfendeur d'ennemis vient de partir à l'aventure : il est épuisé.",
@@ -236,6 +246,9 @@
       "id": "judy-dans-l-ordre",
       "titre": "Judy, toujours vigilante : dans quel ordre ?",
       "theme": "Detectives",
+      "mots": [
+        "Hors d'atteinte"
+      ],
       "niveau": 2,
       "toi": "3 encres disponibles.",
       "adversaire": "Deux personnages de 5 de force en jeu : Milo Thatch et Chernabog.",
@@ -353,6 +366,9 @@
       "id": "qui-chante-quoi",
       "titre": "Qui chante quoi ?",
       "theme": "Circle of Life",
+      "mots": [
+        "Mélomane"
+      ],
       "niveau": 1,
       "toi": "Aucune encre disponible. Ursula et Angel sont en jeu depuis ton tour précédent, redressées.",
       "adversaire": "Quatre personnages sans dommage, de 2, 3, 4 et 5 de volonté.",
@@ -501,6 +517,9 @@
       "id": "angela-protege",
       "titre": "Bannir sans perdre Francine",
       "theme": "Émeraude/Acier",
+      "mots": [
+        "Résistance"
+      ],
       "niveau": 2,
       "toi": "3 encres disponibles. Francine est en jeu depuis ton tour précédent, redressée.",
       "adversaire": "Chernabog (5 de force, 4 de volonté) est épuisé.",
@@ -620,6 +639,9 @@
       "id": "boost-avant-aventure",
       "titre": "Boost avant l'aventure",
       "theme": "Améthyste/Acier",
+      "mots": [
+        "Boost"
+      ],
       "niveau": 1,
       "toi": "17 éclats de Lore et 1 encre disponible. Ursula est en jeu depuis ton tour précédent, redressée, sans carte sous elle.",
       "adversaire": "Peu importe.",
@@ -806,6 +828,9 @@
       "id": "morph-et-don-carnage",
       "titre": "Morph accepte tous les Alter",
       "theme": "Rétro",
+      "mots": [
+        "Alter"
+      ],
       "niveau": 3,
       "toi": "10 encres disponibles. Morph et Don Carnage, coursier sont en jeu depuis ton tour précédent.",
       "adversaire": "Francine (Résistance +1, 3 de volonté), Goliath (5 de volonté) et Mushu (Insaisissable), sans dommage.",
@@ -884,6 +909,9 @@
       "id": "alter-duo-sechage",
       "titre": "Alter Duo : un sec, un qui sèche",
       "theme": "Règles",
+      "mots": [
+        "Alter"
+      ],
       "niveau": 2,
       "toi": "1 encre disponible (ta carte d'encre du tour est déjà posée). {Mickey Mouse - True Friend|Mickey, véritable ami} est en jeu depuis ton tour précédent, redressé.",
       "adversaire": "Peu importe.",
@@ -931,6 +959,9 @@
       "id": "alter-temporaire-fin-de-tour",
       "titre": "Alter temporaire : que reste-t-il en fin de tour ?",
       "theme": "Règles",
+      "mots": [
+        "Alter"
+      ],
       "niveau": 2,
       "toi": "4 encres disponibles. {Grandma Wu - Wise Grandmother|Grand-mère Wu, grand-mère avisée} est en jeu depuis ton tour précédent, redressée, avec 3 dommages.",
       "adversaire": "{Merida - Formidable Archer|Merida, archère redoutable} est épuisée, sans dommage.",
@@ -1026,6 +1057,9 @@
       "id": "appel-de-l-aventure-chanter",
       "titre": "Appel de l'aventure : partir ou chanter ?",
       "theme": "Règles",
+      "mots": [
+        "Appel de l'aventure"
+      ],
       "niveau": 1,
       "toi": "0 encre disponible. {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} (Appel de l'aventure) et {Cheshire Cat - Inexplicable|le Chat du Cheshire} sont en jeu depuis ton tour précédent, redressés.",
       "adversaire": "{Merida - Formidable Archer|Merida} est épuisée, sans dommage : 3 de force, 5 de volonté.",
@@ -1124,6 +1158,9 @@
       "id": "merida-zero-dommage",
       "titre": "Merida : 0 dommage, mais dommages quand même",
       "theme": "Règles",
+      "mots": [
+        "Résistance"
+      ],
       "niveau": 3,
       "toi": "3 encres disponibles. {Merida - Formidable Archer|Merida} vient d'être jouée : elle sèche encore.",
       "adversaire": "{Bagheera - Cautious Explorer|Bagheera} (4 de volonté) est sans dommage. {Kronk - Meat Hut Cook|Kronk} (3 de volonté, Résistance +1) a déjà 2 dommages.",
@@ -1174,6 +1211,9 @@
       "id": "john-smith-s-ils-le-peuvent",
       "titre": "John Smith : contourner « s'ils le peuvent »",
       "theme": "Règles",
+      "mots": [
+        "Rempart"
+      ],
       "niveau": 2,
       "toi": "3 encres disponibles. {Minnie Mouse - Spinning Skater|Minnie, patineuse virevoltante} (3 de force) est en jeu depuis ton tour précédent, redressée.",
       "adversaire": "{John Smith - Undaunted Protector|John Smith} (3 de force, 6 de volonté) et {Arthur - Novice Blacksmith|Arthur} (2 de force, 3 de volonté) sont épuisés, sans dommage.",
@@ -1225,6 +1265,9 @@
       "id": "raiponce-deux-soutiens",
       "titre": "Raiponce : deux protections, un seul coup",
       "theme": "Règles",
+      "mots": [
+        "Soutien"
+      ],
       "niveau": 3,
       "toi": "{Rapunzel - Ready for Adventure|Raiponce, parée pour l'aventure} et {Minnie Mouse - Tiny Tim's Mother|Minnie, mère de Tiny Tim} partent à l'aventure. Avec Soutien, elles choisissent toutes les deux {Merida - Formidable Archer|Merida} (5 de volonté, sans dommage). Merida défie ensuite un personnage à 3 de force : elle n'en subit aucun dommage.",
       "adversaire": "À son tour, il joue {Smash|Fracasser !} (3 dommages) sur Merida.",
