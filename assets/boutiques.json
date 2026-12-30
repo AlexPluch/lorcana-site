@@ -116,7 +116,9 @@
   {
    "nom": "RETRO GAMES25",
    "region": "Bourgogne-Franche-Comté",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 4106,
+   "ville": "Morteau"
   },
   {
    "nom": "Source du Héros",
@@ -212,7 +214,9 @@
   {
    "nom": "Bulle de Jeux Reims",
    "region": "Grand Est",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 383,
+   "ville": "Reims"
   },
   {
    "nom": "La cachette ludique",
@@ -273,7 +277,9 @@
   {
    "nom": "Village du Jeu",
    "region": "Hauts-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 5280,
+   "ville": "Bailleul"
   },
   {
    "nom": "Le Bar'Jeu",
@@ -334,7 +340,9 @@
   {
    "nom": "Playin Rivoli",
    "region": "Île-de-France",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 3886,
+   "ville": "Paris"
   },
   {
    "nom": "ARK-Games",
@@ -470,7 +478,9 @@
   {
    "nom": "Taverne & Donjon Infinite",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 4557,
+   "ville": "Vire Normandie"
   },
   {
    "nom": "La Boîte-Monde",
@@ -482,7 +492,9 @@
   {
    "nom": "Au Coin du Dé",
    "region": "Normandie",
-   "lq": "Nord"
+   "lq": "Nord",
+   "playhub": 15940,
+   "ville": "Vernon"
   },
   {
    "nom": "Arcanis Argentan",
@@ -590,7 +602,9 @@
   {
    "nom": "Le coin des barons Narbonne",
    "region": "Occitanie",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 19498,
+   "ville": "Narbonne"
   },
   {
    "nom": "Logigames",
@@ -658,7 +672,9 @@
   {
    "nom": "LE PETIT JOUEUR",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3037,
+   "ville": "Mandelieu-la-Napoule"
   },
   {
    "nom": "Au dé Chanceux",
@@ -691,7 +707,9 @@
   {
    "nom": "Parkage Pertuis",
    "region": "Provence-Alpes-Côte d'Azur",
-   "lq": "Sud"
+   "lq": "Sud",
+   "playhub": 3796,
+   "ville": "Pertuis"
   },
   {
    "nom": "Ludotrotter Salon de Provence",

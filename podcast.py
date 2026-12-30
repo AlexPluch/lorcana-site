@@ -190,7 +190,7 @@ def en_duo(voix) -> bool:
 def accorder(qui: str, wav: Path) -> None:
     """Rapproche le timbre de l'autre voix, retire les silences du bord et met la parole au niveau commun."""
     courbe = ";".join("entry({},{})".format(*x.split(":")) for x in ACCORD[qui].split())
-    bord = "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-50dB"
+    bord = "silenceremove=start_periods=1:start_silence=0.08:start_threshold=-55dB"
     filtre = f"firequalizer=gain_entry='{courbe}',{bord},areverse,{bord},areverse"
     mesure = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(wav), "-af",
                              f"{filtre},silenceremove=stop_periods=-1:stop_duration=0.08:stop_threshold=-40dB,volumedetect", "-f", "null", "-"],
