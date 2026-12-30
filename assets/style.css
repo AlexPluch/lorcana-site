@@ -973,7 +973,7 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .morale { max-width: 80ch; } .morale a { white-space: nowrap; }
 @media (max-width: 760px) { .planches { grid-template-columns: 1fr; max-width: 440px; } }
 
-/* ---------- Boutiques des Local Qualifiers ---------- */
+/* ---------- Championnats de set en boutique ---------- */
 .filtre-boutiques { margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 14px; align-items: end; } .filtre-boutiques .large { grid-column: 1 / -1; max-width: 420px; }
 .filtre-boutiques :is(input[type="search"], select) { width: 100%; min-height: 44px; } .filtre-boutiques .puce { min-height: 44px; } .filtre-boutiques .info { grid-column: 1 / -1; margin: 0; min-height: 1.4em; }
 /* Carte des boutiques : SVG dans la page, points posés par boutiques.js */
@@ -984,13 +984,24 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 .points-carte text { text-anchor: middle; dominant-baseline: central; font-weight: 700; fill: var(--texte); pointer-events: none; } .points-carte .lq text { fill: var(--sur-accent); } .points-carte g:hover circle, .points-carte .ouvert circle { stroke: var(--texte); stroke-width: 3; }
 .moi-carte { pointer-events: none; } .moi-carte ellipse { fill: none; stroke: var(--texte); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; } .moi-carte path { fill: none; stroke: var(--texte); stroke-width: 3; vector-effect: non-scaling-stroke; } .distance { color: var(--doux); font-size: 14px; }
 .legende-carte { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; } .legende-carte i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; border-radius: 50%; border: 2.5px solid var(--accent); } .legende-carte .plein { background: var(--accent); }
-.choix-carte { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 18px; max-height: 78vh; overflow: auto; } .choix-carte > p { margin: 0; } .choix-carte ul { margin: 0; padding-left: 18px; } .choix-carte > ul > li + li { margin-top: 10px; } .choix-carte .dates-champ { list-style: none; padding: 0; margin: 2px 0 0; font-size: 15px; }
+.choix-carte { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 18px; max-height: 78vh; overflow: auto; } .choix-carte > p { margin: 0; }
 @media (max-width: 760px) { .filtre-boutiques { grid-template-columns: repeat(2, minmax(0, 1fr)); } .carte-boutiques { grid-template-columns: minmax(0, 1fr); gap: 12px; } .choix-carte { max-height: none; } }
-.regions-lq { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-.region-lq { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 12px 16px; }
-.region-lq h3 { margin: 0 0 6px; font-size: 18px; } .region-lq ul { margin: 0; padding-left: 18px; } .region-lq li + li { margin-top: 2px; }
-.regions-lien { margin: 4px 0; line-height: 1.9; } .regions-lien a { white-space: nowrap; }
-.region-lq li { margin-top: 8px; } .dates-champ { list-style: none; padding: 0; margin: 2px 0 0; font-size: 15px; } .dates-champ li { margin-top: 2px; }
+/* Une ligne par championnat ; dans le panneau de la carte et sur téléphone, elle s'empile en fiche */
+.chiffres-champs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; } .chiffres-champs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 12px 16px; }
+.chiffres-champs dt { color: var(--doux); font-size: 14px; } .chiffres-champs dd { margin: 0; font: 700 28px/1.2 var(--titre); font-variant-numeric: tabular-nums; }
+.barre-champs { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; margin: 0 0 12px; } .barre-champs p { margin: 0; }
+.vue-champs { display: flex; } .vue-champs button { background: transparent; color: var(--accent); } .vue-champs button[aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
+.vue-champs button:first-child { border-radius: 22px 0 0 22px; } .vue-champs button:last-child { border-radius: 0 22px 22px 0; margin-left: -1px; }
+.champs { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; } #champs { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); margin-bottom: 20px; }
+.champs > li { max-width: none; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 6px 20px; align-items: center; padding: 12px 18px; } .champs > li + li { border-top: 1px solid var(--trait); }
+.champs .info { display: block; } .champs .info span { display: inline; } .champs .ou { overflow-wrap: anywhere; }
+.champs .lq { display: inline-block; font-size: 13px; line-height: 1.5; color: var(--doux); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.champs .places { --etat: var(--oui); } .champs .places.peu { --etat: color-mix(in srgb, var(--non) 80%, var(--texte)); } .champs .places.plein { --etat: var(--doux); } .champs .places strong { color: var(--etat); } .champs .doute { color: color-mix(in srgb, var(--non) 80%, var(--texte)); font-weight: 600; } .champs .doute::before { content: "· "; }
+.champs .jauge { display: block; width: 100%; height: 6px; margin: 3px 0; border-radius: 3px; background: var(--trait); overflow: hidden; } .champs .jauge i { display: block; height: 100%; background: var(--etat); }
+.champs .inscription { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--accent); border-radius: 22px; color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; } .champs .inscription:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.choix-carte .champs > li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; } .choix-carte .champs > li:first-child { padding-top: 0; } .choix-carte .champs .ou { grid-column: 1 / -1; } .choix-carte .champs .places { grid-column: 1; } .choix-carte .champs .inscription { grid-column: 2; grid-row: 2 / span 2; }
+.sans-date { margin-bottom: 20px; } .sans-date summary { min-height: 44px; align-content: center; cursor: pointer; } .sans-date li { margin-top: 4px; }
+@media (max-width: 760px) { .chiffres-champs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .champs > li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 16px; } .champs .ou { grid-column: 1 / -1; } .champs .places { grid-column: 1; } .champs .inscription { grid-column: 2; grid-row: 2 / span 2; } }
 .complet { font-size: 13px; font-weight: 700; color: var(--texte); border: 1.5px solid var(--non); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
 
 /* ---------- Les Gouttes en mouvement (strips.html) ---------- */

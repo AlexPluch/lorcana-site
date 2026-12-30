@@ -1,5 +1,5 @@
 {
-  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets.",
+  "note": "Puzzles « gagne ce tour » : situations figées, écrites à la main. Chaque chiffre est calculé sur le texte des cartes (docs/cartes.json). {Nom anglais|libellé} crée un lien vers la carte ; main et jeu : noms anglais complets. « regle » (facultatif) : la question porte sur une règle ; numéro, date d'ajout au journal des règles, page du PDF français et texte reformulé, à relire à chaque nouvelle version.",
   "puzzles": [
     {
       "id": "ordre-du-combo",
@@ -879,6 +879,395 @@
         }
       ],
       "lecon": "Seuls les personnages doivent sécher : un objet peut s'épuiser dès le tour où il arrive."
+    },
+    {
+      "id": "alter-duo-sechage",
+      "titre": "Alter Duo : un sec, un qui sèche",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "1 encre disponible (ta carte d'encre du tour est déjà posée). {Mickey Mouse - True Friend|Mickey, véritable ami} est en jeu depuis ton tour précédent, redressé.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Mickey Mouse - True Friend"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Minnie Mouse - Curious Adventurer",
+        "Mickey Mouse & Minnie Mouse - Adventuring Duo"
+      ],
+      "defausse": "",
+      "objectif": "Tu joues Minnie (1 encre), puis tout de suite le Duo sur Mickey et Minnie avec Alter Duo (0 encre). Peut-il partir à l'aventure ce tour-ci ?",
+      "choix": [
+        {
+          "texte": "Oui, pour 5 éclats de Lore : Mickey était sec, et le Duo est posé dessus.",
+          "juste": false,
+          "explication": "Un seul personnage sec ne suffit pas. Avec Alter Duo, les deux cartes du dessous comptent."
+        },
+        {
+          "texte": "Non : Minnie est en train de sécher, donc le Duo aussi.",
+          "juste": true,
+          "explication": "Un sec et un qui sèche : le Duo entre en train de sécher. Il pourra partir à l'aventure à ton prochain tour, s'il est encore là."
+        },
+        {
+          "texte": "Non : il entre en jeu épuisé.",
+          "juste": false,
+          "explication": "Mickey et Minnie sont tous les deux redressés, donc le Duo entre redressé. Il serait épuisé si l'un des deux l'était. Ce qui le bloque, c'est le séchage."
+        },
+        {
+          "texte": "Non : un personnage joué ce tour-ci ne part jamais à l'aventure, même avec Alter.",
+          "juste": false,
+          "explication": "Si Mickey et Minnie avaient été secs tous les deux, le Duo aurait pu partir tout de suite pour 5 éclats de Lore."
+        }
+      ],
+      "regle": {
+        "numero": "8.10.4.2",
+        "date": "2026-07-09",
+        "page": 49,
+        "texte": "Avec Alter Duo ou Alter Combo sur deux personnages, c'est toujours l'état le moins favorable qui l'emporte : un des deux sèche, le nouveau sèche ; un des deux est épuisé, le nouveau est épuisé."
+      },
+      "lecon": "Pour agir le tour même avec Alter Duo, il faut deux personnages secs et redressés. Prépare Mickey et Minnie un tour à l'avance."
+    },
+    {
+      "id": "alter-temporaire-fin-de-tour",
+      "titre": "Alter temporaire : que reste-t-il en fin de tour ?",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "4 encres disponibles. {Grandma Wu - Wise Grandmother|Grand-mère Wu, grand-mère avisée} est en jeu depuis ton tour précédent, redressée, avec 3 dommages.",
+      "adversaire": "{Merida - Formidable Archer|Merida, archère redoutable} est épuisée, sans dommage.",
+      "adverse": [
+        "Merida - Formidable Archer"
+      ],
+      "jeu": [
+        "Grandma Wu - Wise Grandmother"
+      ],
+      "jeu_note": "3 dommages sur 4 de volonté.",
+      "main": [
+        "Grandma Wu - Fierce Red Panda"
+      ],
+      "defausse": "",
+      "objectif": "Tu joues Panda roux féroce sur Grand-mère avisée avec Alter temporaire (4 encres), tu défies Merida, puis tu finis ton tour. Que te reste-t-il en jeu ?",
+      "choix": [
+        {
+          "texte": "Rien : 6 dommages pour 4 de volonté, Grand-mère avisée est bannie quand le panda s'en va.",
+          "juste": false,
+          "explication": "Les dommages sont retirés avant que le panda quitte le jeu. Grand-mère avisée ne les récupère pas."
+        },
+        {
+          "texte": "Grand-mère avisée, avec ses 3 dommages du début.",
+          "juste": false,
+          "explication": "Le panda garde ces 3 dommages quand il arrive, mais en fin de tour tous ses dommages sont retirés, les anciens comme les nouveaux."
+        },
+        {
+          "texte": "Rien : les deux cartes reviennent dans ta main.",
+          "juste": false,
+          "explication": "D'habitude, toute la pile suit la carte du dessus. Mais Alter temporaire dit de renvoyer « uniquement cette carte » : celle du dessous reste en jeu."
+        },
+        {
+          "texte": "Grand-mère avisée, sans aucun dommage.",
+          "juste": true,
+          "explication": "Le panda a 7 de volonté : 3 dommages gardés et 3 infligés par Merida font 6, il survit. Ses 5 de force bannissent Merida. En fin de tour, ses dommages sont retirés, et lui seul revient dans ta main."
+        }
+      ],
+      "regle": {
+        "numero": "8.10.8.5",
+        "date": "2026-07-09",
+        "page": 49,
+        "texte": "À la fin de ton tour, si la carte jouée avec Alter temporaire est encore en jeu, retire tous ses dommages, puis renvoie seulement cette carte dans ta main."
+      },
+      "lecon": "Alter temporaire soigne aussi le personnage du dessous : joue-le sur un blessé. Mais si le panda est banni avant la fin du tour, toute la pile part avec lui."
+    },
+    {
+      "id": "goutte-gagnee-ce-tour",
+      "titre": "Une goutte d'encre pour réveiller Baloo",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "2 encres disponibles (ta carte d'encre du tour est déjà posée) et 1 goutte d'encre, gagnée au tour précédent. {Baloo - Delivery Pilot|Baloo} est en jeu depuis ton tour précédent, redressé.",
+      "adversaire": "Peu importe.",
+      "jeu": [
+        "Baloo - Delivery Pilot"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Arthur - Novice Blacksmith"
+      ],
+      "defausse": "",
+      "objectif": "Envoyer Baloo à l'aventure ce tour-ci.",
+      "choix": [
+        {
+          "texte": "Pars tout de suite à l'aventure avec Baloo : tu as déjà une goutte d'encre.",
+          "juste": false,
+          "explication": "Baloo demande une goutte gagnée ce tour-ci. La tienne date du tour précédent."
+        },
+        {
+          "texte": "Joue Arthur en payant 1 encre et ta goutte, sans payer sa capacité, puis pars à l'aventure avec Baloo : tu as utilisé une goutte ce tour-ci.",
+          "juste": false,
+          "explication": "Dépenser une goutte n'est pas en gagner une. C'est la capacité d'Arthur qui en donne une, et tu ne l'as pas payée."
+        },
+        {
+          "texte": "Joue Arthur avec tes 2 encres, puis retire ta goutte pour payer sa capacité et en gagner une nouvelle. Pars à l'aventure avec Baloo.",
+          "juste": true,
+          "explication": "Une goutte paie n'importe quel coût en encre, même celui d'une capacité. Tu en retires une et tu en gagnes une : le compte ne change pas, mais Baloo est débloqué, pour 2 éclats de Lore."
+        },
+        {
+          "texte": "Joue Arthur avec tes 2 encres et garde ta goutte, puis pars à l'aventure avec Baloo : jouer Arthur suffit.",
+          "juste": false,
+          "explication": "Arthur ne donne sa goutte que si tu paies 1 encre quand il arrive. Sans ce paiement, tu n'as rien gagné ce tour-ci."
+        }
+      ],
+      "regle": {
+        "numero": "1.13.1.2",
+        "date": "2026-10-16",
+        "page": 10,
+        "texte": "Une goutte d'encre est un jeton de ta réserve d'encre. Retire-la pour payer 1 encre de n'importe quel coût. Elle ne compte pas comme une encre de ta réserve."
+      },
+      "lecon": "« Avoir », « dépenser » et « gagner ce tour-ci » une goutte sont trois choses différentes : relis le verbe de la carte."
+    },
+    {
+      "id": "appel-de-l-aventure-chanter",
+      "titre": "Appel de l'aventure : partir ou chanter ?",
+      "theme": "Règles",
+      "niveau": 1,
+      "toi": "0 encre disponible. {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} (Appel de l'aventure) et {Cheshire Cat - Inexplicable|le Chat du Cheshire} sont en jeu depuis ton tour précédent, redressés.",
+      "adversaire": "{Merida - Formidable Archer|Merida} est épuisée, sans dommage : 3 de force, 5 de volonté.",
+      "adverse": [
+        "Merida - Formidable Archer"
+      ],
+      "jeu": [
+        "Mickey Mouse - Best in Town",
+        "Cheshire Cat - Inexplicable"
+      ],
+      "jeu_note": "",
+      "main": [
+        "But I'm Much Faster"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Merida, puis finir ton tour.",
+      "choix": [
+        {
+          "texte": "Mickey part à l'aventure, il y est obligé. Ensuite, il chante Quelle poursuite infernale sur le Chat du Cheshire, qui défie Merida.",
+          "juste": false,
+          "explication": "Partir à l'aventure épuise Mickey : il ne peut plus chanter. Sans la chanson, le Chat n'a que 3 de force."
+        },
+        {
+          "texte": "Mickey chante Quelle poursuite infernale sur lui-même, puis défie Merida.",
+          "juste": false,
+          "explication": "Un personnage avec Appel de l'aventure ne peut jamais défier. Et chanter l'a déjà épuisé."
+        },
+        {
+          "texte": "Mickey chante Quelle poursuite infernale sur le Chat du Cheshire, qui défie Merida. Puis tu finis ton tour.",
+          "juste": true,
+          "explication": "3 de force et Offensif +2 : le Chat inflige 5 dommages, Merida est bannie. Il en reçoit 3 pour 4 de volonté et survit. Mickey est épuisé, donc plus rien ne t'empêche de finir ton tour."
+        },
+        {
+          "texte": "C'est impossible : si Mickey chante, tu ne pourras pas finir ton tour, car il n'est pas parti à l'aventure.",
+          "juste": false,
+          "explication": "L'obligation ne vaut que si Mickey est redressé et peut partir. Une fois épuisé par la chanson, il ne te bloque plus."
+        }
+      ],
+      "regle": {
+        "numero": "8.16",
+        "date": "2026-10-16",
+        "page": 51,
+        "texte": "Un personnage avec Appel de l'aventure ne peut pas défier, et tu ne peux pas finir ton tour tant qu'il est redressé et peut partir à l'aventure. Tu peux quand même l'épuiser pour chanter ou pour une capacité."
+      },
+      "lecon": "Appel de l'aventure ne t'oblige pas à marquer : il t'oblige à ne pas laisser le personnage redressé. Chanter compte aussi."
+    },
+    {
+      "id": "luisa-quatre-dommages",
+      "titre": "Luisa à 4 dommages : bannie ou pas ?",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "1 encre disponible. {Luisa Madrigal - Confident Climber|Luisa, grimpeuse sûre d'elle} a 3 dommages pour 4 de volonté. {Pepita - Watchful Alebrije|Pepita} a 1 dommage.",
+      "adversaire": "{Merida - Formidable Archer|Merida} a 1 dommage pour 5 de volonté.",
+      "adverse": [
+        "Merida - Formidable Archer"
+      ],
+      "jeu": [
+        "Luisa Madrigal - Confident Climber",
+        "Pepita - Watchful Alebrije"
+      ],
+      "jeu_note": "",
+      "main": [],
+      "defausse": "",
+      "objectif": "Tu paies 1 encre pour Je peux encaisser : Luisa prend le dommage de Pepita, puis tu choisis Merida. Que se passe-t-il ?",
+      "choix": [
+        {
+          "texte": "Luisa arrive à 4 dommages : elle est bannie tout de suite, et Merida ne reçoit rien.",
+          "juste": false,
+          "explication": "Personne n'est banni au milieu d'un effet. On regarde les dommages seulement quand il est terminé."
+        },
+        {
+          "texte": "Luisa envoie ses 4 dommages sur Merida, qui est bannie. Luisa reste en jeu, sans dommage.",
+          "juste": true,
+          "explication": "Luisa a eu 4 dommages, mais seulement pendant l'effet. Quand on vérifie, elle en a 0, et Merida en a 5 pour 5 de volonté."
+        },
+        {
+          "texte": "Merida est bannie, et Luisa aussi : elle a atteint 4 dommages pendant l'effet.",
+          "juste": false,
+          "explication": "Ce qui compte, ce sont les dommages au moment de la vérification, pas le maximum atteint. À ce moment-là, Luisa n'en a plus."
+        },
+        {
+          "texte": "Luisa ne peut pas prendre ce quatrième dommage : elle envoie 3 dommages, et Merida survit.",
+          "juste": false,
+          "explication": "Rien n'empêche un personnage de recevoir des dommages jusqu'à sa volonté. Luisa prend bien le quatrième, puis envoie les 4."
+        }
+      ],
+      "regle": {
+        "numero": "1.8.5",
+        "date": "2026-04-30",
+        "page": 8,
+        "texte": "On vérifie si un personnage est banni une fois l'effet terminé. S'il a atteint sa volonté pendant l'effet mais n'a plus ces dommages à la fin, il reste en jeu."
+      },
+      "lecon": "Termine toujours l'effet en entier avant de bannir quelqu'un. Les règles officielles prennent d'ailleurs cette Luisa comme exemple."
+    },
+    {
+      "id": "merida-zero-dommage",
+      "titre": "Merida : 0 dommage, mais dommages quand même",
+      "theme": "Règles",
+      "niveau": 3,
+      "toi": "3 encres disponibles. {Merida - Formidable Archer|Merida} vient d'être jouée : elle sèche encore.",
+      "adversaire": "{Bagheera - Cautious Explorer|Bagheera} (4 de volonté) est sans dommage. {Kronk - Meat Hut Cook|Kronk} (3 de volonté, Résistance +1) a déjà 2 dommages.",
+      "adverse": [
+        "Bagheera - Cautious Explorer",
+        "Kronk - Meat Hut Cook"
+      ],
+      "jeu": [
+        "Merida - Formidable Archer"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Three Arrows"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Bagheera et Kronk avec Triple flèche.",
+      "choix": [
+        {
+          "texte": "C'est impossible : le dommage de Triple flèche sur Kronk est réduit à 0, donc Merida ne se déclenche pas contre lui.",
+          "juste": false,
+          "explication": "Triple flèche inflige bien des dommages à Kronk, même si sa Résistance les réduit à 0. Merida regarde ce qui est infligé, pas ce qui est subi."
+        },
+        {
+          "texte": "2 dommages sur Kronk, puis 1 sur Bagheera.",
+          "juste": false,
+          "explication": "Kronk est banni : 2 - 1 = 1, et il arrive à 3. Mais Bagheera n'a que 1 dommage de la flèche et 2 de Merida : 3 pour 4 de volonté, il survit."
+        },
+        {
+          "texte": "2 dommages sur Bagheera suffisent, et la Résistance de Kronk ne réduit pas les dommages de Merida : vise Bagheera seul.",
+          "juste": false,
+          "explication": "Merida ne frappe que les personnages touchés par ton action. Si tu ne choisis pas Kronk, il ne reçoit rien."
+        },
+        {
+          "texte": "2 dommages sur Bagheera, puis 1 sur Kronk.",
+          "juste": true,
+          "explication": "Bagheera reçoit 2 dommages, puis 2 de Merida : 4, il est banni. Kronk reçoit 1 - 1 = 0, mais Merida se déclenche aussi contre lui : 2 - 1 = 1. Il arrive à 3 et il est banni."
+        }
+      ],
+      "regle": {
+        "numero": "1.9.5",
+        "date": "2026-07-09",
+        "page": 9,
+        "texte": "Quand les dommages sont réduits à 0, l'effet les a quand même « infligés », mais le personnage n'en a « subi » aucun."
+      },
+      "lecon": "« Inflige » et « subit » sont deux mots différents : une Résistance qui réduit à 0 n'arrête pas les cartes qui disent « inflige »."
+    },
+    {
+      "id": "john-smith-s-ils-le-peuvent",
+      "titre": "John Smith : contourner « s'ils le peuvent »",
+      "theme": "Règles",
+      "niveau": 2,
+      "toi": "3 encres disponibles. {Minnie Mouse - Spinning Skater|Minnie, patineuse virevoltante} (3 de force) est en jeu depuis ton tour précédent, redressée.",
+      "adversaire": "{John Smith - Undaunted Protector|John Smith} (3 de force, 6 de volonté) et {Arthur - Novice Blacksmith|Arthur} (2 de force, 3 de volonté) sont épuisés, sans dommage.",
+      "adverse": [
+        "John Smith - Undaunted Protector",
+        "Arthur - Novice Blacksmith"
+      ],
+      "jeu": [
+        "Minnie Mouse - Spinning Skater"
+      ],
+      "jeu_note": "",
+      "main": [
+        "Smash",
+        "Intimidation Tactics"
+      ],
+      "defausse": "",
+      "objectif": "Bannir Arthur ce tour.",
+      "choix": [
+        {
+          "texte": "Joue Fracasser ! sur Arthur : 3 dommages pour 3 de volonté.",
+          "juste": false,
+          "explication": "Fracasser ! peut choisir n'importe quel personnage, donc John Smith aussi. Tu dois alors le choisir, lui."
+        },
+        {
+          "texte": "Joue Tactiques d'intimidation sur Arthur.",
+          "juste": true,
+          "explication": "Cette action ne choisit qu'un personnage ayant 2 de force ou moins. John Smith en a 3 : tu ne peux pas le choisir, donc rien ne t'y oblige. Arthur, avec 2 de force, est banni."
+        },
+        {
+          "texte": "Minnie défie Arthur : 3 dommages pour 3 de volonté.",
+          "juste": false,
+          "explication": "John Smith a aussi Rempart et il est épuisé : Minnie doit le défier, lui."
+        },
+        {
+          "texte": "C'est impossible : tant que John Smith est en jeu, toutes tes actions doivent le choisir.",
+          "juste": false,
+          "explication": "Son texte dit « s'ils le peuvent ». Une action qui ne peut pas le choisir laisse les autres personnages sans protection."
+        }
+      ],
+      "regle": {
+        "numero": "6.7.3",
+        "date": "2026-04-30",
+        "page": 41,
+        "texte": "Un choix doit respecter toutes les conditions de l'effet, y compris ses limites, comme « ayant 2 de force ou moins ». Un « doit choisir » ne permet pas de passer outre."
+      },
+      "lecon": "Face à un personnage qui attire tes effets, cherche dans ta main l'action qui n'a pas le droit de le choisir."
+    },
+    {
+      "id": "raiponce-deux-soutiens",
+      "titre": "Raiponce : deux protections, un seul coup",
+      "theme": "Règles",
+      "niveau": 3,
+      "toi": "{Rapunzel - Ready for Adventure|Raiponce, parée pour l'aventure} et {Minnie Mouse - Tiny Tim's Mother|Minnie, mère de Tiny Tim} partent à l'aventure. Avec Soutien, elles choisissent toutes les deux {Merida - Formidable Archer|Merida} (5 de volonté, sans dommage). Merida défie ensuite un personnage à 3 de force : elle n'en subit aucun dommage.",
+      "adversaire": "À son tour, il joue {Smash|Fracasser !} (3 dommages) sur Merida.",
+      "adverse": [
+        "Smash"
+      ],
+      "jeu": [
+        "Rapunzel - Ready for Adventure",
+        "Minnie Mouse - Tiny Tim's Mother",
+        "Merida - Formidable Archer"
+      ],
+      "jeu_note": "",
+      "main": [],
+      "defausse": "",
+      "objectif": "Combien de dommages Fracasser ! fait-il subir à Merida, et pourquoi ?",
+      "choix": [
+        {
+          "texte": "Aucun : la première protection a servi contre le défi, la deuxième sert contre Fracasser !.",
+          "juste": false,
+          "explication": "Les deux protections attendaient le même coup, « la prochaine fois ». Au moment du défi, une seule s'applique et l'autre disparaît."
+        },
+        {
+          "texte": "Aucun : Raiponce protège Merida de tous les dommages jusqu'à ton prochain tour.",
+          "juste": false,
+          "explication": "La protection dure jusqu'à ton prochain tour, mais ne vaut que pour la prochaine fois que Merida devrait subir des dommages. C'était le défi."
+        },
+        {
+          "texte": "3 : la protection de Raiponce s'arrête à la fin de ton tour.",
+          "juste": false,
+          "explication": "Elle dure jusqu'au début de ton prochain tour. Sans le défi, elle aurait arrêté Fracasser !."
+        },
+        {
+          "texte": "3 : les deux protections ont disparu pendant le défi.",
+          "juste": true,
+          "explication": "Les deux Soutiens ont donné deux fois la même protection. Au premier coup, une s'applique et l'autre cesse d'exister. Merida a 3 dommages pour 5 de volonté : elle reste en jeu."
+        }
+      ],
+      "regle": {
+        "numero": "6.5.8",
+        "page": 39,
+        "texte": "Quand plusieurs exemplaires du même effet « à la place » visent le même coup, un seul s'applique et les autres cessent d'exister."
+      },
+      "lecon": "Raiponce ne protège pas deux fois le même personnage. Répartis plutôt tes Soutiens : deux personnages choisis, deux personnages protégés."
     }
   ]
 }
