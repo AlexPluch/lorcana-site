@@ -45,10 +45,12 @@
         if (r.contre && !r.contre.includes(adversaire.id)) continue;
         if (r.sauf_contre && r.sauf_contre.includes(adversaire.id)) continue;
         if (r.min_copies && cles.filter(x => r.cles.includes(x)).length < r.min_copies) continue;
+        if (r.avec && cles.filter(x => r.avec.includes(x)).length < (r.avec_n || 1)) continue;
         if (r.max) {
           const rang = (vus.get(n) || 0) + 1;
           vus.set(n, rang);
-          if (rang <= r.max) return { conseil: 'libre', raison: r.raison };
+          if (rang > r.max) return { conseil: 'renvoyer', raison: r.raison };
+          if (r.conseil === 'renvoyer') return { conseil: 'libre', raison: r.raison };
         }
         return { conseil: r.conseil, raison: r.raison };
       }

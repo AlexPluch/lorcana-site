@@ -43,7 +43,7 @@
      "resultats": ["Gagne Once Upon a CCQ (134 joueurs) après Londres, et le Conflux Ink Clash en Belgique (120 joueurs, 20 décembre) avec CHNORD_Kelyscha.", "10,5 % des decks à Tampa ; RHS_Moxjeremy 10e après les rondes suisses."],
      "avis": "Le contre-choix face à l'aggro. Contre Detectives, le duel est serré : 48 % en ligne en décembre, 42 % à Tampa.",
      "sources": ["kt-2i0siraw", "NXfK0dEIL6w"]},
-    {"id": "amber-steel", "part": 5.4, "nom": "Ambre/Acier aggro", "encres": ["Ambre", "Acier"],
+    {"id": "amber-steel", "part": 5.4, "nom": "Ambre/Acier aggro", "encres": ["Ambre", "Acier"], "lien": "guide-ambre-acier.html",
      "idee": "Pression dès le premier tour avec {Lilo & Stitch - Fun-Loving Friends|Lilo & Stitch}, {Stitch - Rock Star|Stitch Rock Star}, {Mr. Big - Distribution Magnate|Mr. Big} et {Toulouse - Rough and Tumble|Toulouse}.",
      "resultats": ["3e du Main Event 1 de Londres (ste524, 13-3-1) avec environ 4 % du terrain.", "Bat un Circle of Life 2-0 au QWIC."],
      "avis": "Une vraie surprise de Londres, qui punit les decks trop lents.",

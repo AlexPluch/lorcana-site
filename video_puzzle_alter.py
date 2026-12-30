@@ -15,6 +15,7 @@ import da_video as DA, podcast, strips as S, video_longue as L
 from video import F, IPS, Piste
 from da_video import CREME, GRIS, NUIT, OR
 from video_longue import case_lore, t_
+from video_intro import cordes, harpe
 from video_main_cachee import OUTILS_JS
 
 ICI = Path(__file__).resolve().parent
@@ -150,7 +151,8 @@ def son(temps, total, d):
     """Mêmes repères que dans la page : cartes couchées, Alter, gains de Lore, compte à rebours."""
     p, deb, fin = Piste(total), [a for a, _ in temps], [b for _, b in temps]
     av = (deb[6] + .75, deb[7] + .25, deb[8] + (fin[8] - deb[8]) * .60)
-    for k, m in enumerate((69, 64, 60)): p.pizz(.05 + k * .12, m, .24)
+    for k, m in enumerate((43, 50, 55, 59)): harpe(p, .02 + k * .09, m, .12)   # monte : trois notes descendantes rappelaient une clé USB débranchée
+    cordes(p, 0, 1.6, 43, .05, .8)
     p.souffle(deb[1] - .25, .35, .6)
     p.plop(deb[1] + .1); p.plop(deb[1] + (fin[1] - deb[1]) * .52, .3, 560)
     for k in (2, 3, 4): p.plop(deb[k], .25, 380 + 90 * k)

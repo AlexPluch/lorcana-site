@@ -8,6 +8,7 @@ Usage : python3 -I site.py [--dry-run]
 Lancer donnees.py avant, pour créer ou rafraîchir docs/cartes.json. Un deck invalide
 (pas 60 cartes, carte inconnue, plus de 2 encres, carte hors format) arrête la génération.
 """
+import difflib
 import argparse
 import base64
 import collections
@@ -35,7 +36,7 @@ VIDEO_DECKS = "https://youtu.be/UbCsipCyiv0"                       # « Quel dec
 NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoire
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
-DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
+DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie", "ambre-acier-quigley", "ambre-acier-michaelw788"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
 MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("tournois.html", "Tournois"), ("a-revoir.html", "À voir"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
@@ -102,6 +103,12 @@ DOSSIERS = {"Leviathan Retro": [
     ("princesses-nguyen.html", "Liste de Justin Nguyen", ""),
     ("princesses-pidgeypotpie.html", "Liste de Pidgeypotpie", ""),
     ("comparer.html?a=princesses-nguyen&b=princesses-pidgeypotpie", "Comparer", ""),
+], "Ambre/Acier aggro": [
+    ("guide-ambre-acier.html", "Jouer le deck", "Le départ avec Lilo et Stitch, Toulouse, la main de départ et les matchups."),
+    ("guide-ambre-acier.html#matchups", "Matchups", ""),
+    ("ambre-acier-quigley.html", "Liste de Joseph Quigley", ""),
+    ("ambre-acier-michaelw788.html", "Liste de MichaelW788", ""),
+    ("comparer.html?a=ambre-acier-quigley&b=ambre-acier-michaelw788", "Comparer", ""),
 ]}
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
@@ -115,7 +122,9 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
+ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarrage.html", "Premier deck")]),
+           ("Règles", [("regles.html", "Les règles"), ("mal-imprimees.html", "Cartes mal imprimées")]),
+           ("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
            ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
@@ -129,11 +138,11 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
-PARTAGES = ["leviathan", "detectives", "circle", "evasif", "amethyste-acier", "ambre-amethyste", "retro", "princesses", "tier-list"]   # un aperçu par deck : partage-<nom>.jpg
+PARTAGES = ["leviathan", "detectives", "circle", "evasif", "amethyste-acier", "ambre-amethyste", "retro", "princesses", "ambre-acier", "tier-list"]   # un aperçu par deck : partage-<nom>.jpg
 ICONES = ["icone-192.png", "icone-512.png"]                   # icônes de l'appli installée (logo du site), dans assets/icones/
 PUBLICATIONS = json.loads((Path(__file__).resolve().parent / "assets/publications.json").read_text(encoding="utf-8"))   # première mise en ligne des articles (datePublished) : ajouter une ligne par nouveau guide
 PODCAST_GARDES = 4                                            # épisodes en ligne (comme GARDER dans podcast.py)
@@ -180,6 +189,9 @@ RUBRIQUES = {
     "guide-princesses.html": ("ambre", ["Pocahontas - Peacekeeper", "Elinor - Renowned Diplomat", "Dale - Ready for His Shot"]),
     "princesses-nguyen.html": ("ambre", ["Pocahontas - Guiding the Tribe", "Mike Wazowski - Heroic Climber", "Mickey Mouse - Amber Champion"]),
     "princesses-pidgeypotpie.html": ("ambre", ["Aurora - Holding Court", "Mickey Mouse - Expedition Leader", "Rapunzel - Tower Defender"]),
+    "guide-ambre-acier.html": ("acier", ["Lilo & Stitch - Fun-Loving Friends", "Toulouse - Rough and Tumble", "Mike Wazowski - Heroic Climber"]),
+    "ambre-acier-quigley.html": ("acier", ["Mickey Mouse - Expedition Leader", "Lilo - Bundled Up", "Dale - Ready for His Shot"]),
+    "ambre-acier-michaelw788.html": ("acier", ["Lilo - Snow Artist", "Angel - Siren Singer", "Stitch - Protector of Frogs"]),
     "guide-retro.html": ("emeraude", ["Aladdin & Genie - Mischievous Pals", "Milo Thatch - Getting His Hands Dirty", "Don Karnage - Debonair Pirate"]),
     "retro-jordenjorden.html": ("emeraude", ["Don Karnage - Khan's Courier", "Elsa - Exploring the Unknown", "Taran - Magically Armed"]),
     "retro-blazinazn.html": ("emeraude", ["Luisa Madrigal - Confident Climber", "Buzz Lightyear - Jungle Ranger", "Hades - Looking for a Deal"]),
@@ -191,10 +203,10 @@ RUBRIQUES = {
 BANDEAU_DECK = {  # deux ou trois cartes par deck, pour le bandeau des fiches de duel
     "leviathan": ("rubis", ["The Leviathan - Guardian of Atlantis", "Olaf - Snowman of Action"]),
     **{i: RUBRIQUES[f"guide-{g}.html"] for i, g in (("detectives", "detectives"), ("circle", "circle"), ("green-steel", "evasif"), ("purple-steel", "amethyste-acier"),
-                                                  ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"))},
+                                                  ("yurple", "ambre-amethyste"), ("retro", "retro"), ("princesses", "princesses"), ("amber-steel", "ambre-acier"))},
 }
 GUIDES = {"leviathan": "guide.html", "detectives": "guide-detectives.html", "circle": "guide-circle.html", "green-steel": "guide-evasif.html", "purple-steel": "guide-amethyste-acier.html",
-          "yurple": "guide-ambre-amethyste.html", "retro": "guide-retro.html", "princesses": "guide-princesses.html"}      # archétype de meta.json → son guide
+          "yurple": "guide-ambre-amethyste.html", "retro": "guide-retro.html", "princesses": "guide-princesses.html", "amber-steel": "guide-ambre-acier.html"}      # archétype de meta.json → son guide
 # « En bref » de chaque guide : le plan en une phrase, la carte qui fait tourner le deck, la liste pour commencer
 EN_BREF = {
     "leviathan": ("Bannis Olaf avec le Rétro-fusil pour jouer le Léviathan gratuitement : le plateau adverse disparaît, deux fois s'il le faut.", "Olaf, puis le Rétro-fusil", "leviathan-tampa"),
@@ -204,15 +216,17 @@ EN_BREF = {
     "purple-steel": ("Gagne chaque défi avec des petits personnages qui frappent fort, puis épuise tout le plateau adverse avec Démona.", "Shere Khan, puis Démona", "amethyste-acier-moxjeremy"),
     "yurple": ("Prends deux encres d'avance, puis épuise et défie : un adversaire qui ne part pas à l'aventure ne gagne pas.", "Grand-Mère Feuillage et Bayonne", "ambre-amethyste-jsho"),
     "retro": ("Transforme tes personnages en plus gros avec le Rétro-fusil, de Rox jusqu'à Prince Philippe, qui balaie les blessés.", "Milo, puis le Rétro-fusil", "retro-jordenjorden"),
-    "princesses": ("Remplis le plateau en deux tours, puis envoie tout le monde à l'aventure le même tour qu'Elinor.", "Elinor en premier, Tac en second", "princesses-nguyen")}
+    "princesses": ("Remplis le plateau en deux tours, puis envoie tout le monde à l'aventure le même tour qu'Elinor.", "Elinor en premier, Tac en second", "princesses-nguyen"),
+    "amber-steel": ("Pose deux petits personnages par tour, bloque les actions adverses avec Toulouse, et cours vers les 20 Lore.", "Bob, puis Lilo et Stitch", "ambre-acier-quigley")}
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
+RUBRIQUES["deck-demarrage.html"] = ("saphir", ["Madam Mim - Resourceful Trickster", "Baymax - Amped Up", "Arthur - Jousting Knight"])
 RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "sources.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
 PROMOS = {"P4": "Promos, année 4", "P3": "Promos, année 3", "P2": "Promos, année 2", "P1": "Promos, année 1", "PD1": "Promos de produits", "RPH": "Ravensburger Play Hub",
-          "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
+          "C1": "Lorcana Challenge, année 1", "C2": "Lorcana Challenge, année 2", "CC1": "Série CC1", "CC2": "Série CC2", "D23": "Expo D23", "DIS": "Parcs et boutiques Disney"}
 ENCRES = ["Ambre", "Améthyste", "Émeraude", "Rubis", "Saphir", "Acier"]
 
 
@@ -705,19 +719,89 @@ def liens_termes(fichier: str):
 
 
 def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
-    """(HTML, cartes citées) : {Nom anglais|libellé} devient un lien vers la carte, [[terme]] un lien vers l'encyclopédie."""
+    """(HTML, cartes citées) : {Nom anglais|libellé} devient un lien vers la carte, <!--image:Nom anglais--> son visuel, [[terme]] un lien vers l'encyclopédie."""
     lien, citees = liens_cartes(base, source)
     corps = re.sub(r"\[\[([^\]]+)\]\]", liens_termes(source), texte if texte is not None else (ASSETS / source).read_text(encoding="utf-8"))
+    images = {c["cle"]: base["images"] + c["imp"][0]["mini"] for c in base["cartes"]}
+
+    def image(x):   # le nom de la carte, juste à côté, ouvre la même fiche : l'image ne se répète ni au clavier ni au lecteur d'écran
+        bouton = lien(x)
+        return (bouton[:bouton.index(">")].replace('class="lien"', 'class="carte" tabindex="-1" aria-hidden="true"')
+                + f'><img src="{e(images[cle(x[1])])}" alt="" width="367" height="512" loading="lazy" decoding="async"></button>')
+
+    corps = re.sub(r"<!--image:([^>]+?)-->", image, corps)
     return re.sub(r"\{([^}]+)\}", lien, corps), citees
 
 
 def bloc_encrables(slug: str, base: dict) -> str:
-    """<!--encrables:<deck>--> d'un guide : combien de cartes de cette liste vont en encre, et lesquelles ne le peuvent jamais (calculé)."""
+    """<!--encrables:<deck>--> d'un guide : schéma de la réserve d'encre (un hexagone par carte, pleins = encrables) et cartes jamais encrables en images (calculé)."""
     d = charger_deck(slug, base)
     jamais = [(q, c) for q, c in d["liste"] if not c["encrable"]]
-    noms = ", ".join(f'{q} × {{{c["en"]}}}' for q, c in jamais)
-    return (f'Liste de référence, <a href="{slug}.html">{e(d["titre"])}</a> : <strong>{d["encrables"]} cartes encrables sur {d["total"]}</strong>. '
-            + (f'Ne peuvent jamais aller en encre : {noms}.' if jamais else 'Toutes peuvent aller en encre.'))
+    n, total, par_ligne = d["encrables"], d["total"], 16
+    trace = "M8 0 15 4V12L8 16 1 12V4Z"
+    hexas = "".join(f'<path class="{"plein" if k < n else "vide"}" d="{trace}" transform="translate({(k % par_ligne) * 16 + (k // par_ligne % 2) * 8 + 1} {k // par_ligne * 14 + 1})"/>' for k in range(total))
+    haut = (total - 1) // par_ligne * 14 + 18
+    en_main = f"{7 * n / total:.1f}".replace(".", ",")
+    schema = (f'<figure class="schema-encre"><svg viewBox="0 0 {par_ligne * 16 + 10} {haut}" role="img" aria-label="{n} cartes encrables sur {total}">{hexas}</svg>'
+              f'<figcaption><strong>{n} cartes sur {total}</strong> peuvent aller dans l\'encre : {en_main} sur tes 7 cartes de départ, en moyenne. '
+              f'<span class="info">Compté sur <a href="{slug}.html">{e(d["titre"])}</a>.</span></figcaption></figure>')
+    if not jamais:
+        return f'<div class="encrables">{schema}</div>'
+    cartes = "".join(f'<li><!--image:{c["en"]}--><span><b>{q}</b> × {{{c["en"]}|{c["nom"].split(" - ")[0]}}}</span></li>' for q, c in jamais)
+    return f'<div class="encrables">{schema}<div><h3>Jamais dans l\'encre</h3><ul class="jamais-encre">{cartes}</ul></div></div>'
+
+
+LISTES_NOMS = {"detectives": "Detectives", "circle": "Circle of Life", "evasif": "Émeraude/Acier", "princesses": "Ambre/Émeraude aggro",
+               "amethyste-acier": "Améthyste/Acier", "ambre-amethyste": "Ambre/Améthyste", "leviathan": "Rubis/Émeraude", "retro": "Rétro", "ambre-acier": "Ambre/Acier"}
+
+
+def en_liste(x: list) -> str:
+    return " et ".join([", ".join(x[:-1]), x[-1]] if len(x) > 1 else x)
+
+
+def bloc_listes(slug: str, base: dict) -> str:
+    """<!--listes:<deck>--> d'un guide : cartes qui montent et qui baissent entre deux tournois, et résultats par carte (assets/listes.json,
+    écrit par comparer_listes.py). Tout est calculé : un nouveau relevé ne laisse aucune phrase périmée."""
+    releve = json.loads((ASSETS / "listes.json").read_text(encoding="utf-8"))
+    d, (a, b) = releve["decks"][slug], releve["tournois"]
+    if "cartes" not in d:
+        return '<p class="texte-libre">Pas assez de listes publiées aux deux derniers grands tournois pour comparer sans se tromper.</p>'
+    noms = {c["en"]: c["nom"] for c in base["cartes"]}
+    lien = lambda c: f"{{{c}|{noms[c]}}}"
+    (na, nb), total = d["listes"], lambda v: (v[0] or 0, v[1] or 0)
+    ecart = lambda x: total(x[1])[1] - total(x[1])[0]
+    tri = sorted(d["cartes"].items(), key=lambda x: (-ecart(x), x[0]))
+    montent, baissent = [x for x in tri if ecart(x) >= 10][:6], [x for x in tri[::-1] if ecart(x) <= -10][:4]
+    choix = montent + baissent
+    inconnu = any(None in v for _, v in choix)
+
+    def case(v, autre):
+        if v is None:
+            return "<td>hors top 150</td>"
+        return f"<td><strong>{v} %</strong></td>" if autre is not None and v > autre else f"<td>{v} %</td>"
+    lignes = "".join(f'<tr><th scope="row">{lien(c)}</th>{case(v[0], v[1])}{case(v[1], v[0])}</tr>\n' for c, v in choix)
+    socle = [c for c, v in d["cartes"].items() if None not in v and min(v) >= 90]
+    n, k = d["listes30"], d["finales30"]
+    assez = [(c, p, t) for c, (p, t) in d["resultats"].items() if 10 <= p <= 80 and c in noms]
+    fortes = sorted([x for x in assez if x[2] >= 1.4 and k * x[1] * x[2] / 100 >= 4.95], key=lambda x: -x[2])[:3]
+    faibles = sorted([x for x in assez if x[2] <= .7 and k * x[1] / 100 >= 5], key=lambda x: x[2])[:2]
+    taux = lambda x: f"{lien(x[0])} ({100 * k / n * x[2]:.0f} %)"
+    moyenne = f"{100 * k / n:.1f}".replace(".", ",")
+    if fortes or faibles:
+        resultat = (f"sur {n} listes des 30 derniers jours, {moyenne} % atteignent une phase finale."
+                    + (f" C'est plus avec {en_liste([taux(x) for x in fortes])}." if fortes else "") + (f" C'est moins avec {en_liste([taux(x) for x in faibles])}." if faibles else ""))
+    else:
+        resultat = f"sur {n} listes des 30 derniers jours, {moyenne} % atteignent une phase finale, et aucune carte ne s'en écarte assez nettement pour conclure."
+    petit = f" {a['nom']} ne compte que {na} listes : une seule de plus déplace un chiffre d'environ {100 / na:.0f} points." if na < 50 else ""
+    puces = ([f"<li><strong>Ce qui ne bouge pas</strong> : {'une carte est' if len(socle) == 1 else f'{len(socle)} cartes sont'} dans au moins neuf listes sur dix aux deux tournois : {en_liste([lien(c) for c in socle])}.</li>"] if socle else [])
+    puces += [f"<li><strong>Populaire ne veut pas dire gagnant</strong> : {resultat}</li>",
+              f"<li><strong>Une piste, pas une preuve</strong> : ces résultats ne comptent que {k} phases finales, et les joueurs des deux tournois ne sont pas les mêmes.{petit}</li>"]
+    return (f'<p class="texte-libre">{na} listes {LISTES_NOMS[slug]} au DLC de {a["nom"]} ({date_fr(a["date"])}), {nb} à {b["nom"]} ({date_fr(b["date"])}) : la part de celles qui jouent chaque carte, au moins en un exemplaire.</p>\n'
+            f'<div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th>{a["nom"]}</th><th>{b["nom"]}</th></tr></thead><tbody>\n{lignes}</tbody></table></div>\n'
+            f'<ul class="texte">\n{chr(10).join(puces)}\n</ul>\n<p class="note">'
+            + ("« Hors top 150 » : la carte n'est pas parmi les 150 plus jouées du tournoi, tous decks confondus. Sa part exacte n'est pas connue. " if inconnu else "")
+            + f'Listes publiées sur Lorcanahunter pour <a href="{a["url"]}" target="_blank" rel="noopener">{a["nom"]}</a> et <a href="{b["url"]}" target="_blank" rel="noopener">{b["nom"]}</a> ; '
+            f'résultats par carte sur la <a href="https://lorcanahunter.com/archetype/{d["archetype"]}" target="_blank" rel="noopener">page du deck</a>. Relevé du {date_fr(releve["releve"])}.</p>')
 
 
 MAJ = re.compile(r"\A<!--maj:(\d{4}-\d{2}-\d{2})\|([^>]+)-->\n")   # 1re ligne d'un guide : jour où ses conseils ont changé, dernier grand tournoi pris en compte
@@ -742,6 +826,8 @@ def en_bref(a: str, base: dict) -> str:
     plan, cle_, liste = EN_BREF[a]
     fiches = {frozenset((f["a"], f["b"])): f'duel-{f["a"]}-{f["b"]}.html' for f in lire_fiches()}
     duels = sorted((round(v[0]), b) for (d, b), v in DUELS["mesures"].items() if d == a and frozenset((a, b)) in fiches)
+    if not duels:                                               # deck sans fiche de duel : le tableau de son guide
+        duels, fiches = sorted((round(v[0]), b) for (d, b), v in DUELS["mesures"].items() if d == a and b in GUIDES), {frozenset((a, b)): "#matchups" for b in GUIDES}
     lien = lambda x: f'<a href="{fiches[frozenset((a, x[1]))]}">{e(DUELS["noms"][x[1]])}</a>, {x[0]} % en ligne'
     return (f'<aside class="en-bref" aria-label="Le deck en bref">{embleme_du_deck(a, 150)}<div><p class="plan">{e(plan)}</p>'
             f'<dl><div><dt>La clé</dt><dd>{e(cle_)}</dd></div><div><dt>Meilleur duel</dt><dd>{lien(duels[-1])}</dd></div><div><dt>Pire duel</dt><dd>{lien(duels[0])}</dd></div>'
@@ -755,6 +841,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     texte = re.sub(r"<!--encrables:([a-z0-9-]+)-->", lambda x: bloc_encrables(x[1], base), MAJ.sub("", (ASSETS / source).read_text(encoding="utf-8")))
     actions = re.search(r'<p class="actions">.*?</p>\n', texte, re.S) or sys.exit(f"{source} : barre d'ancres absente")
     texte = texte[:actions.end()] + ligne_maj(*date_guide(source), archetype in EN_BREF) + "\n" + (en_bref(archetype, base) if archetype in EN_BREF else "") + texte[actions.end():]
+    texte = re.sub(r"<!--listes:([a-z-]+)-->", lambda x: bloc_listes(x[1], base), texte)
     texte = re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte)
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
@@ -1125,13 +1212,16 @@ def page_duel(f: dict, base: dict, m: dict) -> tuple:
     if g + d >= 50:
         chiffres += partage(e(DUELS["tournoi"][0]), 100 * g / (g + d), f'{g + d} matchs, par paire d\'encres (<a href="{e(DUELS["tournoi"][1])}" target="_blank" rel="noopener">Lorcanahunter</a>)')
 
+    entraines = json.loads((ASSETS / "mulligan.json").read_text(encoding="utf-8"))["decks"]   # pas de lien vers l'entraîneur pour un deck qu'il ne connaît pas
+    entrainer = ' · <a href="mulligan.html">S\'entraîner au mulligan</a>'
+
     def camp(i, autre):
         c, x = f["camps"][i], archetypes[i]
         blocs = "".join(f'<h3>{t}</h3><ul>{"".join(f"<li>{p}</li>" for p in c[k])}</ul>' for k, t in (("garder", "Garde en main de départ"), ("renvoyer", "Renvoie"), ("plan", "Ton plan"), ("craindre", "Ce qui te menace")))
         guide = "guide.html" if i == "leviathan" else x["lien"]
         return (f'<section id="{i}"><h2>Tu joues {e(court[i])}</h2><p class="situation">{pastilles(x["encres"])} {verdict(verdict_mesure(i, [autre]))}</p>'
                 f'<p class="texte-libre"><strong>{c["resume"]}</strong></p>{blocs}'
-                f'<p><a href="{e(guide)}">Le guide du deck</a> · <a href="mulligan.html">S\'entraîner au mulligan</a></p></section>')
+                f'<p><a href="{e(guide)}">Le guide du deck</a>{entrainer if i in entraines else ""}</p></section>')
 
     titre = f"{court[a]} contre {court[b]}"
     texte = f"""<h1>{e(titre)}</h1>
@@ -1173,6 +1263,52 @@ def lire_nouveautes() -> list:
         if not x["titre"] or not x["lien"]:
             raise SystemExit(f"nouveautes.json : entrée incomplète {x}")
     return sorted(entrees, key=lambda x: x["date"], reverse=True)
+
+
+AGENDAS = {"lorcana.ics": ("Toutes les dates", "Lorcana : toutes les dates"), "lorcana-europe.ics": ("Europe seulement", "Lorcana : Europe")}
+
+
+def flux_agenda(agenda: dict, base: dict, fichier: str) -> str:
+    """Calendrier auquel un agenda s'abonne (iCalendar, RFC 5545) : grands tournois et sorties de chapitres.
+    L'UID ne dépend pas de la date : un tournoi décalé est déplacé chez l'abonné, pas ajouté une deuxième fois."""
+    def saison(iso):                                          # d'août à juillet : le Challenge d'une même ville revient l'année suivante
+        return int(iso[:4]) - (iso[5:7] < "08")
+
+    def ligne(champ, valeur):
+        """Une ligne fait 75 octets au plus ; la suite commence par une espace, sans couper un caractère accentué."""
+        sortie, n = "", 0
+        for x in f"{champ}:{valeur}":
+            taille = len(x.encode("utf-8"))
+            if n + taille > 75:
+                sortie, n = sortie + "\r\n ", 1
+            sortie, n = sortie + x, n + taille
+        return sortie + "\r\n"
+
+    def texte(x):
+        return x.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    page = f"{ADRESSE}tournois.html#calendrier"
+    evenements = [(x["debut"], x["fin"], x["nom"], x["lieu"], f'{cle(x["nom"])}-{saison(x["debut"])}',
+                   f'Dates relevées sur la page officielle le {date_fr(agenda["verifie"])}. Vérifie-les avant de réserver : {agenda["source"]}')
+                  for x in agenda["evenements"] if x.get("europe") or fichier == "lorcana.ics"]
+    depuis = min(x["debut"] for x in agenda["evenements"])
+    for c in base["chapitres"]:
+        if c["sortie"] >= depuis:
+            for jour, nom, quand in ((c["avant"], "Avant-première", "avant"), (c["sortie"], "Sortie", "sortie")):
+                if jour:
+                    evenements.append((jour, jour, f'{nom} : {c["nom"]}', "En boutique", f'chapitre-{c["code"]}-{quand}', f'Chapitre {c["code"]} de Disney Lorcana.'))
+    uids = [x[4] for x in evenements]
+    if len(set(uids)) != len(uids):
+        raise SystemExit(f"{fichier} : deux événements ont le même identifiant")
+    corps = ""
+    for debut, fin, nom, lieu, uid, note in sorted(evenements):
+        lendemain = datetime.date.fromisoformat(fin) + datetime.timedelta(days=1)      # DTEND est exclu : le lendemain du dernier jour
+        corps += ("BEGIN:VEVENT\r\n" + ligne("UID", f"{uid}@{DOMAINE}") + ligne("DTSTAMP", agenda["verifie"].replace("-", "") + "T000000Z")
+                  + ligne("DTSTART;VALUE=DATE", debut.replace("-", "")) + ligne("DTEND;VALUE=DATE", lendemain.strftime("%Y%m%d"))
+                  + ligne("SUMMARY", texte(nom)) + ligne("LOCATION", texte(lieu)) + ligne("DESCRIPTION", texte(note)) + ligne("URL", page)
+                  + "TRANSP:TRANSPARENT\r\nEND:VEVENT\r\n")                             # TRANSPARENT : ne marque pas l'abonné comme occupé
+    return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + ligne("PRODID", f"-//{DOMAINE}//Agenda Lorcana//FR") + "CALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n"
+            + ligne("X-WR-CALNAME", texte(AGENDAS[fichier][1])) + "REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n" + corps + "END:VCALENDAR\r\n")
 
 
 def flux_nouveautes() -> str:
@@ -1257,7 +1393,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 {liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
-{liens(("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
+{liens(("deck-demarrage.html", "Premier deck", "treasure-chest"), ("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
 <section class="chemin cartes-chemin"><h2>Les cartes</h2>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
 {liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("testeur.html", "Testeur de deck", "flask"))}</section>
@@ -1269,7 +1405,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
 <div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 <section class="galerie" aria-labelledby="choisir"><h2 id="choisir">Choisis ton deck</h2>
-<p class="texte-libre">Huit grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
+<p class="texte-libre">Neuf grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
 {vitraux(m, matchups)}
 <p class="actions"><a href="tier-list.html">Lequel est le plus fort ?</a><a href="quel-deck.html">Lequel me va ?</a><a href="decks.html">Toutes les listes et leur prix</a></p></section>
 {chemins}
@@ -1304,6 +1440,7 @@ def page_decks(decks: list, base: dict) -> str:
 <h2 id="d-outils">Pour n'importe quel deck</h2>
 <ul class="texte outils"><li><a href="testeur.html">Testeur de deck</a> : colle une liste pour voir sa légalité, sa courbe et son prix.</li>
 <li><a href="pioche.html">Chances de pioche</a> : la probabilité de trouver tes cartes à chaque tour.</li>
+<li><a href="deck-demarrage.html">Decks de démarrage</a> : les listes du coffret, et dix cartes à ajouter.</li>
 <li><a href="budget.html">Le prix des decks</a> : ce que coûte chaque liste, et les cartes à acheter en premier.</li>
 <li><a href="meta.html">Le méta du chapitre</a> : les decks qui gagnent en ce moment.</li></ul>"""
 
@@ -1598,7 +1735,7 @@ def page_regles(mots: list, base: dict) -> str:
 <h2 id="errata">Errata</h2>
 <p>Ces cartes se jouent avec le nouveau texte, même si la tienne porte l'ancien.</p>
 <ul class="texte corrections">{corrigees}</ul>
-<p class="note">Pour les autres erreurs de traduction : <a href="https://hexastix.github.io/lorcana-errata/" target="_blank" rel="noopener">lorcana-errata</a>.</p>
+<p>D'autres cartes françaises ont une erreur de traduction, sans errata officiel : <a href="mal-imprimees.html">toutes les cartes mal imprimées</a>.</p>
 
 <h2 id="questions">Questions de règles</h2>
 <p>Ces cartes ont des réponses détaillées. Ouvre une carte, puis « Questions de règles ».</p>
@@ -1985,7 +2122,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
         corps = (ASSETS / source).read_text(encoding="utf-8")
         i = corps.index('id="depart"')
         depart = corps[i:corps.index("<h2", i + 5)]
-        listes = {h: re.findall(r"<li>(.*?)</li>", ul, re.S) for h, ul in re.findall(r"<h3>(.*?)</h3><ul>(.*?)</ul>", depart, re.S)}
+        listes = {h: re.findall(r"<li(?: class=\"sans-image\")?>(.*?)</li>", ul, re.S) for h, ul in re.findall(r"<h3>(.*?)</h3><ul>(.*?)</ul>", depart, re.S)}
         if set(listes) != {"À garder", "À renvoyer"}:
             raise SystemExit(f"{source} : la section #depart doit avoir « À garder » et « À renvoyer »")
         main = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{e(en_texte(x, base))}</li>" for x in listes[h])}</ul></div>' for h in ("À garder", "À renvoyer"))
@@ -2062,7 +2199,7 @@ def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
             if r["conseil"] not in ("garder", "renvoyer", "libre"):
                 raise SystemExit(f"mulligan.json ({aid}) : conseil inconnu : {r['conseil']}")
             regles.append({k: v for k, v in r.items() if k != "cartes"} | {"cles": cles(r["cartes"])}
-                          | ({"contre": adversaires(r["contre"])} if "contre" in r else {}) | ({"sauf_contre": adversaires(r["sauf_contre"])} if "sauf_contre" in r else {}))
+                          | ({"contre": adversaires(r["contre"])} if "contre" in r else {}) | ({"sauf_contre": adversaires(r["sauf_contre"])} if "sauf_contre" in r else {}) | ({"avec": cles(r["avec"])} if "avec" in r else {}))
         mains = [{k: v for k, v in h.items() if k != "cartes"} | ({"cles": cles(h["cartes"])} if "cartes" in h else {}) for h in x["mains"]]
         a = archetypes[aid]
         donnees[aid] = {"nom": a["nom"], "guide": "guide.html" if aid == "leviathan" else a.get("lien", ""), "listes": listes, "regles": regles, "mains": mains}
@@ -2512,7 +2649,7 @@ def page_apprendre(base: dict) -> str:
 <p>Tout l'art du jeu est là : avancer vers 20, ou freiner l'autre ?</p></li>
 </ol>
 <h2>Et maintenant ?</h2>
-<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="cartes.html?deck=1&amp;core=1">Construire un premier deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="quiz.html">Tester tes mots-clés</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
+<p class="actions"><a class="bouton" href="compteur.html">Ouvrir le compteur de partie</a> <a href="regles.html">Voir toutes les règles et les mots-clés</a> <a href="deck-demarrage.html">Choisir ton premier deck</a> <a href="cartes.html?deck=1&amp;core=1">Construire un deck</a> <a href="chroniques.html">Découvrir l'histoire du royaume</a> <a href="quiz.html">Tester tes mots-clés</a> <a href="jeu.html">Jouer à la carte mystère</a></p>
 {donnees_page(montrees, base)}"""
 
 
@@ -2540,11 +2677,15 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
     proches = "".join(map(locale, region["evenements"]))
     europe = [x for x in agenda["evenements"] if x.get("europe")]
     ailleurs = [x for x in agenda["evenements"] if not x.get("europe")]
+    abonnements = "".join(f'''<div><h4>{nom}</h4><p>{detail}</p>
+<p class="actions"><a class="bouton" href="webcal://{DOMAINE}/{f}">S'abonner</a><button type="button" class="copier second" data-texte="{ADRESSE}{f}" data-js>Copier l'adresse</button></p>
+<noscript><p class="info">Adresse : <code>{ADRESSE}{f}</code></p></noscript></div>''' for (f, (nom, _)), detail in
+                          zip(AGENDAS.items(), ("Les grands tournois du monde entier et les sorties de chapitres.", "Les grands tournois européens et les sorties de chapitres.")))
     rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
     tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
     return f"""<h1>Tournois Lorcana</h1>
 <p class="chapo">Les prochaines dates, le chemin jusqu'aux Mondiaux et le score à viser pour passer en top cut.</p>
-<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
+<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#agenda">Dans ton agenda</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
 <h2 id="region">{e(region["nom"])}</h2>
 <ul class="agenda">{proches}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>
 <p class="note">Relevé du {date_age(region["releve"], 30)} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
@@ -2553,6 +2694,13 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
 <details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
 <p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
 Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
+<h3 id="agenda">Dans ton agenda</h3>
+<p class="texte-libre">Abonne-toi une fois : si une date change ici, elle change aussi dans ton agenda.</p>
+<div class="duo">{abonnements}</div>
+<ul class="texte"><li><strong>iPhone, iPad, Mac</strong> : touche « S'abonner », puis confirme.</li>
+<li><strong>Google Agenda</strong> : copie l'adresse, puis ouvre calendar.google.com sur un ordinateur. À côté de « Autres agendas », choisis « + », puis « À partir de l'URL ». Il apparaît ensuite sur ton téléphone.</li>
+<li><strong>Outlook</strong> : copie l'adresse, puis choisis « Ajouter un calendrier » et « S'abonner à partir du web ».</li></ul>
+<p class="note">Ton agenda relit les dates à son rythme : compte plusieurs heures, parfois plus d'un jour. Pour arrêter, supprime le calendrier de ton agenda. Le site ne sait pas qui est abonné.</p>
 
 <h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
 <p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
@@ -2630,6 +2778,7 @@ def page_arbitre() -> str:
 <p id="droit-reponse" role="status"></p></div>
 <noscript><ul class="texte">{"".join(f"<li><strong>{e(g)}</strong> : {'oui' if ok else 'non'}. {e(p)}</li>" for g, ok, p, _ in d["droit"])}</ul></noscript>
 <script type="application/json" id="donnees-droit">{json_page(d["droit"])}</script>
+<p class="texte-libre">Le texte de ta carte paraît faux ? Regarde les <a href="mal-imprimees.html">cartes françaises mal imprimées</a>.</p>
 <h2 id="a-l-etranger">Jouer à l'étranger</h2>
 <p class="texte-libre">Turin, Zurich, Utrecht, Düsseldorf : touche une phrase pour l'afficher en grand, puis tourne-la vers ton adversaire. À Utrecht, l'anglais suffit.</p>
 <div id="langues" class="choix-antiseche" role="group" aria-label="Langue des phrases" hidden><button type="button" value="en">Anglais</button><button type="button" value="de">Allemand</button><button type="button" value="it">Italien</button></div>
@@ -2670,6 +2819,32 @@ def matrice_avis(m: dict, matchups: dict) -> list:
     return [[valeur(a, b) for b in ids] for a in ids]
 
 
+# Conseils de deux joueurs de Podcana (épisode 166, 29/12/2026) : ce que tu croises, qui sont ces adversaires, puis (deck conseillé, par qui)
+SALLES = [
+    ("Beaucoup de Detectives", ["detectives"], [("princesses", "les deux")]),
+    ("Beaucoup d'Améthyste ou d'Acier au milieu de gamme", ["purple-steel", "yurple", "green-steel"], [("leviathan", "les deux")]),
+    ("Beaucoup d'aggro Ambre", ["princesses", "amber-steel"], [("leviathan", "l'un"), ("purple-steel", "l'autre")]),
+    ("Beaucoup de contrôle", ["circle", "leviathan", "retro"], [("amber-steel", "l'un"), ("retro", "l'autre, si tu connais bien le deck")]),
+    ("Un peu de tout", None, [("detectives", "l'un"), ("yurple", "l'autre")]),
+]
+
+
+def table_salles(decks: list, avis: list) -> str:
+    """« Selon ta salle » : le conseil des joueurs, et ce qu'en disent les avis de matchups du site (moyenne pondérée par la part de chaque adversaire)."""
+    rang = {d["id"]: i for i, d in enumerate(decks)}
+    lignes = ""
+    for salle, adversaires, choix in SALLES:
+        for n, (deck, qui) in enumerate(choix):
+            i = rang[deck]
+            notes = [(avis[i][rang[a]], decks[rang[a]]["part"]) for a in (adversaires or rang) if a != deck and avis[i][rang[a]] is not None]
+            moyenne = sum(v * p for v, p in notes) / sum(p for _, p in notes)
+            accord = "Favorables" if moyenne >= 0.5 else "Défavorables" if moyenne <= -0.5 else "Partagés"
+            tete = f'<th scope="rowgroup" rowspan="{len(choix)}">{e(salle)}</th>' if n == 0 else ""
+            lignes += f'<tr>{tete}<td><a href="{e(decks[i]["guide"])}">{e(decks[i]["nom"])}</a><br><span class="info">{e(qui)}</span></td><td>{accord}</td></tr>'
+    return ('<div class="tableau"><table class="comparatif gauche"><thead><tr><th scope="col">Dans ta salle</th><th scope="col">Leur choix</th>'
+            f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
+
+
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
     parts = parts_decks(m, matchups)
@@ -2694,6 +2869,10 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p id="resume-terrain" class="texte-libre" role="status"></p>
 <ol id="classement-decks" class="classement-decks"></ol>
 <p class="note">Le pourcentage est la part des matchs gagnés à niveau égal. Un deck que tu connais par cœur vaut souvent plus que deux ou trois points ici.</p></section></div>
+<h2 id="salle">Tu connais ta salle ? L'avis de deux joueurs</h2>
+<p class="texte-libre">En boutique, on recroise souvent les mêmes decks. Voici ce que choisiraient les deux joueurs de <a href="https://youtu.be/j0o6h-tWiXw" target="_blank" rel="noopener">How to ATTACK Your Local Meta</a> (Podcana 166, 29/12/2026), à côté de ce que disent nos propres matchups.</p>
+{table_salles(decks, avis)}
+<p class="note">Ce sont des avis, pas des mesures, et l'un des deux est un spécialiste de Leviathan Retro. Quand la dernière colonne dit « Défavorables », nos matchups les contredisent : essaie quelques parties avant de choisir.</p>
 <h2 id="preparation">Avec mon deck, que travailler d'abord ?</h2>
 <div class="champ choix-deck"><label for="mon-choix">Mon deck</label><select id="mon-choix">{"".join(f'<option value="{e(d["id"])}">{e(d["nom"])}</option>' for d in decks if d["guide"])}</select></div>
 <p id="phrase-preparation" class="texte-libre" role="status"></p>
@@ -2866,6 +3045,81 @@ def page_lieux(base: dict, decks: list) -> str:
 {donnees_page(citees, base)}"""
 
 
+def marquer(avant: str, apres: str) -> tuple:
+    """Les deux textes en HTML, avec <mark> sur les mots qui diffèrent."""
+    a, b = avant.split(" "), apres.split(" ")
+    ha, hb = [], []
+    for op, i, j, k, l in difflib.SequenceMatcher(None, [x.lower().strip(".,") for x in a], [x.lower().strip(".,") for x in b], autojunk=False).get_opcodes():
+        for sortie, mots in ((ha, a[i:j]), (hb, b[k:l])):
+            if mots:
+                sortie.append(e(" ".join(mots)) if op == "equal" else f'<mark>{e(" ".join(mots))}</mark>')
+    return " ".join(ha), " ".join(hb)
+
+
+STATUTS = {"errata": "Errata officiel", "visuel": "Visuel officiel corrigé, sans annonce trouvée",
+           "reedition": "Texte corrigé à la réédition", "aucun": "Aucune correction officielle trouvée"}
+
+
+def page_mal_imprimees(base: dict) -> str:
+    """Les cartes françaises dont le texte en carton change le jeu (assets/mal-imprimees.json, posé sur les cartes par donnees.py)."""
+    d = json.loads((ASSETS / "mal-imprimees.json").read_text(encoding="utf-8"))
+    fautes = [(c, x) for c in base["cartes"] for x in c.get("imprime", [])]
+    attendu = len(d["cartes"]) + len(d["rempart"]["cartes"])
+    if len(fautes) != attendu:
+        raise SystemExit(f"mal-imprimees.json : {attendu} cartes, {len(fautes)} dans cartes.json. Relance donnees.py.")
+    citees = []
+
+    def touchees(c, x):
+        return [i for i in c["imp"] if i["id"] in x["ids"]]
+
+    def rang(cx):
+        i = touchees(*cx)[0]
+        return int(i["set"]), i["num"]
+
+    def bouton(c):
+        citees.append(c)
+        return f'<button type="button" class="lien" data-i="{len(citees) - 1}">{e(c["nom"])}</button>'
+
+    def ou(c, x):
+        return " et ".join(f'n° {i["num"]}' for i in touchees(c, x)) + f', {e(base["sets"][touchees(c, x)[0]["set"]])}'
+
+    def signalee(x):
+        return " · texte imprimé signalé par la communauté" if x.get("preuve") == "signalement" else ""
+
+    def fiche(c, x):
+        avant, apres = marquer(x["imprime"], x["lire"])
+        i = touchees(c, x)[0]
+        return (f'<li><img loading="lazy" width="367" height="512" alt="" src="{e(base["images"] + i["mini"])}"><div><h3>{bouton(c)}</h3><p class="info">{ou(c, x)}</p>'
+                f'<p class="change">{e(x["effet"])}</p><dl><dt>Imprimé</dt><dd>{avant}</dd><dt>À lire</dt><dd>{apres}</dd></dl>'
+                f'<p class="info">{STATUTS[x["statut"]]}{signalee(x)}</p></div></li>')
+
+    seules = sorted((cx for cx in fautes if "groupe" not in cx[1]), key=rang)
+    rempart = sorted((cx for cx in fautes if "groupe" in cx[1]), key=rang)
+    core, autres = [cx for cx in seules if cx[0]["core"]], [cx for cx in seules if not cx[0]["core"]]
+    r = d["rempart"]
+    avant, apres = marquer(r["imprime"], r["lire"])
+    liste = "".join(f'<li>{bouton(c)} <span class="info">{ou(c, x)}{", jouable en Core" if c["core"] else ""}{signalee(x)}</span></li>' for c, x in rempart)
+    return f"""<h1>Ta carte française dit autre chose</h1>
+<p class="chapo">{len(fautes)} cartes françaises portent une erreur qui change le jeu. Voici ce qui est imprimé, et comment les jouer.</p>
+<p class="actions"><a href="#core">En Core ({len(core)})</a><a href="#rempart">Rempart ({len(rempart)})</a><a href="#autres">Les autres ({len(autres)})</a><a href="#en-tournoi">En tournoi</a></p>
+<h2 id="core">Jouables en Core</h2>
+<ul class="mal-imprimees">{"".join(fiche(*cx) for cx in core)}</ul>
+<h2 id="rempart">Rempart : la même erreur sur {len(rempart)} cartes</h2>
+<p class="texte-libre">{e(r["effet"])}</p>
+<dl class="texte-carte"><dt>Imprimé</dt><dd>{avant}</dd><dt>À lire</dt><dd>{apres}</dd></dl>
+<ul class="texte">{liste}</ul>
+<p class="actions"><a href="mot-rempart.html">Rempart en détail</a></p>
+<h2 id="autres">Les autres cartes</h2>
+<p class="texte-libre">Elles ne sont plus jouables en Core, mais elles servent en Infinity et entre amis.</p>
+<ul class="mal-imprimees">{"".join(fiche(*cx) for cx in autres)}</ul>
+<h2 id="en-tournoi">En tournoi</h2>
+<ul class="texte"><li><strong>Errata officiel</strong> : la carte se joue avec le nouveau texte, même si la tienne porte l'ancien.</li>
+<li><strong>Sans annonce officielle</strong> : c'est une erreur de traduction signalée, pas un errata. Montre la carte anglaise ou l'application officielle, et demande à l'arbitre avant la ronde : c'est lui qui tranche.</li>
+<li><strong>Le visuel de nos fiches</strong> vient de Ravensburger. Il est souvent déjà corrigé, donc différent de ta carte.</li></ul>
+<p class="note">Vérifié le {date_age(d["verifie"], 120)}, avec les <a href="{REGLES_FR}" target="_blank" rel="noopener">règles complètes</a> {d["regles"]} et les textes de <a href="https://lorcanajson.org/" target="_blank" rel="noopener">LorcanaJSON</a>. Point de départ : le relevé communautaire <a href="{d["source"]}" target="_blank" rel="noopener">lorcana-errata</a>, qui liste aussi les erreurs sans effet sur le jeu.</p>
+{donnees_page(citees, base)}"""
+
+
 def page_budget(base: dict, decks: list) -> str:
     """« Combien coûte un deck ? » : les listes de tournoi du site, chiffrées avec les prix de cartes.json (version la moins chère)."""
     citees, tries = [], sorted(decks, key=lambda d: d["prix"])
@@ -2909,8 +3163,76 @@ def page_budget(base: dict, decks: list) -> str:
 <li><strong>Groupe tes achats.</strong> Quelques vendeurs seulement : avec des cartes à 10 centimes, le port peut coûter plus que les cartes.</li>
 <li><strong>Prends la version simple.</strong> Brillante ou illustrée autrement, la carte se joue pareil.</li>
 <li><strong>Regarde ce que tu as déjà.</strong> <a href="collection.html">Ma collection</a> et le <a href="testeur.html">testeur de deck</a> t'aident à chiffrer ce qu'il te manque.</li></ul>
-<p class="actions"><a href="decks.html">Toutes les listes</a><a href="tresors.html">Les cartes les plus chères</a><a href="quel-deck.html">Quel deck jouer ?</a></p>
+<p class="actions"><a href="deck-demarrage.html">Débuter avec un deck de démarrage</a><a href="decks.html">Toutes les listes</a><a href="tresors.html">Les cartes les plus chères</a><a href="quel-deck.html">Quel deck jouer ?</a></p>
 {donnees_page(citees, base)}"""
+
+
+def page_demarrage(base: dict) -> str:
+    """Decks de démarrage : texte dans assets/demarrage-corps.html, listes, échanges et prix en boutique dans assets/demarrage.json.
+    Quantités, légalité et prix des cartes sont calculés ici : une liste fausse arrête la génération."""
+    doc = json.loads((ASSETS / "demarrage.json").read_text(encoding="utf-8"))
+    par_cle = {c["cle"]: c for c in base["cartes"]}
+    noms = {c["code"]: c["nom"] for c in base["chapitres"]}
+    lire = lambda x, ou: par_cle.get(cle(x["en"])) or sys.exit(f"demarrage.json, {ou} : carte inconnue : {x['en']}")
+    lien = lambda c: f'{{{c["en"]}}}'
+    texte = (ASSETS / "demarrage-corps.html").read_text(encoding="utf-8")
+    valeur = 0
+    for d in doc["decks"]:
+        ou = d["titre"]
+        liste = [(x["qte"], lire(x, ou)) for x in d["cartes"]]
+        plus, moins = ([(x["qte"], lire(x, ou), x.get("pourquoi", "")) for x in d[k]] for k in ("ajouter", "retirer"))
+        apres = collections.Counter({c["cle"]: q for q, c in liste})
+        for q, c, _ in plus:
+            apres[c["cle"]] += q
+        for q, c, _ in moins:
+            apres[c["cle"]] -= q
+        if (sum(q for q, _ in liste), sum(q for q, _, _ in plus), sum(q for q, _, _ in moins), sum(apres.values())) != (60, 10, 10, 60):
+            sys.exit(f"demarrage.json, {ou} : il faut 60 cartes, 10 ajouts et 10 retraits")
+        for k, q in apres.items():
+            c = par_cle[k]
+            if not 0 <= q <= c["max"] or not c["core"] or not set(c["encres"]) <= set(d["encres"]):
+                sys.exit(f"demarrage.json, {ou} : {c['nom']} : {q} exemplaires, Core {c['core']}, encres {c['encres']}")
+        prix = sum(q * (c["prix"] or 0) for q, c in liste)
+        valeur += prix
+        chiffres = (f'<p>{pastilles(d["encres"])} <span class="etiquette">Core</span></p>\n<div class="resume"><dl class="chiffres"><div><dt>Cartes</dt><dd>60</dd></div>'
+                    f'<div><dt>Encrables</dt><dd>{sum(q for q, c in liste if c["encrable"])}</dd></div><div><dt>À l\'unité</dt><dd>{euros(prix)}</dd></div></dl>\n{courbe({"liste": liste})}</div>')
+        blocs = ""
+        ordre = sorted(liste, key=lambda x: (x[1]["cout"], x[1]["nom"]))
+        for nom, pluriel in [("Personnage", "Personnages"), ("Action", "Actions"), ("Chanson", "Chansons"), ("Objet", "Objets"), ("Lieu", "Lieux")]:
+            membres = [x for x in ordre if famille(x[1]) == nom]
+            if membres:
+                lignes = "".join(f'<li><span>{q}</span> {lien(c)} <span class="info">{c["cout"]}{", brillante" if c["en"] in d["brillantes"] else ""}</span></li>' for q, c in membres)
+                blocs += f'<h4>{pluriel if sum(q for q, _ in membres) > 1 else nom} <span class="compte">{sum(q for q, _ in membres)}</span></h4>\n<ul class="decompte">{lignes}</ul>\n'
+        copie = lambda l, paires: e("\n".join(f"{q} {c[l]}" for q, c in paires))
+        modifie = [(q, par_cle[k]) for k, q in apres.items() if q]
+        bouton = lambda libelle, contenu, second="": f'<button type="button" class="copier{second}" data-texte="{contenu}" hidden>{libelle}</button>'
+        bloc_liste = (f'<h3 id="liste-{d["id"]}">La liste complète de {e(d["titre"])}</h3>\n<p class="note">Le chiffre après chaque nom est son coût en encre. Touche un nom pour voir la carte.</p>\n{blocs}'
+                      f'<p class="actions">{bouton("Copier la liste (français)", copie("nom", ordre))}{bouton("Copier la liste (anglais)", copie("en", ordre), " second")}</p>')
+        achat = sum(q * (c["prix"] or 0) for q, c, _ in plus)
+        rangs = "".join(f'<tr><th scope="row"><span class="qte-carte"><span>{q} ×</span> {lien(c)}</span></th><td>{euros(q * (c["prix"] or 0))}</td><td>{e(p)}</td></tr>' for q, c, p in plus)
+        echange = (f'<h3 id="dix-{d["id"]}">Les dix cartes à ajouter</h3>\n<p class="texte-libre">Environ <strong>{euros(achat)}</strong> les dix, sans le port, qui coûtera sans doute plus que les cartes : regarde d\'abord les classeurs de ta boutique.</p>\n'
+                   f'<div class="tableau"><table class="comparatif gauche echange"><thead><tr><th scope="col">Ajoute</th><th scope="col">Prix</th><th scope="col">Pourquoi</th></tr></thead><tbody>{rangs}</tbody></table></div>\n'
+                   f'<h4>À retirer</h4>\n<p class="texte-libre">Les cartes les plus lentes, et celles qui ont besoin d\'une autre pour servir.</p>\n<ul class="decompte">{"".join(f"<li><span>{q}</span> {lien(c)}</li>" for q, c, _ in moins)}</ul>\n'
+                   f'<p class="actions">{bouton("Copier le deck modifié (français)", copie("nom", modifie))}{bouton("Copier le deck modifié (anglais)", copie("en", modifie), " second")}</p>')
+        for nom, bloc in (("chiffres", chiffres), ("liste", bloc_liste), ("echange", echange)):
+            texte = texte.replace(f'<!--{nom}:{d["id"]}-->', bloc)
+    bas, haut = doc["boutique"]
+    texte = texte.replace("<!--releve-->", f'<p class="note maj">Page relue le <strong>{date_age(doc["releve"], 60)}</strong>. Prix des cartes : Cardmarket, {date_age(base["prix_du"], 10)}.</p>')
+    texte = texte.replace("<!--prix-->", f'<p class="texte-libre"><strong>Le prix :</strong> de {euros(bas)} à {euros(haut)} dans deux boutiques françaises en ligne, le {date_fr(doc["releve"])}. Les 120 cartes achetées à l\'unité, dans leur version la moins chère, '
+                          f'reviendraient à {euros(valeur)} environ, sans les frais de port. Tu paies donc surtout le confort : tout est là, prêt à jouer.</p>')
+    rangs = ""
+    for x in doc["anciens"]:
+        hors = [d["hors_core"] for d in x["decks"]]
+        etat = "Autorisés" if not any(hors) else "Interdits"
+        detail = "" if not any(hors) else " : aucune carte autorisée" if min(hors) == 60 else f" : {min(hors)} à {max(hors)} cartes interdites sur 60"
+        decks = "<br>".join(f'{e(d["titre"])} <span class="info">{e("/".join(i for i in ENCRES if i in d["encres"]))}</span>' for d in x["decks"])
+        rangs += f'<tr><th scope="row">Chapitre {x["chapitre"]}<span class="info bloc">{e(noms[x["chapitre"]])}</span></th><td>{decks}</td><td><strong>{etat}</strong>{detail}</td></tr>'
+    texte = texte.replace("<!--anciens-->", f'<div class="tableau"><table class="comparatif gauche anciens"><thead><tr><th scope="col">Chapitre</th><th scope="col">Decks</th><th scope="col">En tournoi Core</th></tr></thead><tbody>{rangs}</tbody></table></div>\n'
+                          f'<p class="note">Légalité relevée le {date_fr(doc["releve"])}. Les chapitres 11 et 13 n\'ont pas de deck de démarrage dans notre source de cartes.</p>')
+    if reste := re.search(r"<!--(?!proposer)[a-z]+(:[a-z]+)?-->", texte):
+        sys.exit(f"demarrage-corps.html : repère inconnu : {reste[0]}")
+    corps, citees = rendre(base, "demarrage-corps.html", texte)
+    return f"{corps}\n<!--proposer:Une erreur sur cette page, ou une question de débutant ?-->\n{donnees_page(citees, base)}"
 
 
 def page_deplacee(vers: str, titre: str) -> str:
@@ -2950,7 +3272,13 @@ def page_tresors(base: dict) -> str:
     connu = lambda x: x if x else None   # un prix à 0 veut dire « inconnu »
 
     def nom_version(i):
-        return f'Promo {i["num"]}/{i["promo"]}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
+        return f'Promo {i["num"]}/{i["promo"]}{" (image de la version normale)" if i.get("sansVisuel") else ""}' if i.get("promo") else f'{base["sets"].get(i["set"], i["set"])}, {i["rarete"]}'
+
+    def cote(i):
+        """Les deux chiffres derrière le prix d'une brillante : offre la moins chère et moyenne des ventes sur 30 jours."""
+        offre, vendue = i.get("cote") or (None, None)
+        morceaux = [f"dès {euros(offre)}" if offre else "", f"vendue environ {euros(vendue)}" if vendue else ""]
+        return f'<span class="info">{", ".join(m for m in morceaux if m)}</span>' if any(morceaux) else ""
 
     def grille(lignes, legende):
         html = ""
@@ -2960,7 +3288,7 @@ def page_tresors(base: dict) -> str:
             html += (f'<li><button type="button" class="vignette" data-i="{n}" data-v="{v}" aria-label="{e(c["nom"])}, {e(nom_version(i))}">'
                      f'<img src="{e(base["images"] + i["mini"])}" alt="" width="367" height="512" loading="lazy"></button>'
                      f'<span class="rang">{rang}</span><strong>{e(c["nom"])}</strong><span class="info">{e(nom_version(i))}</span>'
-                     f'<span class="prix">{euros(prix)}{legende(i)}</span></li>')
+                     f'<span class="prix">{euros(prix)}{legende(i)}</span>{cote(i)}</li>')
         return f'<ol class="tresors">{html}</ol>'
 
     # 1. Collection : la version la plus chère de chaque carte (brillante ou non)
@@ -2987,14 +3315,14 @@ def page_tresors(base: dict) -> str:
 
     return f"""<h1>Les trésors du royaume</h1>
 <p class="chapo">Les cartes les plus recherchées, au prix de Cardmarket. De quoi rêver… ou prévoir son budget.</p>
-<p class="info">Prix du {date_age(base["prix_du"], 10)}, tendance Cardmarket, toutes langues confondues. Touche une carte pour voir toutes ses versions.</p>
+<p class="info">Prix du {date_age(base["prix_du"], 10)}, chez Cardmarket, toutes langues et tous états confondus. Touche une carte pour voir toutes ses versions.</p>
 <h2>Pour les collectionneurs</h2>
-<p class="texte-libre">La version la plus chère de chaque carte, souvent une Enchantée ou une Iconique.</p>
+<p class="texte-libre">La version la plus chère de chaque carte, souvent une Enchantée ou une Iconique. Pour une brillante, le prix est le plus bas entre l'offre la moins chère (« dès ») et la moyenne des ventes sur 30 jours (« vendue environ »).</p>
 {grille(collec[:24], brillant)}
 <h2>Pour les joueurs : le prix d'entrée en Core</h2>
 <p class="texte-libre">Les cartes légales en Core les plus chères, même dans leur version la moins chère : celles qui pèsent sur <a href="budget.html">le prix d'un deck</a>.</p>
 {grille(jeu[:16], lambda i: "")}
-<p class="note">Un prix inconnu chez Cardmarket est ignoré. Les promos d'événement se vendent rarement : leur prix repose sur peu de ventes. Les prix bougent vite à la sortie d'un chapitre.</p>
+<p class="note">Un prix inconnu chez Cardmarket est ignoré, comme une brillante proposée à la vente mais jamais vendue. Les promos d'événement se vendent rarement : leur prix repose sur peu de ventes. Les prix bougent vite à la sortie d'un chapitre.</p>
 {donnees_page(citees, base)}"""
 
 
@@ -3242,6 +3570,18 @@ def ponctuation(corps: str) -> str:
     return "".join(x if i % 2 else re.sub(r"(?<=«) | (?=[:;!?»€%](?:\s|[).,»]|$))", "\u00a0", x) for i, x in enumerate(INSECABLE.split(corps)))
 
 
+def nuancable(fichier: str) -> bool:
+    """Les pages de conseils, où un joueur peut voir les choses autrement : guides, duels, leçons, mots-clés."""
+    return fichier.startswith(("guide", "duel-", "ecole-", "mot-")) or fichier in ("lieux.html", "tier-list.html", "matchups.html")
+
+
+def bloc_nuance(corps: str) -> str:
+    """« Suggérer une nuance » en fin de page, avant les données des cartes. nuance.js remplace le lien par un bouton."""
+    bloc = f'<p class="note" id="nuance">Tu joues un passage autrement ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>\n'
+    i = corps.rfind('<script type="application/json"')
+    return corps + "\n" + bloc if i < 0 else corps[:i] + bloc + corps[i:]
+
+
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
     groupe, onglets = next((o for o in ONGLETS if fichier in {f for f, _ in o[1]}), ("", []))
@@ -3249,6 +3589,8 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     parent, dossier, freres = next((s for s in SOUS_MENUS if entree in {f for f, _, _ in s[2]}), (None, "", []))
     proposer = bool(FORMULAIRE) or prive
     corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
+    if nuancable(fichier):
+        corps = bloc_nuance(corps)
     ici = {parent: " aria-current=true", fichier: " aria-current=page"}
     menu = "".join(f'<a href="{f}"{ici.get(f, "")}>{e(n)}</a>' for f, n in MENU if prive or f != "journal.html")
     sous = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else " aria-current=true" if f == entree else ""}>{e(n)}</a>' for f, n, _ in freres)
@@ -3256,7 +3598,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     onglets = "".join(f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{e(n)}</a>' for f, n in onglets)
     onglets = f'<nav class="onglets" aria-label="{e(groupe)}">{onglets}</nav>\n' if onglets else ""
     nom_script = fichier.replace(".html", ".js")
-    scripts = ["site.js", "magie.js", "sons.js", "suggestions.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script]
+    scripts = ["site.js", "magie.js", "sons.js", "suggestions.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script] + (["nuance.js"] if nuancable(fichier) else [])
     corps = ponctuation(corps)
     # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
     intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
@@ -3329,6 +3671,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     for q, v in STRIPS.GARDIENS.items():                            # l'emblème de chaque deck (partout) et le personnage de l'Atelier, gardés en cache par le navigateur
         sorties[f"embleme-{v[1]}.svg"] = STRIPS.embleme(v[1]).replace("<svg ", ouvre, 1)
         sorties[f"gardien-{q}.svg"] = STRIPS.portrait_esprit(q).replace("<svg ", ouvre, 1)
+    for a in STRIPS.SANS_GARDIEN:                                   # un deck sans personnage dans l'Atelier a quand même son emblème
+        sorties[f"embleme-{a}.svg"] = STRIPS.embleme(a).replace("<svg ", ouvre, 1)
     sorties["paysage.svg"] = f'{ouvre}viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">{STRIPS.gardiens.nuit("p", 1600, 620, 520, (1010, 1.55), .3)}</svg>'
     # Dans quelles listes du site chaque carte est jouée : la fiche d'une carte le montre (site.js, chargé à la demande)
     jouees = {}
@@ -3363,7 +3707,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
+        "mal-imprimees.html": "Cartes Disney Lorcana mal imprimées en français : la liste",
         "lieux.html": "Les lieux à Disney Lorcana : règles, déplacement et défis",
+        "deck-demarrage.html": "Deck de démarrage Lorcana : listes et cartes à ajouter",
         "budget.html": "Prix d'un deck Disney Lorcana : le budget liste par liste",
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
         "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
@@ -3372,7 +3718,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
-        "duels.html": "Matchups Disney Lorcana : 28 duels, main de départ et plan",
+        "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
         "nouvelles.html": "Nouvelles vidéos Disney Lorcana : tournois, decks, podcasts",
         "illumineurs.html": "Chaînes YouTube Disney Lorcana en français à suivre",
@@ -3415,7 +3761,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("regles.html", "Règles", page_regles(mots, base), "Les règles de Disney Lorcana en français : chaque mot-clé expliqué avec une carte en exemple, les formats, les cartes bannies et les errata.")
     ajouter("meta.html", f"Le méta du chapitre {meta['chapitre']}", page_meta(base, meta, matchups, decks), "Le méta Disney Lorcana du chapitre 14 : les decks les plus joués, les résultats des grands tournois et l'avis des joueurs, sources à l'appui.")
     ajouter("tendances.html", "Tendances du méta", page_tendances(meta), "Quels decks Disney Lorcana montent ou baissent : part des parties et matchs gagnés, semaine par semaine.")
-    ajouter("duels.html", "Les fiches de duel", page_duels(meta), "Les 28 duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
+    ajouter("duels.html", "Les fiches de duel", page_duels(meta), f"Les {len(lire_fiches())} duels du méta Disney Lorcana vus des deux côtés : pourcentages, main de départ, plan et menaces.")
     ajouter("illumineurs.html", "Les Illumineurs à suivre", page_illumineurs(), "Les chaînes YouTube qui parlent de Disney Lorcana en français, avec leur dernière vidéo : tournois, guides de decks et découverte du jeu.")
     ajouter("nouvelles.html", "Nouvelles vidéos", page_nouvelles(), "Les dernières vidéos de tournoi, guides de decks et podcasts Disney Lorcana, en français et en anglais.")
     for f in lire_fiches():
@@ -3449,6 +3795,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
     sorties["nouveautes.xml"] = flux_nouveautes()
+    sorties |= {f: flux_agenda(agenda, base, f) for f in AGENDAS}
     ajouter("actus.html", "Actualités", page_actus(actus), "L'actualité Disney Lorcana de la semaine en français : tournois, annonces, cartes, vidéos à voir et guides gratuits, avec leurs sources.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Les decks Disney Lorcana du format Core : listes de tournoi, guide de jeu, matchups et prix de chaque liste.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
@@ -3465,6 +3812,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     for i, m in enumerate(MOTS):
         ajouter(f"mot-{m['id']}.html", m["mot"], page_mot(base, mots, decks, i), m["description"])
     ajouter("lieux.html", "Les lieux", page_lieux(base, decks), "Les lieux à Disney Lorcana : quand ils rapportent du Lore, comment y déplacer un personnage, comment les défier, et ceux que jouent les decks de tournoi.")
+    ajouter("deck-demarrage.html", "Decks de démarrage", page_demarrage(base), "Deck de démarrage Disney Lorcana, chapitre 14 : la liste complète des deux decks du coffret, lequel choisir, et les dix cartes à ajouter ensuite.")
+    ajouter("mal-imprimees.html", "Cartes mal imprimées", page_mal_imprimees(base), "Les cartes Disney Lorcana françaises dont le texte imprimé change le jeu : ce que dit la carte, comment la jouer, et ce qui est officiel.")
     ajouter("budget.html", "Le prix des decks", page_budget(base, decks), f"Combien coûte un deck Disney Lorcana ? {len(decks)} listes de tournoi chiffrées aux prix de Cardmarket, et les cartes à acheter en premier.")
     ajouter("quiz.html", "Quiz des mots-clés", page_quiz(mots), "Connais-tu tous les mots-clés de Disney Lorcana ? Un quiz gratuit en français : une définition, quatre réponses, et la bonne expliquée.")
     ajouter("tresors.html", "Les trésors du royaume", page_tresors(base), "Les cartes Disney Lorcana les plus chères chez Cardmarket, pour les collectionneurs et pour les joueurs en Core.")
@@ -3485,6 +3834,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             "Rétro vert-violet (Émeraude/Améthyste) : la chaîne du Rétro-fusil, Milo, Prince Philippe, le balayage et les matchups.")
     ajouter("guide-princesses.html", "Jouer Princesses aggro", page_guide(base, "guide-princesses-corps.html", "princesses"),
             "Princesses aggro (Ambre/Émeraude) : le départ, Elinor, Tac, le tour de Pocahontas, la main de départ et les matchups.")
+    ajouter("guide-ambre-acier.html", "Jouer Ambre/Acier aggro", page_guide(base, "guide-ambre-acier-corps.html", "amber-steel"),
+            "Ambre/Acier aggro : le départ avec Lilo et Stitch, Toulouse contre les actions, la main de départ et les matchups.")
     for d in decks:
         ajouter(f"{d['slug']}.html", d["titre"], page_deck(d, base), d.get("description", d["resume"]))
     ajouter("comparer.html", "Comparer les listes", page_comparer(decks, base),
@@ -3543,7 +3894,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
@@ -3587,7 +3938,7 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
-    source = {"meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
+    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
         return doc.get("releve") or doc["date"]

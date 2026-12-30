@@ -132,7 +132,7 @@
   function troquer() {
     const tout = collection.lire(), veux = souhaits.lire(), garder = Number($('garder').value), mini = Number($('mini').value);
     const prix = v => v.i.prix ?? v.i.foil, cher = (a, b) => (prix(b) ?? 0) - (prix(a) ?? 0) || ordre(a, b);
-    const ou = v => `${Lorcana.numero(v.i) || 'sans numéro'}${v.i.promo ? v.i.vo ? ', en anglais' : '' : `, ${/^\d/.test(v.groupe) ? `chapitre ${v.groupe}` : v.groupe}`}`;
+    const ou = v => `${Lorcana.numero(v.i) || 'sans numéro'}${v.i.promo ? v.i.vo ? `, ${Lorcana.enVo(v.i)}` : '' : `, ${/^\d/.test(v.groupe) ? `chapitre ${v.groupe}` : v.groupe}`}`;
     const ligne = (v, q) => `- ${q ? `${q}x ` : ''}${v.c.nom} (${ou(v)})${$('prix').checked && prix(v) != null ? ` : ${euros(prix(v))}` : ''}`;
     const doubles = versions.filter(v => (tout[v.cle] ?? 0) > garder && (!mini || (prix(v) ?? 0) >= mini)).sort(cher);
     const voulues = versions.filter(v => v.cle in veux).sort(cher);
@@ -181,7 +181,7 @@
       const b = creer('button', { type: 'button', className: 'carte' },
         creer('span', { className: 'visuel' }, creer('img', { loading: 'lazy', width: 367, height: 512, alt: '', src: base.images + v.i.mini })),
         creer('span', { className: 'nom', textContent: v.c.nom }),
-        creer('span', { className: 'info', textContent: `${v.i.promo ? `${Lorcana.numero(v.i)}${v.i.vo ? ' en anglais' : ''}` : `${v.i.num == null ? '' : `${Lorcana.numero(v.i)}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
+        creer('span', { className: 'info', textContent: `${v.i.promo ? `${Lorcana.numero(v.i)}${v.i.vo ? ` ${Lorcana.enVo(v.i)}` : ''}` : `${v.i.num == null ? '' : `${Lorcana.numero(v.i)}, `}${v.i.rarete}`}, ${euros(v.i.prix ?? v.i.foil)}` }));
       b.addEventListener('click', () => Lorcana.ouvrir(montrees.map(x => x.c), montrees.indexOf(v), v.n));
       const nom = `${v.c.nom}, n° ${v.i.num ?? ''}`;
       return creer('li', {}, b, creer('span', { className: 'outils-carte' }, Lorcana.quantite(v.i, nom), Lorcana.souhait(v.i, nom)));

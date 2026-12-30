@@ -86,7 +86,7 @@ const Magie = (() => {
       parts = parts.filter(p => p.age < p.vie);
       if ((parts.length || trace.length) && visible && !document.hidden && active()) lancer();
       else {   // boucle arrêtée (onglet caché, canvas hors écran, magie éteinte) : jamais d'étincelle figée à l'écran
-        parts = parts.filter(p => p.fond); trace = [];
+        parts = parts.filter(p => p.fond); trace = []; avant = 0;   // avant = 0 ici seulement : dans lancer(), appelé à chaque image, il figerait tout (dt = 0)
         g.clearRect(0, 0, largeur, hauteur);
       }
     }
@@ -119,7 +119,7 @@ const Magie = (() => {
       if (trace.length > 64) trace.shift();
       lancer();
     }
-    function lancer() { if (!boucle && active()) { avant = 0; boucle = requestAnimationFrame(image); } }
+    function lancer() { if (!boucle && active()) boucle = requestAnimationFrame(image); }
     new ResizeObserver(taille).observe(canvas);
     addEventListener('resize', mesurer);
     new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) lancer(); }).observe(canvas);

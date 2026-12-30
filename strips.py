@@ -149,7 +149,8 @@ def episode(ep: dict) -> list:
 T = "#241a3d"                                                   # encre du trait
 CLAIR = "#fff1d2"                                               # textes posés sur la nuit
 GARDIENS, esprit, portrait_esprit = gardiens.GARDIENS, gardiens.gardien, gardiens.portrait
-EMBLEMES = {v[1]: v[2] for v in GARDIENS.values()}              # archétype : ses deux encres
+SANS_GARDIEN = {"amber-steel": ("Ambre", "Acier")}              # decks avec un guide et un emblème, mais sans personnage dans l'Atelier
+EMBLEMES = {v[1]: v[2] for v in GARDIENS.values()} | SANS_GARDIEN   # archétype : ses deux encres
 
 
 def embleme(archetype: str) -> str:

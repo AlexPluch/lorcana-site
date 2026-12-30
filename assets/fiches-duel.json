@@ -1333,6 +1333,399 @@
      ]
     }
    }
+  },
+  {
+   "a": "leviathan",
+   "b": "amber-steel",
+   "camps": {
+    "leviathan": {
+     "resume": "Ils vont plus vite que toi : cherche une main qui agit avant le tour 3.",
+     "garder": [
+      "{Olaf - Snowman of Action|Olaf}, presque toujours.",
+      "En jouant second, {White Rabbit - Late Again|le Lapin blanc}.",
+      "{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox}.",
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} peut se garder contre un deck aussi agressif."
+     ],
+     "renvoyer": [
+      "{Rivera Family Photo|Photo de la famille Rivera}, trop lente ici.",
+      "Une main qui n'agit pas avant le tour 3."
+     ],
+     "plan": [
+      "Prépare {The Leviathan - Guardian of Atlantis|le Léviathan} : il bannit jusqu'à 10 de Force au total, et leurs personnages en ont presque tous 3 ou moins.",
+      "{Strange Things|Étrange Bazar} retient deux personnages pendant un tour : vise ceux qui marquent le plus.",
+      "Si {Toulouse - Rough and Tumble|Toulouse} bloque tes actions, {Retro Evolution Device|Rétro-fusil} sur {Tod - Clever Fox|Rox} marche encore : c'est un objet, pas une action."
+     ],
+     "craindre": [
+      "{Toulouse - Rough and Tumble|Toulouse} : aucune action pendant ton tour, donc moins de cartes en défausse.",
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, qui marquent 3 Lore par aventure dès le tour 3."
+     ]
+    },
+    "amber-steel": {
+     "resume": "De la vitesse, rien d'autre : ils ne mettent presque aucune pression au début.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch.",
+      "{Toulouse - Rough and Tumble|Toulouse}, pour leur premier gros tour."
+     ],
+     "renvoyer": [
+      "Les cartes à 4 encres : elles arrivent trop tard.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans} : ils ont peu de cibles au début.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Envoie chaque personnage à l'aventure dès qu'il le peut.",
+      "Pose {Toulouse - Rough and Tumble|Toulouse} juste avant leur gros tour, puis un deuxième au tour suivant si tu l'as.",
+      "Garde un ou deux personnages en main une fois ton plateau rempli."
+     ],
+     "craindre": [
+      "{The Leviathan - Guardian of Atlantis|Le Léviathan} : tes personnages ont si peu de Force qu'il peut les bannir presque tous d'un coup.",
+      "{Olaf - Snowman of Action|Olaf}, qui te fait perdre 2 Lore en arrivant.",
+      "Leur {Retro Evolution Device|Rétro-fusil} : c'est un objet, {Toulouse - Rough and Tumble|Toulouse} ne le bloque pas."
+     ]
+    }
+   }
+  },
+  {
+   "a": "detectives",
+   "b": "amber-steel",
+   "camps": {
+    "detectives": {
+     "resume": "Ils posent souvent deux personnages par tour : prends le plateau avant que tout parte à l'aventure.",
+     "garder": [
+      "{Judy Hopps - Day Camp Instructor|Judy Hopps, instructrice} : la carte à chercher en priorité.",
+      "Des personnages à 1 et 2 encres, et ton accélérateur."
+     ],
+     "renvoyer": [
+      "Une main correcte mais lente : mieux vaut en chercher une forte.",
+      "{Fangmeyer - Icy Officer|Cromeyer} : il ne sert qu'en fin de partie.",
+      "{Gaston - Superior Archer|Gaston} sans personnage avec [[Soutien]]."
+     ],
+     "plan": [
+      "[[Défier|Défie]] tôt, dès qu'un de leurs personnages part à l'aventure.",
+      "Garde un [[Soutien]] en jeu : il peut monter la Force de {Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch} à 5, et {Gaston - Superior Archer|Gaston} les bannit.",
+      "Ne compte pas sur la défausse d'{Elisa Maza - Hardworking Detective|Elisa Maza} : ils n'ont que quatre cartes qui ne sont pas des personnages."
+     ],
+     "craindre": [
+      "{Mickey Mouse - Expedition Leader|Mickey, chef d'expédition}, qui retire 2 de Force à un de tes personnages à chaque aventure des autres.",
+      "{Dale - Ready for His Shot|Tac} : leurs personnages à 4 de Volonté infligent 4 dommages, même quand c'est toi qui défies."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Remplis le plateau : ils n'ont pas de vrai balayage.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Mickey Mouse - Expedition Leader|Mickey, chef d'expédition} : la carte à chercher ici.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
+     ],
+     "renvoyer": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Toulouse - Rough and Tumble|Toulouse} : ils jouent très peu d'actions.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Pose deux personnages par tour plutôt qu'un gros.",
+      "Fais entrer {Mickey Mouse - Expedition Leader|Mickey, chef d'expédition} épuisé, puis envoie les autres : chacun retire 2 de Force à un adversaire.",
+      "Sans lui, {Dale - Ready for His Shot|Tac} rend leurs défis dangereux pour eux."
+     ],
+     "craindre": [
+      "{Gaston - Superior Archer|Gaston} après un [[Soutien]] : il atteint {Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}. {Chief Powhatan - Protective Leader|Powhatan}, lui, a déjà 5 de Force.",
+      "{Nick Wilde - Toy Drive Officer|Nick Wilde} : si la partie dure, sa pioche les remet dans la course."
+     ]
+    }
+   }
+  },
+  {
+   "a": "circle",
+   "b": "amber-steel",
+   "camps": {
+    "circle": {
+     "resume": "Prépare ton balayage, mais ne compte pas dessus seul : {Toulouse - Rough and Tumble|Toulouse} peut te l'interdire pendant un tour.",
+     "garder": [
+      "Le balayage : {Malicious, Mean, and Scary|Malin, méchant, vilain} et {To Wither a Flower|Je dessèche une fleur}.",
+      "Un chanteur à 2 : {Angel - Siren Singer|Angel} ou {Ursula - Vanessa|Ursula Vanessa}.",
+      "De la pioche à 3 : {Tod - Clever Fox|Rox}, {Meilin Lee - Losing Control|Meilin Lee} ou {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}."
+     ],
+     "renvoyer": [
+      "Plusieurs cartes chères : une seule peut rester.",
+      "Une main sans chanteur."
+     ],
+     "plan": [
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain} puis {To Wither a Flower|Je dessèche une fleur} dans le même tour : 3 dommages sur presque tout leur plateau.",
+      "{Mike Wazowski - Heroic Climber|Bob}, {Dale - Ready for His Shot|Tac} et {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} y survivent avec 4 de Volonté : {Prince Phillip - Vanquisher of Foes|Prince Philippe} les bannit ensuite.",
+      "Si {Toulouse - Rough and Tumble|Toulouse} te bloque, {Don Karnage - Debonair Pirate|Don Carnage} blesse quand même tout le plateau : c'est un personnage."
+     ],
+     "craindre": [
+      "{Toulouse - Rough and Tumble|Toulouse}, juste avant ton tour de balayage.",
+      "{Lilo - Bundled Up|Lilo, bien emmitouflée} : elle survit à tes deux chansons de balayage dans le même tour."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Tout se joue sur leurs tours de balayage : fais-leur en perdre un ou deux.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Toulouse - Rough and Tumble|Toulouse} et {Lilo - Bundled Up|Lilo, bien emmitouflée}.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
+     ],
+     "renvoyer": [
+      "{Mickey Mouse - Expedition Leader|Mickey, chef d'expédition} : ils défient peu.",
+      "Plusieurs cartes à 4 encres.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Pose {Toulouse - Rough and Tumble|Toulouse} dès que leur balayage est possible : {Malicious, Mean, and Scary|Malin, méchant, vilain} se chante avec un personnage à 3, ou avec [[Mélomane]].",
+      "Garde un ou deux personnages en main pour repartir.",
+      "Si ta liste joue {Mickey Mouse - Amber Champion|Mickey, champion Ambre}, pose-le avant leur balayage : tes autres personnages Ambre gagnent 2 de Volonté."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun.",
+      "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé.",
+      "{Don Karnage - Debonair Pirate|Don Carnage} : c'est un personnage, {Toulouse - Rough and Tumble|Toulouse} ne l'arrête pas."
+     ]
+    }
+   }
+  },
+  {
+   "a": "green-steel",
+   "b": "amber-steel",
+   "camps": {
+    "green-steel": {
+     "resume": "Tes insaisissables passent au-dessus d'eux : protège-les de leur seule chanson.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, la carte la plus importante du deck.",
+      "{White Rabbit - Late Again|Le Lapin blanc} au tour 1, ou {Tod - All Alone|Rox} puis {Vixey - Forest Friend|Vixy}.",
+      "{Mushu - Stealthy Dragon|Mushu} en jouant premier, {Angel - Experiment 624|Angel} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1 ou 2 encres.",
+      "Plusieurs personnages à 4 encres sans rien à poser avant."
+     ],
+     "plan": [
+      "Marque avec tes insaisissables : aucun de leurs personnages ne peut les défier.",
+      "{Ursula - Deceiver|Ursula, embobineuse} leur prend {Strength of a Raging Fire|Plus ardent que le feu des volcans} : c'est leur seule chanson.",
+      "Vise {Mike Wazowski - Heroic Climber|Bob Razowski} ou {Dale - Ready for His Shot|Tac} avec ta chanson : quatre personnages suffisent. Pour {Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, il en faut six."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui vise {Elinor - Renowned Diplomat|Elinor} ou un insaisissable.",
+      "{Toulouse - Rough and Tumble|Toulouse}, qui t'empêche de chanter pendant un tour."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Vous avez la même chanson : le premier qui la chante prend l'avantage.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Angel - Siren Singer|Angel} en jouant second, si ta liste en joue : elle chante dès le tour 2.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} au tour 1 : l'encre qu'il leur donne accélère {Elinor - Renowned Diplomat|Elinor}."
+     ],
+     "plan": [
+      "Pose tes personnages avant de chanter : il en faut quatre pour bannir {Elinor - Renowned Diplomat|Elinor}.",
+      "Vise {Elinor - Renowned Diplomat|Elinor} d'abord, puis les insaisissables, que tu ne peux pas défier.",
+      "{Toulouse - Rough and Tumble|Toulouse} met ton plateau à l'abri de leur chanson pendant un tour."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor}, qui pioche, marque et blesse dès que trois personnages sont épuisés.",
+      "{Ursula - Deceiver|Ursula, embobineuse}, qui te prend {Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ]
+    }
+   }
+  },
+  {
+   "a": "purple-steel",
+   "b": "amber-steel",
+   "camps": {
+    "purple-steel": {
+     "resume": "Tes petits personnages gagnent leurs défis : échange tout, puis Démona.",
+     "garder": [
+      "Un personnage à 1, {Pepita - Watchful Alebrije|Pepita} et un personnage à 3.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
+     ],
+     "plan": [
+      "Défie dès qu'un personnage est épuisé, avec {Pepita - Watchful Alebrije|Pepita} et {Rafiki - Mystical Fighter|Rafiki} ou {Luisa Madrigal - Pushing Through|Luisa}, selon ta liste.",
+      "Garde {Strength of a Raging Fire|Plus ardent que le feu des volcans} pour leur [[Rempart]] : épuisé, il oblige à le défier en premier.",
+      "{Demona - Scourge of the Wyvern Clan|Démona} épuise tout leur plateau : tes personnages finissent le travail."
+     ],
+     "craindre": [
+      "{Dale - Ready for His Shot|Tac}, qui fait frapper leurs personnages avec leur Volonté.",
+      "{Chief Powhatan - Protective Leader|Powhatan}, un [[Rempart]] à 5 de Force et 5 de Volonté."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Ton duel le plus dur : ne pars jamais petit à petit.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "{Toulouse - Rough and Tumble|Toulouse} : ils jouent surtout des personnages.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Remplis d'abord le plateau, puis envoie tout le monde le même tour, avant leurs 6 encres.",
+      "Mets un [[Rempart]] devant : {Chief Powhatan - Protective Leader|Powhatan}, {Clawhauser - Safety Officer|Clawhauser} ou {David - Protective Snowboarder|David}, selon ta liste.",
+      "Avec {Dale - Ready for His Shot|Tac}, tes personnages à 4 de Volonté gagnent des défis."
+     ],
+     "craindre": [
+      "{Shere Khan - Khan Industries CEO|Shere Khan}, qui permet de défier même un personnage redressé.",
+      "{Demona - Scourge of the Wyvern Clan|Démona}, qui épuise tout ton plateau."
+     ]
+    }
+   }
+  },
+  {
+   "a": "yurple",
+   "b": "amber-steel",
+   "camps": {
+    "yurple": {
+     "resume": "Tiens les premiers tours : Démona arrive avant qu'ils aient fini.",
+     "garder": [
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} ou {Hamm - Piggy Bank|Bayonne}, avec un personnage à 1.",
+      "{Isis Vanderchill - Ice Queen of St. Canard|Fraîcheneige} ou {Cheshire Cat - Inexplicable|le Chat du Cheshire}, pour tenir le plateau."
+     ],
+     "renvoyer": [
+      "{Gaston - Superior Archer|Gaston} : seul {Chief Powhatan - Protective Leader|Powhatan} a 5 de Force chez eux.",
+      "Une main sans accélération : Démona arrivera trop tard."
+     ],
+     "plan": [
+      "Pose tôt de quoi défier : {Luisa Madrigal - Pushing Through|Luisa}, puis {Cheshire Cat - Inexplicable|le Chat du Cheshire}.",
+      "{Demona - Scourge of the Wyvern Clan|Démona} épuise leur plateau : défie dans le même tour.",
+      "Compte la goutte d'encre que leur {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} te donne : elle avance Démona."
+     ],
+     "craindre": [
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, qui marquent 3 Lore par aventure dès le tour 3.",
+      "{Toulouse - Rough and Tumble|Toulouse}, qui peut t'interdire {Raging Storm|Tempête violente} pendant un tour, si ta liste la joue."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Gagne avant Démona, et ne leur donne pas d'encre.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch."
+     ],
+     "renvoyer": [
+      "{Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} : une goutte d'encre rapproche {Demona - Scourge of the Wyvern Clan|Démona}.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Mets la pression dès le tour 1 : chaque tour gagné compte avant leurs 6 encres.",
+      "À partir de là, garde deux personnages en main.",
+      "Si leur liste joue {Raging Storm|Tempête violente}, garde {Toulouse - Rough and Tumble|Toulouse} pour leur tour à 8 encres."
+     ],
+     "craindre": [
+      "{Demona - Scourge of the Wyvern Clan|Démona}, qui épuise tout ton plateau.",
+      "{Raging Storm|Tempête violente}, dans certaines versions : elle bannit tout, quelle que soit la Volonté."
+     ]
+    }
+   }
+  },
+  {
+   "a": "retro",
+   "b": "amber-steel",
+   "camps": {
+    "retro": {
+     "resume": "Ton duel le plus difficile : une main qui attend le combo arrive trop tard.",
+     "garder": [
+      "{Tod - Clever Fox|Rox} et {Retro Evolution Device|le Rétro-fusil} : la ligne la plus forte du deck.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain}, avec un personnage à 3 pour la chanter.",
+      "{Elsa - Exploring the Unknown|Elsa}, qui remplace sa carte et peut chanter."
+     ],
+     "renvoyer": [
+      "Une main qui n'agit pas avant le tour 3.",
+      "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
+     ],
+     "plan": [
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain} dès que leur plateau compte trois ou quatre personnages : {Prince Phillip - Vanquisher of Foes|Prince Philippe} bannit ensuite tout ce qui est blessé.",
+      "Si {Toulouse - Rough and Tumble|Toulouse} bloque tes actions, {Don Karnage - Debonair Pirate|Don Carnage}, dans certaines listes, blesse quand même tout le plateau.",
+      "Ne pose pas le Rétro-fusil si le plateau te menace déjà : ce tour-là, tu n'ajoutes rien."
+     ],
+     "craindre": [
+      "{Toulouse - Rough and Tumble|Toulouse} : ni chanson ni autre action pendant ton tour.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, qui remplit leur main après ton balayage."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Cours, et pose Toulouse avant leur balayage.",
+     "garder": [
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch.",
+      "{Toulouse - Rough and Tumble|Toulouse}."
+     ],
+     "renvoyer": [
+      "Les cartes à 4 encres : elles arrivent trop tard.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Envoie tout le tour où ils posent leur {Retro Evolution Device|Rétro-fusil} : ils n'ajoutent rien au plateau.",
+      "Pose {Toulouse - Rough and Tumble|Toulouse} avant {Malicious, Mean, and Scary|Malin, méchant, vilain} : si rien n'est blessé, {Prince Phillip - Vanquisher of Foes|Prince Philippe} ne bannit personne.",
+      "Garde un ou deux personnages en main pour après leur balayage."
+     ],
+     "craindre": [
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}.",
+      "{Under the Sea|Sous l'océan}, dans certaines listes : tous tes personnages à 2 de Force ou moins partent sous ta pioche."
+     ]
+    }
+   }
+  },
+  {
+   "a": "princesses",
+   "b": "amber-steel",
+   "camps": {
+    "princesses": {
+     "resume": "Une course : mets Elinor en jeu quand ils ont peu de personnages.",
+     "garder": [
+      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+     ],
+     "renvoyer": [
+      "Une main sans personnage à 1.",
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+     ],
+     "plan": [
+      "{Ursula - Deceiver|Ursula, embobineuse} leur prend {Strength of a Raging Fire|Plus ardent que le feu des volcans}, leur seule chanson : joue-la avant {Elinor - Renowned Diplomat|Elinor}.",
+      "{Elinor - Renowned Diplomat|Elinor} a 4 de Volonté : avec moins de quatre personnages, leur chanson ne la bannit pas.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix} arrête tous les défis pendant un tour : envoie tout ce tour-là."
+     ],
+     "craindre": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qu'ils gardent pour {Elinor - Renowned Diplomat|Elinor}.",
+      "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, qui marquent 3 Lore par aventure dès le tour 3."
+     ]
+    },
+    "amber-steel": {
+     "resume": "Une course : retire Elinor, et tu restes devant.",
+     "garder": [
+      "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, pour {Elinor - Renowned Diplomat|Elinor}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "{Dale - Ready for His Shot|Tac} en jouant second.",
+      "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
+     ],
+     "renvoyer": [
+      "{Toulouse - Rough and Tumble|Toulouse} : ils jouent très peu d'actions.",
+      "Une main sans personnage à 1."
+     ],
+     "plan": [
+      "Garde quatre personnages en jeu pour que {Strength of a Raging Fire|Plus ardent que le feu des volcans} bannisse {Elinor - Renowned Diplomat|Elinor}.",
+      "{Dale - Ready for His Shot|Tac} arrête leurs défis : tes personnages à 4 de Volonté frappent fort.",
+      "Compte le Lore des deux camps à chaque tour."
+     ],
+     "craindre": [
+      "{Elinor - Renowned Diplomat|Elinor}, déclenchée très tôt par leurs petits personnages.",
+      "{Pocahontas - Peacekeeper|Pocahontas, gardienne de la paix}, qui empêche tout défi jusqu'à leur prochain tour.",
+      "{Ursula - Deceiver|Ursula, embobineuse}, qui te prend ta chanson."
+     ]
+    }
+   }
   }
  ]
 }

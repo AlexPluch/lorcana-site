@@ -23,6 +23,7 @@ DECKS = {
     "ambre-amethyste": ("Ambre/Améthyste", "Milieu de gamme", "muse"),
     "retro": ("Rétro vert-violet", "Émeraude / Améthyste", "chronarque"),
     "princesses": ("Princesses aggro", "Ambre / Émeraude", "regente"),
+    "ambre-acier": ("Ambre/Acier", "Aggro", "amber-steel"),
     "tier-list": ("Tier list", "Les meilleurs decks du chapitre", ""),
 }
 G = S.gardiens
@@ -34,8 +35,10 @@ def embleme(archetype: str, x: float, y: float, cote: float) -> str:
 
 
 def rangee(y: float, cote: float) -> str:
-    """Les huit emblèmes côte à côte."""
-    return "".join(embleme(q, 24 + 146 * i + (130 - cote) / 2, y, cote) for i, q in enumerate(S.EMBLEMES))
+    """Les emblèmes côte à côte, sur toute la largeur."""
+    pas = 1168 / len(S.EMBLEMES)
+    cote = min(cote, pas - 12)
+    return "".join(embleme(q, 16 + pas * i + (pas - cote) / 2, y, cote) for i, q in enumerate(S.EMBLEMES))
 
 
 def page(nom: str = "") -> str:
@@ -43,9 +46,10 @@ def page(nom: str = "") -> str:
     milieu = 'text-anchor="middle"'
     if nom and DECKS[nom][2]:                                   # un deck : son emblème à droite, sur ses deux encres
         titre, sous, qui = DECKS[nom]
-        (_, a, ao), (_, b, bo) = (G.TEINTES[x] for x in G.GARDIENS[qui][2])
+        arche = G.GARDIENS[qui][1] if qui in G.GARDIENS else qui   # un deck sans gardien : son archétype
+        (_, a, ao), (_, b, bo) = (G.TEINTES[x] for x in S.EMBLEMES[arche])
         fond = (G.nuit("p", 1200, 630, 520, None, .2) + f'<path d="M800 0H1010L930 630H720Z" fill="{a}"/><path d="M1010 0H1200V630H930Z" fill="{b}"/><path d="M800 0L720 630M1010 0L930 630" stroke="{G.OR}" stroke-width="4"/>'
-                f'{embleme(G.GARDIENS[qui][1], 770, 120, 390)}')
+                f'{embleme(arche, 770, 120, 390)}')
         n = min(104, int(1180 / len(titre)))
         haut = f'''{S.signature(190, 116, 48, "#ffe9a8")}<text x="64" y="318" font-size="{n}" fill="#fffaf0">{titre}</text>
 <text x="66" y="384" font-size="42" fill="#ffe9a8">{sous}</text><text x="66" y="440" font-size="32" fill="#e9d9ef">Le guide Disney Lorcana en français</text>'''
@@ -65,10 +69,12 @@ def page(nom: str = "") -> str:
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--dry-run", action="store_true", help="n'écrit rien")
-    simulation = a.parse_args().dry_run
+    a.add_argument("--seulement", choices=[x for x in DECKS], help="une seule image")
+    a = a.parse_args()
+    simulation = a.dry_run
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        for nom in ("", *DECKS):
+        for nom in ((a.seulement,) if a.seulement else ("", *DECKS)):
             sortie = SORTIE / f"partage{'-' + nom if nom else ''}.jpg"
             if simulation:
                 print(f"{sortie.relative_to(ICI)} : 1200 × 630")

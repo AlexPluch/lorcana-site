@@ -1,16 +1,18 @@
-<!--maj:2026-12-24|le DLC de Tampa-->
+<!--maj:2026-12-29|le DLC de Tampa-->
 <h1>Guide du deck Leviathan Retro</h1>
 <p class="chapo">Remplis ta [[Défausse|défausse]] d'actions, pose Olaf presque gratuitement, transforme-le en Léviathan et vide le plateau adverse. Un balayage ne suffit presque jamais : prépare le deuxième avant de lancer le premier.</p>
-<p class="actions"><a href="#combo">Le combo</a><a href="#liste">Quelle liste</a><a href="#depart">Main de départ</a><a href="#encrer">Quoi encrer</a><a href="#rythme">Rythme</a><a href="#lignes">Lignes de jeu</a><a href="#bob">Boucle Roller Bob</a><a href="#tour">À chaque tour</a><a href="#erreurs">Les erreurs</a><a href="#tampa">Tampa 2026</a><a href="#worlds">Worlds 2026</a><a href="#entrainement">S'entraîner</a></p>
+<p class="actions"><a href="#combo">Le combo</a><a href="#liste">Quelle liste</a><a href="#depart">Main de départ</a><a href="#encrer">Quoi encrer</a><a href="#rythme">Rythme</a><a href="#lignes">Lignes de jeu</a><a href="#bob">Boucle Roller Bob</a><a href="#tour">À chaque tour</a><a href="#erreurs">Les erreurs</a><a href="#tampa">Tampa 2026</a><a href="#listes">Les listes changent</a><a href="#worlds">Worlds 2026</a><a href="#entrainement">S'entraîner</a></p>
 
 <h2 id="combo">Le combo, étape par étape</h2>
-<div class="duo">
-<ol class="texte">
-<li>Mets une première carte en [[Défausse|défausse]] : joue {Improvise}, [[Chanter|chante]] une chanson, ou envoie un petit personnage [[Défier|défier]] et mourir.</li>
-<li>Joue {Olaf - Snowman of Action|Olaf}. Il coûte 9, moins 1 par action dans ta défausse (une chanson est une action), et l'adversaire perd 2 éclats de Lore.</li>
-<li>Active {Retro Evolution Device|Retro} pour 1 encre et [[Bannir|bannis]] Olaf. C'est la deuxième carte en défausse du tour.</li>
-<li>Joue gratuitement {The Leviathan - Guardian of Atlantis|Le Léviathan} : il bannit des personnages adverses pour 10 de force au total, au maximum.</li>
+<p class="regle-guide"><strong>Deux cartes en défausse, et Le Léviathan balaie.</strong> Les deux doivent y arriver pendant le même tour : une première carte, puis Olaf.</p>
+<ol class="cartes-cles chaine">
+<li><!--image:Improvise--><div><h3>1. Première carte</h3><p>Joue {Improvise|Improviser}, [[Chanter|chante]] une chanson, ou envoie un petit personnage [[Défier|défier]] et mourir.</p></div></li>
+<li><!--image:Olaf - Snowman of Action--><div><h3>2. Olaf</h3><p>{Olaf - Snowman of Action|Olaf} coûte 9, moins 1 par action dans ta [[Défausse|défausse]] (une chanson est une action). L'adversaire perd 2 éclats de Lore.</p></div></li>
+<li><!--image:Retro Evolution Device--><div><h3>3. Retro</h3><p>Pour 1 encre, {Retro Evolution Device|Retro} [[Bannir|bannit]] Olaf : c'est ta deuxième carte.</p></div></li>
+<li><!--image:The Leviathan - Guardian of Atlantis--><div><h3>4. Le Léviathan</h3><p>{The Leviathan - Guardian of Atlantis|Le Léviathan} arrive gratuitement et bannit des personnages adverses, jusqu'à 10 de force au total.</p></div></li>
 </ol>
+<div class="duo combo-calcul">
+<div><h3>Combien coûte ton combo ?</h3>
 <form id="calcul">
 <div class="champ"><label for="actions">Actions dans ta défausse au début du tour : <output id="actions-n" for="actions">6</output></label><input type="range" id="actions" min="0" max="12" value="6"></div>
 <div class="champ"><label for="premiere">Première carte en défausse</label><select id="premiere"><option value="improviser">Improviser, payé 1 encre</option><option value="chanson">Une chanson chantée</option><option value="defi">Un personnage banni en défiant</option><option value="aucune">Aucune</option></select></div>
@@ -20,16 +22,25 @@
 <noscript><p>Le calcul a besoin de JavaScript.</p></noscript>
 </form>
 </div>
-<h3>Les pièges de règles</h3>
-<ul class="texte">
-<li>Le Léviathan choisit ses cibles : un personnage avec [[Hors d'atteinte]], comme {Milo Thatch - Getting His Hands Dirty|Milo}, lui échappe. {Prince Phillip - Vanquisher of Foes|Prince Philippe} ne choisit pas : il bannit tous les personnages adverses qui ont un dommage.</li>
-<li>Improviser oblige à choisir un personnage. Si tu n'en as pas, le +1 va sur un adversaire et compte dans les 10 de force du Léviathan.</li>
-<li>Retro permet d'aller jusqu'à 2 encres de plus que le personnage banni. Olaf (9) mène au Léviathan (10) ou à Prince Philippe (9). {Vincenzo Santorini - On the Run|Vincenzo} (4) ne mène à aucun des deux.</li>
-<li>Un personnage ne peut pas chanter le tour où il est joué. Pour {Malicious, Mean, and Scary|Malin, méchant, vilain}, il faut un chanteur qui coûte au moins 3 ; pour {To Wither a Flower|Je dessèche une fleur}, au moins 4.</li>
-</ul>
+<div class="pile">
+<div><h3>Hors d'atteinte lui échappe</h3><p>Le Léviathan choisit ses cibles : pas {Milo Thatch - Getting His Hands Dirty|Milo}, qui est [[Hors d'atteinte]]. {Prince Phillip - Vanquisher of Foes|Prince Philippe} ne choisit pas : il bannit tous les personnages adverses blessés.</p></div>
+<div><h3>Improviser demande une cible</h3><p>Si tu n'as pas de personnage, le +1 va sur un adversaire et compte dans les 10 de force.</p></div>
+<div><h3>Retro monte de 2 encres au plus</h3><p>Olaf (9) mène au Léviathan (10) ou à Prince Philippe (9). {Vincenzo Santorini - On the Run|Vincenzo} (4) ne mène à aucun des deux.</p></div>
+<div><h3>Un chanteur doit attendre un tour</h3><p>Il lui faut un coût d'au moins 3 pour {Malicious, Mean, and Scary|Malin, méchant, vilain}, et d'au moins 4 pour {To Wither a Flower|Je dessèche une fleur}.</p></div>
+</div>
+</div>
 
 <h2 id="liste">Quelle liste choisir</h2>
-<p class="texte-libre">Les quatre listes ont 43 cartes sur 60 en commun, dont tout le combo. Voici celles dont le nombre change.</p>
+<p class="regle-guide"><strong>Pour commencer, prends l'hybride.</strong> Les quatre listes ont 43 cartes sur 60 en commun, dont tout le combo. Voici ce qui les distingue.</p>
+<ul class="erreurs">
+<li><!--image:White Rabbit - Late Again--><div><h3>L'hybride, pour commencer</h3><p>Deux joueurs font 11-4-0 à Tampa avec exactement les mêmes 60 cartes. Elle garde Roller Bob et la Photo, et ajoute trois {White Rabbit - Late Again|Lapin blanc} pour chanter tôt.</p></div></li>
+<li><!--image:Lyle Tiberius Rourke - Adventurer for Hire--><div><h3>KaiKami, la mieux classée</h3><p>Aucun Lapin blanc et seulement deux Rox, mais trois {Lyle Tiberius Rourke - Adventurer for Hire|Lyle}, qui pioche, défausse et peut retirer 1 éclat de Lore à l'adversaire en fin de tour.</p></div></li>
+<li><!--image:To Wither a Flower--><div><h3>SKY ou KaiKami, contre Hors d'atteinte</h3><p>{To Wither a Flower|Je dessèche une fleur} inflige 2 dommages aux personnages déjà blessés, sans les choisir. L'hybride et la standard n'en jouent pas.</p></div></li>
+<li><!--image:Sabotage--><div><h3>Contre les objets, l'hybride n'a rien</h3><p>Seule la standard joue un {Sabotage|Sabotage}. Vincenzo, chez KaiKami et SKY, empêche les objets adverses de se redresser.</p></div></li>
+<li><!--image:Vincenzo Santorini - On the Run--><div><h3>Pour le miroir : un Vincenzo</h3><p>SKY en joue un contre les autres Leviathan et contre Rétro. Tant que {Vincenzo Santorini - On the Run|Vincenzo} est en jeu, le Rétro-fusil et Le coin déchiré adverses, une fois utilisés, ne se redressent plus. Il le dit lui-même : ça ne garantit pas la victoire.</p></div></li>
+<li><!--image:Sid Phillips - Toy Surgeon--><div><h3>En option : un Sid Phillips</h3><p>Tu [[Bannir|bannis]] un de tes autres personnages, l'adversaire en choisit un des siens et le bannit : fort contre un gros seul, faible s'il a aussi un petit. Sacrifier Roller Bob rapporte 2 éclats de Lore. {Sid Phillips - Toy Surgeon|Sid} coûte 6 et ne s'encre pas : un seul suffit. Peu de listes le jouent, dont <a href="https://lorcanahunter.com/archetype/7942/deck/22114?days=30" target="_blank" rel="noopener">la gagnante de Barcelone</a>.</p></div></li>
+</ul>
+<h3>Les cartes dont le nombre change</h3>
 <div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th><a href="leviathan-standard.html">Standard</a></th><th><a href="leviathan-tampa.html">Hybride</a></th><th><a href="https://lorcanahunter.com/tournament/19987/pastimes-events-disney-lorcana-challenge-friday-main-event-1/player/218795/deck" target="_blank" rel="noopener">KaiKami</a></th><th><a href="leviathan-sky.html">SKY</a></th></tr></thead><tbody>
 <tr><th scope="row">{Rivera Family Photo|Photo de la famille Rivera}</th><td>2</td><td>2</td><td>3</td><td>–</td></tr>
 <tr><th scope="row">{Dangerous Plan|Plan dangereux}</th><td>–</td><td>–</td><td>2</td><td>2</td></tr>
@@ -50,103 +61,114 @@
 <tr><th scope="row">{Strange Things|Étrange Bazar}</th><td>2</td><td>4</td><td>2</td><td>4</td></tr>
 <tr><th scope="row">{Stegmutt - Clumsy Dinosaur|Sigmund}</th><td>1</td><td>–</td><td>–</td><td>–</td></tr>
 </tbody></table></div>
-<ul class="texte">
-<li><strong>Pour commencer : l'hybride.</strong> Deux joueurs font 11-4-0 à Tampa avec exactement les mêmes 60 cartes. Elle garde Roller Bob et la Photo, et ajoute trois Lapin blanc pour chanter tôt.</li>
-<li><strong>La plus haut classée : celle de KaiKami.</strong> Aucun Lapin blanc et seulement deux Rox, mais trois Lyle, qui pioche, défausse et peut retirer 1 éclat de Lore à l'adversaire en fin de tour.</li>
-<li><strong>Contre [[Hors d'atteinte]] : SKY ou KaiKami.</strong> Je dessèche une fleur inflige 2 dommages aux personnages déjà blessés, sans les choisir. L'hybride et la standard n'en jouent pas.</li>
-<li><strong>Contre les objets, l'hybride n'a rien.</strong> Seule la standard joue un Sabotage. Vincenzo, chez KaiKami et SKY, empêche les objets adverses de se redresser.</li>
-</ul>
 <p class="note">Une liste bien classée ne prouve pas qu'elle est la meilleure : ce sont un ou deux joueurs, sur 15 matchs chacun.</p>
 
 <h2 id="depart">Choisir ta main de départ</h2>
-<div class="duo">
+<div class="duo mains">
 <div><h3>À garder</h3><ul>
-<li>Olaf, presque toujours.</li>
-<li>Retro surtout en jouant second. En premier, seulement si le reste de la main suit.</li>
-<li>{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox} : l'un au tour 2, l'autre au tour 3, c'est le meilleur départ.</li>
-<li>{White Rabbit - Late Again|Le lapin blanc} en jouant second, si ta liste en joue : posé au tour 1 pour 1 encre, il [[Chanter|chante]] dès le tour 2.</li>
+<li><!--image:Olaf - Snowman of Action--><span><strong>{Olaf - Snowman of Action|Olaf}</strong> : presque toujours.</span></li>
+<li><!--image:Strike a Good Match--><span><strong>{Strike a Good Match|Crois-moi j'ai vu pire} et {Tod - Clever Fox|Rox}</strong> : l'un au tour 2, l'autre au tour 3, c'est le meilleur départ.</span></li>
+<li><!--image:Retro Evolution Device--><span><strong>{Retro Evolution Device|Retro}</strong> : surtout en jouant second. En premier, seulement si le reste de la main suit.</span></li>
+<li><!--image:White Rabbit - Late Again--><span><strong>{White Rabbit - Late Again|Le lapin blanc}</strong> : en jouant second, si ta liste en joue. Posé au tour 1 pour 1 encre, il [[Chanter|chante]] dès le tour 2.</span></li>
 </ul></div>
 <div><h3>À renvoyer</h3><ul>
-<li>Le trio Olaf, Retro et Léviathan gardé ensemble : c'est trop gourmand, il ne reste plus assez de cartes pour piocher.</li>
-<li>Le Léviathan, sauf contre un deck très agressif.</li>
-<li>{Rivera Family Photo|Photo de la famille Rivera} : elle prend un tour, et chaque Olaf [[Meuler|meulé]] est un balayage de moins.</li>
-<li>Retro contre Detectives : Elisa Maza te le fait défausser. Avec deux Retro, garder les deux se défend.</li>
+<li><!--image:The Leviathan - Guardian of Atlantis--><span><strong>{The Leviathan - Guardian of Atlantis|Le Léviathan}</strong> : sauf contre un deck très agressif.</span></li>
+<li><!--image:Rivera Family Photo--><span><strong>{Rivera Family Photo|Photo de la famille Rivera}</strong> : elle prend un tour, et chaque Olaf [[Meuler|meulé]] est un balayage de moins.</span></li>
+<li class="sans-image"><span><strong>Olaf, Retro et Léviathan ensemble</strong> : trop gourmand, il ne reste plus assez de cartes pour piocher.</span></li>
+<li class="sans-image"><span><strong>Retro contre Detectives</strong> : Elisa Maza te le fait défausser. Avec deux Retro, garder les deux se défend.</span></li>
 </ul></div>
 </div>
-<p class="note">Conseils de Tuaphyx dans les deux vidéos citées en bas de page. Pour chiffrer tes chances, utilise la page <a href="pioche.html?deck=leviathan-tampa">Pioche</a>. Pour t'entraîner à garder ou renvoyer une main : la <a href="leviathan-tampa.html#essai">main d'essai</a> de la liste de Tampa.</p>
+<p class="actions"><a href="leviathan-tampa.html#essai">T'entraîner sur une main</a><a href="pioche.html?deck=leviathan-tampa">Chiffrer tes chances</a></p>
+<p class="note">Conseils de Tuaphyx dans les deux vidéos citées en bas de page.</p>
 
 <h2 id="encrer">Quoi encrer en premier</h2>
-<p class="texte-libre"><!--encrables:leviathan-tampa--></p>
-<p class="texte-libre">Le deck encre longtemps : {Olaf - Snowman of Action|Olaf} coûte 9 moins une encre par action dans ta défausse, et il faut encore 1 encre pour activer le {Retro Evolution Device|Rétro-fusil} (3 de plus s'il n'est pas en jeu). Encre à chaque tour jusqu'à ce que le calcul du combo tombe juste : la calculette plus haut le fait pour toi.</p>
-<div class="duo">
-<div><h3>À encrer d'abord</h3><ul><li>Des personnages plutôt que des actions : chaque action jouée ou chantée finit en défausse et fait baisser le coût d'Olaf, une action encrée ne compte plus.</li><li>La {Rivera Family Photo|Photo de la famille Rivera} : elle prend un tour, et chaque Olaf meulé est un balayage de moins.</li><li>Le deuxième Rétro-fusil une fois le premier en jeu, sauf contre les decks qui détruisent les objets ou contre Detectives (Elisa Maza fait défausser).</li></ul></div>
-<div><h3>À garder hors de l'encre</h3><ul><li>Olaf, le premier Rétro-fusil et {Prince Phillip - Vanquisher of Foes|Prince Philippe} : ce sont les pièces du combo.</li><li>Les actions bon marché comme {Improvise|Improviser} : ce sont elles qui rendent Olaf abordable.</li></ul></div>
+<p class="regle-guide"><strong>Encre à chaque tour, jusqu'au combo.</strong> {Olaf - Snowman of Action|Olaf} coûte 9, moins 1 par action dans ta défausse. Ajoute 1 encre pour activer le {Retro Evolution Device|Rétro-fusil}, et 3 de plus s'il n'est pas en jeu. La calculette plus haut fait le compte.</p>
+<!--encrables:leviathan-tampa-->
+<div class="duo mains">
+<div><h3>À encrer d'abord</h3><ul>
+<li><!--image:Rivera Family Photo--><span><strong>{Rivera Family Photo|La Photo de la famille Rivera}</strong> : elle prend un tour, et chaque Olaf meulé est un balayage de moins.</span></li>
+<li><!--image:Retro Evolution Device--><span><strong>Le deuxième Rétro-fusil</strong> : une fois le premier en jeu, sauf contre Detectives (Elisa Maza fait défausser) et les decks qui détruisent les objets.</span></li>
+<li class="sans-image"><span><strong>Des personnages plutôt que des actions</strong> : une action jouée ou chantée fait baisser le coût d'Olaf, une action encrée ne compte plus.</span></li>
+</ul></div>
+<div><h3>À garder hors de l'encre</h3><ul>
+<li><!--image:Olaf - Snowman of Action--><span><strong>Olaf, le premier Rétro-fusil et {Prince Phillip - Vanquisher of Foes|Prince Philippe}</strong> : ce sont les pièces du combo.</span></li>
+<li><!--image:Improvise--><span><strong>Les actions bon marché</strong>, comme {Improvise|Improviser} : ce sont elles qui rendent Olaf abordable.</span></li>
+</ul></div>
 </div>
-<p class="texte-libre">Le principe, pour tous les decks : <a href="ecole-encrer.html">la leçon de l'École sur l'encre</a>.</p>
+<p class="actions"><a href="ecole-encrer.html">Le principe, pour tous les decks : la leçon de l'École</a></p>
 
 <h2 id="rythme">Tenir le rythme</h2>
-<ul class="texte">
-<li><strong>Vise le tour 5 ou 6.</strong> Le tour 5 demande presque toujours de poser Retro et de s'en servir dès le tour 4, donc contre un deck qui ne casse pas les objets.</li>
-<li><strong>Le Lore adverse est une ressource.</strong> Tant qu'il ne peut pas atteindre 20 au prochain tour, continue à piocher et à te mettre en place.</li>
-<li><strong>Garde la goutte d'encre</strong> de {Another Tale to Spin|Voilà Super Baloo} pour le tour du combo. Avec l'action en [[Défausse|défausse]], elle vaut 2 encres de moins sur Olaf.</li>
-<li><strong>Chaque défausse est un choix</strong> entre une action, qui réduit Olaf, et une carte qui te fera piocher plus tard.</li>
-</ul>
-<div class="duo">
+<p class="regle-guide"><strong>Vise le tour 5 ou 6.</strong> Le tour 5 demande presque toujours de poser Retro et de s'en servir dès le tour 4, donc contre un deck qui ne casse pas les objets.</p>
+<div class="duo reperes trois">
+<div><h3>Le Lore adverse est une ressource</h3><p>Tant qu'il ne peut pas atteindre 20 au prochain tour, continue à piocher et à te mettre en place.</p></div>
+<div><h3>Garde ta goutte d'encre</h3><p>Celle de {Another Tale to Spin|Voilà Super Baloo} sert au tour du combo. Avec l'action en [[Défausse|défausse]], elle vaut 2 encres de moins sur Olaf.</p></div>
+<div><h3>Chaque défausse est un choix</h3><p>Une action réduit Olaf. Une autre carte te fera piocher plus tard.</p></div>
+</div>
+<div class="duo mains">
 <div><h3>Quand poser Retro</h3><ul>
-<li>Pas de casse-objet en face : dès que possible. C'est ce que font SKY et Daniele Stella aux Worlds, et les balayages s'enchaînent.</li>
-<li>Des casse-objets en face : joue-le le tour où tu t'en sers.</li>
-<li>En second contre un deck rapide, il faut parfois accepter le risque et le poser quand même.</li>
+<li><!--image:Retro Evolution Device--><span><strong>Pas de casse-objet en face</strong> : {Retro Evolution Device|Retro} dès que possible. C'est ce que font SKY et Daniele Stella aux Worlds, et les balayages s'enchaînent.</span></li>
+<li class="sans-image"><span><strong>Des casse-objets en face</strong> : joue-le le tour où tu t'en sers.</span></li>
+<li class="sans-image"><span><strong>En second contre un deck rapide</strong> : il faut parfois accepter le risque et le poser quand même.</span></li>
 </ul></div>
 <div><h3>Quand poser Olaf</h3><ul>
-<li>Le tour du combo, en général.</li>
-<li>Plus tôt pour retirer 2 éclats de Lore, si l'adversaire menace de gagner au prochain tour.</li>
-<li>Un tour avant le Léviathan contre Ambre/Émeraude aggro, si tu ne peux pas tout payer d'un coup : ce deck a peu de réponses à Olaf.</li>
-<li>Pas seul face à un personnage avec [[Soutien]] et à un Gaston : il sera [[Bannir|banni]].</li>
+<li><!--image:Olaf - Snowman of Action--><span><strong>En général</strong> : {Olaf - Snowman of Action|Olaf} arrive le tour du combo.</span></li>
+<li class="sans-image"><span><strong>Plus tôt</strong>, pour retirer 2 éclats de Lore, si l'adversaire menace de gagner au prochain tour.</span></li>
+<li class="sans-image"><span><strong>Un tour avant le Léviathan</strong>, contre Ambre/Émeraude aggro, si tu ne peux pas tout payer d'un coup : ce deck a peu de réponses à Olaf.</span></li>
+<li class="sans-image"><span><strong>Jamais seul</strong> face à un personnage avec [[Soutien]] et à un Gaston : il sera [[Bannir|banni]].</span></li>
 </ul></div>
 </div>
 
 <h2 id="lignes">Les lignes de jeu à connaître</h2>
-<h3>Léviathan, Retro, Léviathan</h3>
-<p class="texte-libre">Un Léviathan déjà en jeu peut être [[Bannir|banni]] par Retro pour en jouer un autre. Il compte comme une carte en [[Défausse|défausse]] : il n'en faut plus qu'une. Pas besoin d'un nouvel Olaf. Vu aux Worlds en <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a> et en <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>.</p>
-<h3>Malin, méchant, vilain, puis Prince Philippe</h3>
-<p class="texte-libre">La chanson met un dommage à tout le monde, et Prince Philippe bannit tous les blessés, sans limite de force. C'est la réponse à [[Hors d'atteinte]]. Un Olaf posé au tour précédent peut [[Chanter|chanter]] lui-même, puis être banni par Retro : vu au <a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok</a>.</p>
-<h3>Payer Prince Philippe sans Retro</h3>
-<p class="texte-libre">À 9 encres, tu peux jouer Prince Philippe normalement après Malin, méchant, vilain. À 10, c'est le tour du Léviathan. Cela arrive plus souvent qu'on ne le croit : continue à encrer.</p>
-<h3>Le petit personnage qui défie</h3>
-<p class="texte-libre">Rox ou Le lapin blanc [[Défier|défie]] et meurt : voilà ta première carte en défausse, sans jouer d'action. C'est la réponse à Toulouse, et la ligne préférée de SKY en <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a>.</p>
-<h3>Retro sur un petit personnage</h3>
-<p class="texte-libre">Transforme Rox en {Max Goof - Karaoke Star|Max Dingo}, au même coût, pour piocher de nouveau. Alessandro Cavalli le fait en <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>.</p>
-<h3>Finir avec Max Dingo</h3>
-<p class="texte-libre">Avec cinq chansons en défausse, Max Dingo rapporte 4 éclats de Lore par aventure. Garde-le [[Redresser|redressé]] jusqu'au balayage, puis envoie-le.</p>
-
-<h2 id="bob">La boucle Roller Bob</h2>
-<p class="texte-libre">Elle demande trois Roller Bob : la <a href="leviathan-standard.html">liste standard</a>, la <a href="leviathan-tampa.html">liste hybride</a> et celle de KaiKami les jouent, pas celle de SKY. Elle sert dans les parties très longues, pour ne jamais manquer d'Olaf ni de Léviathan.</p>
-<ul class="texte">
-<li>{Roller Bob - Sid's Toy|Roller Bob} remet deux personnages de ta [[Défausse|défausse]] sous ta pioche : par exemple l'autre Roller Bob et un Olaf.</li>
-<li>Avec deux Retro en jeu, le premier transforme un Roller Bob en un autre, le second transforme un Olaf ou un Léviathan déjà en jeu en un nouveau Léviathan. Les deux bannissements remplissent sa condition, même sans carte en main.</li>
-<li>La boucle est bien plus souple avec les trois Roller Bob : évite de les encrer contre les decks contrôle.</li>
-<li>En urgence, Retro peut aussi amener un Roller Bob avec Charge, qui [[Défier|défie]] tout de suite.</li>
+<ul class="erreurs">
+<li><!--image:The Leviathan - Guardian of Atlantis--><div><h3>Léviathan, Retro, Léviathan</h3><p>Retro peut [[Bannir|bannir]] un {The Leviathan - Guardian of Atlantis|Léviathan} déjà en jeu pour en jouer un autre. Il compte comme une carte en [[Défausse|défausse]] : il n'en faut plus qu'une, sans nouvel Olaf. Vu aux Worlds en <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a> et en <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>.</p></div></li>
+<li><!--image:Malicious, Mean, and Scary--><div><h3>Malin, méchant, vilain, puis Prince Philippe</h3><p>{Malicious, Mean, and Scary|La chanson} blesse tout le monde, et Prince Philippe bannit tous les blessés, sans limite de force : c'est la réponse à [[Hors d'atteinte]]. Un Olaf posé au tour précédent peut [[Chanter|chanter]], puis être banni par Retro (vu au <a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok</a>).</p></div></li>
+<li><!--image:Prince Phillip - Vanquisher of Foes--><div><h3>Payer Prince Philippe sans Retro</h3><p>À 9 encres, joue {Prince Phillip - Vanquisher of Foes|Prince Philippe} normalement après Malin, méchant, vilain. À 10, c'est le tour du Léviathan. Cela arrive plus souvent qu'on ne le croit : continue à encrer.</p></div></li>
+<li><!--image:White Rabbit - Late Again--><div><h3>Le petit personnage qui défie</h3><p>Rox ou {White Rabbit - Late Again|Le lapin blanc} [[Défier|défie]] et meurt : voilà ta première carte en défausse, sans action. C'est la réponse à Toulouse, et la ligne préférée de SKY en <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a>.</p></div></li>
+<li><!--image:Tod - Clever Fox--><div><h3>Retro sur un petit personnage</h3><p>Transforme {Tod - Clever Fox|Rox} en Max Dingo, au même coût, pour piocher de nouveau. Alessandro Cavalli le fait en <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>.</p></div></li>
+<li><!--image:Max Goof - Karaoke Star--><div><h3>Finir avec Max Dingo</h3><p>Avec cinq chansons en défausse, {Max Goof - Karaoke Star|Max Dingo} rapporte 4 éclats de Lore par aventure. Garde-le [[Redresser|redressé]] jusqu'au balayage, puis envoie-le.</p></div></li>
 </ul>
 
-<h2 id="tour">À vérifier à chaque tour</h2>
-<ol class="texte">
-<li>Combien de Lore l'adversaire peut-il gagner au maximum à son prochain tour, effets compris ?</li>
-<li>S'il peut atteindre 20 : balayage, Olaf pour 2 éclats de Lore, ou {Strange Things|Étrange Bazar} sur ses deux meilleurs personnages.</li>
-<li>S'il ne peut pas : pioche, prépare tes pièces et garde tes réponses.</li>
-<li>Avant de jouer Improviser, sur qui va le +1, et le Léviathan reste-t-il sous 10 ?</li>
-<li>Si tu lances le balayage maintenant, avec quoi fais-tu le suivant ?</li>
-<li>Si tu es en train de gagner, quel est le seul scénario qui te fait perdre ? Ferme-le.</li>
+<h2 id="bob">La boucle Roller Bob</h2>
+<p class="regle-guide"><strong>Pour ne jamais manquer d'Olaf ni de Léviathan.</strong> La boucle sert dans les parties très longues. Il te faut deux Retro en jeu, un Roller Bob, et un Olaf ou un Léviathan déjà en jeu.</p>
+<ol class="cartes-cles chaine" style="--n:3">
+<li><!--image:Retro Evolution Device--><div><h3>1. Premier Retro</h3><p>{Retro Evolution Device|Retro} bannit un Roller Bob et en joue un autre.</p></div></li>
+<li><!--image:Roller Bob - Sid's Toy--><div><h3>2. Roller Bob recycle</h3><p>En arrivant, {Roller Bob - Sid's Toy|Roller Bob} remet deux personnages de ta [[Défausse|défausse]] sous ta pioche : par exemple l'autre Roller Bob et un Olaf.</p></div></li>
+<li><!--image:The Leviathan - Guardian of Atlantis--><div><h3>3. Second Retro</h3><p>Il transforme ton Olaf ou ton Léviathan en un nouveau {The Leviathan - Guardian of Atlantis|Léviathan}. Les deux bannissements remplissent sa condition, sans autre carte à jouer.</p></div></li>
 </ol>
+<div class="duo reperes trois">
+<div><h3>Garde tes Roller Bob</h3><p>La boucle est bien plus souple avec les trois : évite de les encrer contre les decks contrôle.</p></div>
+<div><h3>En urgence</h3><p>Le Roller Bob amené par Retro gagne Charge s'il recycle deux personnages : il [[Défier|défie]] tout de suite.</p></div>
+<div><h3>Dans quelles listes ?</h3><p>La <a href="leviathan-standard.html">standard</a>, l'<a href="leviathan-tampa.html">hybride</a> et celle de KaiKami jouent trois Roller Bob. Pas celle de SKY.</p></div>
+</div>
+
+<h2 id="tour">À vérifier à chaque tour</h2>
+<p class="regle-guide"><strong>L'adversaire peut-il atteindre 20 à son prochain tour ?</strong> Compte le maximum de Lore qu'il peut gagner, effets compris.</p>
+<div class="duo mains">
+<div><h3>Oui : réponds maintenant</h3><ul>
+<li><!--image:The Leviathan - Guardian of Atlantis--><span><strong>Un balayage</strong>, avec {The Leviathan - Guardian of Atlantis|Le Léviathan}.</span></li>
+<li><!--image:Olaf - Snowman of Action--><span><strong>{Olaf - Snowman of Action|Olaf}</strong>, pour lui retirer 2 éclats de Lore.</span></li>
+<li><!--image:Strange Things--><span><strong>{Strange Things|Étrange Bazar}</strong>, sur ses deux meilleurs personnages.</span></li>
+</ul></div>
+<div><h3>Non : prépare la suite</h3><ul>
+<li class="sans-image"><span><strong>Pioche</strong>, et prépare tes pièces.</span></li>
+<li class="sans-image"><span><strong>Garde tes réponses</strong> pour le tour où il pourra gagner.</span></li>
+</ul></div>
+</div>
+<div class="duo reperes trois">
+<div><h3>Avant Improviser</h3><p>Sur qui va le +1, et le Léviathan reste-t-il sous 10 ?</p></div>
+<div><h3>Avant de balayer</h3><p>Si tu le fais maintenant, avec quoi fais-tu le suivant ?</p></div>
+<div><h3>Quand tu gagnes</h3><p>Quel est le seul scénario qui te fait perdre ? Ferme-le.</p></div>
+</div>
 
 <h2 id="erreurs">Les erreurs fréquentes</h2>
-<ol class="texte">
-<li><strong>Balayer trop tôt.</strong> L'adversaire a quelques éclats de Lore et tu lances déjà le combo. Tu dépenses Olaf et un Léviathan pour deux personnages, et il repose un plateau. Tant qu'il ne peut pas atteindre 20 au prochain tour, pioche et prépare le balayage suivant.</li>
-<li><strong>Oublier la première carte en défausse.</strong> Olaf banni par le Rétro-fusil ne fait qu'une carte. S'il n'y en a pas eu une autre pendant le même tour, {The Leviathan - Guardian of Atlantis|Le Léviathan} arrive sans rien bannir. Compte jusqu'à 2 avant d'activer le Rétro-fusil.</li>
-<li><strong>Jouer Olaf avant ses actions.</strong> Fais l'inverse : {Improvise|Improviser} coûte 1 encre, mais Olaf en coûte alors 1 de moins. Tu pioches une carte pour le même prix total, et ta première carte en défausse est faite.</li>
-<li><strong>Mettre le +1 d'Improviser sur la mauvaise cible.</strong> Sans personnage à toi, il va sur un adversaire et peut faire passer le total au-dessus de 10. Choisis un personnage que tu ne comptes pas bannir, ou calcule le total avec le +1.</li>
-<li><strong>Compter sur un chanteur posé ce tour.</strong> Il ne peut pas encore [[Chanter|chanter]]. Pose-le un tour avant, ou garde l'encre pour payer la chanson.</li>
-<li><strong>Envoyer {Max Goof - Karaoke Star|Max Dingo} à l'aventure avant le balayage.</strong> Il est alors épuisé, et l'adversaire peut le défier. Balaie d'abord, puis envoie-le.</li>
-</ol>
+<ul class="erreurs">
+<li><!--image:The Leviathan - Guardian of Atlantis--><div><h3>Balayer trop tôt</h3><p>Tu dépenses Olaf et un {The Leviathan - Guardian of Atlantis|Léviathan} pour deux personnages, et l'adversaire repose un plateau. Tant qu'il ne peut pas atteindre 20 au prochain tour, pioche et prépare la suite.</p></div></li>
+<li><!--image:Retro Evolution Device--><div><h3>Oublier la première carte en défausse</h3><p>Olaf banni par le {Retro Evolution Device|Rétro-fusil} ne fait qu'une carte. Sans une autre le même tour, Le Léviathan ne bannit rien. Compte jusqu'à 2 avant d'activer.</p></div></li>
+<li><!--image:Olaf - Snowman of Action--><div><h3>Jouer Olaf avant ses actions</h3><p>Improviser coûte 1 encre, mais {Olaf - Snowman of Action|Olaf} en coûte alors 1 de moins : tu pioches pour le même prix total, et ta première carte en défausse est faite.</p></div></li>
+<li><!--image:Improvise--><div><h3>Mettre le +1 d'Improviser sur la mauvaise cible</h3><p>Sur un adversaire, {Improvise|Improviser} peut faire passer le total du Léviathan au-dessus de 10. Choisis un personnage que tu ne comptes pas bannir, ou compte le +1.</p></div></li>
+<li><!--image:Malicious, Mean, and Scary--><div><h3>Compter sur un chanteur posé ce tour</h3><p>Il ne peut pas encore [[Chanter|chanter]] {Malicious, Mean, and Scary|Malin, méchant, vilain}. Pose-le un tour avant, ou garde l'encre pour payer la chanson.</p></div></li>
+<li><!--image:Max Goof - Karaoke Star--><div><h3>Envoyer Max Dingo avant le balayage</h3><p>Épuisé, {Max Goof - Karaoke Star|Max Dingo} se fait défier. Balaie d'abord, puis envoie-le.</p></div></li>
+</ul>
 
 <h2 id="tampa">Les Rubis/Émeraude à Tampa</h2>
 <p class="texte-libre">1 516 joueurs, à partir du 18 décembre 2026. La paire représente 5,5 % des decks et place quatre joueurs dans les 52 premiers, mais aucun dans le top 8.</p>
@@ -169,6 +191,9 @@
 </ul>
 <p class="note">Avis de <a href="https://youtu.be/4V8eBky900c" target="_blank" rel="noopener">HarlanSweete</a> (16/12/2026) et récit de <a href="https://youtu.be/t0TqmcHSMDw" target="_blank" rel="noopener">DanielTLorcana</a> (23/12/2026).</p>
 <p class="note">Relevé sur lorcanahunter le 24/12/2026. Les bilans sont comptés par paire d'encres, pas par deck exact. Le plan contre chaque adversaire est sur la page <a href="matchups.html">Matchups</a>.</p>
+
+<h2 id="listes">Ce qui change dans les listes</h2>
+<!--listes:leviathan-->
 
 <h2 id="worlds">Les Rubis/Émeraude aux Worlds 2026</h2>
 <p class="texte-libre">Six listes sur les 38 publiées en Core, pour 10 victoires et 16 défaites. Seul SKY finit avec un bilan positif.</p>
@@ -199,6 +224,8 @@
 <li><a href="https://lorcanahunter.com/tournament/19987/pastimes-events-disney-lorcana-challenge-friday-main-event-1" target="_blank" rel="noopener">DLC de Tampa, Main Event 1</a> : classement, listes et adversaires de KaiKami.</li>
 <li><a href="https://youtu.be/09isvfFcaEM" target="_blank" rel="noopener">Masterclass de Boba Fett et Tuaphyx</a> (28/10/2026) et <a href="https://youtu.be/59wnNtK8Sag" target="_blank" rel="noopener">parties commentées par Tchitcha et Tuaphyx</a> : main de départ, rythme, boucle Roller Bob.</li>
 <li><a href="https://youtu.be/4V8eBky900c" target="_blank" rel="noopener">The Most Evil Deck in Lorcana? RG Leviathan Guide</a> (HarlanSweete) et <a href="https://youtu.be/t0TqmcHSMDw" target="_blank" rel="noopener">DLC Tampa Main Event 2 Recap</a> (DanielTLorcana) : quand jouer le deck, ses bons et mauvais adversaires.</li>
+<li>Vincenzo dans le miroir : <a href="https://youtu.be/BZK9QP_pcpo?t=27760" target="_blank" rel="noopener">interview de SKY aux Worlds 2026</a>. C'est l'avis d'un joueur, sans chiffre pour ce duel.</li>
+<li>Sid Phillips : <a href="https://lorcanahunter.com/archetype/7942" target="_blank" rel="noopener">listes relevées par Lorcanahunter</a> (5 sur 156 depuis le 9 novembre) et <a href="https://youtu.be/_cQeONFjXXQ?t=3370" target="_blank" rel="noopener">vidéo avec Wojciech</a>, qui l'a vu jouer pour le miroir. Aucun chiffre ne mesure son effet dans ce duel.</li>
 <li>Worlds 2026 : <a href="https://youtu.be/ap5Ov38iiBk" target="_blank" rel="noopener">ronde 5</a>, <a href="https://youtu.be/PVXQJdde6eM" target="_blank" rel="noopener">ronde 7</a>, <a href="https://youtu.be/PPCjcns52pw" target="_blank" rel="noopener">ronde 9 (Infinity)</a>, <a href="https://youtu.be/2G9lSa-VvLY" target="_blank" rel="noopener">top 8</a> et <a href="https://youtu.be/ww26lrepLMk" target="_blank" rel="noopener">son analyse par Inquir Avenue</a>.</li>
 <li><a href="https://youtu.be/tEuj6RT8YzU" target="_blank" rel="noopener">DLC de Bangkok, top 32</a>. Les parties ont été relevées à partir des commentaires des vidéos, qui peuvent contenir des erreurs.</li>
 </ul>

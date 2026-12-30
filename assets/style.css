@@ -1176,6 +1176,15 @@ main :is(ul, ol) + p { margin-top: 1em; }
 .rangee-films, .rangee-animes { display: grid; gap: 28px; align-items: start; }
 @media (min-width: 760px) { .rangee-films { grid-template-columns: repeat(3, minmax(0, 340px)); } .rangee-animes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; } .rangee-films .episode-anime, .rangee-animes .episode-anime { margin: 0; } }
 
+/* Decks de démarrage : listes en colonnes, tableaux d'échange et d'anciens decks */
+.decompte { list-style: none; margin: 0 0 18px; padding: 0; columns: 3 17rem; column-gap: 32px; } .decompte li { break-inside: avoid; display: flex; align-items: baseline; gap: 7px; padding: 5px 0; } .decompte .lien, .qte-carte .lien { text-align: left; } .decompte .info { white-space: nowrap; } .qte-carte { display: flex; align-items: baseline; gap: 7px; } .qte-carte > span { white-space: nowrap; }
+.echange, .anciens { max-width: 62rem; } .comparatif.echange th { min-width: 15rem; } .comparatif.echange td:nth-child(2) { white-space: nowrap; } .comparatif:is(.echange, .anciens) :is(th, td) { vertical-align: top; }
+@media (max-width: 640px) {   /* téléphone : une ligne de tableau devient un bloc, au lieu de trois colonnes serrées */
+  .comparatif:is(.echange, .anciens) { display: block; min-width: 0; } .comparatif:is(.echange, .anciens) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .comparatif.echange th { min-width: 0; }   .comparatif:is(.echange, .anciens) tbody { display: block; } .comparatif:is(.echange, .anciens) tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+  .comparatif:is(.echange, .anciens) :is(th, td) { display: block; padding: 0; border: 0; } .comparatif:is(.echange, .anciens) td:last-child, .comparatif.anciens :is(th, td) { grid-column: 1 / -1; }
+}
+
 /* ---------- Les emblèmes des decks (accueil, decks, tier list, guides) et les gardiens de l'Atelier ---------- */
 .vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
 .vitrail { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; padding: 0 0 6px; border-radius: 14px; }
@@ -1238,3 +1247,63 @@ body.accueil { --al: #7d2a63; }
 @media (scripting: none) { [data-js] { display: none !important; } }
 @media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
 @media (max-width: 700px) { .defi-jour { min-height: 6.6em; } }
+ol.texte-libre + p.texte-libre { margin-top: 1rem; }
+/* Suggérer une nuance (nuance.js) */
+#nuance { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; max-width: 70ch; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--trait); }
+#nuance > span { flex: 1 1 260px; }
+#pastille-nuance { position: fixed; z-index: 40; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: 0 4px 18px #0006; }
+.nuance { width: min(94vw, 560px); max-height: 92dvh; overflow: auto; }
+.nuance .champ { margin-top: 12px; } .nuance textarea { min-height: 0; line-height: 1.45; } .nuance .actions { flex-wrap: wrap; }
+.choix-mail { margin-top: 14px; } .choix-mail p { margin: 0 0 10px; } .nuance .choix-mail .actions { margin: 0 0 10px; }
+@media print { #nuance, #pastille-nuance { display: none; } }
+p.texte-libre[id] { scroll-margin-top: 80px; margin-bottom: 12px; }
+.tableau + ul.texte { margin-top: 16px; }
+
+/* Guides : cartes clés en images, main de départ illustrée, repères courts */
+.regle-guide { margin: 18px 0 28px; font-size: 18px; line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
+.regle-guide strong { display: block; margin-bottom: 4px; font: 700 22px/1.25 var(--titre); }
+.cartes-cles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px 24px; }
+.cartes-cles .carte { max-width: 190px; }
+:is(.cartes-cles, .mains) .carte { cursor: zoom-in; box-shadow: none; }
+:is(.cartes-cles, .mains) .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
+.cartes-cles h3 { margin: 14px 0 4px; } .cartes-cles p, .reperes p { margin: 0; text-wrap: pretty; }
+.reperes { margin-top: 32px; } .reperes p { max-width: 56ch; } .reperes h3, .reperes h3:first-child { margin: 0 0 4px; }
+.mains ul { list-style: none; padding: 0; } .mains li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
+.mains .sans-image { grid-template-columns: minmax(0, 1fr); margin-top: 18px; } .cartes-cles .nom-carte { font-size: 15px; margin-bottom: 4px; }
+.reperes + .actions { margin-top: 22px; }
+@media (max-width: 1000px) and (min-width: 601px) { .cartes-cles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cartes-cles li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; } .cartes-cles h3 { margin-top: 0; } }
+@media (max-width: 600px) { .cartes-cles { grid-template-columns: minmax(0, 1fr); gap: 18px; } .cartes-cles li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; } .cartes-cles h3 { margin-top: 0; } .reperes { gap: 20px; } }
+.encrables { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 48px; align-items: start; margin-bottom: 12px; } .encrables h3 { margin: 0 0 12px; }
+.schema-encre { margin: 0; } .schema-encre svg { display: block; width: 100%; height: auto; } .schema-encre figcaption { margin-top: 14px; text-wrap: pretty; } .schema-encre .info { display: block; margin-top: 4px; }
+.schema-encre .plein { fill: var(--accent); } .schema-encre .vide { fill: none; stroke: var(--doux); stroke-width: 1.2; }
+.jamais-encre { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px; } .jamais-encre li { max-width: 124px; }
+.jamais-encre .carte { cursor: zoom-in; box-shadow: none; } .jamais-encre .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); } .jamais-encre span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.mains + .actions { margin-top: 18px; }
+@media (max-width: 760px) { .encrables { grid-template-columns: minmax(0, 1fr); } .schema-encre { max-width: 340px; } .jamais-encre { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px; } }
+.duo.reperes { row-gap: 26px; } .reperes > [id] { scroll-margin-top: 80px; }
+@media (min-width: 1001px) { .chaine li { position: relative; } .chaine li + li::before { content: ""; position: absolute; left: -34px; top: 118px; width: 11px; height: 11px; border: solid var(--accent); border-width: 3px 3px 0 0; transform: rotate(45deg); } }
+.reperes + .regle-guide { margin-top: 32px; }
+@media (min-width: 1001px) { .reperes.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cartes-cles[style*="5"] .carte { max-width: 150px; } .cartes-cles.chaine[style*="5"] li + li::before { top: 98px; } }
+.erreurs { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } .erreurs li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; align-items: start; }
+.erreurs h3 { margin: 0 0 4px; text-wrap: balance; } .erreurs p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.erreurs .carte { cursor: zoom-in; box-shadow: none; } .erreurs .carte img { display: block; width: 100%; height: auto; aspect-ratio: 367 / 512; border-radius: 4.5% / 3.2%; background: var(--trait); box-shadow: var(--ombre); }
+@media (max-width: 760px) { .erreurs { grid-template-columns: minmax(0, 1fr); gap: 22px; } .erreurs li { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } }
+.erreurs li.sans-image { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .erreurs li.sans-image { grid-template-columns: minmax(0, 1fr); } }
+
+/* Cartes françaises mal imprimées : la conséquence d'abord, puis les deux textes ; les mots qui diffèrent sont soulignés, pas seulement colorés */
+.mal-imprimees { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 32px; }
+.mal-imprimees li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: start; }
+.mal-imprimees img { display: block; width: 100%; height: auto; border-radius: 4.5% / 3.2%; background: var(--trait); }
+.mal-imprimees h3, .mal-imprimees p { margin: 0 0 6px; } .mal-imprimees .change { max-width: 60ch; font-weight: 600; }
+.mal-imprimees dl, .texte-carte { margin: 10px 0; max-width: 68ch; } .mal-imprimees dt, .texte-carte dt { font-size: 14px; font-weight: 700; }
+.mal-imprimees dd, .texte-carte dd { margin: 0 0 8px; }
+.mal-imprimees mark, .texte-carte mark { background: none; color: inherit; font-weight: 600; text-decoration: underline 2px; text-underline-offset: 3px; }
+@media (max-width: 600px) { .mal-imprimees li { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; } }
+.combo-calcul { margin-top: 36px; gap: 28px 48px; align-items: start; } .combo-calcul h3, .combo-calcul h3:first-child { margin: 0 0 4px; } .combo-calcul #calcul { margin-top: 12px; }
+.pile { display: grid; gap: 20px; } .pile p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.reperes + .erreurs, .reperes + .mains, .erreurs + .mains { margin-top: 32px; } .cartes-cles + .texte-libre { margin-top: 20px; } .texte-libre + .erreurs { margin-top: 28px; } .erreurs + h3 { margin-top: 36px; }
+@media (min-width: 1001px) { .erreurs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+
+/* Agendas à suivre (tournois.html) */
+#agenda { scroll-margin-top: 80px; } #agenda ~ .duo h4 { margin: 16px 0 4px; } #agenda ~ .duo h4 + p { margin: 0; }
