@@ -118,7 +118,7 @@
 
   function trier() {
     lignes.sort((a, b) => ordres[tri.value](a, b) || a.rang - b.rang);
-    liste.append(...lignes.map(l => l.li));
+    if (lignes.some((l, i) => liste.children[i] !== l.li)) liste.append(...lignes.map(l => l.li));   // même ordre : rien à redessiner
   }
 
   function montrerCarte() {

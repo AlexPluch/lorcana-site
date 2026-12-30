@@ -1375,3 +1375,4 @@ h3 + .cartes-cles { margin-top: 14px; } .cartes-cles p:not(.nom-carte) + p { mar
 /* Liens d'une page : toute la largeur sur ordinateur, pour tenir sur une ou deux lignes */
 @media (min-width: 761px) { main > p.actions:first-child { max-width: none; } }
 .champs .quand .agenda { display: block; min-height: 28px; padding: 4px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
+#champs > li { content-visibility: auto; contain-intrinsic-size: auto 110px; } @media (max-width: 760px) { #champs > li { contain-intrinsic-size: auto 192px; } }   /* 426 lignes : le navigateur ne dessine que celles proches de l'écran */
