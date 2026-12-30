@@ -221,7 +221,7 @@ h2[id] { scroll-margin-top: 12px; }
 /* Lien collé en bas de l'écran tant que son bloc est visible : il n'apparaît donc pas en haut de la page. */
 .haut { position: sticky; bottom: 12px; display: block; width: fit-content; margin: 24px 0 0 auto; padding: 8px 14px; border: 1px solid var(--trait); border-radius: 8px; background: var(--surface); text-decoration: none; }
 .agenda { list-style: none; margin: 0; padding: 0; max-width: 760px; font-size: 16px; } .agenda li { display: grid; grid-template-columns: 210px 1fr; gap: 2px 20px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--trait); }
-.agenda strong, .agenda strong + .info { display: block; } .delai:not(:empty)::before { content: ", "; }
+.agenda strong, .agenda strong + .info { display: block; } .delai:not(:empty)::before { content: ",\00a0"; }
 #suisse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 560px; } #phrase { font-weight: 600; }
 
 /* Actualités */

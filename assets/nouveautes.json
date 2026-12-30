@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2026-12-30", "titre": "Tournois : moins de menus, tout au même endroit", "texte": "Cinq entrées au lieu de sept, et les tournois de Suisse romande rejoignent ceux de France, avec les places et la carte. Aucune adresse ne change.", "lien": "boutiques.html"},
   {"date": "2026-12-30", "titre": "Huit puzzles pour comprendre les règles", "texte": "Alter Duo, Alter temporaire, gouttes d'encre, Appel de l'aventure, dommages réduits à 0… : une situation, quatre réponses, et la règle officielle expliquée simplement.", "lien": "puzzles.html?theme=R%C3%A8gles"},
   {"date": "2026-12-30", "titre": "Trouve ton championnat de set", "texte": "Tous les championnats de France dans un tableau : date, places restantes, lien d'inscription, et la carte en un clic.", "lien": "boutiques.html"},
   {"date": "2026-12-30", "titre": "Se préparer à un tournoi", "texte": "Le sac à cocher et à imprimer, les horaires du jour J calculés depuis ta première ronde, et des repères simples pour manger, boire et doser la caféine.", "lien": "se-preparer.html"},

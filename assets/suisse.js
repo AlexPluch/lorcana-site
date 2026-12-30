@@ -2,7 +2,7 @@
 // joueur : { id, nom, deck, parti (nombre de rondes jouées avant l'abandon, ou null) } ; ronde : [{ a, b (null = sans adversaire), s: [2, 1] ou null }]
 const Suisse = (() => {
   const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
-  // Barème conseillé du site (tournois.html#rondes) pour 9 joueurs et plus
+  // Barème conseillé du site (se-preparer.html#rondes) pour 9 joueurs et plus
   const conseil = n => n <= 4 ? { rondes: Math.max(1, n - 1), top: 0 } : n <= 8 ? { rondes: 3, top: 0 } : n <= 16 ? { rondes: 4, top: 4 } : n <= 32 ? { rondes: 5, top: 8 } : { rondes: 6, top: 8 };
 
   /* Classement : points (3, 1, 0), puis force des adversaires (moyenne de leur part de points, un tiers au moins chacun),

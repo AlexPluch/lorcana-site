@@ -21,10 +21,10 @@ from urllib.parse import unquote
 RACINE = Path(__file__).resolve().parent
 DOCS = RACINE / "docs"
 AUTORISES = {"assets/duels.json", "assets/tendances.json", "assets/replays.json", "assets/chaines-videos.json", "assets/calendrier.json",
-             "assets/region.json", "assets/championnats.json", "assets/cartes.json", "assets/nouvelles-videos.json", "assets/veille-chaines.json"}
+             "assets/championnats.json", "assets/cartes.json", "assets/nouvelles-videos.json", "assets/veille-chaines.json"}
 VERDICT = re.compile(r'class="verdict [^"]*"><b[^>]*>[^<]*</b> ([^<]*)')
 # Listes publiques de boutiques et de tournois : un mot précédé de « ~ » dans mots-interdits.txt y est admis
-LISTES = {"assets/region.json", "assets/championnats.json", "docs/tournois.html", "docs/boutiques.html", "docs/recherche.json"}
+LISTES = {"assets/championnats.json", "docs/tournois.html", "docs/boutiques.html", "docs/recherche.json"}
 MESSAGE = """chore(lorcana-site): mettre à jour les relevés
 
 Publication automatique limitée : relevés, dates, replays et vidéos.

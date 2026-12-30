@@ -1,4 +1,4 @@
-// Championnats de set en boutique : filtres, tri, chiffres et carte, tous tirés des lignes de la page. Copié de assets/ vers docs/ par site.py.
+// Tournois en boutique : filtres, tri, chiffres et carte, tous tirés des lignes de la page. Copié de assets/ vers docs/ par site.py.
 {
   const $ = id => document.getElementById(id);
   const champ = $('filtre-boutique'), region = $('filtre-region'), dates = $('filtre-date'), lq = $('filtre-lq'), places = $('filtre-places'), rayon = $('filtre-rayon'), tri = $('tri-champs'), liste = $('champs');
@@ -9,7 +9,7 @@
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   // Une ligne par championnat ; une boutique (un point de la carte) peut en avoir plusieurs
   const lignes = [...liste.children].map((li, rang) => ({
-    li, rang, lq: li.dataset.lq, region: li.dataset.region, jour: li.dataset.jour, reste: li.dataset.reste === '' ? null : Number(li.dataset.reste),
+    li, rang, lq: li.dataset.lq, genre: li.dataset.genre, region: li.dataset.region, jour: li.dataset.jour, reste: li.dataset.reste === '' ? null : Number(li.dataset.reste),
     nom: li.querySelector('.ou strong').textContent, ville: li.querySelector('.ville').textContent, texte: plat(li.querySelector('.ou').textContent),
   }));
   const parId = new Map();
@@ -77,7 +77,7 @@
     const pres = moi && rayon.value ? Number(rayon.value) : 0, fin = dates.value ? iso(limite) : '9999';
     for (const l of lignes) {
       l.vue = l.jour >= aujourdhui && l.jour <= fin && !(places.checked && l.reste === 0) && (!q || l.texte.includes(q))
-        && (!region.value || l.region === region.value) && (!lq.value || l.lq === lq.value) && (!pres || l.b.km <= pres);
+        && (!region.value || l.region === region.value) && (!lq.value || l.lq === lq.value || l.genre.split(' ').includes(lq.value)) && (!pres || l.b.km <= pres);
       l.li.hidden = !l.vue;
     }
     const vues = visibles();
@@ -85,7 +85,7 @@
     $('n-boutiques').textContent = new Set(vues.map(l => l.b)).size.toLocaleString('fr-FR');
     $('n-libres').textContent = vues.reduce((n, l) => n + (l.reste ?? 0), 0).toLocaleString('fr-FR');
     $('n-complets').textContent = vues.filter(l => l.reste === 0).length.toLocaleString('fr-FR');
-    compte.textContent = vues.length ? pluriel(vues.length, 'championnat') : 'Aucun championnat ne correspond. Enlève un filtre ou élargis la distance.';
+    compte.textContent = vues.length ? pluriel(vues.length, 'tournoi') : 'Aucun tournoi ne correspond. Enlève un filtre ou élargis la distance.';
     ouverte = null;
     trier();
     if (!carte.hidden) montrerCarte();
@@ -119,6 +119,14 @@
       if (choisie) {
         const b = p.getBBox(), cote = Math.max(b.width, b.height * entiere[2] / entiere[3]) * 1.12, haut = cote * entiere[3] / entiere[2];
         vue = [b.x + b.width / 2 - cote / 2, b.y + b.height / 2 - haut / 2, cote, haut];
+      }
+    }
+    if (region.value && vue === entiere) {                    // Suisse romande : pas de contour sur la carte, on cadre sur ses boutiques
+      const points = lignes.filter(l => l.region === region.value && !Number.isNaN(l.b.x)).map(l => l.b);
+      if (points.length) {
+        const xs = points.map(b => b.x), ys = points.map(b => b.y), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        const cote = Math.max(x1 - x0, (y1 - y0) * entiere[2] / entiere[3], entiere[2] / 12) * 1.4, haut = cote * entiere[3] / entiere[2];
+        vue = [(x0 + x1 - cote) / 2, (y0 + y1 - haut) / 2, cote, haut];
       }
     }
     repere.replaceChildren();

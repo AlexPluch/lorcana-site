@@ -1,7 +1,7 @@
 // Mode hors ligne : le navigateur garde une copie du site et la sert quand le réseau ne répond pas.
 // Modèle : site.py y écrit la version et la liste des fichiers (marqueurs ci-dessous), puis docs/sw.js. Modifier cette version-ci.
 // Les images des cartes (serveur de Ravensburger) ne sont pas gardées : trop lourdes, et pas à nous.
-const CACHE = 'lorcana-78a516fd22';
+const CACHE = 'lorcana-7749ce4db0';
 const FICHIERS = [
  "./",
  "404.html",
@@ -150,7 +150,7 @@ const FICHIERS = [
  "tier-list.html",
  "tournois.html",
  "tresors.html",
- "style.css?v=d7ea2760",
+ "style.css?v=2e1223f4",
  "teams.js?v=5c6ab348",
  "site.js?v=f88bd90c",
  "magie.js?v=9b557afb",
@@ -160,7 +160,8 @@ const FICHIERS = [
  "cartes.js?v=640c7065",
  "pioche.js?v=580bd0ff",
  "guide.js?v=d5721be2",
- "tournois.js?v=6722ac67",
+ "tournois.js?v=46088f3c",
+ "score.js?v=f1c6efb7",
  "tirage.js?v=5733e4b4",
  "compteur.js?v=0a4c0325",
  "testeur.js?v=425ab949",
@@ -178,14 +179,14 @@ const FICHIERS = [
  "recherche.js?v=e6540a4d",
  "puzzles.js?v=90690c71",
  "accueil.js?v=6ccaa5af",
- "boutiques.js?v=077d5e61",
+ "boutiques.js?v=1d5bb740",
  "strips.js?v=db69188d",
  "arbitre.js?v=83944810",
  "simulation.js?v=eb72f677",
  "quel-deck.js?v=188bada8",
  "mon-tournoi.js?v=2ca13453",
  "carnet.js?v=87addf5f",
- "suisse.js?v=65e5cb35",
+ "suisse.js?v=25a3577a",
  "mini-tournoi.js?v=7e97be24",
  "se-preparer.js?v=953c7419",
  "sons.js?v=2de45a93",
