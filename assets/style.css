@@ -178,6 +178,7 @@ footer { margin-top: 20px; padding-block: 20px 28px; border-top: 1px solid var(-
 /* Préparation de tournoi */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; } .duo > * { min-width: 0; } .duo h2 { margin-top: 20px; } .duo h3:first-child { margin-top: 16px; } .courbes { margin-top: 28px; gap: 18px; }
 .duo ul, .texte { margin: 0; padding-left: 20px; max-width: 70ch; } .duo li, .texte li { margin-bottom: 8px; }
+span.lien { color: var(--accent); font-weight: 600; cursor: pointer; padding-block: 2px; text-decoration: underline; text-underline-offset: 2px; }
 li button.lien, p button.lien { display: inline; white-space: normal; overflow-wrap: anywhere; padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 2px; }
 .comparatif { min-width: min(100%, 560px); } .comparatif th:first-child, .comparatif.gauche :is(th, td), #resultat th:first-child { text-align: left; } .comparatif tbody th { font-weight: 500; } .comparatif :is(th, td) { padding: 7px 14px 7px 0; }
 .socle { columns: 260px; list-style: none; padding: 0; margin: 0; } .socle li { display: flex; gap: 6px; padding: 3px 0; break-inside: avoid; }
@@ -267,7 +268,7 @@ h2[id] { scroll-margin-top: 12px; }
 
 /* Testeur de deck et collection */
 .atelier { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; } .atelier label { display: block; font-weight: 600; margin-bottom: 6px; } textarea { resize: vertical; line-height: 1.6; padding: 12px 14px; }
-#bilan { background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); padding: 20px 22px; } #bilan > :first-child { margin-top: 0; } #bilan > :last-child { margin-bottom: 0; } #bilan .chiffres { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin: 18px 0 4px; }
+#bilan { background: var(--surface); border-radius: 18px; box-shadow: var(--ombre); padding: 20px 22px; } #bilan > :first-child { margin-top: 0; } #bilan > :last-child { margin-bottom: 0; } #bilan .chiffres { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: 18px 0 4px; } #bilan .chiffres dd { font-size: clamp(22px, 2.2vw, 28px); white-space: nowrap; }
 .verdict { display: grid; grid-template-columns: 28px 1fr; gap: 2px 12px; margin: 0 0 14px; } .verdict svg { width: 28px; height: 28px; } .verdict strong { font: 700 20px/1.4 var(--titre); } .verdict ul { grid-column: 2; margin: 0; padding-left: 18px; }
 .inconnues { list-style: none; margin: 0; padding: 0; } .inconnues li { overflow-wrap: anywhere; padding: 8px 0; border-top: 1px solid var(--trait); }
 .sort { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px; margin-bottom: 18px; } .sort .cases { grid-column: 1 / -1; }
@@ -1095,7 +1096,7 @@ h2 .gemme { width: 26px; height: 26px; vertical-align: -4px; margin-right: 8px; 
 @media (max-width: 760px) { .vainqueurs-dlc :is(.n, .picto) { display: none; } .vainqueurs-dlc :is(th, td) { white-space: normal; overflow-wrap: anywhere; } }
 /* ---------- À revoir : les grands moments ---------- */
 .moment { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 28px; align-items: start; border-top: 1px solid var(--trait); padding: 24px 0 12px; }
-.moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; }
+.moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; } .moment .situation { display: block; }
 .vignette-moment { display: block; font-weight: 700; } .vignette-moment img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
 @media (max-width: 700px) { .moment { grid-template-columns: minmax(0, 1fr); } }
 
@@ -1228,11 +1229,11 @@ main :is(ul, ol) + p { margin-top: 1em; }
 }
 
 /* ---------- Les emblèmes des decks (accueil, decks, tier list, guides) et les gardiens de l'Atelier ---------- */
-.vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
+.vitraux { list-style: none; margin: 22px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
 .vitrail { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; padding: 0 0 6px; border-radius: 14px; }
 .vitrail img, .gardiens img { display: block; width: 100%; height: auto; }
 .vitrail img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .5s; transform-origin: 50% 100%; }
-.vitrail strong { font: 700 17px/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
+.vitrail strong { font: 700 clamp(14px, 1.3vw, 17px)/1.15 var(--titre); margin-top: 6px; text-wrap: balance; } .vitrail .encre { font-size: 12px; justify-content: center; white-space: nowrap; } .vitrail .info { font-size: 13px; }
 .vitrail:is(:hover, :focus-visible) strong { text-decoration: underline; }
 /* Au survol, une poussière d'étoiles monte devant l'emblème (une fois, magie allumée) */
 .vitrail { position: relative; }
@@ -1241,7 +1242,7 @@ main :is(ul, ol) + p { margin-top: 1em; }
 @media (hover: hover) { [data-magie="on"] .vitrail:is(:hover, :focus-visible)::before { animation: poussiere 1.5s ease-out; } }
 @keyframes poussiere { 0% { opacity: 0; transform: translateY(14%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46%); } }
 @media (hover: hover) { [data-magie="on"] .vitrail:hover img { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 14px 18px #1a0f3a66) brightness(1.12); } }
-@media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; } }
+@media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 18px; } }
 @media (max-width: 640px) {   /* téléphone : la galerie défile sous le pouce, un vitrail dépasse pour le montrer */
   .vitraux { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 14px; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-left: 20px; scrollbar-width: thin; }
   .vitraux li { flex: 0 0 136px; scroll-snap-align: start; }
@@ -1362,3 +1363,14 @@ h3 + .cartes-cles { margin-top: 14px; } .cartes-cles p:not(.nom-carte) + p { mar
 #sac { scroll-margin-top: 80px; } #bilan-sac { font-weight: 600; }
 @media (max-width: 480px) { #reglages-jour { grid-template-columns: 1fr 1fr; } }
 @media print { main:has(#sac) > :not(#sac), #sac .actions, #bilan-sac { display: none !important; } #sac label { min-height: 0; } }
+
+/* Scellé : tirage d'entraînement */
+.bilan-scelle { position: sticky; top: 0; z-index: 3; margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--surface); box-shadow: var(--ombre); } .bilan-scelle p { margin: 0; font-weight: 700; } .bilan-scelle ul:empty { display: none; } .bilan-scelle ul { margin-top: 6px; } .bilan-scelle li { margin: 0; }
+.tirage .lire { display: block; width: 100%; min-height: 36px; margin-top: 4px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; } .tirage li { min-width: 0; }
+.carte-essai.prise img { outline: 3px solid var(--accent); outline-offset: 1px; } .carte-essai.prise::after { content: "✓"; position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--sur-accent); font-weight: 700; }
+#scelle-filtres [aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
+.comparatif.textes :is(td, th) { text-align: left; white-space: normal; vertical-align: top; } .comparatif.textes + .duo { margin-top: 20px; }
+/* Format Coconut : l'image à gauche, l'effet à droite */
+.cartes-cles.coconut { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin: 12px 0 30px; } .cartes-cles.coconut li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; } .texte-libre + .encres { margin-top: 24px; } .cartes-cles.coconut h4 { margin: 0 0 6px; font-size: 17px; }
+/* Liens d'une page : toute la largeur sur ordinateur, pour tenir sur une ou deux lignes */
+@media (min-width: 761px) { main > p.actions:first-child { max-width: none; } }

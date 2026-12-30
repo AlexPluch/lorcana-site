@@ -195,11 +195,11 @@
   champ.addEventListener('input', () => { clearTimeout(attente); attente = setTimeout(analyser, 300); });
   form.addEventListener('submit', ev => ev.preventDefault());
   form.addEventListener('click', ev => {
-    if (ev.target.id === 'vider') champ.value = '';
-    else if (ev.target.classList.contains('exemple')) champ.value = ev.target.dataset.texte;
+    if (ev.target.id === 'vider') champ.value = form.querySelector('#exemple').value = '';
     else return;
     analyser();
   });
+  form.querySelector('#exemple').addEventListener('change', ev => { if (ev.target.value) { champ.value = ev.target.value; analyser(); } });
   document.addEventListener('collection', analyser);
   // Boutons + et − : le texte a changé, on relit tout, puis on rend le curseur au même bouton
   document.addEventListener('deck', () => {

@@ -180,6 +180,8 @@
   }
 
   for (const c of [champ, region, dates, lq, places]) c.addEventListener('input', filtrer);
+  const type = new URLSearchParams(location.search).get('type');                 // lien direct : boutiques.html?type=avant
+  if ([...lq.options].some(o => o.value === type)) lq.value = type;
   rayon.addEventListener('input', situer);
   tri.addEventListener('input', filtrer);
   for (const b of boutons) b.addEventListener('click', () => changerVue(b.dataset.vue));

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.magie = localStorage.getItem("lorcana-magie") || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"); } catch { document.documentElement.dataset.magie = "off"; }</script>
+<title>Lorcana en scellé : règles, deck de 40 cartes, simulateur</title>
+<meta name="description" content="Avant-première Disney Lorcana : règles du scellé et du Pack Rush, conseils pour construire un deck de 40 cartes, et six boosters à ouvrir pour t&#x27;entraîner.">
+<link rel="canonical" href="https://19lore.fr/scelle.html">
+<meta name="robots" content="max-image-preview:large">
+<meta name="jouees" content="jouees.json?v=e754e54e">
+<meta name="cartes" content="cartes.json?v=bdf1280b">
+<meta property="og:site_name" content="19 Lore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lorcana en scellé : règles, deck de 40 cartes, simulateur">
+<meta property="og:description" content="Avant-première Disney Lorcana : règles du scellé et du Pack Rush, conseils pour construire un deck de 40 cartes, et six boosters à ouvrir pour t&#x27;entraîner.">
+<meta property="og:url" content="https://19lore.fr/scelle.html">
+<meta property="og:image" content="https://19lore.fr/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="19 Lore, Disney Lorcana en français">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Les nouveautés" href="nouveautes.xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#130d2a">
+<link rel="preload" href="manjari-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=d6dda377">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://19lore.fr/"}, {"@type": "ListItem", "position": 2, "name": "Tournois", "item": "https://19lore.fr/tournois.html"}, {"@type": "ListItem", "position": 3, "name": "Jouer en scellé et en Pack Rush", "item": "https://19lore.fr/scelle.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jouer en scellé et en Pack Rush", "description": "Avant-première Disney Lorcana : règles du scellé et du Pack Rush, conseils pour construire un deck de 40 cartes, et six boosters à ouvrir pour t'entraîner.", "inLanguage": "fr", "url": "https://19lore.fr/scelle.html", "image": "https://19lore.fr/partage.jpg", "author": {"@type": "Organization", "name": "19 Lore", "url": "https://19lore.fr/a-propos.html"}, "about": {"@type": "Game", "name": "Disney Lorcana"}, "datePublished": "2026-12-31", "dateModified": "2026-12-31"}</script>
+<script src="site.js?v=ec5db257" defer></script><script src="magie.js?v=9b557afb" defer></script><script src="sons.js?v=2de45a93" defer></script><script src="suggestions.js?v=d9539236" defer></script><script src="recherche.js?v=e6540a4d" defer></script><script src="scelle.js?v=0195a39d" defer></script>
+</head><body class="ambre"><a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="tete">
+<header><a class="marque" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g transform="scale(.14545)"><path d="M110 10L197 60V160L110 210L23 160V60Z" fill="#17112e" stroke="#17112e" stroke-width="20" stroke-linejoin="round"/><path d="M110 10L197 60" stroke="#e79a26" stroke-width="16"/><path d="M197 60L197 160" stroke="#8748bd" stroke-width="16"/><path d="M197 160L110 210" stroke="#2c8f55" stroke-width="16"/><path d="M110 210L23 160" stroke="#cc2f48" stroke-width="16"/><path d="M23 160L23 60" stroke="#1f7fbd" stroke-width="16"/><path d="M23 60L110 10" stroke="#8b99a8" stroke-width="16"/><g fill="#c9a35a"><circle cx="110" cy="10" r="8"/><circle cx="197" cy="60" r="8"/><circle cx="197" cy="160" r="8"/><circle cx="110" cy="210" r="8"/><circle cx="23" cy="160" r="8"/><circle cx="23" cy="60" r="8"/></g><path d="M51 93L73 76V146M50 146H94M172 96A24 24 0 1 0 124 96A24 24 0 1 0 172 96C173 128 161 146 134 147" fill="none" stroke="#fff1d2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="enseigne">19 Lore<small>Disney Lorcana en français</small></span></a><nav aria-label="Principal"><a href="apprendre.html">Apprendre</a><a href="cartes.html">Cartes</a><a href="decks.html">Decks</a><a href="tournois.html" aria-current=true>Tournois</a><a href="a-revoir.html">À voir</a></nav><button type="button" id="chercher" class="chercher" aria-label="Chercher dans le site" aria-keyshortcuts="/" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" id="magie" class="magie" aria-pressed="false" hidden><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3c1.2 8.2 3.8 10.8 12 12-8.2 1.2-10.8 3.8-12 14-1.2-10.2-3.8-12.8-12-14 8.2-1.2 10.8-3.8 12-12Z" fill="currentColor"/></svg><span>Magie</span></button></header>
+<div class="bandeau"><div class="intro">
+<h1>Jouer en scellé et en Pack Rush</h1>
+<p class="chapo">Tu ouvres six boosters, tu construis un deck de 40 cartes et tu joues. C'est le format des avant-premières : tout le monde part à égalité.</p>
+<nav class="sous" aria-label="Tournois"><a href="tournois.html">Calendrier</a><a href="se-preparer.html" aria-current=true>Se préparer</a><a href="compteur.html">À la table</a><a href="mon-tournoi.html">Mes parties</a><a href="teams.html">Teams et joueurs</a></nav></div><div class="cartes" aria-hidden="true"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/223_4b9dc2ca24885db5edb53892554b3a20549ecf8b.jpg" alt="" width="367" height="512" loading="lazy" decoding="async"><img src="https://api.lorcana.ravensburger.com/images/fr/set14/224_557a597883d57bfda9696f8292497a2403714eed.jpg" alt="" width="367" height="512" loading="lazy" decoding="async"><img src="https://api.lorcana.ravensburger.com/images/fr/set12/223_fc4183ae337554f478478d0c1fd1afe0f80ef07a.jpg" alt="" width="367" height="512" loading="lazy" decoding="async"></div></div>
+<nav class="onglets" aria-label="Se préparer"><a href="se-preparer.html">Sac et jour J</a><a href="quel-deck.html">Quel deck jouer ?</a><a href="scelle.html" aria-current=page>Scellé</a><a href="antiseche.html">Antisèche</a></nav>
+</div>
+<main id="contenu" tabindex="-1">
+<p class="regle-or"><strong>À retenir :</strong> joue trois encres, quarante cartes tout juste, et une dizaine de petites cartes. Avec deux encres, tu n'as presque jamais assez de cartes.</p>
+<p class="actions"><a href="#regles">Les règles</a><a href="#construire">Construire son deck</a><a href="#entrainement">S'entraîner</a><a href="#pack-rush">Pack Rush</a><a href="boutiques.html?type=avant">Trouver une avant-première</a></p>
+
+<h2 id="regles">Ce qui change par rapport à un deck normal</h2>
+<div class="defile"><table class="comparatif textes"><thead><tr><th scope="col">Règle</th><th scope="col">Deck construit</th><th scope="col">Scellé</th></tr></thead><tbody>
+<tr><th scope="row">Cartes</th><td>60 au moins</td><td><strong>40 au moins</strong></td></tr>
+<tr><th scope="row">Encres</th><td>2 au plus</td><td><strong>Autant que tu veux</strong></td></tr>
+<tr><th scope="row">Exemplaires</th><td>4 au plus</td><td><strong>Tous ceux que tu ouvres</strong></td></tr>
+<tr><th scope="row">Ce que tu apportes</th><td>Ton deck</td><td>Rien : au moins 6 boosters par joueur</td></tr>
+<tr><th scope="row">Temps de construction</th><td>–</td><td>30 minutes en tournoi</td></tr>
+</tbody></table></div>
+<p class="texte-libre" style="margin-top:14px">La partie, elle, ne change pas : 7 cartes en main, 20 Lore pour gagner. Les cartes que tu ouvres sont à toi, même si tu abandonnes le tournoi.</p>
+
+<h2 id="construire">Construire son deck en cinq étapes</h2>
+<ol class="texte">
+<li><strong>Range tes cartes par encre.</strong> Mets de côté tes cartes les plus fortes : elles t'aident à choisir, mais une seule bonne carte ne suffit pas à prendre une encre.</li>
+<li><strong>Prends tes trois encres les plus fournies.</strong> Sur 3 000 tirages simulés d'Hyperia City, les deux meilleures encres donnent 30 cartes en moyenne ; les trois meilleures en donnent 43. Une quatrième encre ne coûte rien si une carte le mérite : l'encrier n'a pas de couleur.</li>
+<li><strong>Compte tes petites cartes.</strong> Vise une dizaine de cartes à 1 ou 2 encres. Tu en vois alors au moins une avant ton deuxième tour dans 92 % des parties si tu commences, et 95 % sinon, sans même faire de mulligan.</li>
+<li><strong>Garde au moins 28 cartes encrables.</strong> C'est facile : huit cartes sur dix le sont dans ce chapitre. Une carte non encrable doit valoir sa place.</li>
+<li><strong>Arrête-toi à 40.</strong> Chaque carte de plus est moins bonne que les autres, et te fait piocher tes meilleures moins souvent.</li>
+</ol>
+<h3>Quelles cartes choisir ?</h3>
+<div class="duo">
+<div><h3>À prendre d'abord</h3><ul><li>Les personnages solides, qui survivent à un défi.</li><li>Les cartes qui bannissent ou blessent un personnage adverse.</li><li>Celles qui font piocher.</li><li>Les personnages avec <a class="mot" href="encyclopedie.html#t-insaisissable" title="Seuls les personnages avec Insaisissable peuvent défier ce personnage.">Insaisissable</a> : peu de cartes les arrêtent.</li></ul></div>
+<div><h3>À laisser de côté</h3><ul><li>Les versions avec <a class="mot" href="encyclopedie.html#t-alter" title="Paie N au lieu du coût normal pour poser ce personnage sur l&#x27;un des tiens qui porte le même nom.">Alter</a> sans personnage du même nom à mettre dessous.</li><li>Les chansons chères, si personne ne peut les chanter.</li><li>Les cartes qui demandent un type précis que tu n'as presque pas.</li><li>Les objets qui ne font rien tout seuls.</li></ul></div>
+</div>
+
+<h2 id="entrainement">S'entraîner : ouvre six boosters</h2>
+<p class="texte-libre">Touche une carte pour la mettre dans ton deck, touche-la encore pour l'enlever. Le bouton « Lire » ouvre sa fiche.</p>
+<div id="scelle" data-js><p class="actions"><label for="scelle-set" class="invisible">Chapitre</label><select id="scelle-set"><option value="14">Hyperia City</option><option value="13">Invasion Épineuse !</option><option value="12">Contrées Inconnues</option><option value="11">Givresort</option><option value="10">Lueurs dans les Profondeurs</option><option value="9">Fabuleux</option><option value="8">Le Règne de Jafar</option><option value="7">L&#x27;île d&#x27;Archazia</option><option value="6">La Mer Azurite</option><option value="5">Ciel Scintillant</option><option value="4">Le Retour d&#x27;Ursula</option><option value="3">Les Terres d&#x27;Encres</option><option value="2">L&#x27;Ascension des Floodborn</option><option value="1">Premier Chapitre</option></select><button type="button" data-scelle="ouvrir">Ouvrir six boosters</button><button type="button" class="second" data-scelle="aide" disabled>Proposer un deck</button><button type="button" class="second" data-scelle="vider" disabled>Vider le deck</button></p>
+<div class="bilan-scelle" aria-live="polite"><p id="scelle-etat">Choisis un chapitre et ouvre tes boosters.</p><ul id="scelle-avis" class="texte"></ul></div>
+<p class="actions" id="scelle-filtres" hidden></p>
+<div id="scelle-cartes"></div></div>
+<noscript><p>L'entraînement a besoin de JavaScript.</p></noscript>
+<p class="note">Un booster : 6 communes, 3 inhabituelles, 2 cartes rares ou mieux et 1 carte brillante. Ravensburger ne publie pas les chances exactes : la part des Très Rares et des Légendaires suit <a href="https://www.digitaltq.com/into-the-inklands-pull-rates-lorcana-tcg" target="_blank" rel="noopener">un relevé de 326 boosters</a>, et celle des brillantes est une estimation. « Proposer un deck » applique les conseils ci-dessus : c'est un point de départ, pas la meilleure réponse. Entrez en Encresombre s'ajoutera ici quand toutes ses cartes seront connues.</p>
+
+<h2 id="pack-rush">Pack Rush : deux boosters, et c'est parti</h2>
+<p class="texte-libre">Certaines avant-premières se jouent en Pack Rush. Il n'y a pas de deck à construire :</p>
+<ol class="texte">
+<li>Ouvre deux boosters sans regarder les cartes. Mets de côté la carte publicitaire ou puzzle de chacun.</li>
+<li>Mélange les 24 autres : c'est ton deck. Toutes les encres sont permises.</li>
+<li>Pose les deux cartes mises de côté dans ton encrier, prêtes : tu commences avec 2 encres.</li>
+<li>Pioche <strong>5 cartes</strong>, puis change celles que tu veux.</li>
+<li>Le premier à <strong>15 Lore</strong> gagne. Si ta pioche est vide, mélange ta défausse : elle devient ta nouvelle pioche.</li>
+</ol>
+<p class="note">Sources : <a href="https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf" target="_blank" rel="noopener">règlement de tournoi en français</a> du 14 juillet 2026 (1.3.2 et 6.2) et <a href="https://files.disneylorcana.com/OPPack_Rush_QuickRules_EN.pdf" target="_blank" rel="noopener">règles rapides du Pack Rush</a> (en anglais). Conseils et simulations : 19 Lore, relus le 31/12/2026.</p>
+<script type="application/json" id="donnees">{"images":"https://api.lorcana.ravensburger.com/images/","sets":{"1":"Premier Chapitre","2":"L'Ascension des Floodborn","3":"Les Terres d'Encres","4":"Le Retour d'Ursula","5":"Ciel Scintillant","6":"La Mer Azurite","7":"L'île d'Archazia","8":"Le Règne de Jafar","9":"Fabuleux","10":"Lueurs dans les Profondeurs","11":"Givresort","12":"Contrées Inconnues","13":"Invasion Épineuse !","14":"Hyperia City","Q1":"Quête des Illumineurs - Menace des profondeurs","Q2":"Quête des Illumineurs: Vol au Palais","Q3":"Quête des Illumineurs: Équipe Miel à la rescousse"},"cartes":[]}</script>
+</main>
+<footer><p>Cartes : <a href="https://lorcanajson.org/">LorcanaJSON</a>, version du <time class="age" datetime="2026-11-08">08/11/2026</time>. Prix : Cardmarket, <time class="age" datetime="2026-12-30" data-seuil="10">30/12/2026</time>.</p>
+<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Disney ou Ravensburger. Disney Lorcana et ses visuels appartiennent à Disney et Ravensburger.</p><p><a href="https://www.youtube.com/@19lorefr" target="_blank" rel="noopener">Notre chaîne YouTube</a> · <a href="a-propos.html">Qui fait ce site</a> · <a href="sources.html">Nos sources</a> · <a href="mentions.html">Mentions légales et vie privée</a></p>
+<p><button type="button" class="second sons" id="sons" aria-pressed="false" hidden><svg class="picto" viewBox="0 0 256 256" aria-hidden="true"><path d="M80,88v80H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></svg><svg class="picto" viewBox="0 0 256 256" aria-hidden="true"><path d="M80,88v80H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8Z" opacity="0.2"/><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></svg><span>Activer les sons</span></button></p></footer>
+</body></html>

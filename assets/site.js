@@ -322,6 +322,9 @@ if (donnees) {
   Lorcana.configurer(d);
   for (const b of document.querySelectorAll('[data-i]'))
     b.addEventListener('click', () => Lorcana.ouvrir(d.cartes, Number(b.dataset.i), Number(b.dataset.v ?? 0)));
+  document.addEventListener('keydown', ev => {   // noms de cartes dans une phrase : Entrée et Espace, comme un bouton
+    if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat && ev.target.matches?.('span.lien[data-i]')) { ev.preventDefault(); ev.target.click(); }
+  });
 }
 
 /* Aperçu de la carte au survol de son nom (souris), ou quand le nom reçoit le focus au clavier.
