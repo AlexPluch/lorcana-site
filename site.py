@@ -117,7 +117,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("apprendre.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("se-preparer.html", "Se préparer", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
     ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Petits films", ""), ("ressources.html", "Sites utiles", ""), ("sources.html", "Sources", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
@@ -138,7 +138,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "se-preparer.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -856,7 +856,24 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
                     f'Toutes les vidéos : <a href="replays.html?deck={e(archetype)}">les replays de parties</a>.</p>\n'
                     f'<ul class="replays">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
             corps = corps.replace("<h2>Sources</h2>", bloc + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + bloc
+        if payants := bloc_metafy(archetype):
+            corps = corps.replace("<h2>Sources</h2>", payants + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + payants
     return f"{corps}\n<!--proposer:Une erreur dans ce guide, ou un conseil à ajouter ?-->\n{donnees_page(citees, base)}"
+
+
+def bloc_metafy(archetype: str) -> str:
+    """Guides payants d'autres joueurs (assets/metafy.json) : un lien et ce que leur page publique annonce, jamais leur contenu."""
+    ids = {a["id"] for a in json.loads((ASSETS / "meta.json").read_text(encoding="utf-8"))["archetypes"]}
+    liste = json.loads((ASSETS / "metafy.json").read_text(encoding="utf-8"))["guides"]
+    for x in liste:
+        if x["deck"] not in ids:
+            raise SystemExit(f"metafy.json : archétype inconnu {x['deck']} ({x['titre']})")
+        if not re.fullmatch(r"https://metafy\.gg/guides/view/[\w/-]+", x["url"]):      # ni « ? » ni « # » : aucun lien de parrainage
+            raise SystemExit(f"metafy.json : adresse inattendue : {x['url']}")
+    liens = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["titre"])}</a> <span class="info">payant, {"en français" if x["langue"] == "fr" else "en anglais"}</span>'
+                    f'<span>Par {e(x["auteur"])}, mis à jour le {date_fr(x["maj"])}. {e(x["quoi"])}</span></li>' for x in liste if x["deck"] == archetype)
+    return (f'<h2 id="metafy">Aller plus loin avec un guide payant</h2>\n<p class="texte-libre">Des joueurs vendent leur propre guide de ce deck sur Metafy. '
+            f'19 Lore ne touche rien sur ces ventes, et notre guide reste gratuit et complet sans eux.</p>\n<ul class="liens">{liens}</ul>\n') if liens else ""
 
 
 def lire_replays() -> list:
@@ -1390,7 +1407,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
+{liens(("se-preparer.html", "Se préparer", "treasure-chest"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("deck-demarrage.html", "Premier deck", "treasure-chest"), ("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
@@ -1543,7 +1560,7 @@ def page_mentions() -> str:
     return f"""<h1>Mentions légales et vie privée</h1>
 <p class="chapo">Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données. En bref : pas de compte, pas de publicité, pas de mesure d'audience.</p>
 <h2 id="editeur">L'éditeur</h2>
-<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur. Le site n'a ni publicité, ni lien rémunéré, ni vente.</p>
+<p class="texte-libre">Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet l'article 1-1 de la <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614" target="_blank" rel="noopener">loi du 21 juin 2004 pour la confiance dans l'économie numérique</a>, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur. Le site n'a ni publicité, ni lien rémunéré, ni vente. Les liens vers des guides payants d'autres joueurs, sur Metafy, ne lui rapportent rien.</p>
 <h2 id="hebergeur">L'hébergeur</h2>
 <p class="texte-libre">GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages</a>).</p>
 <p class="texte-libre">Le nom de domaine et la boîte e-mail du site sont chez OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
@@ -1573,7 +1590,7 @@ def page_mentions() -> str:
 <h2 id="fuites">Fuites et demandes de retrait</h2>
 <p class="texte-libre">La page <a href="fuites.html">Spoilers et fuites</a> signale des cartes dont la presse ou les réseaux parlent avant leur annonce. Ces informations ne sont pas vérifiées et peuvent être fausses. Le site n'y montre aucune image de carte non annoncée.</p>
 <p class="texte-libre">Tu as des droits sur un contenu cité ou affiché ici ? Écris à {contact} en indiquant la page et ce qu'il faut retirer. La demande est traitée dès sa lecture.</p>
-<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 28 décembre 2026.</p>"""
+<p class="texte-libre">Les voix du <a href="podcast.html">podcast</a> et des vidéos parlées sont des voix de synthèse. Dernière mise à jour de cette page : 30 décembre 2026.</p>"""
 
 
 def page_a_propos() -> str:
@@ -2746,7 +2763,7 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
 <li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
 <p class="note">Vérifié le {date_age("2026-12-22", 60)} sur la <a href="{CIRCUIT_FR}" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="{CCQ_FR}" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
-<p class="actions"><a href="meta.html">Les résultats des grands tournois</a><a href="ecole-tournoi.html">La leçon pour préparer un tournoi</a></p>
+<p class="actions"><a href="meta.html">Les résultats des grands tournois</a><a href="se-preparer.html">Se préparer : le sac et le jour J</a><a href="ecole-tournoi.html">La leçon pour préparer un tournoi</a></p>
 
 <h2 id="rondes">Quel score viser ?</h2>
 <form id="suisse">
@@ -2769,6 +2786,95 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, on joue cinq tours de plus, puis celui qui a le plus de Lore gagne.</li></ol>
 <p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>
 {jargon("Core", "DLC", "Top cut", "Bilan")}"""
+
+
+# Le sac de tournoi : (groupe, [(identifiant gardé dans le navigateur, objet, précision)]). Ne pas renommer un identifiant : la case serait décochée.
+SAC = [
+    ("Pour jouer", [
+        ("deck", "Ton deck, compté la veille", "60 cartes, conformes à ta liste."),
+        ("liste", "Ta liste de deck", "Si l'organisateur la demande."),
+        ("proteges", "Des protège-cartes de rechange", "Même modèle, même couleur que les tiens."),
+        ("boite", "Une boîte de deck vidée du reste", "Une carte Lorcana qui y traîne peut être comptée dans ton deck."),
+        ("lore", "De quoi compter le Lore et les dégâts", "Papier et stylo, marqueurs, dé."),
+        ("antiseche", "Ton antisèche imprimée", "À relire entre deux rondes, jamais pendant un match."),
+        ("billet", "Ton inscription et ton compte Play Hub", "Et le billet, pour un grand tournoi.")]),
+    ("Pour boire et manger", [
+        ("eau", "Une bouteille d'eau", "75 cl ou 1 litre, à remplir sur place."),
+        ("encas", "Deux en-cas", "Banane, fruits à coque, barre de céréales peu sucrée."),
+        ("repas", "Ton repas de midi", "Sandwich, ou riz et poulet dans une boîte."),
+        ("secours", "Un en-cas de secours", "Il reste au fond du sac pour les jours où une ronde s'éternise."),
+        ("serviettes", "Des serviettes ou des lingettes", "Mains propres avant de reprendre tes cartes.")]),
+    ("Pour tenir la journée", [
+        ("telephone", "Téléphone chargé et batterie", ""),
+        ("pull", "Un pull ou une veste légère", "On ne choisit pas la température de la salle."),
+        ("sante", "Tes médicaments habituels", "Et tes lunettes, si tu en portes.")]),
+]
+
+
+def page_se_preparer() -> str:
+    """« Se préparer » (assets/se-preparer.js) : du deck au sac à dos. Chiffres vérifiés à la source."""
+    sac = "".join(f'<div><h3>{e(groupe)}</h3><ul class="cases-liste">' + "".join(
+        f'<li><label><input type="checkbox" value="{i}" autocomplete="off"><span>{e(nom)}{f"""<span class="info">{e(detail)}</span>""" if detail else ""}</span></label></li>'
+        for i, nom, detail in objets) + "</ul></div>" for groupe, objets in SAC)
+    # (base, minutes, heure par défaut, moment, texte ; « soir » est caché tant que la première ronde est avant midi) : se-preparer.js refait le même calcul avec les réglages du lecteur
+    jour = [("debut", -150, "7 h 30", "matin", "<strong>Réveil.</strong> Un grand verre d'eau."),
+            ("debut", -120, "8 h", "matin", "<strong>Petit déjeuner.</strong> Des protéines, un peu de gras, des féculents : œufs et pain complet, ou yaourt, flocons d'avoine et fruit. L'estomac noué ? Un yaourt et une banane suffisent."),
+            ("debut", -120, "8 h", "soir", "<strong>Repas léger.</strong> Mange avant de partir : des féculents, une protéine, rien de lourd."),
+            ("debut", -45, "9 h 15", "", "<strong>Arrivée.</strong> Inscription, bouteille remplie. <span data-cafe>Si tu prends un café, c'est le moment : il agit en 30 à 60 minutes.</span>"),
+            ("debut", 0, "10 h", "", "<strong>Première ronde.</strong> La bouteille à portée de main, quelques gorgées à chaque ronde. Un en-cas toutes les deux rondes."),
+            ("repas", 0, "13 h 30", "", "<strong>Repas.</strong> Entre deux rondes : modéré, facile à digérer. Pas le temps ? Une moitié maintenant, l'autre à la pause suivante."),
+            ("coucher", -480, "16 h", "", "<strong>Dernière caféine.</strong> Après, elle se paie sur la nuit, surtout si tu rejoues le lendemain."),
+            ("fin", 0, "18 h 10", "", "<strong>Fin des rondes.</strong> C'est l'heure de la pizza entre amis. Dîne si possible deux heures avant de te coucher.")]
+    horaires = "".join(f'<li data-base="{b}" data-min="{m}"{f""" data-moment="{moment}\"""" if moment else ""}{" hidden" if moment == "soir" else ""}><span class="heure">{h}</span><p>{t}</p></li>' for b, m, h, moment, t in jour)
+    options = "".join(f'<option{" selected" if n == 7 else ""}>{n}</option>' for n in range(3, 16))
+    doses = "".join(f"<tr><td>{b}</td><td>{d} mg</td></tr>" for b, d in (("Expresso (60 ml)", 80), ("Café filtre (200 ml)", 90), ("Thé noir (220 ml)", 50), ("Cola (355 ml)", 40), ("Boisson énergisante (250 ml)", 80)))
+
+    def lien(adresse, texte):
+        return f'<a href="{adresse}" target="_blank" rel="noopener">{texte}</a>'
+
+    return f"""<h1>Se préparer à un tournoi</h1>
+<p class="chapo">Ton deck est prêt. Et toi ? La semaine d'avant, la veille, le sac et le jour J, pour jouer la dernière ronde aussi bien que la première.</p>
+<p class="actions"><a href="#semaine">La semaine d'avant</a><a href="#veille">La veille</a><a href="#sac">Le sac</a><a href="#jour">Le jour J</a><a href="#boire">Eau et caféine</a><a href="#apres">Après</a></p>
+<h2 id="semaine">La semaine d'avant</h2>
+<ul class="texte"><li><strong>Fige ton deck.</strong> Tu hésites encore ? <a href="quel-deck.html">Quel deck jouer</a> compare les tiens au terrain que tu attends.</li>
+<li><strong>Travaille les trois adversaires les plus joués</strong>, main de départ comprise. La <a href="ecole-tournoi.html">leçon sur le tournoi</a> donne la méthode.</li>
+<li><strong>Imprime ton <a href="antiseche.html">antisèche</a></strong> et regarde <a href="tournois.html#rondes">quel score viser</a>.</li>
+<li><strong>Essaie ton petit déjeuner et tes en-cas</strong> un jour de parties à la maison. Tu sauras ce que tu digères bien, et tu n'auras rien à improviser le jour J.</li></ul>
+<h2 id="veille">La veille</h2>
+<ul class="texte"><li><strong>Compte ton deck</strong> et compare-le à ta liste. Change les protège-cartes abîmés : une carte repérable de dos est une carte marquée.</li>
+<li><strong>Un dîner habituel</strong>, ni énorme ni tardif : des féculents, une protéine, des légumes.</li>
+<li><strong>Prépare le sac maintenant.</strong> Demain matin, tu n'auras pas le temps.</li>
+<li><strong>Dors.</strong> Une partie d'entraînement de plus à 2 h du matin coûte plus qu'elle ne rapporte.</li></ul>
+<section id="sac" aria-labelledby="titre-sac"><h2 id="titre-sac">Le sac</h2>
+<p id="bilan-sac" role="status" data-js></p>
+<div class="sac">{sac}</div>
+<p class="actions" data-js><button type="button" id="imprimer-sac">Imprimer la liste</button><button type="button" id="vider-sac" class="second">Tout décocher</button></p></section>
+<p class="note">Tes cases restent sur cet appareil. Rien n'est envoyé.</p>
+<h2 id="jour">Le jour J, heure par heure</h2>
+<form id="reglages-jour" data-js>
+<div class="champ"><label for="heure-debut">Première ronde</label><input type="time" id="heure-debut" value="10:00" autocomplete="off"></div>
+<div class="champ"><label for="nombre-rondes">Rondes</label><select id="nombre-rondes" autocomplete="off">{options}</select></div>
+<div class="champ"><label for="heure-coucher">Coucher</label><input type="time" id="heure-coucher" value="00:00" autocomplete="off"></div></form>
+<noscript><p class="note">Exemple pour 7 rondes à partir de 10 h et un coucher à minuit. Décale les heures selon ton tournoi.</p></noscript>
+<ol id="horaires" class="horaires">{horaires}</ol>
+<p class="note">Heures estimées, avec 1 h 10 par ronde, attente comprise. L'horaire de l'organisateur passe avant : <a href="arbitre.html#retard">un retard se paie vite</a>.</p>
+<h3>Entre deux rondes</h3>
+<ul class="texte"><li><strong>Lève-toi et marche cinq minutes</strong>, sans t'éloigner des annonces.</li>
+<li><strong>Mange loin des tables</strong>, un peu à la fois. Garde le très gras et le très sucré pour le soir.</li>
+<li><strong>Après une défaite</strong>, l'envie de sucre et de café monte. Bois de l'eau, respire, puis passe à la suite.</li></ul>
+<h2 id="boire">Eau et caféine</h2>
+<ul class="texte"><li><strong>Bois avant d'avoir soif.</strong> Compte 1,5 à 2 litres de boisson sur la journée, davantage s'il fait chaud. L'agence européenne de sécurité des aliments (EFSA) retient 2 litres d'eau par jour pour une femme et 2,5 pour un homme, {lien("https://www.efsa.europa.eu/en/efsajournal/pub/1459", "aliments compris")}.</li>
+<li><strong>Un manque léger suffit à gêner.</strong> Chez 26 hommes jeunes, une perte d'environ 1,6 % du poids en eau a augmenté les erreurs d'attention et ralenti la mémoire de travail. {lien("https://pubmed.ncbi.nlm.nih.gov/21736786/", "L'effet mesuré reste petit")}.</li>
+<li><strong>La caféine : après avoir mangé, en petites doses.</strong> Pour un adulte en bonne santé, l'EFSA ne voit pas de risque {lien("https://www.efsa.europa.eu/en/topics/topic/caffeine", "jusqu'à 200 mg en une fois et 400 mg par jour")}.</li>
+<li><strong>Arrête-la tôt.</strong> Dans une étude sur 12 personnes, 400 mg pris six heures avant le coucher ont retiré {lien("https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/", "plus d'une heure de sommeil")}, sans qu'elles s'en rendent compte. Huit heures laissent une marge.</li></ul>
+<div class="tableau"><table class="comparatif gauche"><caption class="info">Caféine par boisson, en moyenne</caption><thead><tr><th>Boisson</th><th>Caféine</th></tr></thead><tbody>{doses}</tbody></table></div>
+<p class="note">Valeurs de l'{lien("https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf", "EFSA")}. Une canette de 500 ml compte double : regarde l'étiquette, le sucre aussi.</p>
+<p class="regle-or"><strong>Ces repères ne valent pas pour tout le monde.</strong> Moins de 18 ans : évite les boissons énergisantes. Grossesse, maladie, traitement, sensibilité à la caféine ou rapport difficile à l'alimentation : demande à un professionnel de santé.</p>
+<h2 id="apres">Après le tournoi</h2>
+<ul class="texte"><li><strong>Note tes matchs</strong> dans le <a href="carnet.html">carnet de parties</a>, tant que tu t'en souviens.</li>
+<li><strong>Note aussi ton état</strong> aux deux dernières rondes : en forme, affamé, nerveux, vidé. Compare d'un tournoi à l'autre.</li>
+<li><strong>Change une seule chose la prochaine fois</strong> : le petit déjeuner, l'eau ou l'heure du dernier café.</li></ul>
+<p class="note">Études et chiffres vérifiés à la source le {date_fr("2026-12-30")}.</p>"""
 
 
 def page_arbitre() -> str:
@@ -3740,6 +3846,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "puzzles.html": "Puzzles Disney Lorcana : trouve la ligne qui gagne le tour",
         "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
         "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
+        "se-preparer.html": "Préparer un tournoi Disney Lorcana : sac, repas, horaires",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
         "mal-imprimees.html": "Cartes Disney Lorcana mal imprimées en français : la liste",
@@ -3834,6 +3941,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("actus.html", "Actualités", page_actus(actus), "L'actualité Disney Lorcana de la semaine en français : tournois, annonces, cartes, vidéos à voir et guides gratuits, avec leurs sources.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Les decks Disney Lorcana du format Core : listes de tournoi, guide de jeu, matchups et prix de chaque liste.")
     ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
+    ajouter("se-preparer.html", "Se préparer", page_se_preparer(), "Préparer un tournoi Disney Lorcana : le deck, la veille, le sac à cocher, les repas, l'eau et la caféine, avec tes horaires du jour J.")
     ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Quel deck Disney Lorcana jouer à ton prochain tournoi ? Indique les decks attendus : le simulateur calcule lequel s'en sort le mieux.")
     ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
     ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")

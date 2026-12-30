@@ -48,6 +48,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Cartes mal imprimées", lire("mal-imprimees.json")["verifie"], 90, "assets/mal-imprimees.json : relire lorcana-errata et les statuts, puis changer verifie"),
         ("Fuites et rumeurs", lire("fuites.json")["releve"], 14, "assets/fuites.json : relire chaque état ; une carte montrée par Ravensburger devient « confirmee »"),
         ("Replays de parties", lire("replays.json")["releve"], 14, "assets/replays.json : vidéos des derniers tournois (YouTube, rediffusions Twitch)"),
+        ("Guides Metafy", lire("metafy.json")["verifie"], 45, "assets/metafy.json : ouvrir chaque lien, relire la date de mise à jour et le chapitre, puis changer verifie"),
         ("Nouvelles vidéos", lire("nouvelles-videos.json")["releve"], 9, "python3 -I nouvelles_videos.py --decouvrir, puis site.py"),
         ("Podcast", max(x["date"] for x in lire("podcast.json")["episodes"]), 9, "assets/podcast.json : un épisode par semaine, puis python3 -I podcast.py"),
     ]
@@ -61,6 +62,7 @@ def liens() -> list:
     trouves += [(f"replays.json, {x['titre']}", x["url"]) for x in lire("replays.json")["replays"]]
     trouves += [(f"moments.json, {x['titre']}", f"https://www.youtube.com/watch?v={x['video']}") for x in lire("moments.json")["moments"]]
     trouves += [(f"podcast.json, {v['titre']}", f"https://www.youtube.com/watch?v={v['id']}") for x in lire("podcast.json")["episodes"] for v in x["sources"]]
+    trouves += [(f"metafy.json, {x['titre']}", x["url"]) for x in lire("metafy.json")["guides"]]
     chro = lire("chroniques.json")
     trouves += [("chroniques.json", x["url"]) for x in list(chro["chapitres"].values()) + chro["a_venir"]]
     site = (RACINE / "site.py").read_text(encoding="utf-8")
