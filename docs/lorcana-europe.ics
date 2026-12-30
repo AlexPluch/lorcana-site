@@ -8,12 +8,12 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:qualificationdewakefield-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270118
 SUMMARY:Qualification de Wakefield
 LOCATION:Royaume-Uni
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
@@ -21,7 +21,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:chapitre-15-avant@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Avant-première : Entrez en Encresombre
@@ -32,7 +32,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:chapitre-15-sortie@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Sortie : Entrez en Encresombre
@@ -43,12 +43,12 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challengedeturin-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Challenge de Turin
 LOCATION:Italie
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
@@ -56,12 +56,12 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:qualificationdezurich-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270322
 SUMMARY:Qualification de Zurich
 LOCATION:Suisse
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
@@ -69,12 +69,12 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challengedelyon-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270510
 SUMMARY:Challenge de Lyon
 LOCATION:France
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
@@ -82,12 +82,12 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challengedutrecht-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270531
 SUMMARY:Challenge d'Utrecht
 LOCATION:Pays-Bas
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
@@ -95,12 +95,12 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:challengededusseldorf-2026@19lore.fr
-DTSTAMP:20261228T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270726
 SUMMARY:Challenge de Düsseldorf
 LOCATION:Allemagne
-DESCRIPTION:Dates relevées sur la page officielle le 28/12/2026. Vérifie-
+DESCRIPTION:Dates relevées sur la page officielle le 30/12/2026. Vérifie-
  les avant de réserver : https://www.disneylorcana.com/fr-FR/play/lorcana-
  challenge
 URL:https://19lore.fr/tournois.html#calendrier
