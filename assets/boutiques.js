@@ -1,4 +1,4 @@
-// Boutiques des Local Qualifiers : filtre sans accent sur le nom et la région. Copié de assets/ vers docs/ par site.py.
+// Championnats de set en boutique : filtre sans accent sur le nom et la région. Copié de assets/ vers docs/ par site.py.
 {
   const champ = document.getElementById('filtre-boutique');
   const compte = document.getElementById('compte-boutiques');
@@ -18,10 +18,12 @@
       r.hidden = !vus;
       n += vus;
     }
-    for (const h of document.querySelectorAll('h2[id="nord"], h2[id="sud"]')) {
-      const bloc = h.nextElementSibling;
+    for (const h of document.querySelectorAll('h2[id="nord"], h2[id="sud"], h2[id="autres"]')) {
+      const intro = h.nextElementSibling.matches('p') ? h.nextElementSibling : null;
+      const bloc = intro ? intro.nextElementSibling : h.nextElementSibling;
       const vide = ![...bloc.children].some(x => !x.hidden);
       h.hidden = vide; bloc.hidden = vide;
+      if (intro) intro.hidden = vide;
     }
     compte.textContent = q ? (n ? `${n} boutique${n > 1 ? 's' : ''} trouvée${n > 1 ? 's' : ''}.` : 'Aucune boutique ne correspond.') : '';
   }

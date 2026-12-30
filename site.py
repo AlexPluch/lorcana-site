@@ -1894,7 +1894,8 @@ def slug(t: str) -> str:
 
 def page_boutiques() -> str:
     """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région,
-    avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub)."""
+    avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub),
+    puis toutes les autres boutiques françaises qui ont un championnat à venir."""
     doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
     champs = json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))
     par_boutique = collections.defaultdict(list)
@@ -1926,22 +1927,31 @@ def page_boutiques() -> str:
         if b["lq"] not in ("Nord", "Sud"):
             raise SystemExit(f"boutiques.json : qualifier inconnu pour {b['nom']} : {b['lq']}")
         par[b["lq"]][b["region"]].append(b)
+    # Les boutiques absentes de la liste communautaire : section à part, sans les dire rattachées à un qualifier
+    liees = {b.get("playhub") for b in doc["boutiques"]}
+    for i in par_boutique:
+        if i not in liees:
+            b = champs["boutiques"][str(i)]
+            par["Autres"][b["region"]].append(b | {"playhub": i})
     blocs, sommaire = [], []
-    for lq in ("Nord", "Sud"):
-        regions = sorted(par[lq].items())
+    for lq in ("Nord", "Sud", "Autres"):
+        regions = sorted(par[lq].items(), key=lambda x: slug(x[0]))
         sommaire.append(f'<p class="regions-lien"><strong>{lq} :</strong> ' + " · ".join(f'<a href="#{lq.lower()}-{slug(r)}">{e(r)}</a>' for r, _ in regions) + "</p>")
         cases = "".join(f'<section class="region-lq" id="{lq.lower()}-{slug(r)}"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(map(boutique, sorted(n, key=lambda b: b["nom"].casefold())))}</ul></section>'
                         for r, n in regions)
         total = sum(len(n) for _, n in regions)
-        blocs.append(f'<h2 id="{lq.lower()}">Local Qualifier {lq} <span class="info">({total} boutiques)</span></h2><div class="regions-lq">{cases}</div>')
+        titre = f"Local Qualifier {lq}" if lq != "Autres" else "Autres championnats de set"
+        intro = "" if lq != "Autres" else '<p>Ces boutiques ne sont pas dans la liste communautaire des Local Qualifiers, mais elles ont un championnat de set à venir.</p>'
+        blocs.append(f'<h2 id="{lq.lower()}">{titre} <span class="info">({total} boutiques)</span></h2>{intro}<div class="regions-lq">{cases}</div>')
     reliees = sum(1 for b in doc["boutiques"] if "playhub" in b)
-    return f"""<h1>Boutiques des Local Qualifiers</h1>
-<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
-<p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a></p>
+    autres = sum(len(n) for n in par["Autres"].values())
+    return f"""<h1>Championnats de set en boutique</h1>
+<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, puis {autres} autres boutiques françaises, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
+<p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a><a href="#autres">Autres boutiques</a></p>
 {"".join(sommaire)}
 <form class="filtre-boutiques" role="search"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"><p class="info" id="compte-boutiques" aria-live="polite"></p></form>
 {"".join(blocs)}
-<p class="note">Liste des boutiques : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
 
 
 def lire_strips() -> list:
@@ -3716,7 +3726,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
-        "boutiques.html": "Boutiques des Local Qualifiers Disney Lorcana en France",
+        "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
         "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
@@ -3790,7 +3800,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             f"Les decks Disney Lorcana du chapitre {meta['chapitre']} classés par force, avec la raison de chaque rang, la part de méta et les matchups.")
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
-    ajouter("boutiques.html", "Boutiques des Local Qualifiers", page_boutiques(), "Les boutiques rattachées aux Local Qualifiers Disney Lorcana Nord et Sud en France, région par région, d'après une liste communautaire.")
+    ajouter("boutiques.html", "Championnats de set en boutique", page_boutiques(), "Les championnats de set Disney Lorcana à venir dans les boutiques de France, région par région : dates, inscrits, et boutiques rattachées aux Local Qualifiers.")
     ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par huit gardiens d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
