@@ -1,7 +1,133 @@
 {
- "releve": "2026-12-29",
- "chaines": 75,
+ "releve": "2026-12-30",
+ "chaines": 76,
  "videos": [
+  {
+   "id": "RrgybpzBDsc",
+   "date": "2026-12-30",
+   "titre": "Emerald Amber CoL vs Amber Steel Aggro | Lorcana Hyperia City casual gameplay",
+   "chaine": "UCiNBhm518Y0tg8qrVnrF6QQ",
+   "nom": "Bao Plays Lorcana",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "-Lupmupf1SA",
+   "date": "2026-12-30",
+   "titre": "Elinor Pings, Mulan Swings! | Emerald Ruby | Lorcana Live Gameplay",
+   "chaine": "UC5t3wV5txVsiLJiOZTut9OA",
+   "nom": "Alvin ‘LoreGainz’ Hernandez",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "zvBvj8hel-I",
+   "date": "2026-12-29",
+   "titre": "AO VIVO! Lore Awards: Retrospectiva 2026 de Lorcana no Brasil",
+   "chaine": "UCS8avJXowgnMG-jLso0fRPw",
+   "nom": "Roda de Lore",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "whPKeoKp1eM",
+   "date": "2026-12-29",
+   "titre": "What I Learned Making Top 4 At DLC Tampa ME2 - Disney Lorcana - Loreversity",
+   "chaine": "UCjAF1UIKJ6ByXi4OkXXzibg",
+   "nom": "KoBaC",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "tkxxR5ct-4U",
+   "date": "2026-12-29",
+   "titre": "LAST EPISODE OF 2026 | Episode 119 | Club Lorcana Podcast",
+   "chaine": "UCzBbhYrk9quifEsIQbDj-xA",
+   "nom": "Zan Syed",
+   "langue": "en",
+   "type": "parler"
+  },
+  {
+   "id": "sD34omNVLaY",
+   "date": "2026-12-29",
+   "titre": "Emerald Amber CoL vs Amber Sapphire Detectives | Lorcana Hyperia City casual gameplay",
+   "chaine": "UCiNBhm518Y0tg8qrVnrF6QQ",
+   "nom": "Bao Plays Lorcana",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "jXf1WjS4IPo",
+   "date": "2026-12-29",
+   "titre": "Disney Lorcana | Émeraude Rubis « Pièces détachées » (sacrifice) – Dernier live de 2026",
+   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
+   "nom": "Baguich",
+   "langue": "fr",
+   "type": "deck"
+  },
+  {
+   "id": "j0o6h-tWiXw",
+   "date": "2026-12-29",
+   "titre": "How to ATTACK Your Local Meta for Set Championships! | Podcana 166 | Disney Lorcana",
+   "chaine": "UCrHlKLpTNaJ5WzOvLZA-evg",
+   "nom": "Podcana Podcast",
+   "langue": "en",
+   "type": "parler"
+  },
+  {
+   "id": "ckRhF3x2lDc",
+   "date": "2026-12-29",
+   "titre": "I Cannot Believe I Get to Do This! Let's Talk Goals in Disney Lorcana",
+   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
+   "nom": "The Lore College",
+   "langue": "en",
+   "type": "parler"
+  },
+  {
+   "id": "XDwdu60D8kI",
+   "date": "2026-12-29",
+   "titre": "Lorcana • J’avais le deck gagnant du DLC Tampa… et je l’ai changé",
+   "chaine": "UCFr6-qoDn0BWkq2YS3ee2fA",
+   "nom": "X Tintin",
+   "langue": "fr",
+   "type": "tournoi"
+  },
+  {
+   "id": "M6958kOloCg",
+   "date": "2026-12-29",
+   "titre": "Alter Academy 77 (Featuring Garrick on Amber/Emerald Aggro!!)",
+   "chaine": "UCL6iljGfp0B1TVWkB_NUEWg",
+   "nom": "JBaum",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "IIq-TuO9cqQ",
+   "date": "2026-12-29",
+   "titre": "Magical Maneuvers | Set 14 Blue Yellow Detectives Top 8 DLC Tampa Deck Tech | Doug Rice | Lorcana",
+   "chaine": "UClW6lifurQHcDiZwx9ReoQA",
+   "nom": "Manifest TCG",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "I7dCco44fY8",
+   "date": "2026-12-29",
+   "titre": "Everybody Wants to Be a Cat! | The Aristocats Budget Deck Tech | Disney Lorcana",
+   "chaine": "UClYDV4Mh9oU_Is2YzDR5rVQ",
+   "nom": "CastingFireball",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "HIJRXpdFFf4",
+   "date": "2026-12-29",
+   "titre": "Deck Test Tuesday - Hyperia City [Week 9] - Set Champs This Weekend?!",
+   "chaine": "UCY3lW8wYIQ6fd7RCQHk31_Q",
+   "nom": "Rules of Villainy Podcast",
+   "langue": "en",
+   "type": "tournoi"
+  },
   {
    "id": "kErpmU6ZW0g",
    "date": "2026-12-28",
@@ -46,15 +172,6 @@
    "nom": "Val'",
    "langue": "fr",
    "type": "parler"
-  },
-  {
-   "id": "zvBvj8hel-I",
-   "date": "2026-12-27",
-   "titre": "AO VIVO! Lore Awards: Retrospectiva 2026 de Lorcana no Brasil",
-   "chaine": "UCS8avJXowgnMG-jLso0fRPw",
-   "nom": "Roda de Lore",
-   "langue": "en",
-   "type": "deck"
   },
   {
    "id": "uOvMp6IarXA",
@@ -1018,78 +1135,6 @@
    "nom": "HarlanSweete",
    "langue": "en",
    "type": "deck"
-  },
-  {
-   "id": "tXwKdZLRWQU",
-   "date": "2026-12-15",
-   "titre": "Dogtectives 🔵🟡 || Disney Lorcana Core Constructed DECK TECH",
-   "chaine": "UCB8nhny2lviMmfLIeU5AdAw",
-   "nom": "hobbies + happiness",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "efNPGD67XVY",
-   "date": "2026-12-15",
-   "titre": "Sky Top 8s Worlds! Complete Meta & Event Breakdown | Podcana 165 | Disney Lorcana",
-   "chaine": "UCrHlKLpTNaJ5WzOvLZA-evg",
-   "nom": "Podcana Podcast",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "cT_ZEwC6v1E",
-   "date": "2026-12-15",
-   "titre": "LORCANA STREAMING, BLUE STEEL DREAMING! SUPER SQUAT SUNDAY! EVERY SUB/SUPER = 5 WEIGHTED SQUATS!",
-   "chaine": "UCO8l-l3xSBbep94KSbIsdzA",
-   "nom": "Malferon",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "aqbfU7IRNA8",
-   "date": "2026-12-15",
-   "titre": "I vibecoded a regression model in Excel to predict a Disney Lorcana tournament metagame | Set 14",
-   "chaine": "UCligg55cUjMGPSSrFXTK0UQ",
-   "nom": "Quest For Two",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "Kjme7wmI9y8",
-   "date": "2026-12-15",
-   "titre": "Even More Decks to Play to Win The Best of Prizing in Disney Lorcana TCG",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "HWwnyQlL_uo",
-   "date": "2026-12-15",
-   "titre": "Tampa DLC Preview! | Let's Talk Lorcana #163",
-   "chaine": "UChdIs1fGi3VYeVUBv_wdb-Q",
-   "nom": "The Illumiteers",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "GMLDzH_t3M8",
-   "date": "2026-12-15",
-   "titre": "Disney Lorcana | Les decks du week-end + Améthyste Émeraude « Ça plane pour moi » – Live 14/12",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "CpKJ3U_YlQ8",
-   "date": "2026-12-15",
-   "titre": "Special Friends of the Podcast | Episode 116 | Club Lorcana Podcast",
-   "chaine": "UCzBbhYrk9quifEsIQbDj-xA",
-   "nom": "Zan Syed",
-   "langue": "en",
-   "type": "parler"
   }
  ]
 }
