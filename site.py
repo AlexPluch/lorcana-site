@@ -1396,6 +1396,9 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
     dernier = [c for c in base["chapitres"] if c["sortie"] <= base["fait_le"]][-1]
     suivant = next((c for c in base["chapitres"] if c["sortie"] > base["fait_le"]), None)
+    # le lien disparaît seul quand la dernière avant-première relevée est passée
+    futures = [x for x in json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))["evenements"] if x.get("genre") == "avant-premiere" and x["debut"] >= datetime.date.today().isoformat()]
+    avant = '<a href="boutiques.html?type=avant">Trouver une avant-première</a>' if futures else ""
     prochain = (f' Prochain : <a href="a-venir.html">{e(suivant["nom"])}</a>, le {date_fr(suivant["sortie"])}'
                 f' (avant-premières le {date_fr(suivant["avant"])}).' if suivant else "")
     cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
@@ -1441,7 +1444,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <p><a href="actus.html">Lire toutes les actualités</a></p></section>
 <section><h2>Dernier chapitre</h2>
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
-<p class="actions"><a href="boutiques.html?type=avant">Trouver une avant-première</a><a href="scelle.html">S'entraîner au scellé</a><a href="chroniques.html">L'histoire de Lorcana</a></p></section>
+<p class="actions">{avant}<a href="scelle.html">S'entraîner au scellé</a><a href="chroniques.html">L'histoire de Lorcana</a></p></section>
 </div></div>
 """
 

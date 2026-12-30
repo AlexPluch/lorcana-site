@@ -46,6 +46,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Tournois en boutique", lire("championnats.json")["releve"], 9, "python3 -I tournois.py"),
         ("Calendrier officiel", lire("calendrier.json")["verifie"], 30, "assets/calendrier.json, d'après la page officielle"),
         ("Format Coconut", lire("coconut.json")["verifie"], 60, "assets/coconut.json et coconut-corps.html : règles, cartes et interdictions sur disneylorcana.com, puis changer verifie"),
+        ("À venir", "-".join(re.search(r"relue le (\d\d)/(\d\d)/(\d{4})", (RACINE / "assets/a-venir-corps.html").read_text(encoding="utf-8")).group(3, 2, 1)), 30, "assets/a-venir-corps.html : dates, boosters collector et jeu numérique sur disneylorcana.com, puis changer la date de relecture et date_page"),
         ("Cartes mal imprimées", lire("mal-imprimees.json")["verifie"], 90, "assets/mal-imprimees.json : relire lorcana-errata et les statuts, puis changer verifie"),
         ("Fuites et rumeurs", lire("fuites.json")["releve"], 14, "assets/fuites.json : relire chaque état ; une carte montrée par Ravensburger devient « confirmee »"),
         ("Replays de parties", lire("replays.json")["releve"], 14, "assets/replays.json : vidéos des derniers tournois (YouTube, rediffusions Twitch)"),

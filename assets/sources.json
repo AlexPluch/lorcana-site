@@ -19,6 +19,7 @@
    {"nom": "InkDecks", "url": "https://inkdecks.com/lorcana-metagame", "quoi": "Les listes jouées en tournoi, pour recouper.", "langue": "en", "rythme": "après chaque grand tournoi", "pages": ["matchups.html"], "utilise": "assets/matchups.json"}]},
   {"titre": "Les tournois et les boutiques", "sources": [
    {"nom": "Ravensburger Play Hub", "url": "https://tcg.ravensburgerplay.com/events", "quoi": "Les dates et les lieux des tournois ouverts à l'inscription.", "langue": "en", "rythme": "chaque jour", "pages": ["tournois.html", "boutiques.html"], "utilise": "tournois.py"},
+   {"nom": "DigitalTQ", "url": "https://www.digitaltq.com/into-the-inklands-pull-rates-lorcana-tcg", "quoi": "Un relevé de 326 boosters : la part des Très Rares et des Légendaires dans l'entraînement au scellé.", "langue": "en", "rythme": "relevé ponctuel", "pages": ["scelle.html"], "utilise": "assets/scelle.js"},
    {"nom": "Lorcana Challenge", "url": "https://disneylorcana.com/fr/play/lorcana-challenge/", "quoi": "Le calendrier du circuit officiel et la façon de se qualifier.", "langue": "fr", "rythme": "à chaque annonce", "pages": ["tournois.html"], "utilise": "site.py"},
    {"nom": "Boutiques rattachées aux qualifications", "url": "https://docs.google.com/spreadsheets/d/1zhAHfQFRgY6l9pZ4kL2T1ZAplINdR0yTpAA4QoHfGsI/edit?gid=0#gid=0", "quoi": "Une liste tenue par la communauté française.", "langue": "fr", "rythme": "quand elle change", "pages": ["boutiques.html"], "utilise": "assets/boutiques.json"}]},
   {"titre": "Les outils du site", "sources": [
