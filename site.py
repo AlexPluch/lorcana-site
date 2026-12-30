@@ -131,7 +131,7 @@ ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarr
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
            ("Arbitre", [("arbitre.html", "Arbitre de poche"), ("proteger-son-deck.html", "Protéger son deck")]),
-           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques"), ("teams.html", "Teams")]),
+           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques"), ("teams.html", "Teams"), ("forme-dlc.html", "Joueurs")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
@@ -2055,6 +2055,35 @@ def page_teams() -> str:
 <p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. Chaque logo appartient à son équipe ; les autres blasons sont dessinés par le site. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
 
 
+def page_forme_dlc() -> str:
+    """Joueurs en forme en DLC (assets/forme-dlc.json, écrit par outils/forme_dlc.py) : trois paliers sans rang, dans l'ordre alphabétique."""
+    doc = json.loads((ASSETS / "forme-dlc.json").read_text(encoding="utf-8"))
+    T = doc["tournois"]
+    mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+    quand = lambda t: f'{mois[int(t["date"][5:7]) - 1]} {t["date"][:4]}'
+
+    def joueur(j: dict, equipe: str = "") -> str:
+        lignes = "".join(f'<li{" class=tete-dlc" if k <= 2 else ""}><strong>{ {1: "Vainqueur", 2: "Finaliste"}.get(k, f"Top {k}")}</strong> <span>{e(T[i]["nom"])} <span class="info">{quand(T[i])}</span></span></li>' for k, i in j["resultats"])
+        return f'<li class="team"><h3>{e(j["nom"])}</h3>{f'<span class="info">{e(equipe)}</span>' if equipe else ""}<ul class="resultats-dlc">{lignes}</ul></li>'
+    textes = {"legendaires": ("Légendaires", "Dans les dix premiers, quel que soit le calcul."), "super-rares": ("Super rares", "Toujours dans les vingt premiers."), "rares": ("Rares", "Toujours dans les quarante premiers.")}
+    paliers = "".join(f'<section><h2 id="{p["id"]}">{textes[p["id"]][0]} <span class="info">({len(p["joueurs"])})</span></h2><p>{textes[p["id"]][1]}</p><ul class="teams">{"".join(map(joueur, p["joueurs"]))}</ul></section>' for p in doc["paliers"])
+    gagnants = "".join(f'<tr><th scope="row"><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["nom"])}</a></th><td>{quand(t)}</td><td>{e(t["vainqueur"]) or "–"}</td><td class="n">{f"{t['n']:,}".replace(",", " ")}</td></tr>' for t in T.values())
+    equipes = "".join(joueur(j, q["nom"]) for q in doc["equipes"] for j in q["joueurs"])
+    dates = sorted(t["date"] for t in T.values())
+    return f"""<h1>Joueurs en forme en DLC</h1>
+<p class="chapo">Les joueurs les plus réguliers des grands tournois Lorcana, en trois paliers. À l'intérieur d'un palier, l'ordre est alphabétique.</p>
+<p class="actions"><a href="#vainqueurs">Derniers vainqueurs</a><a href="#francophones">Teams francophones</a><a href="#calcul">Comment c'est calculé</a></p>
+{paliers}
+<section><h2 id="vainqueurs">Les derniers vainqueurs</h2><div class="tableau"><table class="vainqueurs-dlc"><thead><tr><th scope="col">Tournoi</th><th scope="col">Date</th><th scope="col">Vainqueur</th><th scope="col" class="n">Joueurs</th></tr></thead><tbody>{gagnants}</tbody></table></div></section>
+<section><h2 id="francophones">Dans les teams francophones</h2><p>Les joueurs qui portent le tag d'une <a href="teams.html">team francophone</a> et ont fini au moins une fois dans les seize premiers. Le tag dit l'équipe, pas la nationalité.</p><ul class="teams">{equipes}</ul></section>
+<section><h2 id="calcul">Comment c'est calculé</h2>
+<ul class="texte-libre"><li>{len(T)} tournois, de {quand({"date": dates[0]})} à {quand({"date": dates[-1]})}, et {doc["joueurs"]} joueurs, à partir des 32 premiers de chaque tournoi. La place vient du score de la phase finale, et les vainqueurs ont été comparés au <a href="https://lorcanaplayer.com/disney-lorcana-challenge-season-2-tracker/" target="_blank" rel="noopener">suivi de Lorcana Player</a> et aux récaps officiels.</li>
+<li>Une meilleure place, un tournoi plus grand et un résultat plus récent comptent davantage. On garde les cinq meilleurs résultats de chacun.</li>
+<li>Le même classement est refait de sept façons différentes. L'ordre exact change d'un calcul à l'autre : c'est pour cela qu'il n'y a pas de rang ici. Le palier retient la plus mauvaise place de chaque joueur.</li>
+<li>Les tournois dont la phase finale n'est pas relevée ne comptent pas (Singapour, Hong Kong, Taipei, le championnat d'Asie et les seconds tournois de Gand et de Londres), ni les qualifications de dernière chance.</li></ul>
+<p class="note">Relevé du {date_fr(doc["releve"])}. Résultats : <a href="https://lorcanahunter.com/disney-lorcana-challenge/top32" target="_blank" rel="noopener">Lorcanahunter</a>. Les noms sont ceux donnés en tournoi. Cette page mesure des résultats en grand tournoi, pas le niveau d'un joueur, et n'a rien d'officiel. Tu y figures et tu préfères ne pas y être, ou tu vois une erreur ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></section>"""
+
+
 def lire_strips() -> list:
     return json.loads((ASSETS / "strips.json").read_text(encoding="utf-8"))["episodes"]
 
@@ -3917,6 +3946,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
+        "forme-dlc.html": "Joueurs Disney Lorcana en forme : les résultats en DLC",
         "teams.html": "Teams Disney Lorcana : les équipes françaises et francophones",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
         "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
@@ -3993,6 +4023,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
     ajouter("boutiques.html", "Championnats de set en boutique", page_boutiques(), "Les championnats de set Disney Lorcana à venir dans les boutiques de France, région par région : dates, inscrits, et boutiques rattachées aux Local Qualifiers.")
     ajouter("teams.html", "Les teams francophones", page_teams(), "Les équipes Disney Lorcana de France, de Belgique, de Suisse et du Québec, région par région : un résumé, leur taille et leurs réseaux.")
+    ajouter("forme-dlc.html", "Joueurs en forme en DLC", page_forme_dlc(), "Les joueurs les plus réguliers des grands tournois Disney Lorcana, en trois paliers, les derniers vainqueurs et les joueurs des teams francophones.")
     ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par huit gardiens d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
@@ -4144,7 +4175,7 @@ def date_page(fichier: str) -> str | None:
         return "2026-12-26"
     if fichier == "proteger-son-deck.html":
         return "2026-12-30"
-    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist", "teams.html": "teams"}.get(fichier)
+    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist", "teams.html": "teams", "forme-dlc.html": "forme-dlc"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
         return doc.get("releve") or doc["date"]

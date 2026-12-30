@@ -1080,6 +1080,10 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 span.blason { --f: color-mix(in srgb, var(--c) 45%, #1a1433); display: grid; place-items: center; box-sizing: border-box; padding: 4px; border: 2px solid var(--c); background: radial-gradient(circle at 50% 20%, var(--f), #1a1433 85%); color: #fff6df; font: 700 19px/1 var(--titre); text-shadow: 0 1px 3px #0009; overflow-wrap: normal; } span.blason.long { font-size: 14px; }
 .tag-team { display: inline-block; margin-left: 4px; padding: 0 8px; border: 1px solid var(--trait); border-radius: 12px; color: var(--doux); font: 600 13px/1.7 system-ui, sans-serif; vertical-align: 2px; }
 .team .liens-team { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; font-size: 15px; } .liens-team a { display: inline-flex; align-items: center; min-height: 44px; } :is(.team, .bloc-teams, .groupe-teams)[hidden] { display: none; }
+.resultats-dlc { list-style: none; margin: 8px 0 0; padding: 0; font-size: 16px; } .resultats-dlc li { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 3px 0; } .team .resultats-dlc .info { display: inline; margin-left: 4px; }
+.resultats-dlc strong { font-variant-numeric: tabular-nums; } .resultats-dlc .tete-dlc strong { color: var(--accent); }
+.vainqueurs-dlc { width: 100%; max-width: 860px; } .vainqueurs-dlc :is(th, td) { text-align: left; padding: 8px 14px 8px 0; } .vainqueurs-dlc .n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .vainqueurs-dlc .n { display: none; } .vainqueurs-dlc :is(th, td) { white-space: normal; overflow-wrap: anywhere; } }
 /* ---------- À revoir : les grands moments ---------- */
 .moment { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 28px; align-items: start; border-top: 1px solid var(--trait); padding: 24px 0 12px; }
 .moment h2 { margin: 0 0 4px; } .moment p { max-width: 65ch; }
