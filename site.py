@@ -130,6 +130,7 @@ ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarr
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
+           ("Arbitre", [("arbitre.html", "Arbitre de poche"), ("proteger-son-deck.html", "Protéger son deck")]),
            ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -1914,86 +1915,81 @@ def slug(t: str) -> str:
 
 
 def page_boutiques() -> str:
-    """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région,
-    avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub),
-    puis toutes les autres boutiques françaises qui ont un championnat à venir. La carte est dessinée par boutiques.js à partir
-    de cette liste (data-x, data-y, data-jour, data-reste) : une seule source pour la carte, les filtres et la liste."""
+    """Championnats de set à venir en France, une ligne par championnat (assets/championnats.json, relevé par tournois.py sur
+    Play Hub), avec le Local Qualifier de la boutique quand elle est dans la liste communautaire (assets/boutiques.json).
+    boutiques.js trie et filtre ces lignes, et dessine la carte et les chiffres à partir de leurs data-* : une seule source."""
     doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
     champs = json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))
     france = json.loads((ASSETS / "france.json").read_text(encoding="utf-8"))
-    par_boutique = collections.defaultdict(list)
-    for x in champs["evenements"]:
-        par_boutique[x["boutique"]].append(x)
     jours = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
     mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
-
-    def jour(iso: str) -> str:
-        d = datetime.date.fromisoformat(iso)
-        return f"{jours[d.weekday()]} {d.day} {mois[d.month - 1]}"
-
-    def boutique(b: dict) -> str:
-        ville = f' <span class="info">{e(b["ville"])}</span>' if b.get("ville") else ""
-        if "playhub" not in b:
-            suite = '<span class="info bloc">Pas encore reliée à Play Hub</span>'
-        elif not par_boutique[b["playhub"]]:
-            suite = '<span class="info bloc">Aucun championnat de set annoncé sur Play Hub</span>'
-        else:
-            dates = "".join(
-                f'<li data-jour="{x["debut"]}" data-reste="{max(0, x["places"] - x["inscrits"]) if x["places"] else ""}"><a href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener">{jour(x["debut"])} à {x["heure"].replace(":", " h ")}</a>'
-                + (' <span class="complet">complet</span>' if x["places"] and x["inscrits"] >= x["places"] else (f' <span class="info">{x["inscrits"]} inscrits sur {x["places"]}</span>' if x["places"] else ""))
-                + "</li>" for x in par_boutique[b["playhub"]])
-            suite = f'<ul class="dates-champ" aria-label="Championnats de set">{dates}</ul>'
-        lieu = champs["boutiques"].get(str(b.get("playhub"))) or {}
-        place = ""
-        if lieu.get("lat") and lieu.get("lng"):
-            place = f' data-x="{(lieu["lng"] - france["ouest"]) * france["kx"]:.1f}" data-y="{(france["nord"] - lieu["lat"]) * france["ky"]:.1f}"'
-        return f'<li{place}><strong>{e(b["nom"])}</strong>{ville}{suite}</li>'
-
-    par = collections.defaultdict(lambda: collections.defaultdict(list))
     for b in doc["boutiques"]:
         if b["lq"] not in ("Nord", "Sud"):
             raise SystemExit(f"boutiques.json : qualifier inconnu pour {b['nom']} : {b['lq']}")
-        par[b["lq"]][b["region"]].append(b)
-    # Les boutiques absentes de la liste communautaire : section à part, sans les dire rattachées à un qualifier
-    liees = {b.get("playhub") for b in doc["boutiques"]}
-    for i in par_boutique:
-        if i not in liees:
-            b = champs["boutiques"][str(i)]
-            par["Autres"][b["region"]].append(b | {"playhub": i})
-    blocs, sommaire = [], []
-    for lq in ("Nord", "Sud", "Autres"):
-        regions = sorted(par[lq].items(), key=lambda x: slug(x[0]))
-        sommaire.append(f'<p class="regions-lien"><strong>{lq} :</strong> ' + " · ".join(f'<a href="#{lq.lower()}-{slug(r)}">{e(r)}</a>' for r, _ in regions) + "</p>")
-        cases = "".join(f'<section class="region-lq" id="{lq.lower()}-{slug(r)}"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(map(boutique, sorted(n, key=lambda b: b["nom"].casefold())))}</ul></section>'
-                        for r, n in regions)
-        total = sum(len(n) for _, n in regions)
-        titre = f"Local Qualifier {lq}" if lq != "Autres" else "Autres championnats de set"
-        intro = "" if lq != "Autres" else '<p>Ces boutiques ne sont pas dans la liste communautaire des Local Qualifiers, mais elles ont un championnat de set à venir.</p>'
-        blocs.append(f'<h2 id="{lq.lower()}">{titre} <span class="info">({total} boutiques)</span></h2>{intro}<div class="regions-lq">{cases}</div>')
-    reliees = sum(1 for b in doc["boutiques"] if "playhub" in b)
-    autres = sum(len(n) for n in par["Autres"].values())
+    liees = {b["playhub"]: b for b in doc["boutiques"] if "playhub" in b}
+    evenements = sorted(champs["evenements"], key=lambda x: (x["debut"], x["heure"], x["id"]))
+
+    def ligne(x: dict) -> str:
+        lieu = champs["boutiques"][str(x["boutique"])]
+        b = lieu | liees.get(x["boutique"], {})
+        d = datetime.date.fromisoformat(x["debut"])
+        lq = b.get("lq", "")
+        marque = f' <span class="lq">LQ {lq}</span>' if lq else ""
+        place = ""
+        if lieu.get("lat") and lieu.get("lng"):
+            place = f' data-x="{(lieu["lng"] - france["ouest"]) * france["kx"]:.1f}" data-y="{(france["nord"] - lieu["lat"]) * france["ky"]:.1f}"'
+        # Un début à 21 h ou plus tard est le plus souvent une erreur de saisie sur Play Hub
+        doute = ' <span class="doute">à vérifier</span>' if x["heure"] >= "21:00" else ""
+        reste, etat, jauge = "", "inconnu", '<span class="info">Places non précisées</span>'
+        if x["places"]:
+            reste = max(0, x["places"] - x["inscrits"])
+            etat = "plein" if not reste else "peu" if reste * 4 <= x["places"] else "libre"
+            texte = f'{reste} place{"s" if reste > 1 else ""} libre{"s" if reste > 1 else ""}' if reste else "Complet"
+            jauge = (f'<strong>{texte}</strong><span class="jauge" aria-hidden="true"><i style="width:{min(100, round(100 * x["inscrits"] / x["places"]))}%"></i></span>'
+                     f'<span class="info">{x["inscrits"]} inscrit{"s" if x["inscrits"] > 1 else ""} sur {x["places"]}</span>')
+        return (f'<li data-boutique="{x["boutique"]}" data-region="{slug(b["region"])}" data-lq="{lq.lower() or "autres"}" data-jour="{x["debut"]}" data-reste="{reste}"{place}>'
+                f'<div class="ou"><strong>{e(b["nom"])}</strong>{marque}<span class="info"><span class="ville">{e(b["ville"])}</span> · {e(b["region"])}</span></div>'
+                f'<div class="quand"><strong>{jours[d.weekday()]} {d.day} {mois[d.month - 1]}</strong><span class="info">{x["heure"].replace(":", " h ")}{doute}</span></div>'
+                f'<div class="places {etat}">{jauge}</div>'
+                f'<a class="inscription" href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener" aria-label="Play Hub : {e(b["nom"])}, {d.day} {mois[d.month - 1]}">Play Hub<span class="invisible"> : {jours[d.weekday()]} {d.day} {mois[d.month - 1]} à {x["heure"].replace(":", " h ")}</span></a></li>')   # texte repris par sources.html : sans nom de boutique
+
+    lignes = "\n".join(map(ligne, evenements))
+    avec = {x["boutique"] for x in evenements}
+    libres = sum(max(0, x["places"] - x["inscrits"]) for x in evenements if x["places"])
+    complets = sum(1 for x in evenements if x["places"] and x["inscrits"] >= x["places"])
+    # Boutiques des qualifiers sans championnat annoncé : liste repliée, pour ne pas les perdre
+    sans = sorted((b for b in doc["boutiques"] if b.get("playhub") not in avec), key=lambda b: b["nom"].casefold())
+    attente = "".join(f'<li>{e(b["nom"])} <span class="info">{e(", ".join(filter(None, (b.get("ville"), b["region"]))))} · LQ {b["lq"]}</span></li>' for b in sans)
+    attente = f'<details class="sans-date"><summary>{len(sans)} boutiques de Local Qualifier sans championnat annoncé</summary><ul>{attente}</ul></details>' if sans else ""
+    regions = sorted({(liees.get(i) or champs["boutiques"][str(i)])["region"] for i in avec}, key=slug)
     traces = "".join(f'<path data-region="{slug(n)}" d="{d}"/>' for n, d in france["regions"].items())
-    choix = "".join(f'<option value="{slug(n)}">{e(n)}</option>' for n in sorted({n for x in par.values() for n in x}, key=slug))
+    choix = "".join(f'<option value="{slug(n)}">{e(n)}</option>' for n in regions)
     carte = f"""<div class="carte-boutiques" id="carte-boutiques" hidden>
-<div class="carte-france"><svg viewBox="0 0 {france["largeur"]} {france["hauteur"]}" data-ouest="{france["ouest"]}" data-nord="{france["nord"]}" data-kx="{france["kx"]}" data-ky="{france["ky"]}" role="img" aria-label="Carte de France des boutiques qui ont un championnat de set à venir. La liste plus bas donne les mêmes boutiques."><g class="regions-carte">{traces}</g><g class="moi-carte"></g><g class="points-carte"></g></svg>
+<div class="carte-france"><svg viewBox="0 0 {france["largeur"]} {france["hauteur"]}" data-ouest="{france["ouest"]}" data-nord="{france["nord"]}" data-kx="{france["kx"]}" data-ky="{france["ky"]}" role="img" aria-label="Carte de France des boutiques qui ont un championnat de set à venir. Le bouton Liste donne les mêmes championnats."><g class="regions-carte">{traces}</g><g class="moi-carte"></g><g class="points-carte"></g></svg>
 <p class="info legende-carte"><span><i class="plein"></i>Au moins une boutique de Local Qualifier</span><span><i></i>Autres boutiques</span><span>Un nombre : plusieurs boutiques proches</span></p></div>
 <div class="choix-carte" id="choix-carte" aria-live="polite"><p class="info">Touche un point pour voir les dates et t'inscrire. Choisis une région pour zoomer.</p></div>
 </div>"""
     return f"""<h1>Championnats de set en boutique</h1>
-<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, puis {autres} autres boutiques françaises, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
-<p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a><a href="#autres">Autres boutiques</a></p>
-{"".join(sommaire)}
-<form class="filtre-boutiques" role="search">
+<p class="chapo">Tous les championnats de set à venir en France, avec la date, les places restantes et le lien d'inscription sur Play Hub. Les boutiques des Local Qualifiers Nord et Sud sont signalées.</p>
+<dl class="chiffres-champs"><div><dt>championnats à venir</dt><dd id="n-champs">{len(evenements)}</dd></div><div><dt>boutiques</dt><dd id="n-boutiques">{len(avec)}</dd></div><div><dt>places libres</dt><dd id="n-libres">{f"{libres:,}".replace(",", chr(0x202f))}</dd></div><div><dt>tournois complets</dt><dd id="n-complets">{complets}</dd></div></dl>
+<p class="info">Places relevées sur Play Hub le {date_age(champs["releve"], 10)}. Elles partent vite : vérifie avant de te déplacer.</p>
+<form class="filtre-boutiques" role="search" data-js>
 <div class="champ large"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"></div>
 <div class="champ"><label for="filtre-region">Région</label><select id="filtre-region" autocomplete="off"><option value="">Toute la France</option>{choix}</select></div>
 <div class="champ"><label for="filtre-date">Dates</label><select id="filtre-date" autocomplete="off"><option value="">Toutes les dates</option><option value="7">Les 7 prochains jours</option><option value="14">Les 14 prochains jours</option><option value="30">Les 30 prochains jours</option></select></div>
 <div class="champ"><label for="filtre-lq">Local Qualifier</label><select id="filtre-lq" autocomplete="off"><option value="">Toutes les boutiques</option><option value="nord">Nord</option><option value="sud">Sud</option><option value="autres">Hors qualifiers</option></select></div>
 <div class="champ"><label for="filtre-rayon">Autour de moi</label><select id="filtre-rayon" autocomplete="off"><option value="">Partout</option><option value="25">À moins de 25 km</option><option value="50">À moins de 50 km</option><option value="100">À moins de 100 km</option><option value="200">À moins de 200 km</option></select></div>
-<label class="puce"><input type="checkbox" id="filtre-places" autocomplete="off"> Places restantes</label>
-<p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+<div class="champ"><label for="tri-champs">Trier par</label><select id="tri-champs" autocomplete="off"><option value="date">Date</option><option value="places">Places libres</option><option value="ville">Ville</option><option value="boutique">Boutique</option><option value="km" hidden disabled>Distance</option></select></div>
+<label class="puce"><input type="checkbox" id="filtre-places" autocomplete="off"> Places restantes</label></form>
+<div class="barre-champs" data-js><p class="info" id="compte-boutiques" aria-live="polite"></p>
+<div class="vue-champs" role="group" aria-label="Affichage"><button type="button" data-vue="liste" aria-pressed="true">Liste</button><button type="button" data-vue="carte" aria-pressed="false">Carte</button></div></div>
 {carte}
-{"".join(blocs)}
-<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+<h2 id="liste" class="invisible">Liste des championnats</h2>
+<ul class="champs" id="champs">
+{lignes}
+</ul>
+{attente}
+<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub. « À vérifier » signale un début à 21 h ou plus tard, souvent une erreur de saisie. « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Autre carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
 
 
 def lire_strips() -> list:
@@ -2986,6 +2982,11 @@ def table_salles(decks: list, avis: list) -> str:
             f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
+def page_proteger(base: dict) -> str:
+    """Protège-cartes, cartes marquées et boîte : ce que dit le règlement (texte dans assets/proteger-corps.html, à relire quand le règlement change)."""
+    return rendre(base, "proteger-corps.html")[0]
+
+
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
     parts = parts_decks(m, matchups)
@@ -3856,6 +3857,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
         "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
+        "proteger-son-deck.html": "Protège-cartes (sleeves) Lorcana : les règles en tournoi",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
@@ -3947,6 +3949,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")
     ajouter("mini-tournoi.html", "Mini-tournoi", page_mini_tournoi(meta), "Rondes suisses, classement et tableau final pour un tournoi Disney Lorcana de 3 à 64 joueurs, sur un seul téléphone. Gratuit, sans inscription.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
+    ajouter("proteger-son-deck.html", "Protéger son deck", page_proteger(base), "Protège-cartes autorisés en tournoi Disney Lorcana, cartes marquées ou gondolées, double protection : le règlement expliqué en français.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Colle ta liste Disney Lorcana : le testeur vérifie sa légalité et calcule sa courbe d'encre, son prix et tes probabilités de pioche.")
@@ -4037,7 +4040,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html", "proteger-son-deck.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
@@ -4081,6 +4084,8 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
+    if fichier == "proteger-son-deck.html":
+        return "2026-12-30"
     source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
