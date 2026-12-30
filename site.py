@@ -130,6 +130,7 @@ ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarr
            ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
+           ("Arbitre", [("arbitre.html", "Arbitre de poche"), ("proteger-son-deck.html", "Protéger son deck")]),
            ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -2982,6 +2983,11 @@ def table_salles(decks: list, avis: list) -> str:
             f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
+def page_proteger(base: dict) -> str:
+    """Protège-cartes, cartes marquées et boîte : ce que dit le règlement (texte dans assets/proteger-corps.html, à relire quand le règlement change)."""
+    return rendre(base, "proteger-corps.html")[0]
+
+
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
     parts = parts_decks(m, matchups)
@@ -3852,6 +3858,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
         "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
+        "proteger-son-deck.html": "Protège-cartes (sleeves) Lorcana : les règles en tournoi",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
         "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
@@ -3943,6 +3950,7 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")
     ajouter("mini-tournoi.html", "Mini-tournoi", page_mini_tournoi(meta), "Rondes suisses, classement et tableau final pour un tournoi Disney Lorcana de 3 à 64 joueurs, sur un seul téléphone. Gratuit, sans inscription.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
+    ajouter("proteger-son-deck.html", "Protéger son deck", page_proteger(base), "Protège-cartes autorisés en tournoi Disney Lorcana, cartes marquées ou gondolées, double protection : le règlement expliqué en français.")
     ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Colle ta liste Disney Lorcana : le testeur vérifie sa légalité et calcule sa courbe d'encre, son prix et tes probabilités de pioche.")
@@ -4033,7 +4041,7 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html", "proteger-son-deck.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
@@ -4077,6 +4085,8 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
+    if fichier == "proteger-son-deck.html":
+        return "2026-12-30"
     source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
