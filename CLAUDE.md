@@ -59,6 +59,9 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - `assets/publications.json` : première mise en ligne de chaque guide et page de mot-clé (`datePublished`) ; ajouter une ligne pour toute nouvelle page de ce type.
 - Teams francophones (`teams.html`) : `assets/teams.json` (règles dans sa `_note`), relevé à la main, puis `site.py`. Logo : `python3 outils/logos_teams.py <TAG> <image> [--dry-run]` ; jamais un logo qui reprend un personnage Disney. Pseudos publics seulement, jamais de vrai nom.
 - Joueurs en forme en DLC (`forme-dlc.html`) : `python3 -I outils/forme_dlc.py prive/classement-dlc [--dry-run]` → `assets/forme-dlc.json`, puis `site.py`. Trois paliers, jamais de rang ni de points. Retrait demandé par un joueur : son pseudo dans `prive/classement-dlc/masques.txt`, puis relancer.
+- Scellé (`scelle.html`) : `assets/scelle-corps.html` et `assets/scelle.js` (parts des raretés dans `PARTS`) ; les chapitres viennent de `cartes.json`. À relire avec le règlement (1.3.2).
+- Coconut (`coconut.html`) : `assets/coconut.json` (règles dans sa `_note`) et `assets/coconut-corps.html`. `compteur.html?coconut` ouvre le compteur à 4 joueurs et 25 Lore.
+- À venir (`a-venir.html`) : `assets/a-venir-corps.html`. Écrire seulement ce que Ravensburger a annoncé, et dire ce qui ne l'est pas ; changer la date dans `date_page`.
 - Quiz : `assets/quiz.js`, données tirées de `mots-cles.json` (rien à faire pour un nouveau mot-clé). Lien direct vers une carte : `cartes.html?carte=<clé>`.
 - Effets : `assets/magie.js`, seulement si `<html data-magie="on">`. Toute nouvelle animation passe par `[data-magie="on"]` ou `Magie.active()`.
 - Comparer : `assets/comparer.js` refait la page pour toute paire de `DECKS` (`comparer.html?a=…&b=…`) ; le texte d'avis ne s'affiche que pour standard/SKY. Main d'essai des pages de liste : `assets/essai.js`.
