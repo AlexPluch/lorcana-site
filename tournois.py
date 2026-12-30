@@ -1,5 +1,5 @@
 """Relève sur Ravensburger Play Hub les tournois de la page Boutiques (assets/championnats.json) : les championnats de set de France
-et de Suisse romande, plus les ligues et petits tournois autour de Genève.
+et de Suisse romande, les avant-premières du prochain chapitre, plus les ligues et petits tournois autour de Genève.
 
     python3 -I tournois.py --dry-run    # affiche sans écrire
     python3 -I tournois.py              # puis : python3 -I site.py
@@ -9,6 +9,7 @@ les places et l'identifiant du lien d'inscription. Une pause sépare les requêt
 à l'autre : on cherche « Champ » puis « Set » et on réunit les deux.
 """
 import argparse
+import concurrent.futures
 import datetime
 import html
 import json
@@ -77,6 +78,11 @@ def ligue(x: dict) -> bool:
     return ((x.get("gameplay_format") or {}).get("name") or "").startswith(("Core", "Infinity")) and "Player List Only" not in x["name"]
 
 
+def avant_premiere(x: dict) -> bool:
+    """Avant-première d'un chapitre : scellé ou Pack Rush, reconnue à son nom (Play Hub n'a pas de champ pour ça)."""
+    return (x.get("gameplay_format") or {}).get("name") in ("Sealed", "Pack Rush") and bool(re.search(r"pre-?release|avant[- ]?premi|\bAP\b|inkdark|encre ?sombre", x["name"], re.I))
+
+
 def releve() -> tuple:
     """(tournois, boutiques par identifiant)."""
     trouves, boutiques, heure = {}, {}, zoneinfo.ZoneInfo("Europe/Paris")          # même heure en Suisse
@@ -86,19 +92,35 @@ def releve() -> tuple:
         boutiques[str(x["store"]["id"])] = fiche(x["store"])
         trouves[x["id"]] = {"id": x["id"], "debut": debut.date().isoformat(), "heure": debut.strftime("%H:%M"), "nom": x["name"].strip(), "boutique": x["store"]["id"],
                             "inscrits": x.get("registered_user_count") or 0, "places": x.get("capacity") or 0} | ({"genre": genre} if genre else {})
+        if genre == "avant-premiere":
+            trouves[x["id"]] |= {"format": "Pack Rush" if x["gameplay_format"]["name"] == "Pack Rush" else "Scellé"}
+            if x.get("cost_in_cents") and x.get("currency") in ("EUR", "CHF"):    # 0 : prix non renseigné, pas gratuit
+                trouves[x["id"]] |= {"prix": x["cost_in_cents"] / 100, "monnaie": x["currency"]}
 
-    for mot in ("Champ", "Set"):                               # centre de la France, 650 miles
-        for x in chercher(latitude=46.6, longitude=2.4, num_miles=650, name=mot):
+    france = {"latitude": 46.6, "longitude": 2.4, "num_miles": 650}
+    proches = {"latitude": CENTRE[0], "longitude": CENTRE[1], "num_miles": math.ceil(RAYON / 1.609)}
+    # À chaque chapitre : changer « Inkdark » et « Encre » pour ses noms anglais et français
+    recherches = {mot: france | {"name": mot} for mot in ("Prerelease", "Inkdark", "Set", "Champ", "Avant", "Encre")} | {"région": proches}
+    with concurrent.futures.ThreadPoolExecutor(3) as fils:     # trois recherches à la fois, chacune avec sa pause
+        lus = dict(zip(recherches, fils.map(lambda f: list(chercher(**f)), recherches.values())))
+    for mot in ("Champ", "Set"):
+        for x in lus[mot]:
             if x["store"]["country"] == "FR" and championnat(x):
                 garder(x, "")
     if not trouves:
         raise SystemExit("Play Hub n'a renvoyé aucun championnat de set français : rien n'a été écrit.")
-    for x in chercher(latitude=CENTRE[0], longitude=CENTRE[1], num_miles=math.ceil(RAYON / 1.609)):
+    for mot in ("Prerelease", "Avant", "Inkdark", "Encre"):
+        for x in lus[mot]:
+            if x["store"]["country"] == "FR" and avant_premiere(x):
+                garder(x, "avant-premiere")
+    for x in lus["région"]:
         if x["store"]["country"] not in ("FR", "CH") or x["id"] in trouves:
             continue
         if championnat(x):
             dit = re.search(r"local qualifier|qualif\w* (pour|for) local|qualificatif", f'{x["name"]} {x.get("description") or ""}', re.I)
             garder(x, "qualificatif" if x["id"] in QUALIFICATIFS or (dit and x["store"]["country"] == "CH") else "")
+        elif avant_premiere(x):
+            garder(x, "avant-premiere")
         elif ligue(x):
             garder(x, "ligue" if re.search(r"ligue|league|weekly", x["name"], re.I) else "tournoi")
     return sorted(trouves.values(), key=lambda x: (x["debut"], x["heure"], x["id"])), dict(sorted(boutiques.items(), key=lambda b: int(b[0])))
@@ -111,7 +133,7 @@ def main() -> None:
     tournois, boutiques = releve()
     champs = [x for x in tournois if x.get("genre", "qualificatif") == "qualificatif"]
     suisses = sum(boutiques[str(x["boutique"])]["region"] == SUISSE for x in champs)
-    print(f"Play Hub : {len(champs)} championnats de set, dont {suisses} en {SUISSE}, et {len(tournois) - len(champs)} ligues ou tournois, "
+    print(f"Play Hub : {len(champs)} championnats de set, dont {suisses} en {SUISSE}, {sum(x.get("genre") == "avant-premiere" for x in tournois)} avant-premières et {sum(x.get("genre") in ("ligue", "tournoi") for x in tournois)} ligues ou tournois, "
           f"du {tournois[0]['debut']} au {tournois[-1]['debut']}, dans {len(boutiques)} boutiques")
     for b in boutiques.values():
         if b["region"] not in (*REGIONS, SUISSE) or not b["ville"] or b["lat"] is None:
