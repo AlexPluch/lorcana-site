@@ -1690,6 +1690,17 @@ def page_fuites(base: dict) -> str:
 <p class="note">Page relue le {date_fr(d["releve"])}. Les cartes officielles sont dans <a href="cartes.html">la recherche de cartes</a>, les annonces dans <a href="actus.html">les actualités</a>.</p>"""
 
 
+def puzzles_par_mot(mots: list) -> dict:
+    """{mot-clé: [(identifiant, titre)]} d'après le champ « mots » de puzzles.json."""
+    par_mot = {m["nom"]: [] for m in mots}
+    for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]:
+        for m in p.get("mots", []):
+            if m not in par_mot:
+                raise SystemExit(f"puzzles.json : {p['id']} : mot-clé inconnu : {m}")
+            par_mot[m].append((p["id"], p["titre"]))
+    return par_mot
+
+
 def page_regles(mots: list, base: dict) -> str:
     cartes, cites = base["cartes"], []
 
@@ -1701,12 +1712,16 @@ def page_regles(mots: list, base: dict) -> str:
     if inconnus:
         raise SystemExit(f"mots-cles.json ne correspond pas aux cartes : {', '.join(sorted(inconnus))}")
     lexique, pages = "", {x["mot"]: f' · <a href="mot-{x["id"]}.html">{e(x["mot"])} en détail</a>' for x in MOTS}
+    puzzles = puzzles_par_mot(mots)
     for m in mots:
         n = sum(m["nom"] in c["mots"] for c in cartes if c["core"])
         lien = f'cartes.html?{urllib.parse.urlencode({"mot": m["nom"], "core": 1})}'
         voir = f'<a href="{e(lien)}">{n} carte{"s" if n > 1 else ""} en Core</a>' if n else '<span class="info">aucune carte en Core</span>'
         lexique += (f'<section id="{cle(m["nom"])}"><h3>{e(m["nom"])}{" " + m["valeur"] if "valeur" in m else ""} <span class="compte" lang="en">{e(m["en"])}</span></h3>'
-                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p></section>')
+                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p>'
+                    + (f'<p>S\'entraîner : {", ".join(f"""<a href="puzzles.html#{i}">{e(t)}</a>""" for i, t in puzzles[m["nom"]])}</p>' if puzzles[m["nom"]] else "") + '</section>')
+    situations = "".join(f'<li><a href="puzzles.html#{p["id"]}">{e(p["titre"])}</a>{f""" <span class="info">point {e(p["regle"]["numero"])}</span>""" if p.get("regle") else ""}</li>'
+                         for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"] if p["theme"] == "Règles")
     bannies = "".join(f"<li>{bouton(c)} : bannie en {f} depuis le {date_fr(d)}.</li>" for c in cartes for f, d in c.get("ban", {}).items())
     aujourdhui = base["fait_le"]
     chapitres = "".join(f'<tr><th scope="row"><a href="cartes.html?set={c["code"]}">{c["code"]}. {e(c["nom"])}</a></th><td>{date_fr(c["sortie"])}</td><td>{"Oui" if c["core"] else "Non"}</td></tr>'
@@ -1716,7 +1731,7 @@ def page_regles(mots: list, base: dict) -> str:
     questions = "".join(f"<li>{bouton(c)}</li>" for c in sorted(cartes, key=lambda c: cle(c["nom"])) if "faq" in c)
     return f"""<h1>Règles de Disney Lorcana</h1>
 <p class="chapo">L'essentiel pour jouer, et les points qui font débat à table.</p>
-<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
+<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#situations">En situation</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
 
 <h2 id="essentiel">L'essentiel</h2>
 <div class="duo">
@@ -1740,6 +1755,10 @@ def page_regles(mots: list, base: dict) -> str:
 <div>
 <h2 id="mots">Les {len(mots)} mots-clés</h2>
 <div class="lexique">{lexique}</div>
+
+<h2 id="situations">Les règles en situation</h2>
+<p>Une situation de jeu, plusieurs réponses possibles, et la règle expliquée. À essayer avant un tournoi.</p>
+<ul class="texte">{situations}</ul>
 
 <h2 id="formats">Formats et cartes bannies</h2>
 <ul class="texte"><li><strong>Core</strong> : les chapitres récents seulement. Une ancienne carte reste jouable si elle est rééditée dans un chapitre légal.</li>
@@ -2132,11 +2151,14 @@ def page_mot(base: dict, mots: list, decks: list, i: int) -> str:
     joues = "".join(f'<li><a href="{d["slug"]}.html">{e(d["titre"])}</a> : {q} cartes sur {d["total"]}</li>' for q, d in
                     sorted(((sum(q for q, c in d["liste"] if m["mot"] in c["mots"]), d) for d in decks), key=lambda x: -x[0])[:5] if q > 1)
     autres = "".join(f'<a href="mot-{x["id"]}.html">{e(x["mot"])}</a>' for x in MOTS if x is not m)
+    exercices = "".join(f'<li><a href="puzzles.html#{pid}">{e(t)}</a></li>' for pid, t in puzzles_par_mot(mots)[m["mot"]])
+    if exercices:
+        exercices = f'<h2 id="entrainer">S\'entraîner sur {e(m["mot"])}</h2>\n<ul class="texte">{exercices}</ul>\n'
     return f"""{corps}
 <h2 id="cartes">Des cartes avec {e(m["mot"])}</h2>
 <p class="texte-libre">En anglais, le mot-clé s'appelle <span lang="en">{e(regle["en"])}</span>. <a href="{e("cartes.html?" + urllib.parse.urlencode({"mot": m["mot"], "core": 1}))}">Voir les {n} cartes légales en Core</a>.</p>
 <div class="exemples">{figures}</div>
-<h2 id="decks">Les decks du site qui en jouent le plus</h2>
+{exercices}<h2 id="decks">Les decks du site qui en jouent le plus</h2>
 <ul class="texte">{joues}</ul>
 <h2 id="autres">Les autres mots-clés expliqués</h2>
 <p class="actions">{autres}<a href="regles.html#mots">Les {len(mots)} mots-clés</a><a href="quiz.html">Le quiz</a></p>
@@ -2824,34 +2846,24 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 {jargon("Core", "DLC", "Top cut", "Bilan")}"""
 
 
-# Le sac de tournoi : (groupe, [(identifiant gardé dans le navigateur, objet, précision)]). Ne pas renommer un identifiant : la case serait décochée.
-SAC = [
-    ("Pour jouer", [
-        ("deck", "Ton deck, compté la veille", "60 cartes, conformes à ta liste."),
-        ("liste", "Ta liste de deck", "Si l'organisateur la demande."),
-        ("proteges", "Des protège-cartes de rechange", "Même modèle, même couleur que les tiens."),
-        ("boite", "Une boîte de deck vidée du reste", "Une carte Lorcana qui y traîne peut être comptée dans ton deck."),
-        ("lore", "De quoi compter le Lore et les dégâts", "Papier et stylo, marqueurs, dé."),
-        ("antiseche", "Ton antisèche imprimée", "À relire entre deux rondes, jamais pendant un match."),
-        ("billet", "Ton inscription et ton compte Play Hub", "Et le billet, pour un grand tournoi.")]),
-    ("Pour boire et manger", [
-        ("eau", "Une bouteille d'eau", "75 cl ou 1 litre, à remplir sur place."),
-        ("encas", "Deux en-cas", "Banane, fruits à coque, barre de céréales peu sucrée."),
-        ("repas", "Ton repas de midi", "Sandwich, ou riz et poulet dans une boîte."),
-        ("secours", "Un en-cas de secours", "Il reste au fond du sac pour les jours où une ronde s'éternise."),
-        ("serviettes", "Des serviettes ou des lingettes", "Mains propres avant de reprendre tes cartes.")]),
-    ("Pour tenir la journée", [
-        ("telephone", "Téléphone chargé et batterie", ""),
-        ("pull", "Un pull ou une veste légère", "On ne choisit pas la température de la salle."),
-        ("sante", "Tes médicaments habituels", "Et tes lunettes, si tu en portes.")]),
-]
+SAC = json.loads((ASSETS / "sac.json").read_text(encoding="utf-8"))["groupes"]   # le sac de tournoi, lu aussi par pdf_sac.py
+PDF_SAC = "19lore-checklist-tournoi.pdf"                      # fabriqué par pdf_sac.py, dans assets/checklist/
+
+
+def version_pdf_sac() -> str:
+    """Empreinte de la liste imprimée dans le PDF ; s'arrête si sac.json a changé depuis."""
+    voulue = hashlib.sha256((ASSETS / "sac.json").read_bytes()).hexdigest()[:8]
+    trace = ASSETS / "checklist/empreinte.txt"
+    if not (ASSETS / "checklist" / PDF_SAC).exists() or not trace.exists() or trace.read_text(encoding="utf-8").strip() != voulue:
+        raise SystemExit("La checklist en PDF ne correspond plus à assets/sac.json : lancer python3 pdf_sac.py")
+    return voulue
 
 
 def page_se_preparer() -> str:
     """« Se préparer » (assets/se-preparer.js) : du deck au sac à dos. Chiffres vérifiés à la source."""
-    sac = "".join(f'<div><h3>{e(groupe)}</h3><ul class="cases-liste">' + "".join(
-        f'<li><label><input type="checkbox" value="{i}" autocomplete="off"><span>{e(nom)}{f"""<span class="info">{e(detail)}</span>""" if detail else ""}</span></label></li>'
-        for i, nom, detail in objets) + "</ul></div>" for groupe, objets in SAC)
+    sac = "".join(f'<div><h3>{e(g["nom"])}</h3><ul class="cases-liste">' + "".join(
+        f'<li><label><input type="checkbox" value="{e(x["id"])}" autocomplete="off"><span>{e(x["nom"])}{f"""<span class="info">{e(x["detail"])}</span>""" if x["detail"] else ""}</span></label></li>'
+        for x in g["objets"]) + "</ul></div>" for g in SAC)
     # (base, minutes, heure par défaut, moment, texte ; « soir » est caché tant que la première ronde est avant midi) : se-preparer.js refait le même calcul avec les réglages du lecteur
     jour = [("debut", -150, "7 h 30", "matin", "<strong>Réveil.</strong> Un grand verre d'eau."),
             ("debut", -120, "8 h", "matin", "<strong>Petit déjeuner.</strong> Des protéines, un peu de gras, des féculents : œufs et pain complet, ou yaourt, flocons d'avoine et fruit. L'estomac noué ? Un yaourt et une banane suffisent."),
@@ -2884,7 +2896,7 @@ def page_se_preparer() -> str:
 <section id="sac" aria-labelledby="titre-sac"><h2 id="titre-sac">Le sac</h2>
 <p id="bilan-sac" role="status" data-js></p>
 <div class="sac">{sac}</div>
-<p class="actions" data-js><button type="button" id="imprimer-sac">Imprimer la liste</button><button type="button" id="vider-sac" class="second">Tout décocher</button></p></section>
+<p class="actions"><a class="bouton" href="{PDF_SAC}?v={version_pdf_sac()}" download="{PDF_SAC}">Télécharger en PDF</a><button type="button" id="imprimer-sac" class="second" data-js>Imprimer avec mes coches</button><button type="button" id="vider-sac" class="second" data-js>Tout décocher</button></p></section>
 <p class="note">Tes cases restent sur cet appareil. Rien n'est envoyé.</p>
 <h2 id="jour">Le jour J, heure par heure</h2>
 <form id="reglages-jour" data-js>
@@ -4199,7 +4211,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
-                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
+                + [POLICES[0], "manifest.webmanifest", "paysage.svg", f"{PDF_SAC}?v={version_pdf_sac()}"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
@@ -4234,6 +4246,7 @@ def main() -> None:
         (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
+        (dossier / PDF_SAC).write_bytes((ASSETS / "checklist" / PDF_SAC).read_bytes())
         for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():
