@@ -1895,9 +1895,11 @@ def slug(t: str) -> str:
 def page_boutiques() -> str:
     """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région,
     avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub),
-    puis toutes les autres boutiques françaises qui ont un championnat à venir."""
+    puis toutes les autres boutiques françaises qui ont un championnat à venir. La carte est dessinée par boutiques.js à partir
+    de cette liste (data-x, data-y, data-jour, data-reste) : une seule source pour la carte, les filtres et la liste."""
     doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
     champs = json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))
+    france = json.loads((ASSETS / "france.json").read_text(encoding="utf-8"))
     par_boutique = collections.defaultdict(list)
     for x in champs["evenements"]:
         par_boutique[x["boutique"]].append(x)
@@ -1916,11 +1918,15 @@ def page_boutiques() -> str:
             suite = '<span class="info bloc">Aucun championnat de set annoncé sur Play Hub</span>'
         else:
             dates = "".join(
-                f'<li><a href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener">{jour(x["debut"])} à {x["heure"].replace(":", " h ")}</a>'
+                f'<li data-jour="{x["debut"]}" data-reste="{max(0, x["places"] - x["inscrits"]) if x["places"] else ""}"><a href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener">{jour(x["debut"])} à {x["heure"].replace(":", " h ")}</a>'
                 + (' <span class="complet">complet</span>' if x["places"] and x["inscrits"] >= x["places"] else (f' <span class="info">{x["inscrits"]} inscrits sur {x["places"]}</span>' if x["places"] else ""))
                 + "</li>" for x in par_boutique[b["playhub"]])
             suite = f'<ul class="dates-champ" aria-label="Championnats de set">{dates}</ul>'
-        return f'<li><strong>{e(b["nom"])}</strong>{ville}{suite}</li>'
+        lieu = champs["boutiques"].get(str(b.get("playhub"))) or {}
+        place = ""
+        if lieu.get("lat") and lieu.get("lng"):
+            place = f' data-x="{(lieu["lng"] - france["ouest"]) * france["kx"]:.1f}" data-y="{(france["nord"] - lieu["lat"]) * france["ky"]:.1f}"'
+        return f'<li{place}><strong>{e(b["nom"])}</strong>{ville}{suite}</li>'
 
     par = collections.defaultdict(lambda: collections.defaultdict(list))
     for b in doc["boutiques"]:
@@ -1945,13 +1951,27 @@ def page_boutiques() -> str:
         blocs.append(f'<h2 id="{lq.lower()}">{titre} <span class="info">({total} boutiques)</span></h2>{intro}<div class="regions-lq">{cases}</div>')
     reliees = sum(1 for b in doc["boutiques"] if "playhub" in b)
     autres = sum(len(n) for n in par["Autres"].values())
+    traces = "".join(f'<path data-region="{slug(n)}" d="{d}"/>' for n, d in france["regions"].items())
+    choix = "".join(f'<option value="{slug(n)}">{e(n)}</option>' for n in sorted({n for x in par.values() for n in x}, key=slug))
+    carte = f"""<div class="carte-boutiques" id="carte-boutiques" hidden>
+<div class="carte-france"><svg viewBox="0 0 {france["largeur"]} {france["hauteur"]}" role="img" aria-label="Carte de France des boutiques qui ont un championnat de set à venir. La liste plus bas donne les mêmes boutiques."><g class="regions-carte">{traces}</g><g class="points-carte"></g></svg>
+<p class="info legende-carte"><span><i class="plein"></i>Au moins une boutique de Local Qualifier</span><span><i></i>Autres boutiques</span><span>Un nombre : plusieurs boutiques proches</span></p></div>
+<div class="choix-carte" id="choix-carte" aria-live="polite"><p class="info">Touche un point pour voir les dates et t'inscrire. Choisis une région pour zoomer.</p></div>
+</div>"""
     return f"""<h1>Championnats de set en boutique</h1>
 <p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, puis {autres} autres boutiques françaises, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
 <p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a><a href="#autres">Autres boutiques</a></p>
 {"".join(sommaire)}
-<form class="filtre-boutiques" role="search"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"><p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+<form class="filtre-boutiques" role="search">
+<div class="champ large"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"></div>
+<div class="champ"><label for="filtre-region">Région</label><select id="filtre-region" autocomplete="off"><option value="">Toute la France</option>{choix}</select></div>
+<div class="champ"><label for="filtre-date">Dates</label><select id="filtre-date" autocomplete="off"><option value="">Toutes les dates</option><option value="7">Les 7 prochains jours</option><option value="14">Les 14 prochains jours</option><option value="30">Les 30 prochains jours</option></select></div>
+<div class="champ"><label for="filtre-lq">Local Qualifier</label><select id="filtre-lq" autocomplete="off"><option value="">Toutes les boutiques</option><option value="nord">Nord</option><option value="sud">Sud</option><option value="autres">Hors qualifiers</option></select></div>
+<label class="puce"><input type="checkbox" id="filtre-places" autocomplete="off"> Places restantes</label>
+<p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+{carte}
 {"".join(blocs)}
-<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
 
 
 def lire_strips() -> list:

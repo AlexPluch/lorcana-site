@@ -974,7 +974,17 @@ ol.texte-libre, ul.texte-libre { padding-left: 22px; }
 @media (max-width: 760px) { .planches { grid-template-columns: 1fr; max-width: 440px; } }
 
 /* ---------- Boutiques des Local Qualifiers ---------- */
-.filtre-boutiques { max-width: 420px; margin: 8px 0 20px; display: grid; gap: 6px; } .filtre-boutiques .info { margin: 0; min-height: 1.4em; }
+.filtre-boutiques { margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 14px; align-items: end; } .filtre-boutiques .large { grid-column: 1 / -1; max-width: 420px; }
+.filtre-boutiques :is(input[type="search"], select) { width: 100%; min-height: 44px; } .filtre-boutiques .puce { min-height: 44px; } .filtre-boutiques .info { grid-column: 1 / -1; margin: 0; min-height: 1.4em; }
+/* Carte des boutiques : SVG dans la page, points posés par boutiques.js */
+.carte-boutiques { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; margin-bottom: 32px; }
+.carte-france svg { display: block; width: 100%; height: auto; max-height: 78vh; background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); }
+.regions-carte path { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--doux); stroke-width: 1; vector-effect: non-scaling-stroke; } .regions-carte .choisie { fill: color-mix(in srgb, var(--accent) 26%, var(--surface)); }
+.points-carte g { cursor: pointer; } .points-carte circle { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; } .points-carte .lq circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.points-carte text { text-anchor: middle; dominant-baseline: central; font-weight: 700; fill: var(--texte); pointer-events: none; } .points-carte .lq text { fill: var(--sur-accent); } .points-carte g:hover circle, .points-carte .ouvert circle { stroke: var(--texte); stroke-width: 3; }
+.legende-carte { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; } .legende-carte i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; border-radius: 50%; border: 2.5px solid var(--accent); } .legende-carte .plein { background: var(--accent); }
+.choix-carte { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 18px; max-height: 78vh; overflow: auto; } .choix-carte > p { margin: 0; } .choix-carte ul { margin: 0; padding-left: 18px; } .choix-carte > ul > li + li { margin-top: 10px; } .choix-carte .dates-champ { list-style: none; padding: 0; margin: 2px 0 0; font-size: 15px; }
+@media (max-width: 760px) { .filtre-boutiques { grid-template-columns: repeat(2, minmax(0, 1fr)); } .carte-boutiques { grid-template-columns: minmax(0, 1fr); gap: 12px; } .choix-carte { max-height: none; } }
 .regions-lq { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .region-lq { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 12px 16px; }
 .region-lq h3 { margin: 0 0 6px; font-size: 18px; } .region-lq ul { margin: 0; padding-left: 18px; } .region-lq li + li { margin-top: 2px; }
