@@ -120,17 +120,22 @@ def decouvrir(doc: dict) -> bool:
                 cid, _, nom = li.partition("\t")
                 if cid.startswith("UC"):
                     vues.setdefault(cid, (nom, q))
+    mes_chaines = {}                            # chaînes des playlists d'Alexandre
     liste = RACINE / "prive" / "playlists.tsv"
     for li in liste.read_text(encoding="utf-8").splitlines() if liste.exists() else []:
         if not li.strip() or li.startswith("#"):
             continue
         pid, _, nom = li.partition("\t")
-        lignes = ytdlp("--flat-playlist", "--print", "%(channel_id)s\t%(channel)s", "https://www.youtube.com/playlist?list=" + pid.strip())
+        lignes = ytdlp("--flat-playlist", "--print", "%(channel_id)s\t%(channel)s\t%(id)s", "https://www.youtube.com/playlist?list=" + pid.strip())
         print(f"  playlist « {nom.strip()} » : {len(lignes)} vidéos")
         for x in lignes:
-            cid, _, chaine = x.partition("\t")
+            cid, chaine, vid = x.split("\t")
+            if not cid.startswith("UC"):        # vidéo à plusieurs chaînes : seule sa page donne l'auteur principal
+                cid, _, chaine = (ytdlp("--skip-download", "--print", "%(channel_id)s\t%(channel)s", f"https://www.youtube.com/watch?v={vid}") or [""])[0].partition("\t")
+                print(f"  vidéo à plusieurs chaînes, invités à vérifier à la main : https://youtu.be/{vid}")
             if cid.startswith("UC"):
                 vues.setdefault(cid, (chaine, "playlist"))
+                mes_chaines[cid] = chaine
     if not vues:
         print("  aucune réponse de la recherche : registre inchangé")
         return False
@@ -173,6 +178,10 @@ def decouvrir(doc: dict) -> bool:
             if lue not in ("fr", "en"):
                 c["statut"] = "ecartee"
                 print(f'  {c["nom"]} : écartée, langue {lue}')
+    statuts = {c["id"]: c["statut"] for c in doc["chaines"]}
+    for cid, chaine in mes_chaines.items():     # à relire : l'écart vient d'une règle, pas d'un choix d'Alexandre
+        if statuts.get(cid) not in ("suivie", "essai"):
+            print(f"  dans tes playlists mais pas suivie : {chaine} ({statuts.get(cid, 'illisible')})")
     return True
 
 

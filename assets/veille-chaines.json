@@ -1364,9 +1364,10 @@
    "nom": "DzenanTCG",
    "origine": "playlist",
    "dediee": false,
-   "langue": "",
-   "statut": "ecartee",
-   "depuis": "2026-12-28"
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2026-12-30",
+   "manuel": true
   }
  ],
  "decouverte": "2026-12-28"
