@@ -93,7 +93,12 @@ def controler() -> tuple:
     if "à revoir :" in r.stderr:      # message exact de site.py ; « revoir » seul trouvait a-revoir.html
         non.append("site.py signale des verdicts à revoir")
     changes = [(x[:2], x[3:].strip('"')) for x in git("-c", "core.quotePath=false", "status", "--porcelain", "-uall").splitlines()]
+    # Absent de HEAD : pas suivi (« ?? ») ou déjà indexé (« A », ce que laisse une fusion non commitée)
+    nouveaux = {f for etat, f in changes if "?" in etat or "A" in etat}
     for etat, f in changes:
+        if "U" in etat or etat in ("AA", "DD"):
+            non.append(f"conflit de fusion à régler : {f}")
+            continue
         if "D" in etat or "R" in etat:
             non.append(f"fichier supprimé ou renommé : {f}")
         elif not f.startswith("docs/") and f not in AUTORISES:
@@ -101,7 +106,7 @@ def controler() -> tuple:
         elif f.endswith(".json"):
             json.loads((RACINE / f).read_text(encoding="utf-8"))
         if f.startswith("docs/") and f.endswith(".html") and "D" not in etat:
-            if "?" in etat:
+            if f in nouveaux:
                 non.append(f"nouvelle page : {f}")
             elif VERDICT.findall(git("show", f"HEAD:{f}")) != VERDICT.findall((RACINE / f).read_text(encoding="utf-8")):
                 non.append(f"un verdict change : {f}")
@@ -115,7 +120,7 @@ def controler() -> tuple:
             if not (RACINE / f).is_file():
                 continue
             apres = (RACINE / f).read_bytes().decode("utf-8", "replace").lower()
-            avant = "" if "?" in etat else git("show", f"HEAD:{f}").lower()
+            avant = "" if f in nouveaux else git("show", f"HEAD:{f}").lower()
             # Compter par fichier, pas par ligne : recherche.json tient sur une seule ligne. Le mot n'est jamais affiché.
             if any(compte(m.lstrip("~"), apres) > compte(m.lstrip("~"), avant) for m in mots if not (m.startswith("~") and f in LISTES)):
                 non.append(f"un mot de prive/mots-interdits.txt arrive dans {f}")
