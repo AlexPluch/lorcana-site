@@ -81,7 +81,7 @@
    {"terme": "Main Event", "en": "Main Event", "def": "Le tournoi principal d'un week-end de DLC."},
    {"terme": "Championnat du monde", "en": "World Championship", "def": "Le tournoi de fin de saison, sur invitation, gagnée dans les grands tournois."},
    {"terme": "Conversion", "en": "Conversion rate", "def": "La part des joueurs d'un deck qui atteignent le top cut. Elle dit mieux qu'une part de méta si un deck gagne."},
-   {"terme": "Play Hub", "en": "Ravensburger Play Hub", "def": "L'application officielle pour s'inscrire aux tournois et suivre ses rondes.", "lien": "tournois.html"}
+   {"terme": "RPH", "en": "Ravensburger Play Hub", "def": "Le Play Hub, le site officiel des tournois : tu y crées ton profil, tu cherches une boutique ou un tournoi, tu t'inscris et tu suis tes rondes.", "lien": "https://tcg.ravensburgerplay.com/"}
   ]},
   {"id": "collection", "nom": "Cartes et collection", "phrase": "Pour acheter, échanger et ranger ses cartes.", "termes": [
    {"terme": "Chapitre", "en": "Set", "def": "Une extension du jeu, avec ses nouvelles cartes. Il en sort environ quatre par an.", "lien": "chroniques.html"},
