@@ -30,7 +30,9 @@ def repliques():
 
 
 def fichier(qui, texte):
-    timbre = podcast.VOIX_POCKET.get(qui, podcast.TIMBRE_PIERRE.name)   # changer de voix refait les répliques
+    timbre = podcast.VOIX_POCKET.get(qui) or podcast.TIMBRES[qui].name   # changer de voix refait les répliques
+    if podcast.en_duo(q for _, _, q, _, _ in repliques()):   # répliques accordées : gardées à part
+        timbre += "|accord"
     return VOIX / (hashlib.sha256(f"{qui}|{timbre}|{texte}".encode()).hexdigest()[:14] + ".wav")
 
 
