@@ -113,24 +113,27 @@ DOSSIERS = {"Leviathan Retro": [
 # Même gabarit pour chaque deck : Jouer le deck, Matchups (page ou section du guide), les listes, puis ses outils propres
 # Sous-menus : (entrée du menu, nom, pages)
 SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
-    ("apprendre.html", "Apprendre", [("apprendre.html", "Débuter", ""), ("regles.html", "Règles", ""), ("ecole.html", "École", ""), ("encyclopedie.html", "Encyclopédie", ""), ("puzzles.html", "S'entraîner", "")]),
-    ("apprendre.html", "École de stratégie", [("ecole.html", "Sommaire", "")] + [(f"ecole-{l['id']}.html", l["court"], "") for l in ECOLE]),
+    ("apprendre.html", "Apprendre", [("apprendre.html", "Débuter", ""), ("regles.html", "Règles", ""), ("ecole.html", "École", ""), ("puzzles.html", "S'entraîner", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("quel-deck.html", "Quel deck jouer ?", ""), ("mon-tournoi.html", "Mes parties", ""), ("compteur.html", "Compteur", ""), ("arbitre.html", "Arbitre", ""), ("antiseche.html", "Antisèche", "")]),
-    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast", ""), ("strips.html", "Petits films", ""), ("ressources.html", "Sites utiles", ""), ("sources.html", "Sources", "")])]
+    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("se-preparer.html", "Se préparer", ""), ("compteur.html", "À la table", ""), ("mon-tournoi.html", "Mes parties", ""), ("teams.html", "Teams et joueurs", "")]),
+    ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast et films", ""), ("ressources.html", "Sites et sources", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
 QUOTIDIENNES = {"nouvelles.html", "illumineurs.html"}
-ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarrage.html", "Premier deck")]),
-           ("Règles", [("regles.html", "Les règles"), ("mal-imprimees.html", "Cartes mal imprimées")]),
-           ("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites")]),
+ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarrage.html", "Premier deck"), ("chroniques.html", "L'histoire du jeu")]),
+           ("Règles", [("regles.html", "Les règles"), ("encyclopedie.html", "Les termes"), ("coconut.html", "Format Coconut"), ("mal-imprimees.html", "Cartes mal imprimées")]),
+           ("Actualités", [("actus.html", "La semaine"), ("fuites.html", "Spoilers et fuites"), ("a-venir.html", "À venir en 2027")]),
            ("Mes parties", [("mon-tournoi.html", "Mon tournoi"), ("carnet.html", "Carnet"), ("mini-tournoi.html", "Mini-tournoi")]),
            ("S'entraîner", [("puzzles.html", "Puzzles"), ("mulligan.html", "Mulligan"), ("quiz.html", "Quiz"), ("jeu.html", "Carte mystère")]),
-           ("Encyclopédie", [("encyclopedie.html", "Les termes"), ("chroniques.html", "L'histoire du jeu")]),
+           ("Podcast et films", [("podcast.html", "Podcast"), ("strips.html", "Petits films")]),
+           ("Sites et sources", [("ressources.html", "Sites utiles"), ("sources.html", "Nos sources")]),
            ("Méta", [("meta.html", "Tournois"), ("tendances.html", "Tendances"), ("tier-list.html", "Tier list")]),
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
-           ("Calendrier", [("tournois.html", "Dates et rondes"), ("boutiques.html", "Boutiques")]),
+           ("Se préparer", [("se-preparer.html", "Sac et jour J"), ("quel-deck.html", "Quel deck jouer ?"), ("scelle.html", "Scellé"), ("antiseche.html", "Antisèche")]),
+           ("À la table", [("compteur.html", "Compteur"), ("arbitre.html", "Arbitre"), ("proteger-son-deck.html", "Protéger son deck")]),
+           ("Calendrier", [("tournois.html", "Grands tournois"), ("boutiques.html", "En boutique")]),
+           ("Teams et joueurs", [("teams.html", "Teams"), ("forme-dlc.html", "Joueurs")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
 TOURNOI_FR = "https://files.disneylorcana.com/Tournament-Rules-14.7.2026_Update-FR.pdf"
@@ -138,7 +141,7 @@ SANCTIONS_EN = "https://files.disneylorcana.com/Disney_Lorcana_Play_Correction_G
 CIRCUIT_FR = "https://disneylorcana.com/fr/play/lorcana-challenge/"
 CCQ_FR = "https://files.disneylorcana.com/DLC-CCQ-Event-Term-Sheet-FR.pdf"
 BANS_FR = "https://disneylorcana.com/fr/news/2026/11/update-to-core-constructed-format-and-format-coconut/"
-STATIQUES = ["style.css", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
+STATIQUES = ["style.css", "teams.js", "site.js", "magie.js", "chroniques.js", "jeu.js", "quiz.js", "cartes.js", "pioche.js", "guide.js", "tournois.js", "score.js", "scelle.js", "tirage.js", "compteur.js", "testeur.js", "collection.js", "encyclopedie.js", "comparer.js", "essai.js", "replays.js", "nouvelles.js", "meta.js", "podcast.js", "antiseche.js", "mulligan.js", "suggestions.js", "recherche.js", "puzzles.js", "accueil.js", "boutiques.js", "strips.js", "arbitre.js", "simulation.js", "quel-deck.js", "mon-tournoi.js", "carnet.js", "suisse.js", "mini-tournoi.js", "se-preparer.js", "sons.js", "a-revoir.js", "tendances.js", "nuance.js"]           # écrits à la main dans assets/, copiés dans docs/
 PICTOS = json.loads((Path(__file__).resolve().parent / "assets/icones/phosphor.json").read_text(encoding="utf-8"))   # Phosphor Icons, variante duotone (licence MIT)
 POLICES = ["manjari-bold.woff2", "manjari-OFL.txt"]            # police des titres (licence libre OFL), dans assets/polices/
 PARTAGE = "partage.jpg"                                       # aperçu des liens partagés, fabriqué par visuel_partage.py, dans assets/icones/
@@ -159,7 +162,7 @@ CLOUDFLARE = {
     ".assetsignore": "CNAME\n.nojekyll\n",
 }
 COULEUR_APPLI = "#130d2a"                                      # barre du navigateur et écran de démarrage de l'appli installée
-SCRIPTS_EN_PLUS = {"testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"], "mini-tournoi.html": ["suisse.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
+SCRIPTS_EN_PLUS = {"se-preparer.html": ["score.js"], "testeur.html": ["pioche.js"], "compteur.html": ["tirage.js"], "index.html": ["accueil.js"], "quel-deck.html": ["simulation.js"], "mon-tournoi.html": ["simulation.js"], "mini-tournoi.html": ["suisse.js"]} | {f"{d}.html": ["essai.js"] for d in DECKS}             # en plus de site.js et du script qui porte le nom de la page
 # Chaque rubrique a son encre (couleur du bandeau et des liens) et ses cartes en éventail, en anglais
 RUBRIQUES = {
     "index.html": ("accueil", ["Belle - Exceptional Writer", "Mulan - Martial Arts Master", "Tinker Bell - Curious Fairy", "Miguel Rivera - Street Musician", "Ariel - Collector of Oddities"]),
@@ -221,7 +224,8 @@ EN_BREF = {
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
 RUBRIQUES["deck-demarrage.html"] = ("saphir", ["Madam Mim - Resourceful Trickster", "Baymax - Amped Up", "Arthur - Jousting Knight"])
-RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "podcast.html", "strips.html", "sources.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
+RUBRIQUES |= {"scelle.html": RUBRIQUES["tournois.html"], "coconut.html": (RUBRIQUES["regles.html"][0], ["Moana - Curious Explorer", "Stitch - Rock Star", "Tinker Bell - Giant Fairy"])}
+RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "a-venir.html", "podcast.html", "strips.html", "sources.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
 # Séries de promos, par le code imprimé après le numéro (« 12/P3 »)
@@ -698,7 +702,8 @@ def liens_cartes(base: dict, fichier: str) -> tuple:
             raise SystemExit(f"{fichier} : carte inconnue : {nom}")
         if c not in citees:
             citees.append(c)
-        return f'<button type="button" class="lien" data-i="{citees.index(c)}">{e(libelle or c["nom"])}</button>'
+        # un vrai <button> ne se coupe jamais en fin de ligne et troue la phrase : même rôle, clavier dans site.js
+        return f'<span role="button" tabindex="0" class="lien" data-i="{citees.index(c)}">{e(libelle or c["nom"])}</span>'
 
     return lien, citees
 
@@ -725,8 +730,8 @@ def rendre(base: dict, source: str, texte: str | None = None) -> tuple:
     images = {c["cle"]: base["images"] + c["imp"][0]["mini"] for c in base["cartes"]}
 
     def image(x):   # le nom de la carte, juste à côté, ouvre la même fiche : l'image ne se répète ni au clavier ni au lecteur d'écran
-        bouton = lien(x)
-        return (bouton[:bouton.index(">")].replace('class="lien"', 'class="carte" tabindex="-1" aria-hidden="true"')
+        rang = re.search(r'data-i="(\d+)"', lien(x))[1]
+        return (f'<button type="button" class="carte" data-i="{rang}" tabindex="-1" aria-hidden="true"'
                 + f'><img src="{e(images[cle(x[1])])}" alt="" width="367" height="512" loading="lazy" decoding="async"></button>')
 
     corps = re.sub(r"<!--image:([^>]+?)-->", image, corps)
@@ -1391,7 +1396,10 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
     nouvelles = "".join(f'<li>{e(x["titre"])}</li>' for x in edition["retenir"][:3])
     dernier = [c for c in base["chapitres"] if c["sortie"] <= base["fait_le"]][-1]
     suivant = next((c for c in base["chapitres"] if c["sortie"] > base["fait_le"]), None)
-    prochain = (f' Prochain : <a href="chroniques.html">{e(suivant["nom"])}</a>, le {date_fr(suivant["sortie"])}'
+    # le lien disparaît seul quand la dernière avant-première relevée est passée
+    futures = [x for x in json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))["evenements"] if x.get("genre") == "avant-premiere" and x["debut"] >= datetime.date.today().isoformat()]
+    avant = '<a href="boutiques.html?type=avant">Trouver une avant-première</a>' if futures else ""
+    prochain = (f' Prochain : <a href="a-venir.html">{e(suivant["nom"])}</a>, le {date_fr(suivant["sortie"])}'
                 f' (avant-premières le {date_fr(suivant["avant"])}).' if suivant else "")
     cartes = f'{milliers(len(base["cartes"]))} cartes avec leur texte, leur légalité et leur prix.'
     def tuile(f, nom, phrase, encre, image=""):
@@ -1406,8 +1414,8 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
     chemins = f"""<div class="chemins">
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
-{tuile("compteur.html", "Compteur de partie", "Le Lore des deux joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
+{tuile("compteur.html", "Compteur de partie", "Le Lore de deux à quatre joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
+{liens(("se-preparer.html", "Se préparer", "treasure-chest"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("deck-demarrage.html", "Premier deck", "treasure-chest"), ("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
@@ -1436,7 +1444,7 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <p><a href="actus.html">Lire toutes les actualités</a></p></section>
 <section><h2>Dernier chapitre</h2>
 <p class="texte-libre"><a href="cartes.html?set={dernier["code"]}">{e(dernier["nom"])}</a>, sorti le {date_fr(dernier["sortie"])}.{prochain}</p>
-<p><a href="chroniques.html">L'histoire de Lorcana, chapitre par chapitre</a></p></section>
+<p class="actions">{avant}<a href="scelle.html">S'entraîner au scellé</a><a href="chroniques.html">L'histoire de Lorcana</a></p></section>
 </div></div>
 """
 
@@ -1689,6 +1697,17 @@ def page_fuites(base: dict) -> str:
 <p class="note">Page relue le {date_fr(d["releve"])}. Les cartes officielles sont dans <a href="cartes.html">la recherche de cartes</a>, les annonces dans <a href="actus.html">les actualités</a>.</p>"""
 
 
+def puzzles_par_mot(mots: list) -> dict:
+    """{mot-clé: [(identifiant, titre)]} d'après le champ « mots » de puzzles.json."""
+    par_mot = {m["nom"]: [] for m in mots}
+    for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"]:
+        for m in p.get("mots", []):
+            if m not in par_mot:
+                raise SystemExit(f"puzzles.json : {p['id']} : mot-clé inconnu : {m}")
+            par_mot[m].append((p["id"], p["titre"]))
+    return par_mot
+
+
 def page_regles(mots: list, base: dict) -> str:
     cartes, cites = base["cartes"], []
 
@@ -1700,12 +1719,16 @@ def page_regles(mots: list, base: dict) -> str:
     if inconnus:
         raise SystemExit(f"mots-cles.json ne correspond pas aux cartes : {', '.join(sorted(inconnus))}")
     lexique, pages = "", {x["mot"]: f' · <a href="mot-{x["id"]}.html">{e(x["mot"])} en détail</a>' for x in MOTS}
+    puzzles = puzzles_par_mot(mots)
     for m in mots:
         n = sum(m["nom"] in c["mots"] for c in cartes if c["core"])
         lien = f'cartes.html?{urllib.parse.urlencode({"mot": m["nom"], "core": 1})}'
         voir = f'<a href="{e(lien)}">{n} carte{"s" if n > 1 else ""} en Core</a>' if n else '<span class="info">aucune carte en Core</span>'
         lexique += (f'<section id="{cle(m["nom"])}"><h3>{e(m["nom"])}{" " + m["valeur"] if "valeur" in m else ""} <span class="compte" lang="en">{e(m["en"])}</span></h3>'
-                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p></section>')
+                    f'<p>{e(m["definition"])}</p><p class="info">{e(m["detail"])}</p><p>{voir}{pages.get(m["nom"], "")}</p>'
+                    + (f'<p>S\'entraîner : {", ".join(f"""<a href="puzzles.html#{i}">{e(t)}</a>""" for i, t in puzzles[m["nom"]])}</p>' if puzzles[m["nom"]] else "") + '</section>')
+    situations = "".join(f'<li><a href="puzzles.html#{p["id"]}">{e(p["titre"])}</a>{f""" <span class="info">point {e(p["regle"]["numero"])}</span>""" if p.get("regle") else ""}</li>'
+                         for p in json.loads((ASSETS / "puzzles.json").read_text(encoding="utf-8"))["puzzles"] if p["theme"] == "Règles")
     bannies = "".join(f"<li>{bouton(c)} : bannie en {f} depuis le {date_fr(d)}.</li>" for c in cartes for f, d in c.get("ban", {}).items())
     aujourdhui = base["fait_le"]
     chapitres = "".join(f'<tr><th scope="row"><a href="cartes.html?set={c["code"]}">{c["code"]}. {e(c["nom"])}</a></th><td>{date_fr(c["sortie"])}</td><td>{"Oui" if c["core"] else "Non"}</td></tr>'
@@ -1715,7 +1738,7 @@ def page_regles(mots: list, base: dict) -> str:
     questions = "".join(f"<li>{bouton(c)}</li>" for c in sorted(cartes, key=lambda c: cle(c["nom"])) if "faq" in c)
     return f"""<h1>Règles de Disney Lorcana</h1>
 <p class="chapo">L'essentiel pour jouer, et les points qui font débat à table.</p>
-<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
+<p class="actions"><a href="#essentiel">L'essentiel</a><a href="#mots">Mots-clés</a><a href="#situations">En situation</a><a href="#formats">Formats</a><a href="#errata">Errata</a><a href="#questions">Questions</a><a href="#documents">Documents officiels</a></p>
 
 <h2 id="essentiel">L'essentiel</h2>
 <div class="duo">
@@ -1739,6 +1762,10 @@ def page_regles(mots: list, base: dict) -> str:
 <div>
 <h2 id="mots">Les {len(mots)} mots-clés</h2>
 <div class="lexique">{lexique}</div>
+
+<h2 id="situations">Les règles en situation</h2>
+<p>Une situation de jeu, plusieurs réponses possibles, et la règle expliquée. À essayer avant un tournoi.</p>
+<ul class="texte">{situations}</ul>
 
 <h2 id="formats">Formats et cartes bannies</h2>
 <ul class="texte"><li><strong>Core</strong> : les chapitres récents seulement. Une ancienne carte reste jouable si elle est rééditée dans un chapitre légal.</li>
@@ -1881,6 +1908,10 @@ def page_puzzles(base: dict) -> str:
                         for c in p["choix"])
         solution = "".join(f'<li>{"✔" if c["juste"] else "✘"} {texte(c["texte"])} {texte(c["explication"])}</li>' for c in p["choix"])
         jeu = cartes(p["jeu"]) + (f'<p class="info">{e(p["jeu_note"])}</p>' if p.get("jeu_note") else "")
+        regle = ""
+        if r := p.get("regle"):                          # point de règle : l'encart cite la source, à montrer à un arbitre
+            regle = (f'<strong>La règle :</strong> {e(r["texte"])} <span class="info">Règles complètes, <a href="{REGLES_FR}#page={r["page"]}" target="_blank" rel="noopener">'
+                     f'point {e(r["numero"])}</a>, page {r["page"]}{f", mise à jour du {date_fr(r['date'])}" if r.get("date") else ""}.</span>')
         articles.append(f"""<article class="puzzle" id="{e(p["id"])}" data-theme="{e(p["theme"])}">
 <h2 id="h-{e(p["id"])}">{k}. {e(p["titre"])}</h2>
 <p class="info">{e(p["theme"])} · {"difficulté " + "★" * p["niveau"]}</p>
@@ -1888,13 +1919,13 @@ def page_puzzles(base: dict) -> str:
 {bloc("Toi", f'<p>{texte(p["toi"])}</p>')}{bloc("L'adversaire", f'<p>{texte(p["adversaire"])}</p>' + (cartes(p["adverse"]) if p.get("adverse") else ""), len(p.get("adverse", [])) >= 3)}
 {bloc("Ton jeu", jeu if p["jeu"] else "", len(p["jeu"]) >= 3)}{bloc("Ta main", cartes(p["main"]) if p["main"] else "", len(p["main"]) >= 3)}{bloc("Ta défausse", f'<p>{texte(p["defausse"])}</p>' if p["defausse"] else "")}
 </div>
-<p class="objectif"><strong>Objectif :</strong> {texte(p["objectif"])}</p>
+<p class="objectif"><strong>{"Question" if p["objectif"].endswith("?") else "Objectif"} :</strong> {texte(p["objectif"])}</p>
 <ol class="choix-puzzles">{choix}</ol>
-<p class="lecon" hidden><strong>À retenir :</strong> {texte(p["lecon"])}</p>
-<details class="solution-puzzle"><summary>Voir toutes les réponses</summary><ul>{solution}</ul><p><strong>À retenir :</strong> {texte(p["lecon"])}</p></details>
+<p class="lecon" hidden><strong>À retenir :</strong> {texte(p["lecon"])}</p>{f'<p class="lecon regle-puzzle" hidden>{regle}</p>' if regle else ""}
+<details class="solution-puzzle"><summary>Voir toutes les réponses</summary><ul>{solution}</ul><p><strong>À retenir :</strong> {texte(p["lecon"])}</p>{f"<p>{regle}</p>" if regle else ""}</details>
 </article>""")
     return f"""<h1>Puzzles Disney Lorcana</h1>
-<p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour. Chaque réponse est expliquée, chiffres à l'appui.</p>
+<p class="chapo">Une situation de jeu figée : trouve la ligne qui gagne le tour, ou ce que dit vraiment la règle. Chaque réponse est expliquée, chiffres à l'appui.</p>
 <p class="defi-jour" id="puzzle-du-jour" aria-live="polite" data-js><strong>Puzzle du jour : </strong> un nouveau chaque jour, le même pour tout le monde.</p>
 <p class="info" id="score-puzzles" aria-live="polite"></p>
 <div class="filtre-puzzles" role="group" aria-label="Thème des puzzles" data-js><button type="button" aria-pressed="true" data-theme="">Tous ({len(articles)})</button>{"".join(f'<button type="button" aria-pressed="false" data-theme="{e(t)}">{e(t)} ({n})</button>' for t, n in collections.Counter(p["theme"] for p in doc["puzzles"]).items())}</div>
@@ -1910,86 +1941,182 @@ def slug(t: str) -> str:
 
 
 def page_boutiques() -> str:
-    """Boutiques des Local Qualifiers Nord et Sud (assets/boutiques.json, liste communautaire), par qualifier puis par région,
-    avec la ville et les championnats de set à venir de chacune (assets/championnats.json, relevé par tournois.py sur Play Hub),
-    puis toutes les autres boutiques françaises qui ont un championnat à venir. La carte est dessinée par boutiques.js à partir
-    de cette liste (data-x, data-y, data-jour, data-reste) : une seule source pour la carte, les filtres et la liste."""
+    """Championnats de set à venir en France, une ligne par championnat (assets/championnats.json, relevé par tournois.py sur
+    Play Hub), avec le Local Qualifier de la boutique quand elle est dans la liste communautaire (assets/boutiques.json).
+    boutiques.js trie et filtre ces lignes, et dessine la carte et les chiffres à partir de leurs data-* : une seule source."""
     doc = json.loads((ASSETS / "boutiques.json").read_text(encoding="utf-8"))
     champs = json.loads((ASSETS / "championnats.json").read_text(encoding="utf-8"))
     france = json.loads((ASSETS / "france.json").read_text(encoding="utf-8"))
-    par_boutique = collections.defaultdict(list)
-    for x in champs["evenements"]:
-        par_boutique[x["boutique"]].append(x)
     jours = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
     mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
-
-    def jour(iso: str) -> str:
-        d = datetime.date.fromisoformat(iso)
-        return f"{jours[d.weekday()]} {d.day} {mois[d.month - 1]}"
-
-    def boutique(b: dict) -> str:
-        ville = f' <span class="info">{e(b["ville"])}</span>' if b.get("ville") else ""
-        if "playhub" not in b:
-            suite = '<span class="info bloc">Pas encore reliée à Play Hub</span>'
-        elif not par_boutique[b["playhub"]]:
-            suite = '<span class="info bloc">Aucun championnat de set annoncé sur Play Hub</span>'
-        else:
-            dates = "".join(
-                f'<li data-jour="{x["debut"]}" data-reste="{max(0, x["places"] - x["inscrits"]) if x["places"] else ""}"><a href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener">{jour(x["debut"])} à {x["heure"].replace(":", " h ")}</a>'
-                + (' <span class="complet">complet</span>' if x["places"] and x["inscrits"] >= x["places"] else (f' <span class="info">{x["inscrits"]} inscrits sur {x["places"]}</span>' if x["places"] else ""))
-                + "</li>" for x in par_boutique[b["playhub"]])
-            suite = f'<ul class="dates-champ" aria-label="Championnats de set">{dates}</ul>'
-        lieu = champs["boutiques"].get(str(b.get("playhub"))) or {}
-        place = ""
-        if lieu.get("lat") and lieu.get("lng"):
-            place = f' data-x="{(lieu["lng"] - france["ouest"]) * france["kx"]:.1f}" data-y="{(france["nord"] - lieu["lat"]) * france["ky"]:.1f}"'
-        return f'<li{place}><strong>{e(b["nom"])}</strong>{ville}{suite}</li>'
-
-    par = collections.defaultdict(lambda: collections.defaultdict(list))
     for b in doc["boutiques"]:
         if b["lq"] not in ("Nord", "Sud"):
             raise SystemExit(f"boutiques.json : qualifier inconnu pour {b['nom']} : {b['lq']}")
-        par[b["lq"]][b["region"]].append(b)
-    # Les boutiques absentes de la liste communautaire : section à part, sans les dire rattachées à un qualifier
-    liees = {b.get("playhub") for b in doc["boutiques"]}
-    for i in par_boutique:
-        if i not in liees:
-            b = champs["boutiques"][str(i)]
-            par["Autres"][b["region"]].append(b | {"playhub": i})
-    blocs, sommaire = [], []
-    for lq in ("Nord", "Sud", "Autres"):
-        regions = sorted(par[lq].items(), key=lambda x: slug(x[0]))
-        sommaire.append(f'<p class="regions-lien"><strong>{lq} :</strong> ' + " · ".join(f'<a href="#{lq.lower()}-{slug(r)}">{e(r)}</a>' for r, _ in regions) + "</p>")
-        cases = "".join(f'<section class="region-lq" id="{lq.lower()}-{slug(r)}"><h3>{e(r)} <span class="info">({len(n)})</span></h3><ul>{"".join(map(boutique, sorted(n, key=lambda b: b["nom"].casefold())))}</ul></section>'
-                        for r, n in regions)
-        total = sum(len(n) for _, n in regions)
-        titre = f"Local Qualifier {lq}" if lq != "Autres" else "Autres championnats de set"
-        intro = "" if lq != "Autres" else '<p>Ces boutiques ne sont pas dans la liste communautaire des Local Qualifiers, mais elles ont un championnat de set à venir.</p>'
-        blocs.append(f'<h2 id="{lq.lower()}">{titre} <span class="info">({total} boutiques)</span></h2>{intro}<div class="regions-lq">{cases}</div>')
-    reliees = sum(1 for b in doc["boutiques"] if "playhub" in b)
-    autres = sum(len(n) for n in par["Autres"].values())
+    liees = {b["playhub"]: b for b in doc["boutiques"] if "playhub" in b}
+    evenements = sorted(champs["evenements"], key=lambda x: (x["debut"], x["heure"], x["id"]))
+
+    def ligne(x: dict) -> str:
+        lieu = champs["boutiques"][str(x["boutique"])]
+        b = lieu | liees.get(x["boutique"], {})
+        d = datetime.date.fromisoformat(x["debut"])
+        genre = x.get("genre", "")                             # rien : championnat de set ; sinon qualificatif (Suisse), ligue ou tournoi
+        avant = genre == "avant-premiere"
+        lq = b.get("lq", "") if genre not in ("ligue", "tournoi", "avant-premiere") else ""
+        marque = f"LQ {lq}" if lq else {"qualificatif": "Qualificatif", "ligue": "Ligue", "tournoi": "Tournoi", "avant-premiere": "Avant-première"}.get(genre, "")
+        marque = f' <span class="lq">{marque}</span>' if marque else ""
+        prix = f' · {x["prix"]:.2f}'.replace(".", ",").replace(",00", "") + (" €" if x["monnaie"] == "EUR" else " CHF") if x.get("prix") else ""
+        details = f' · {x["format"]}{prix}' if avant else ""
+        genres = "avant" if avant else "ligue" if genre in ("ligue", "tournoi") else "championnat" + (" qualif" if lq or genre else "")
+        place = ""
+        if lieu.get("lat") and lieu.get("lng"):
+            place = f' data-x="{(lieu["lng"] - france["ouest"]) * france["kx"]:.1f}" data-y="{(france["nord"] - lieu["lat"]) * france["ky"]:.1f}"'
+        # Un début à 21 h ou plus tard est le plus souvent une erreur de saisie sur Play Hub
+        doute = ' <span class="doute">à vérifier</span>' if x["heure"] >= "21:00" else ""
+        reste, etat, jauge = "", "inconnu", '<span class="info">Places non précisées</span>'
+        if x["places"]:
+            reste = max(0, x["places"] - x["inscrits"])
+            etat = "plein" if not reste else "peu" if reste * 4 <= x["places"] else "libre"
+            texte = f'{reste} place{"s" if reste > 1 else ""} libre{"s" if reste > 1 else ""}' if reste else "Complet"
+            jauge = (f'<strong>{texte}</strong><span class="jauge" aria-hidden="true"><i style="width:{min(100, round(100 * x["inscrits"] / x["places"]))}%"></i></span>'
+                     f'<span class="info">{x["inscrits"]} inscrit{"s" if x["inscrits"] > 1 else ""} sur {x["places"]}</span>')
+        return (f'<li data-boutique="{x["boutique"]}" data-region="{slug(b["region"])}" data-lq="{lq.lower() or "autres"}" data-genre="{genres}" data-jour="{x["debut"]}" data-reste="{reste}"{place}>'
+                f'<div class="ou"><strong>{e(b["nom"])}</strong>{marque}<span class="info"><span class="ville">{e(b["ville"])}</span>{" · " if b["ville"] else ""}{e(b["region"])}</span></div>'
+                f'<div class="quand"><strong>{jours[d.weekday()]} {d.day} {mois[d.month - 1]}</strong><span class="info">{x["heure"].replace(":", " h ")}{doute}{details}</span></div>'
+                f'<div class="places {etat}">{jauge}</div>'
+                f'<a class="inscription" href="https://tcg.ravensburgerplay.com/events/{x["id"]}" target="_blank" rel="noopener" aria-label="Play Hub : {e(b["nom"])}, {d.day} {mois[d.month - 1]}">Play Hub<span class="invisible"> : {jours[d.weekday()]} {d.day} {mois[d.month - 1]} à {x["heure"].replace(":", " h ")}</span></a></li>')   # texte repris par sources.html : sans nom de boutique
+
+    lignes = "\n".join(map(ligne, evenements))
+    avec = {x["boutique"] for x in evenements}
+    libres = sum(max(0, x["places"] - x["inscrits"]) for x in evenements if x["places"])
+    complets = sum(1 for x in evenements if x["places"] and x["inscrits"] >= x["places"])
+    # Boutiques des qualifiers sans championnat annoncé : liste repliée, pour ne pas les perdre
+    sans = sorted((b for b in doc["boutiques"] if b.get("playhub") not in avec), key=lambda b: b["nom"].casefold())
+    attente = "".join(f'<li>{e(b["nom"])} <span class="info">{e(", ".join(filter(None, (b.get("ville"), b["region"]))))} · LQ {b["lq"]}</span></li>' for b in sans)
+    attente = f'<details class="sans-date"><summary>{len(sans)} boutiques de Local Qualifier sans championnat annoncé</summary><ul>{attente}</ul></details>' if sans else ""
+    regions = sorted({(liees.get(i) or champs["boutiques"][str(i)])["region"] for i in avec}, key=slug)
     traces = "".join(f'<path data-region="{slug(n)}" d="{d}"/>' for n, d in france["regions"].items())
-    choix = "".join(f'<option value="{slug(n)}">{e(n)}</option>' for n in sorted({n for x in par.values() for n in x}, key=slug))
+    choix = "".join(f'<option value="{slug(n)}">{e(n)}</option>' for n in regions)
     carte = f"""<div class="carte-boutiques" id="carte-boutiques" hidden>
-<div class="carte-france"><svg viewBox="0 0 {france["largeur"]} {france["hauteur"]}" data-ouest="{france["ouest"]}" data-nord="{france["nord"]}" data-kx="{france["kx"]}" data-ky="{france["ky"]}" role="img" aria-label="Carte de France des boutiques qui ont un championnat de set à venir. La liste plus bas donne les mêmes boutiques."><g class="regions-carte">{traces}</g><g class="moi-carte"></g><g class="points-carte"></g></svg>
+<div class="carte-france"><svg viewBox="0 0 {france["largeur"]} {france["hauteur"]}" data-ouest="{france["ouest"]}" data-nord="{france["nord"]}" data-kx="{france["kx"]}" data-ky="{france["ky"]}" role="img" aria-label="Carte des boutiques de France et de Suisse romande qui ont un tournoi à venir. Le bouton Liste donne les mêmes tournois."><g class="regions-carte">{traces}</g><g class="moi-carte"></g><g class="points-carte"></g></svg>
 <p class="info legende-carte"><span><i class="plein"></i>Au moins une boutique de Local Qualifier</span><span><i></i>Autres boutiques</span><span>Un nombre : plusieurs boutiques proches</span></p></div>
 <div class="choix-carte" id="choix-carte" aria-live="polite"><p class="info">Touche un point pour voir les dates et t'inscrire. Choisis une région pour zoomer.</p></div>
 </div>"""
-    return f"""<h1>Championnats de set en boutique</h1>
-<p class="chapo">Les {len(doc["boutiques"])} boutiques rattachées aux Local Qualifiers Nord et Sud, puis {autres} autres boutiques françaises, région par région. Sous chaque boutique, la date de ses championnats de set : un clic mène à l'inscription sur Play Hub.</p>
-<p class="actions"><a href="#nord">Qualifier Nord</a><a href="#sud">Qualifier Sud</a><a href="#autres">Autres boutiques</a></p>
-{"".join(sommaire)}
-<form class="filtre-boutiques" role="search">
+    return f"""<h1>Tournois en boutique</h1>
+<p class="chapo">Les avant-premières et les championnats de set à venir en France et en Suisse romande, avec la date, les places restantes et le lien d'inscription.</p>
+<dl class="chiffres-champs"><div><dt>tournois à venir</dt><dd id="n-champs">{len(evenements)}</dd></div><div><dt>boutiques</dt><dd id="n-boutiques">{len(avec)}</dd></div><div><dt>places libres</dt><dd id="n-libres">{f"{libres:,}".replace(",", chr(0x202f))}</dd></div><div><dt>tournois complets</dt><dd id="n-complets">{complets}</dd></div></dl>
+<p class="info">Places relevées sur Play Hub le {date_age(champs["releve"], 10)}. Elles partent vite : vérifie avant de te déplacer.</p>
+<form class="filtre-boutiques" role="search" data-js>
 <div class="champ large"><label for="filtre-boutique">Chercher une boutique, une ville ou une région</label><input type="search" id="filtre-boutique" autocomplete="off"></div>
-<div class="champ"><label for="filtre-region">Région</label><select id="filtre-region" autocomplete="off"><option value="">Toute la France</option>{choix}</select></div>
+<div class="champ"><label for="filtre-region">Région</label><select id="filtre-region" autocomplete="off"><option value="">Toutes les régions</option>{choix}</select></div>
 <div class="champ"><label for="filtre-date">Dates</label><select id="filtre-date" autocomplete="off"><option value="">Toutes les dates</option><option value="7">Les 7 prochains jours</option><option value="14">Les 14 prochains jours</option><option value="30">Les 30 prochains jours</option></select></div>
-<div class="champ"><label for="filtre-lq">Local Qualifier</label><select id="filtre-lq" autocomplete="off"><option value="">Toutes les boutiques</option><option value="nord">Nord</option><option value="sud">Sud</option><option value="autres">Hors qualifiers</option></select></div>
+<div class="champ"><label for="filtre-lq">Type</label><select id="filtre-lq" autocomplete="off"><option value="">Tous les tournois</option><option value="avant">Avant-premières</option><option value="championnat">Championnats de set</option><option value="qualif">Qualificatifs</option><option value="nord">Local Qualifier Nord</option><option value="sud">Local Qualifier Sud</option><option value="ligue">Ligues et petits tournois</option></select></div>
 <div class="champ"><label for="filtre-rayon">Autour de moi</label><select id="filtre-rayon" autocomplete="off"><option value="">Partout</option><option value="25">À moins de 25 km</option><option value="50">À moins de 50 km</option><option value="100">À moins de 100 km</option><option value="200">À moins de 200 km</option></select></div>
-<label class="puce"><input type="checkbox" id="filtre-places" autocomplete="off"> Places restantes</label>
-<p class="info" id="compte-boutiques" aria-live="polite"></p></form>
+<div class="champ"><label for="tri-champs">Trier par</label><select id="tri-champs" autocomplete="off"><option value="date">Date</option><option value="places">Places libres</option><option value="ville">Ville</option><option value="boutique">Boutique</option><option value="km" hidden disabled>Distance</option></select></div>
+<label class="puce"><input type="checkbox" id="filtre-places" autocomplete="off"> Places restantes</label></form>
+<div class="barre-champs" data-js><p class="info" id="compte-boutiques" aria-live="polite"></p>
+<div class="vue-champs" role="group" aria-label="Affichage"><button type="button" data-vue="liste" aria-pressed="true">Liste</button><button type="button" data-vue="carte" aria-pressed="false">Carte</button></div></div>
 {carte}
-{"".join(blocs)}
-<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Championnats, inscrits et liens : Ravensburger Play Hub, relevés le {date_fr(champs["releve"])} ({reliees} boutiques reliées à leur fiche Play Hub). « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Les places partent vite : vérifie sur Play Hub avant de te déplacer. Pour chercher autour de toi sur une carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>. Les tournois de la région sont dans le <a href="tournois.html">calendrier</a>.</p>"""
+<h2 id="liste" class="invisible">Liste des tournois</h2>
+<ul class="champs" id="champs">
+{lignes}
+</ul>
+{attente}
+<p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Tournois, inscrits et liens : Ravensburger Play Hub. « LQ » : boutique rattachée au Local Qualifier Nord ou Sud. Les ligues et petits tournois ne sont relevés qu'à moins de 95 km de Genève ; pour les autres, vois <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>. « À vérifier » signale un début à 21 h ou plus tard, souvent une erreur de saisie. « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Autre carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>.</p>"""
+
+
+def page_teams() -> str:
+    """Équipes francophones (assets/teams.json, relevé à la main) : les plus en vue, puis par région, puis les équipes arrêtées.
+    Filtrées par teams.js. Aucun classement : les effectifs et l'activité viennent de Lorcanahunter, à la date du relevé."""
+    doc = json.loads((ASSETS / "teams.json").read_text(encoding="utf-8"))
+    pays = {"Toute la France": 0, "Belgique": 2, "Suisse": 3, "Québec": 4, "À situer": 5}      # les régions françaises : 1
+
+    def team(t: dict) -> str:
+        lieu = (("Joue vers " if t.get("deduit") else "") + t["lieu"]) if t.get("lieu") else t["region"] if t.get("vedette") else ""
+        taille = f'{t["joueurs"]} joueur{"s" if t["joueurs"] > 1 else ""}' if t.get("joueurs") else ""
+        if t.get("tournois"):
+            taille += f', {t["tournois"]} tournoi{"s" if t["tournois"] > 1 else ""} en trois mois'
+        infos = "".join(f'<span class="info bloc">{e(x)}</span>' for x in (lieu, taille) if x)
+        texte = f'<p>{e(t["texte"])}</p>' if t.get("texte") else ""
+        liens = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(n)}, {e(t["nom"])}">{e(n)}</a>' for n, u in t.get("liens", {}).items())
+        liens = f'<p class="liens-team">{liens}</p>' if liens else ""
+        # Sans logo, un blason au tag de l'équipe ; son encre est tirée du nom, elle ne dit rien des decks joués
+        encre = ("ambre", "amethyste", "emeraude", "rubis", "saphir", "acier")[sum(map(ord, t["nom"])) % 6]
+        blason = (f'<img class="blason" src="logos-teams/{e(t["logo"])}" alt="" width="72" height="72" loading="lazy" decoding="async">' if t.get("logo")
+                  else f'<span class="blason {encre}{" long" if len(t["tag"]) > 4 else ""}" aria-hidden="true">{e(t["tag"].strip(" ~_"))}</span>')
+        niveau = "h3" if t.get("vedette") or t.get("arretee") else "h4"
+        return (f'<li class="team" data-region="{slug(t["region"])}"><div class="tete-team">{blason}<div><{niveau}>{e(t["nom"])} <span class="tag-team">{e(t["tag"])}</span></{niveau}>{infos}</div></div>{texte}{liens}</li>')
+
+    teams = doc["teams"]
+    vues = sorted((t for t in teams if t.get("vedette")), key=lambda t: -t["tournois"])
+    fin = [t for t in teams if t.get("arretee")]
+    par = collections.defaultdict(list)
+    for t in teams:
+        if not t.get("vedette") and not t.get("arretee"):
+            par[t["region"]].append(t)
+    ordre = lambda r: (pays.get(r, 1), slug(r))
+    blocs = "".join(f'<section class="bloc-teams"><h3 id="{slug(r)}">{e(r)} <span class="info">({len(par[r])})</span></h3><ul class="teams">{"".join(map(team, sorted(par[r], key=lambda t: slug(t["nom"]))))}</ul></section>' for r in sorted(par, key=ordre))
+    choix = "".join(f'<option value="{slug(r)}">{e(r)}</option>' for r in sorted({t["region"] for t in teams if not t.get("arretee")}, key=ordre))
+    return f"""<h1>Les teams francophones</h1>
+<p class="chapo">{len(teams) - len(fin)} équipes Lorcana de France, de Belgique, de Suisse et du Québec. Trouve celle de ta région, ou celle que tu viens d'affronter.</p>
+<form class="filtre-boutiques" role="search">
+<div class="champ"><label for="filtre-team">Nom, tag ou ville</label><input type="search" id="filtre-team" autocomplete="off"></div>
+<div class="champ"><label for="region-team">Région</label><select id="region-team" autocomplete="off"><option value="">Partout</option>{choix}</select></div>
+<p class="info" id="compte-teams" aria-live="polite"></p></form>
+<section class="bloc-teams"><h2 id="en-vue">Les plus en vue</h2><ul class="teams">{"".join(map(team, vues))}</ul></section>
+<section class="groupe-teams"><h2 id="regions">Région par région</h2>{blocs}</section>
+<section class="bloc-teams"><h2 id="arretees">Elles ont marqué la scène</h2><p class="info">Ces équipes n'existent plus, mais leurs tags reviennent encore dans les résultats.</p><ul class="teams">{"".join(map(team, fin))}</ul></section>
+<p class="note">Relevé du {date_fr(doc["releve"])}. Joueurs et tournois : <a href="https://lorcanahunter.com/teams" target="_blank" rel="noopener">Lorcanahunter</a>, ou <a href="https://lorcahub.com/teams" target="_blank" rel="noopener">LorcaHub</a> pour les équipes qui n'y sont pas. Présentations : les équipes elles-mêmes. Chaque logo appartient à son équipe ; les autres blasons sont dessinés par le site. « Joue vers » : lieu déduit des villes de leurs derniers tournois. Cette liste n'est ni officielle ni complète, et ce n'est pas un classement. Une erreur, une équipe à ajouter ou à retirer ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>"""
+
+
+# Pictos de la page Joueurs absents de Phosphor : dessinés ici dans le même style (aplat léger et trait de 16)
+_TRAIT = 'fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"'
+PICTOS_DLC = {
+    "medaille": f'<circle cx="128" cy="164" r="60" opacity=".2"/><circle cx="128" cy="164" r="60" {_TRAIT}/><path d="M92,114 52,28H100L128,88 156,28H204L164,114M128,140V188" {_TRAIT}/>',
+    "etoile": f'<polygon points="128,30 155,97 227,102 172,148 189,218 128,180 67,218 84,148 29,102 101,97" opacity=".2"/><polygon points="128,30 155,97 227,102 172,148 189,218 128,180 67,218 84,148 29,102 101,97" {_TRAIT}/>',
+    "globe": f'<circle cx="128" cy="128" r="96" opacity=".2"/><circle cx="128" cy="128" r="96" {_TRAIT}/><ellipse cx="128" cy="128" rx="40" ry="96" {_TRAIT}/><path d="M37,96H219M37,160H219" {_TRAIT}/>',
+    "flamme": f'<path d="M136,24C144,72 204,96 204,156A76,76 0 0 1 52,156C52,124 70,104 86,88 90,108 98,116 108,118 100,84 112,48 136,24Z" opacity=".2"/><path d="M136,24C144,72 204,96 204,156A76,76 0 0 1 52,156C52,124 70,104 86,88 90,108 98,116 108,118 100,84 112,48 136,24Z" {_TRAIT}/><path d="M128,196A36,36 0 0 0 164,160" {_TRAIT}/>',
+    "gemme": f'<path d="M72,44H184L232,104 128,224 24,104Z" opacity=".3"/><path d="M72,44H184L232,104 128,224 24,104ZM24,104H232M96,104 128,44 160,104 128,224Z" {_TRAIT}/>',
+    "point": '<path d="M128,84 172,128 128,172 84,128Z"/>'}
+
+
+def picto_dlc(nom: str, classe: str = "") -> str:
+    return f'<svg class="picto {classe}" viewBox="0 0 256 256" aria-hidden="true">{PICTOS_DLC.get(nom) or PICTOS[nom]}</svg>'
+
+
+def page_forme_dlc() -> str:
+    """Joueurs en forme en DLC (assets/forme-dlc.json, écrit par outils/forme_dlc.py) : trois paliers sans rang, dans l'ordre alphabétique."""
+    doc = json.loads((ASSETS / "forme-dlc.json").read_text(encoding="utf-8"))
+    T = doc["tournois"]
+    mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+    quand = lambda t: f'{mois[int(t["date"][5:7]) - 1]} {t["date"][:4]}'
+
+    logos = {t["nom"]: t["logo"] for t in json.loads((ASSETS / "teams.json").read_text(encoding="utf-8"))["teams"] if t.get("logo")}
+    rangs = {1: ("Vainqueur", "trophy"), 2: ("Finaliste", "medaille"), 4: ("Top 4", "medaille"), 8: ("Top 8", "etoile")}
+
+    def joueur(j: dict, equipe: str = "") -> str:
+        lignes = "".join(f'<li class="place-{k}">{picto_dlc(rangs.get(k, ("", "point"))[1])}<strong>{rangs.get(k, (f"Top {k}",))[0]}</strong> <span>{e(T[i]["nom"])} <span class="info">{quand(T[i])}</span></span></li>' for k, i in j["resultats"])
+        icone, fait = j["exploit"]
+        medaillon = (f'<img class="medaillon" src="logos-teams/{e(logos[equipe])}" alt="" width="52" height="52" loading="lazy" decoding="async">' if equipe in logos
+                     else f'<span class="medaillon">{picto_dlc(icone)}</span>')
+        return (f'<li class="team joueur-dlc"><div class="tete-joueur">{medaillon}<div><h3>{e(j["nom"])}</h3><span class="info">{e(f"{equipe} · {fait}" if equipe else fait)}</span></div></div>'
+                f'<ul class="resultats-dlc">{lignes}</ul></li>')
+    textes = {"legendaires": ("Légendaires", "Dans les dix premiers, quel que soit le calcul."), "super-rares": ("Super rares", "Toujours dans les vingt premiers."), "rares": ("Rares", "Toujours dans les quarante premiers.")}
+    paliers = "".join(f'<section class="palier-{p["id"]}"><h2 id="{p["id"]}">{picto_dlc("gemme", "gemme")}{textes[p["id"]][0]} <span class="info">({len(p["joueurs"])})</span></h2><p>{textes[p["id"]][1]}</p><ul class="teams">{"".join(map(joueur, p["joueurs"]))}</ul></section>' for p in doc["paliers"])
+    gagnants = "".join(f'<tr><th scope="row"><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["nom"])}</a></th><td>{quand(t)}</td><td>{picto_dlc("trophy") if t["vainqueur"] else ""}{e(t["vainqueur"]) or "–"}</td><td class="n">{f"{t['n']:,}".replace(",", " ")}</td></tr>' for t in T.values())
+    equipes = "".join(joueur(j, q["nom"]) for q in doc["equipes"] for j in q["joueurs"])
+    dates = sorted(t["date"] for t in T.values())
+    return f"""<h1>Joueurs en forme en DLC</h1>
+<p class="chapo">Les joueurs les plus réguliers des grands tournois Lorcana, en trois paliers. À l'intérieur d'un palier, l'ordre est alphabétique.</p>
+<p class="actions"><a href="#vainqueurs">Derniers vainqueurs</a><a href="#francophones">Teams francophones</a><a href="#calcul">Comment c'est calculé</a></p>
+{paliers}
+<section><h2 id="vainqueurs">Les derniers vainqueurs</h2><div class="tableau"><table class="vainqueurs-dlc"><thead><tr><th scope="col">Tournoi</th><th scope="col">Date</th><th scope="col">Vainqueur</th><th scope="col" class="n">Joueurs</th></tr></thead><tbody>{gagnants}</tbody></table></div></section>
+<section><h2 id="francophones">Dans les teams francophones</h2><p>Les joueurs qui portent le tag d'une <a href="teams.html">team francophone</a> et ont fini au moins une fois dans les seize premiers. Le tag dit l'équipe, pas la nationalité.</p><ul class="teams">{equipes}</ul></section>
+<section><h2 id="calcul">Comment c'est calculé</h2>
+<ul class="texte-libre"><li>{len(T)} tournois, {"d’" if quand({"date": dates[0]})[0] in "ao" else "de "}{quand({"date": dates[0]})} à {quand({"date": dates[-1]})}, et {doc["joueurs"]} joueurs, à partir des 32 premiers de chaque tournoi. La place vient du score de la phase finale, et les vainqueurs ont été comparés au <a href="https://lorcanaplayer.com/disney-lorcana-challenge-season-2-tracker/" target="_blank" rel="noopener">suivi de Lorcana Player</a> et aux récaps officiels.</li>
+<li>Une meilleure place, un tournoi plus grand et un résultat plus récent comptent davantage. On garde les cinq meilleurs résultats de chacun.</li>
+<li>Le même classement est refait de sept façons différentes. L'ordre exact change d'un calcul à l'autre : c'est pour cela qu'il n'y a pas de rang ici. Le palier retient la plus mauvaise place de chaque joueur.</li>
+<li>Les tournois dont la phase finale n'est pas relevée ne comptent pas (Singapour, Hong Kong, Taipei, le championnat d'Asie et les seconds tournois de Gand et de Londres), ni les qualifications de dernière chance.</li></ul>
+<p class="note">Relevé du {date_fr(doc["releve"])}. Résultats : <a href="https://lorcanahunter.com/disney-lorcana-challenge/top32" target="_blank" rel="noopener">Lorcanahunter</a>. Les noms sont ceux donnés en tournoi. Cette page mesure des résultats en grand tournoi, pas le niveau d'un joueur, et n'a rien d'officiel. Tu y figures et tu préfères ne pas y être, ou tu vois une erreur ? Écris à <a href="mailto:{CONTACT}">{CONTACT}</a>.</p></section>"""
 
 
 def lire_strips() -> list:
@@ -2092,11 +2219,14 @@ def page_mot(base: dict, mots: list, decks: list, i: int) -> str:
     joues = "".join(f'<li><a href="{d["slug"]}.html">{e(d["titre"])}</a> : {q} cartes sur {d["total"]}</li>' for q, d in
                     sorted(((sum(q for q, c in d["liste"] if m["mot"] in c["mots"]), d) for d in decks), key=lambda x: -x[0])[:5] if q > 1)
     autres = "".join(f'<a href="mot-{x["id"]}.html">{e(x["mot"])}</a>' for x in MOTS if x is not m)
+    exercices = "".join(f'<li><a href="puzzles.html#{pid}">{e(t)}</a></li>' for pid, t in puzzles_par_mot(mots)[m["mot"]])
+    if exercices:
+        exercices = f'<h2 id="entrainer">S\'entraîner sur {e(m["mot"])}</h2>\n<ul class="texte">{exercices}</ul>\n'
     return f"""{corps}
 <h2 id="cartes">Des cartes avec {e(m["mot"])}</h2>
 <p class="texte-libre">En anglais, le mot-clé s'appelle <span lang="en">{e(regle["en"])}</span>. <a href="{e("cartes.html?" + urllib.parse.urlencode({"mot": m["mot"], "core": 1}))}">Voir les {n} cartes légales en Core</a>.</p>
 <div class="exemples">{figures}</div>
-<h2 id="decks">Les decks du site qui en jouent le plus</h2>
+{exercices}<h2 id="decks">Les decks du site qui en jouent le plus</h2>
 <ul class="texte">{joues}</ul>
 <h2 id="autres">Les autres mots-clés expliqués</h2>
 <p class="actions">{autres}<a href="regles.html#mots">Les {len(mots)} mots-clés</a><a href="quiz.html">Le quiz</a></p>
@@ -2701,7 +2831,7 @@ def page_apprendre(base: dict) -> str:
 {donnees_page(montrees, base)}"""
 
 
-def page_tournois(agenda: dict, region: dict, base: dict) -> str:
+def page_tournois(agenda: dict, base: dict) -> str:
     sorties = []
     for c in base["chapitres"]:
         if c["sortie"] >= base["fait_le"]:
@@ -2716,51 +2846,114 @@ def page_tournois(agenda: dict, region: dict, base: dict) -> str:
                          f'<span class="info">{e(x["lieu"])}<span class="delai"></span></span></span></li>' for x in sorted(evenements, key=lambda x: x["debut"]))
         return f'<ul class="agenda">{lignes}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>'
 
-    def locale(x):
-        details = ", ".join(filter(None, (x["boutique"], x["ville"], x.get("format"))))
-        nom = f'<strong>{e(x["nom"])}</strong>' if x.get("championnat") else e(x["nom"])
-        return (f'<li data-debut="{x["debut"]}" data-fin="{x["debut"]}"><span class="info">{date_fr(x["debut"])}</span><span><a href="https://tcg.ravensburgerplay.com/events/{e(x["id"])}" '
-                f'target="_blank" rel="noopener">{nom}</a><span class="info bloc">{e(details)}<span class="delai"></span></span></span></li>')
-
-    proches = "".join(map(locale, region["evenements"]))
     europe = [x for x in agenda["evenements"] if x.get("europe")]
     ailleurs = [x for x in agenda["evenements"] if not x.get("europe")]
     abonnements = "".join(f'''<div><h4>{nom}</h4><p>{detail}</p>
 <p class="actions"><a class="bouton" href="webcal://{DOMAINE}/{f}">S'abonner</a><button type="button" class="copier second" data-texte="{ADRESSE}{f}" data-js>Copier l'adresse</button></p>
 <noscript><p class="info">Adresse : <code>{ADRESSE}{f}</code></p></noscript></div>''' for (f, (nom, _)), detail in
                           zip(AGENDAS.items(), ("Les grands tournois du monde entier et les sorties de chapitres.", "Les grands tournois européens et les sorties de chapitres.")))
-    rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
-    tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
     return f"""<h1>Tournois Lorcana</h1>
-<p class="chapo">Les prochaines dates, le chemin jusqu'aux Mondiaux et le score à viser pour passer en top cut.</p>
-<p class="actions"><a href="#region">{e(region["nom"])}</a><a href="#calendrier">Grands tournois et sorties</a><a href="#agenda">Dans ton agenda</a><a href="#chemin">Vers les Mondiaux</a><a href="#rondes">Quel score viser ?</a><a href="#temps-ecoule">Fin du temps</a></p>
-<h2 id="region">{e(region["nom"])}</h2>
-<ul class="agenda">{proches}</ul><p class="note" hidden>Aucune date à venir pour le moment.</p>
-<p class="note">Relevé du {date_age(region["releve"], 30)} sur <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">Lorcanahunter</a>, qui couvre aussi le reste de la France. Chaque lien mène à l'inscription sur Play Hub. Les championnats de set sont en gras.</p>
+<p class="chapo">Les grands rendez-vous, les sorties de chapitres et le chemin jusqu'aux Mondiaux.</p>
 <h2 id="calendrier">Grands tournois et sorties</h2>
 {liste(sorties + europe)}
 <details><summary>Amérique du Nord</summary>{liste(ailleurs)}</details>
-<p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver.
-Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>.</p>
+<p class="note">Dates relevées le {date_age(agenda["verifie"], 30)} sur la <a href="{e(agenda["source"])}" target="_blank" rel="noopener">page officielle</a>. Vérifie-les avant de réserver. Près de chez toi : <a href="boutiques.html">les tournois en boutique</a>.</p>
 <h3 id="agenda">Dans ton agenda</h3>
 <p class="texte-libre">Abonne-toi une fois : si une date change ici, elle change aussi dans ton agenda.</p>
 <div class="duo">{abonnements}</div>
-<ul class="texte"><li><strong>iPhone, iPad, Mac</strong> : touche « S'abonner », puis confirme.</li>
+<details><summary>Comment faire sur mon appareil ?</summary><ul class="texte"><li><strong>iPhone, iPad, Mac</strong> : touche « S'abonner », puis confirme.</li>
 <li><strong>Google Agenda</strong> : copie l'adresse, puis ouvre calendar.google.com sur un ordinateur. À côté de « Autres agendas », choisis « + », puis « À partir de l'URL ». Il apparaît ensuite sur ton téléphone.</li>
 <li><strong>Outlook</strong> : copie l'adresse, puis choisis « Ajouter un calendrier » et « S'abonner à partir du web ».</li></ul>
-<p class="note">Ton agenda relit les dates à son rythme : compte plusieurs heures, parfois plus d'un jour. Pour arrêter, supprime le calendrier de ton agenda. Le site ne sait pas qui est abonné.</p>
+<p class="note">Ton agenda relit les dates à son rythme : compte plusieurs heures, parfois plus d'un jour. Pour arrêter, supprime le calendrier de ton agenda. Le site ne sait pas qui est abonné.</p></details>
 
 <h2 id="chemin">Le chemin jusqu'aux Mondiaux</h2>
 <p class="texte-libre">La saison 2026-2027 s'appelle la Saison des Méchants. Presque tout passe par le Championnat régional, celui qui mène aux Mondiaux.</p>
 <ol class="etapes-circuit">
-<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Dans une boutique au statut « légendaire », il est qualificatif : les deux finalistes vont au tournoi suivant. <a href="#region">Les dates près des Alpes</a>.</p></li>
-<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques françaises rattachées</a>. Pour la Suisse romande, la chaîne <a href="https://youtu.be/J1wMfVq3bq8" target="_blank" rel="noopener">LylS</a> annonce Vienne, le 13 février 2027 ; nous n'avons pas trouvé de page officielle qui le confirme.</p></li>
+<li><h3>Le championnat de set, en boutique</h3><p>Chaque chapitre a le sien, ouvert à tous. Dans une boutique au statut « légendaire », il est qualificatif : les deux finalistes vont au tournoi suivant. <a href="boutiques.html">Toutes les dates en boutique</a>.</p></li>
+<li><h3>Le tournoi de qualification local</h3><p>Nouveau cette saison en Europe et en Amérique du Nord. Le gagner donne une place au Championnat. <a href="boutiques.html">Les boutiques rattachées</a>. Pour la Suisse romande, la chaîne <a href="https://youtu.be/J1wMfVq3bq8" target="_blank" rel="noopener">LylS</a> annonce Vienne, le 13 février 2027 ; nous n'avons pas trouvé de page officielle qui le confirme.</p></li>
 <li><h3>Le CCQ, organisé par la communauté</h3><p>Un tournoi d'au moins 128 joueurs, en Core ou en Infinity. La première place donne une invitation au Championnat.</p></li>
 <li><h3>Le Challenge, ou DLC</h3><p>Le grand week-end officiel, avec plusieurs centaines de joueurs ou plus. Pas besoin de se qualifier : il suffit d'un billet. D'après <a href="https://lorcanaplayer.com/disney-lorcana-26-27-season-of-villainy-announced/" target="_blank" rel="noopener">Lorcana Player</a>, le vainqueur est invité aux Mondiaux.</p></li>
 <li><h3>Le Championnat, puis les Mondiaux</h3><p>Sur invitation. Les Mondiaux 2026 ont réuni 38 joueurs à Hawaï en décembre. Pour 2027, nous n'avons trouvé ni date ni format annoncés.</p></li></ol>
 <p class="note">Vérifié le {date_age("2026-12-22", 60)} sur la <a href="{CIRCUIT_FR}" target="_blank" rel="noopener">page officielle du circuit</a> et la <a href="{CCQ_FR}" target="_blank" rel="noopener">fiche officielle des CCQ</a>. Les récompenses exactes peuvent encore changer.</p>
-<p class="actions"><a href="meta.html">Les résultats des grands tournois</a><a href="ecole-tournoi.html">La leçon pour préparer un tournoi</a></p>
+<p class="actions"><a href="meta.html">Les résultats des grands tournois</a><a href="se-preparer.html">Se préparer : le sac et le jour J</a><a href="ecole-tournoi.html">La leçon pour préparer un tournoi</a></p>
 
+{jargon("Core", "DLC")}"""
+
+
+SAC = json.loads((ASSETS / "sac.json").read_text(encoding="utf-8"))["groupes"]   # le sac de tournoi, lu aussi par pdf_sac.py
+PDF_SAC = "19lore-checklist-tournoi.pdf"                      # fabriqué par pdf_sac.py, dans assets/checklist/
+
+
+def version_pdf_sac() -> str:
+    """Empreinte de la liste imprimée dans le PDF ; s'arrête si sac.json a changé depuis."""
+    voulue = hashlib.sha256((ASSETS / "sac.json").read_bytes()).hexdigest()[:8]
+    trace = ASSETS / "checklist/empreinte.txt"
+    if not (ASSETS / "checklist" / PDF_SAC).exists() or not trace.exists() or trace.read_text(encoding="utf-8").strip() != voulue:
+        raise SystemExit("La checklist en PDF ne correspond plus à assets/sac.json : lancer python3 pdf_sac.py")
+    return voulue
+
+
+def page_se_preparer() -> str:
+    """« Se préparer » (assets/se-preparer.js) : du deck au sac à dos. Chiffres vérifiés à la source."""
+    sac = "".join(f'<div><h3>{e(g["nom"])}</h3><ul class="cases-liste">' + "".join(
+        f'<li><label><input type="checkbox" value="{e(x["id"])}" autocomplete="off"><span>{e(x["nom"])}{f"""<span class="info">{e(x["detail"])}</span>""" if x["detail"] else ""}</span></label></li>'
+        for x in g["objets"]) + "</ul></div>" for g in SAC)
+    # (base, minutes, heure par défaut, moment, texte ; « soir » est caché tant que la première ronde est avant midi) : se-preparer.js refait le même calcul avec les réglages du lecteur
+    jour = [("debut", -150, "7 h 30", "matin", "<strong>Réveil.</strong> Un grand verre d'eau."),
+            ("debut", -120, "8 h", "matin", "<strong>Petit déjeuner.</strong> Des protéines, un peu de gras, des féculents : œufs et pain complet, ou yaourt, flocons d'avoine et fruit. L'estomac noué ? Un yaourt et une banane suffisent."),
+            ("debut", -120, "8 h", "soir", "<strong>Repas léger.</strong> Mange avant de partir : des féculents, une protéine, rien de lourd."),
+            ("debut", -45, "9 h 15", "", "<strong>Arrivée.</strong> Inscription, bouteille remplie. <span data-cafe>Si tu prends un café, c'est le moment : il agit en 30 à 60 minutes.</span>"),
+            ("debut", 0, "10 h", "", "<strong>Première ronde.</strong> La bouteille à portée de main, quelques gorgées à chaque ronde. Un en-cas toutes les deux rondes."),
+            ("repas", 0, "13 h 30", "", "<strong>Repas.</strong> Entre deux rondes : modéré, facile à digérer. Pas le temps ? Une moitié maintenant, l'autre à la pause suivante."),
+            ("coucher", -480, "16 h", "", "<strong>Dernière caféine.</strong> Après, elle se paie sur la nuit, surtout si tu rejoues le lendemain."),
+            ("fin", 0, "18 h 10", "", "<strong>Fin des rondes.</strong> C'est l'heure de la pizza entre amis. Dîne si possible deux heures avant de te coucher.")]
+    horaires = "".join(f'<li data-base="{b}" data-min="{m}"{f""" data-moment="{moment}\"""" if moment else ""}{" hidden" if moment == "soir" else ""}><span class="heure">{h}</span><p>{t}</p></li>' for b, m, h, moment, t in jour)
+    options = "".join(f'<option{" selected" if n == 7 else ""}>{n}</option>' for n in range(3, 16))
+    rondes = "".join(f"<option>{n}</option>" for n in range(3, 16))
+    tops = "".join(f'<option value="{n}">{f"Top {n}" if n else "Aucun"}</option>' for n in (0, 4, 8, 16, 32, 64))
+    doses = "".join(f"<tr><td>{b}</td><td>{d} mg</td></tr>" for b, d in (("Expresso (60 ml)", 80), ("Café filtre (200 ml)", 90), ("Thé noir (220 ml)", 50), ("Cola (355 ml)", 40), ("Boisson énergisante (250 ml)", 80)))
+
+    def lien(adresse, texte):
+        return f'<a href="{adresse}" target="_blank" rel="noopener">{texte}</a>'
+
+    return f"""<h1>Se préparer à un tournoi</h1>
+<p class="chapo">Ton deck est prêt. Et toi ? La semaine d'avant, la veille, le sac et le jour J, pour jouer la dernière ronde aussi bien que la première.</p>
+<p class="actions"><a href="#semaine">La semaine d'avant</a><a href="#veille">La veille</a><a href="#sac">Le sac</a><a href="#jour">Le jour J</a><a href="#boire">Eau et caféine</a><a href="#rondes">Quel score viser ?</a></p>
+<h2 id="semaine">La semaine d'avant</h2>
+<ul class="texte"><li><strong>Fige ton deck.</strong> Tu hésites encore ? <a href="quel-deck.html">Quel deck jouer</a> compare les tiens au terrain que tu attends.</li>
+<li><strong>Travaille les trois adversaires les plus joués</strong>, main de départ comprise. La <a href="ecole-tournoi.html">leçon sur le tournoi</a> donne la méthode.</li>
+<li><strong>Imprime ton <a href="antiseche.html">antisèche</a></strong> et regarde <a href="#rondes">quel score viser</a>.</li>
+<li><strong>Essaie ton petit déjeuner et tes en-cas</strong> un jour de parties à la maison. Tu sauras ce que tu digères bien, et tu n'auras rien à improviser le jour J.</li></ul>
+<h2 id="veille">La veille</h2>
+<ul class="texte"><li><strong>Compte ton deck</strong> et compare-le à ta liste. Change les protège-cartes abîmés : une carte repérable de dos est une carte marquée.</li>
+<li><strong>Un dîner habituel</strong>, ni énorme ni tardif : des féculents, une protéine, des légumes.</li>
+<li><strong>Prépare le sac maintenant.</strong> Demain matin, tu n'auras pas le temps.</li>
+<li><strong>Dors.</strong> Une partie d'entraînement de plus à 2 h du matin coûte plus qu'elle ne rapporte.</li></ul>
+<section id="sac" aria-labelledby="titre-sac"><h2 id="titre-sac">Le sac</h2>
+<p id="bilan-sac" role="status" data-js></p>
+<div class="sac">{sac}</div>
+<p class="actions"><a class="bouton" href="{PDF_SAC}?v={version_pdf_sac()}" download="{PDF_SAC}">Télécharger en PDF</a><button type="button" id="imprimer-sac" class="second" data-js>Imprimer avec mes coches</button><button type="button" id="vider-sac" class="second" data-js>Tout décocher</button></p></section>
+<p class="note">Tes cases restent sur cet appareil. Rien n'est envoyé.</p>
+<h2 id="jour">Le jour J, heure par heure</h2>
+<form id="reglages-jour" data-js>
+<div class="champ"><label for="heure-debut">Première ronde</label><input type="time" id="heure-debut" value="10:00" autocomplete="off"></div>
+<div class="champ"><label for="nombre-rondes">Rondes</label><select id="nombre-rondes" autocomplete="off">{options}</select></div>
+<div class="champ"><label for="heure-coucher">Coucher</label><input type="time" id="heure-coucher" value="00:00" autocomplete="off"></div></form>
+<noscript><p class="note">Exemple pour 7 rondes à partir de 10 h et un coucher à minuit. Décale les heures selon ton tournoi.</p></noscript>
+<ol id="horaires" class="horaires">{horaires}</ol>
+<p class="note">Heures estimées, avec 1 h 10 par ronde, attente comprise. L'horaire de l'organisateur passe avant : <a href="arbitre.html#retard">un retard se paie vite</a>.</p>
+<h3>Entre deux rondes</h3>
+<ul class="texte"><li><strong>Lève-toi et marche cinq minutes</strong>, sans t'éloigner des annonces.</li>
+<li><strong>Mange loin des tables</strong>, un peu à la fois. Garde le très gras et le très sucré pour le soir.</li>
+<li><strong>Après une défaite</strong>, l'envie de sucre et de café monte. Bois de l'eau, respire, puis passe à la suite.</li></ul>
+<h2 id="boire">Eau et caféine</h2>
+<ul class="texte"><li><strong>Bois avant d'avoir soif.</strong> Compte 1,5 à 2 litres de boisson sur la journée, davantage s'il fait chaud. L'agence européenne de sécurité des aliments (EFSA) retient 2 litres d'eau par jour pour une femme et 2,5 pour un homme, {lien("https://www.efsa.europa.eu/en/efsajournal/pub/1459", "aliments compris")}.</li>
+<li><strong>Un manque léger suffit à gêner.</strong> Chez 26 hommes jeunes, une perte d'environ 1,6 % du poids en eau a augmenté les erreurs d'attention et ralenti la mémoire de travail. {lien("https://pubmed.ncbi.nlm.nih.gov/21736786/", "L'effet mesuré reste petit")}.</li>
+<li><strong>La caféine : après avoir mangé, en petites doses.</strong> Pour un adulte en bonne santé, l'EFSA ne voit pas de risque {lien("https://www.efsa.europa.eu/en/topics/topic/caffeine", "jusqu'à 200 mg en une fois et 400 mg par jour")}.</li>
+<li><strong>Arrête-la tôt.</strong> Dans une étude sur 12 personnes, 400 mg pris six heures avant le coucher ont retiré {lien("https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/", "plus d'une heure de sommeil")}, sans qu'elles s'en rendent compte. Huit heures laissent une marge.</li></ul>
+<div class="tableau"><table class="comparatif gauche"><caption class="info">Caféine par boisson, en moyenne</caption><thead><tr><th>Boisson</th><th>Caféine</th></tr></thead><tbody>{doses}</tbody></table></div>
+<p class="note">Valeurs de l'{lien("https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf", "EFSA")}. Une canette de 500 ml compte double : regarde l'étiquette, le sucre aussi.</p>
+<p class="regle-or"><strong>Ces repères ne valent pas pour tout le monde.</strong> Moins de 18 ans : évite les boissons énergisantes. Grossesse, maladie, traitement, sensibilité à la caféine ou rapport difficile à l'alimentation : demande à un professionnel de santé.</p>
 <h2 id="rondes">Quel score viser ?</h2>
 <form id="suisse">
 <div class="champ"><label for="joueurs">Joueurs</label><input type="number" id="joueurs" name="joueurs" min="8" max="5000" value="64" inputmode="numeric"></div>
@@ -2773,15 +2966,12 @@ Pour les tournois en boutique : <a href="https://tcg.ravensburgerplay.com/events
 <ul class="texte"><li>Les rondes et le top cut suivent le barème conseillé. Change-les si l'organisateur fait autrement.</li>
 <li>C'est une moyenne, sans match nul. Les nuls et les abandons déplacent la limite.</li>
 <li>Une victoire vaut 3 points, un nul 1 point, une défaite 0.</li></ul>
-
-<h2 id="temps-ecoule">Quand le temps est écoulé</h2>
-<p>Une ronde suisse dure au moins 50 minutes. Le <a href="compteur.html">compteur de partie</a> te guide à la fin du temps.</p>
-<ol class="texte"><li>Le joueur actif finit son tour.</li>
-<li>Il reste ensuite 5 tours en tout, les deux joueurs compris.</li>
-<li>Si la partie n'est pas finie, elle compte comme nulle. Celui qui a gagné le plus de parties gagne le match.</li>
-<li>À égalité de parties, le match est nul en rondes suisses. En élimination directe, on joue cinq tours de plus, puis celui qui a le plus de Lore gagne.</li></ol>
-<p class="note">Source : <a href="{TOURNOI_FR}" target="_blank" rel="noopener">règlement de tournoi</a> du 14/07/2026.</p>
-{jargon("Core", "DLC", "Top cut", "Bilan")}"""
+<p class="note">Pendant le tournoi, <a href="mon-tournoi.html">Mon tournoi</a> refait ce calcul avec tes vrais résultats.</p>
+<h2 id="apres">Après le tournoi</h2>
+<ul class="texte"><li><strong>Note tes matchs</strong> dans le <a href="carnet.html">carnet de parties</a>, tant que tu t'en souviens.</li>
+<li><strong>Note aussi ton état</strong> aux deux dernières rondes : en forme, affamé, nerveux, vidé. Compare d'un tournoi à l'autre.</li>
+<li><strong>Change une seule chose la prochaine fois</strong> : le petit déjeuner, l'eau ou l'heure du dernier café.</li></ul>
+<p class="note">Études et chiffres vérifiés à la source le {date_fr("2026-12-30")}.</p>"""
 
 
 def page_arbitre() -> str:
@@ -2893,6 +3083,41 @@ def table_salles(decks: list, avis: list) -> str:
             f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
+def page_proteger(base: dict) -> str:
+    """Protège-cartes, cartes marquées et boîte : ce que dit le règlement (texte dans assets/proteger-corps.html, à relire quand le règlement change)."""
+    return rendre(base, "proteger-corps.html")[0]
+
+
+def page_scelle(base: dict) -> str:
+    """Scellé et Pack Rush : règles, conseils chiffrés (prive/outils-controle/simuler-scelle.py) et tirage d'entraînement (assets/scelle.js)."""
+    corps, citees = rendre(base, "scelle-corps.html")
+    raretes = {"Commune", "Inhabituelle", "Rare", "Très Rare", "Légendaire"}
+    complets = [s for s in base["sets"] if s.isdigit() and raretes <= {i["rarete"] for c in base["cartes"] for i in c["imp"] if i["set"] == s}]
+    choix = "".join(f'<option value="{s}">{e(base["sets"][s])}</option>' for s in sorted(complets, key=int, reverse=True))
+    return corps.replace("<!--chapitres-->", choix).replace("<!--tournoi-->", TOURNOI_FR) + donnees_page(citees, base)
+
+
+def page_coconut(base: dict) -> str:
+    """Format Coconut, la bêta à plusieurs (assets/coconut.json et coconut-corps.html)."""
+    d = json.loads((ASSETS / "coconut.json").read_text(encoding="utf-8"))
+    par_nom = {c["en"]: c for c in base["cartes"]}
+    corps, citees = rendre(base, "coconut-corps.html")
+    if inconnues := [x["en"] for x in d["cartes"] + d["interdites"] if x["en"] not in par_nom or x.get("encre", par_nom[x["en"]]["encres"][0]) not in par_nom[x["en"]]["encres"]]:
+        raise SystemExit(f"coconut.json : carte inconnue ou encre différente : {', '.join(inconnues)}")
+    blocs = ""
+    for encre in ENCRES:
+        lis = ""
+        for x in (x for x in d["cartes"] if x["encre"] == encre):
+            c = par_nom[x["en"]]
+            if c not in citees:
+                citees.append(c)
+            i = citees.index(c)
+            lis += (f'<li><button type="button" class="carte" data-i="{i}" tabindex="-1" aria-hidden="true"><img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy" decoding="async"></button>'
+                    f'<div><h4><button type="button" class="lien" data-i="{i}">{e(c["nom"])}</button></h4><p>{e(x["effet"])}</p></div></li>')
+        blocs += f'<h3 class="encres">{pastilles([encre])}</h3>\n<ul class="cartes-cles coconut" style="--n:3">{lis}</ul>\n' if lis else ""
+    return corps.replace("<!--coconut-->", blocs).replace("<!--bans-->", BANS_FR).replace("<!--verifie-->", date_fr(d["verifie"])) + donnees_page(citees, base)
+
+
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
     parts = parts_decks(m, matchups)
@@ -2972,7 +3197,7 @@ def page_mon_tournoi(m: dict) -> str:
 <h2 id="calcul">Comment c'est calculé</h2>
 <ul class="texte"><li>Le navigateur rejoue le tournoi entier des centaines de fois : tes rondes passées gardent leur résultat, les autres joueurs ont une chance sur deux, avec quelques nuls.</li>
 <li>À égalité de points, la page compare la force des adversaires rencontrés. C'est une estimation : le règlement ne détaille pas le départage, et les abandons ne sont pas comptés. Le classement de Play Hub fait foi.</li>
-<li>Le nombre de rondes suit le <a href="tournois.html#rondes">barème conseillé</a>. Change-le si l'organisateur fait autrement.</li>
+<li>Le nombre de rondes suit le <a href="se-preparer.html#rondes">barème conseillé</a>. Change-le si l'organisateur fait autrement.</li>
 <li>Tout reste dans ton navigateur. Rien n'est envoyé.</li></ul>
 <p class="note">Entre deux rondes seulement : pendant un match, consulter des notes est de l'<a href="arbitre.html#notes">aide extérieure</a>.</p>
 <noscript><p>Le suivi a besoin de JavaScript.</p></noscript>"""
@@ -3417,7 +3642,7 @@ def page_compteur() -> str:
     def encres(i, nom):
         choix = "".join(f'<label class="{classe(x)}"><input type="checkbox" name="encre{i}" value="{classe(x)}"><span>{x}</span></label>' for x in ENCRES)
         return (f'<div class="reglage-joueur" data-joueur="{i}"><div class="champ"><label for="nom{i}">{nom}</label><input id="nom{i}" maxlength="14" autocomplete="off" placeholder="Nom"></div>'
-                f'<fieldset class="nuancier"><legend>Encres (2 au plus)</legend>{choix}</fieldset></div>')
+                f'<fieldset class="nuancier"><legend>Encres (2 au plus, 3 à plusieurs)</legend>{choix}</fieldset></div>')
     return f"""<h1>Compteur de partie</h1>
 <div id="table">
 {joueur(1, "Adversaire")}
@@ -3437,6 +3662,7 @@ def page_compteur() -> str:
 {"".join(encres(i, n) for i, n in enumerate(("Toi", "Adversaire", "Joueur 3", "Joueur 4")))}
 <div class="champ"><label for="minutes">Durée de la ronde</label><select id="minutes">{"".join(f'<option value="{n}">{n} minutes</option>' for n in (30, 40, 50, 60, 70))}</select></div>
 <div class="champ"><label for="but">Lore pour gagner</label><select id="but"><option>20</option><option>25</option></select></div>
+<p class="info champ">Jouer en <a href="coconut.html">format Coconut</a> : 3 ou 4 joueurs, 25 Lore.</p>
 <div class="champ cases"><label><input type="checkbox" id="retour"> Retourner les joueurs d'en face</label></div>
 </div>
 <dialog id="confirmer" class="confirmer" aria-labelledby="titre-confirmer"><form method="dialog">
@@ -3458,14 +3684,14 @@ def page_compteur() -> str:
 
 
 def page_testeur(decks: list, version: str) -> str:
-    exemples = "".join(f'<button type="button" class="second exemple" data-texte="{e(chr(10).join(f"{q} " + c["nom"] for q, c in d["liste"]))}">{e(d["titre"])}</button>' for d in decks)
+    exemples = "".join(f'<option value="{e(chr(10).join(f"{q} " + c["nom"] for q, c in d["liste"]))}">{e(d["titre"])}</option>' for d in decks)
     return f"""<h1>Testeur de deck Disney Lorcana</h1>
 <p class="chapo">Colle une liste, en français ou en anglais. Le résultat se met à jour tout seul.</p>
 <div class="atelier"><form id="testeur" data-source="cartes.json?v={version}">
 <label for="liste">Ta liste, une carte par ligne</label>
 <p class="info">Ou <a href="cartes.html?deck=1&amp;core=1">ajoute tes cartes depuis la recherche</a>, une par une.</p>
 <textarea id="liste" rows="16" spellcheck="false" autocomplete="off" placeholder="4 Olaf - Snowman of Action&#10;4 Tod - Clever Fox"></textarea>
-<p class="actions">Essayer avec {exemples}</p>
+<div class="champ"><label for="exemple">Ou essaie un deck du site</label><select id="exemple" autocomplete="off"><option value="">Choisir un deck…</option>{exemples}</select></div>
 <p class="actions"><button type="button" class="second" id="vider">Vider</button></p></form>
 <div id="bilan"><p id="etat" role="status">Chargement des cartes…</p></div></div>
 <div id="suite" hidden></div>
@@ -3633,7 +3859,7 @@ def bloc_nuance(corps: str) -> str:
 def page(titre: str, fichier: str, corps: str, description: str, base: dict, versions: dict, prive: bool,
          titre_google: str | None = None, modifie: str | None = None) -> str:
     groupe, onglets = next((o for o in ONGLETS if fichier in {f for f, _ in o[1]}), ("", []))
-    entree = "duels.html" if fichier.startswith("duel-") else "regles.html" if fichier == "lieux.html" else "decks.html" if fichier == "budget.html" else "cartes.html" if fichier.startswith("chapitre-") else "regles.html" if fichier.startswith("mot-") else onglets[0][0] if onglets else fichier      # l'entrée du sous-menu qui mène à cette page
+    entree = "duels.html" if fichier.startswith("duel-") else "regles.html" if fichier == "lieux.html" else "decks.html" if fichier == "budget.html" else "cartes.html" if fichier.startswith("chapitre-") else "ecole.html" if fichier.startswith("ecole-") else "regles.html" if fichier.startswith("mot-") else onglets[0][0] if onglets else fichier      # l'entrée du sous-menu qui mène à cette page
     parent, dossier, freres = next((s for s in SOUS_MENUS if entree in {f for f, _, _ in s[2]}), (None, "", []))
     proposer = bool(FORMULAIRE) or prive
     corps = re.sub(r"<!--proposer:(.*?)-->", lambda x: f'<p class="note">{e(x[1])} <a href="proposer.html">Propose-le ici</a>.</p>' if proposer else "", corps)
@@ -3708,7 +3934,7 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
 """
 
 
-def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, agenda: dict, region: dict, actus: dict, journal: list | None) -> dict:
+def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, ressources: list, agenda: dict, actus: dict, journal: list | None) -> dict:
     """Toutes les pages d'une version du site. journal=None : version publique, sans aucune trace du journal."""
     prive = journal is not None
     chroniques = json.loads((ASSETS / "chroniques.json").read_text(encoding="utf-8"))
@@ -3752,7 +3978,8 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "antiseche.html": "Antisèche de tournoi Disney Lorcana : mulligan et matchups",
         "puzzles.html": "Puzzles Disney Lorcana : trouve la ligne qui gagne le tour",
         "compteur.html": "Compteur de Lore Disney Lorcana avec minuteur de ronde",
-        "tournois.html": "Tournois Disney Lorcana : dates, circuit et score à viser",
+        "tournois.html": "Tournois Disney Lorcana : calendrier et circuit 2027",
+        "se-preparer.html": "Préparer un tournoi Disney Lorcana : sac, repas, horaires",
         "quel-deck.html": "Quel deck Disney Lorcana jouer en tournoi ? Simulateur",
         "mon-tournoi.html": "Suivi de tournoi Disney Lorcana : ai-je encore ma chance ?",
         "mal-imprimees.html": "Cartes Disney Lorcana mal imprimées en français : la liste",
@@ -3762,9 +3989,15 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
         "carnet.html": "Carnet de parties Disney Lorcana : tes victoires par deck",
         "mini-tournoi.html": "Organiser un tournoi Disney Lorcana entre amis, gratuit",
         "arbitre.html": "Règles de tournoi Disney Lorcana : erreurs et sanctions",
+        "scelle.html": "Lorcana en scellé : règles, deck de 40 cartes, simulateur",
+        "coconut.html": "Format Coconut Lorcana : règles et cartes en français",
+        "a-venir.html": "Lorcana 2027 : boosters collector, Encresombre, jeu numérique",
+        "proteger-son-deck.html": "Protège-cartes (sleeves) Lorcana : les règles en tournoi",
         "pioche.html": "Probabilités de pioche Disney Lorcana, mulligan compris",
         "quiz.html": "Quiz des mots-clés de Disney Lorcana",
-        "boutiques.html": "Championnats de set Disney Lorcana : boutiques en France",
+        "boutiques.html": "Tournois Disney Lorcana en boutique : France et Suisse",
+        "forme-dlc.html": "Joueurs Disney Lorcana en forme : les résultats en DLC",
+        "teams.html": "Teams Disney Lorcana : les équipes françaises et francophones",
         "strips.html": "Les règles de Disney Lorcana en vidéos de 30 secondes",
         "duels.html": "Matchups Disney Lorcana : 36 duels, main de départ et plan",
         "a-revoir.html": "Les plus beaux coups de Disney Lorcana en tournoi, en vidéo",
@@ -3838,7 +4071,9 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
             f"Les decks Disney Lorcana du chapitre {meta['chapitre']} classés par force, avec la raison de chaque rang, la part de méta et les matchups.")
     ajouter("puzzles.html", "Puzzles", page_puzzles(base), "Des puzzles Disney Lorcana : une situation de jeu, trouve la ligne qui gagne le tour. Réponses expliquées.")
     ajouter("mulligan.html", "Entraîneur de mulligan", page_mulligan(base, meta, matchups, decks), "S'entraîner à garder ou renvoyer une main de départ Disney Lorcana, avec les conseils des guides de chaque deck.")
-    ajouter("boutiques.html", "Championnats de set en boutique", page_boutiques(), "Les championnats de set Disney Lorcana à venir dans les boutiques de France, région par région : dates, inscrits, et boutiques rattachées aux Local Qualifiers.")
+    ajouter("boutiques.html", "Tournois en boutique", page_boutiques(), "Les championnats de set Disney Lorcana à venir dans les boutiques de France et de Suisse romande : dates, places restantes, carte et boutiques des Local Qualifiers.")
+    ajouter("teams.html", "Les teams francophones", page_teams(), "Les équipes Disney Lorcana de France, de Belgique, de Suisse et du Québec, région par région : un résumé, leur taille et leurs réseaux.")
+    ajouter("forme-dlc.html", "Joueurs en forme en DLC", page_forme_dlc(), "Les joueurs les plus réguliers des grands tournois Disney Lorcana, en trois paliers, les derniers vainqueurs et les joueurs des teams francophones.")
     ajouter("strips.html", "L'Atelier d'encre", page_strips(), "Hors d'atteinte, Insaisissable, chanter, la course à 20 : les règles de Disney Lorcana jouées par huit gardiens d'encre, en moins de trente secondes.")
     ajouter("podcast.html", "Le podcast", page_podcast(), "Le podcast Disney Lorcana en français : les dernières vidéos de tournoi, de méta et de conseils résumées en quelques minutes, avec le texte.")
     sorties["podcast.xml"] = flux_podcast()
@@ -3846,13 +4081,18 @@ def generer(base: dict, brut: bytes, decks: list, matchups: dict, mots: list, re
     sorties |= {f: flux_agenda(agenda, base, f) for f in AGENDAS}
     ajouter("actus.html", "Actualités", page_actus(actus), "L'actualité Disney Lorcana de la semaine en français : tournois, annonces, cartes, vidéos à voir et guides gratuits, avec leurs sources.")
     ajouter("decks.html", "Decks", page_decks(decks, base), "Les decks Disney Lorcana du format Core : listes de tournoi, guide de jeu, matchups et prix de chaque liste.")
-    ajouter("tournois.html", "Tournois", page_tournois(agenda, region, base), "Calendrier des tournois Disney Lorcana, chemin jusqu'aux Mondiaux et calcul du score à viser en rondes suisses.")
+    ajouter("tournois.html", "Tournois", page_tournois(agenda, base), "Calendrier des grands tournois Disney Lorcana, sorties de chapitres, abonnement dans ton agenda et chemin jusqu'aux Mondiaux.")
+    ajouter("se-preparer.html", "Se préparer", page_se_preparer(), "Préparer un tournoi Disney Lorcana : le deck, la veille, le sac à cocher, les repas, l'eau et la caféine, avec tes horaires du jour J.")
     ajouter("quel-deck.html", "Quel deck jouer ?", page_quel_deck(meta, matchups), "Quel deck Disney Lorcana jouer à ton prochain tournoi ? Indique les decks attendus : le simulateur calcule lequel s'en sort le mieux.")
     ajouter("mon-tournoi.html", "Mon tournoi", page_mon_tournoi(meta), "Suivre son tournoi Disney Lorcana ronde par ronde et savoir si une victoire, un nul ou une défaite suffit pour le top cut.")
     ajouter("carnet.html", "Carnet de parties", page_carnet(meta), "Note tes matchs Disney Lorcana et vois contre quels decks tu gagnes, en commençant ou en second. Gratuit, sans inscription, rien n'est envoyé.")
     ajouter("mini-tournoi.html", "Mini-tournoi", page_mini_tournoi(meta), "Rondes suisses, classement et tableau final pour un tournoi Disney Lorcana de 3 à 64 joueurs, sur un seul téléphone. Gratuit, sans inscription.")
     ajouter("arbitre.html", "Arbitre de poche", page_arbitre(), "Que faire en cas d'erreur, de retard ou de désaccord en tournoi Disney Lorcana, avec les sanctions et des phrases en anglais, allemand et italien.")
-    ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
+    ajouter("scelle.html", "Jouer en scellé et en Pack Rush", page_scelle(base), "Avant-première Disney Lorcana : règles du scellé et du Pack Rush, conseils pour construire un deck de 40 cartes, et six boosters à ouvrir pour t'entraîner.")
+    ajouter("coconut.html", "Format Coconut", page_coconut(base), "Le format multijoueur Disney Lorcana en français : construire un deck de 60 cartes, jouer à 3 ou 4 en 25 Lore, et l'effet des cartes Coconut.")
+    ajouter("a-venir.html", "Ce qui arrive en 2027", rendre(base, "a-venir-corps.html")[0], "Entrez en Encresombre, boosters collector, cartes Illustres numérotées et jeu numérique officiel : ce qui est annoncé pour Disney Lorcana en 2027.")
+    ajouter("proteger-son-deck.html", "Protéger son deck", page_proteger(base), "Protège-cartes autorisés en tournoi Disney Lorcana, cartes marquées ou gondolées, double protection : le règlement expliqué en français.")
+    ajouter("compteur.html", "Compteur de partie", page_compteur(), "Compteur de Lore gratuit pour deux à quatre joueurs de Disney Lorcana, avec historique du score et minuteur de ronde. Sans inscription.")
     v_cartes = hashlib.sha256(brut).hexdigest()[:8]
     ajouter("testeur.html", "Testeur de deck", page_testeur(decks, v_cartes), "Colle ta liste Disney Lorcana : le testeur vérifie sa légalité et calcule sa courbe d'encre, son prix et tes probabilités de pioche.")
     ajouter("404.html", "Page introuvable", page_perdue(), "Cette page n'existe pas ou plus.")
@@ -3942,14 +4182,14 @@ def json_ld(titre: str, fichier: str, description: str, adresse: str, parent: st
         chemin.append((titre, adresse))
         blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(chemin, 1)]})
-    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html"):
+    if fichier.startswith(("guide", "mot-")) or fichier in ("tier-list.html", "meta.html", "lieux.html", "deck-demarrage.html", "proteger-son-deck.html", "scelle.html", "coconut.html", "a-venir.html"):
         article = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": description,
                    "inLanguage": "fr", "url": adresse, "image": ADRESSE + image_partage(fichier), "author": {"@type": "Organization", "name": NOM_SITE, "url": ADRESSE + "a-propos.html"},
                    "about": {"@type": "Game", "name": "Disney Lorcana"}}
         if fichier in PUBLICATIONS:
             article["datePublished"] = PUBLICATIONS[fichier]
         if modifie:
-            article["dateModified"] = modifie
+            article["dateModified"] = max(modifie, PUBLICATIONS.get(fichier, ""))   # jamais avant la mise en ligne
         blocs.append(article)
     if fichier in OUTILS:
         blocs.append({"@context": "https://schema.org", "@type": "WebApplication", "name": titre, "description": description, "url": adresse,
@@ -3986,10 +4226,14 @@ def date_page(fichier: str) -> str | None:
         return next(m["relu"] for m in MOTS if fichier == f"mot-{m['id']}.html")
     if fichier == "lieux.html":
         return "2026-12-26"
-    source = {"deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist"}.get(fichier)
+    if fichier == "proteger-son-deck.html":
+        return "2026-12-30"
+    if fichier in ("scelle.html", "a-venir.html"):             # à relire avec le règlement (scellé) et à chaque annonce (à venir)
+        return "2026-12-31"
+    source = {"coconut.html": "coconut", "deck-demarrage.html": "demarrage", "meta.html": "meta", "tendances.html": "tendances", "duels.html": "duels", "tier-list.html": "tierlist", "teams.html": "teams", "forme-dlc.html": "forme-dlc"}.get(fichier)
     if source:
         doc = json.loads((ASSETS / f"{source}.json").read_text(encoding="utf-8"))
-        return doc.get("releve") or doc["date"]
+        return doc.get("releve") or doc.get("verifie") or doc["date"]
     return None
 
 
@@ -4057,7 +4301,7 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     """assets/sw.js complété : la liste des fichiers à garder pour le hors-ligne, et une version qui change avec le site."""
     pages = sorted(f for f in sorties if f.endswith(".html"))
     fichiers = (["./"] + pages + [f"{f}?v={versions[f]}" for f in STATIQUES] + [f"cartes.json?v={v_cartes}", f"jouees.json?v={versions['jouees.json']}"]
-                + [POLICES[0], "manifest.webmanifest", "paysage.svg"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
+                + [POLICES[0], "manifest.webmanifest", "paysage.svg", f"{PDF_SAC}?v={version_pdf_sac()}"] + ICONES + [f"embleme-{a}.svg" for a in STRIPS.EMBLEMES])
     modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
     empreinte = hashlib.sha256("".join(sorties[f] for f in sorted(sorties) if f not in QUOTIDIENNES).encode() + v_cartes.encode() + modele.encode()).hexdigest()[:10]
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
@@ -4077,13 +4321,13 @@ def main() -> None:
     for d in decks:
         print(f"{d['slug']} : valide, {d['total']} cartes, {d['encrables']} encrables, {euros(d['prix'])}")
     matchups = json.loads((ASSETS / "matchups.json").read_text(encoding="utf-8"))
-    mots, ressources, agenda, region, actus = (json.loads((ASSETS / f).read_text(encoding="utf-8")) for f in ("mots-cles.json", "ressources.json", "calendrier.json", "region.json", "actus.json"))
+    mots, ressources, agenda, actus = (json.loads((ASSETS / f).read_text(encoding="utf-8")) for f in ("mots-cles.json", "ressources.json", "calendrier.json", "actus.json"))
     journal = charger_journal(matchups)
     print(f"journal (privé) : {len(journal)} match(s)")
 
-    public = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, None) | CLOUDFLARE | {".nojekyll": "", "CNAME": DOMAINE + "\n",
+    public = generer(base, brut, decks, matchups, mots, ressources, agenda, actus, None) | CLOUDFLARE | {".nojekyll": "", "CNAME": DOMAINE + "\n",
                                                                                                                    "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ADRESSE}sitemap.xml\n"}   # GitHub Pages sert les fichiers tels quels, sur ce domaine
-    local = generer(base, brut, decks, matchups, mots, ressources, agenda, region, actus, journal) | {"cartes.json": brut.decode("utf-8")}
+    local = generer(base, brut, decks, matchups, mots, ressources, agenda, actus, journal) | {"cartes.json": brut.decode("utf-8")}
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
         print(f"{dossier.relative_to(RACINE)}/ : {', '.join(sorties)}")
         if a.dry_run:
@@ -4092,6 +4336,10 @@ def main() -> None:
         (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
         for f in POLICES:
             (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
+        (dossier / PDF_SAC).write_bytes((ASSETS / "checklist" / PDF_SAC).read_bytes())
+        (dossier / "logos-teams").mkdir(exist_ok=True)
+        for src in (ASSETS / "logos-teams").glob("*.webp"):
+            (dossier / "logos-teams" / src.name).write_bytes(src.read_bytes())
         for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]:
             (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
         for f, t in sorties.items():

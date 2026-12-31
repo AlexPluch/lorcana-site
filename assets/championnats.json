@@ -247,6 +247,20 @@
    "lat": 46.4663,
    "lng": -0.8067
   },
+  "1132": {
+   "nom": "Declic Ludik",
+   "ville": "Bourgoin-Jallieu",
+   "region": "Auvergne-Rhône-Alpes",
+   "lat": 45.5899,
+   "lng": 5.2778
+  },
+  "1155": {
+   "nom": "Des Jus et des Jeux",
+   "ville": "Ambérieu-en-Bugey",
+   "region": "Auvergne-Rhône-Alpes",
+   "lat": 45.9581,
+   "lng": 5.3574
+  },
   "1181": {
    "nom": "Dice and Drink",
    "ville": "Talence",
@@ -380,6 +394,13 @@
    "lat": 47.5856,
    "lng": 1.3326
   },
+  "2348": {
+   "nom": "GUYAJEUX ANGOULEME",
+   "ville": "Angoulême",
+   "region": "Nouvelle-Aquitaine",
+   "lat": 45.6485,
+   "lng": 0.1647
+  },
   "2351": {
    "nom": "GuyajeuxSalon",
    "ville": "Salon-de-Provence",
@@ -393,6 +414,13 @@
    "region": "Hauts-de-France",
    "lat": 50.6323,
    "lng": 3.0666
+  },
+  "2548": {
+   "nom": "Ikigai Manga Shop",
+   "ville": "Genève",
+   "region": "Suisse romande",
+   "lat": 46.2095,
+   "lng": 6.148
   },
   "2644": {
    "nom": "Janîmes",
@@ -428,6 +456,13 @@
    "region": "Hauts-de-France",
    "lat": 49.8944,
    "lng": 2.2976
+  },
+  "2852": {
+   "nom": "La Boîte à Jeux",
+   "ville": "Le Mans",
+   "region": "Pays de la Loire",
+   "lat": 48.0003,
+   "lng": 0.1987
   },
   "2853": {
    "nom": "La Boîte-Monde",
@@ -499,6 +534,13 @@
    "lat": 47.3214,
    "lng": 5.0471
   },
+  "2892": {
+   "nom": "La Grosse Boite",
+   "ville": "Rochefort",
+   "region": "Nouvelle-Aquitaine",
+   "lat": 45.9372,
+   "lng": -0.9635
+  },
   "2898": {
    "nom": "La Guilde des Joueurs Angers",
    "ville": "Angers",
@@ -533,6 +575,13 @@
    "region": "Nouvelle-Aquitaine",
    "lat": 43.7091,
    "lng": -1.049
+  },
+  "2927": {
+   "nom": "L'Antre de Mondes",
+   "ville": "Compiègne",
+   "region": "Hauts-de-France",
+   "lat": 49.4173,
+   "lng": 2.822
   },
   "2929": {
    "nom": "L'Antre des jeux, Gap",
@@ -611,6 +660,13 @@
    "lat": 46.8716,
    "lng": -1.0149
   },
+  "2964": {
+   "nom": "LA TANIERE DU JOUEUR",
+   "ville": "Douai",
+   "region": "Hauts-de-France",
+   "lat": 50.369,
+   "lng": 3.0812
+  },
   "2966": {
    "nom": "La Taverne du Gobelin Farci",
    "ville": "Saint-Etienne",
@@ -660,6 +716,13 @@
    "lat": 45.1841,
    "lng": 0.7708
   },
+  "2993": {
+   "nom": "Ledecompte",
+   "ville": "Gap",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lat": 44.5575,
+   "lng": 6.0792
+  },
   "2994": {
    "nom": "Le Domaine des Jeux",
    "ville": "Bonneville",
@@ -702,6 +765,20 @@
    "lat": 45.7477,
    "lng": -0.6687
   },
+  "3026": {
+   "nom": "Leloupbar (Time Clutch Game)",
+   "ville": "Carrouge",
+   "region": "Suisse romande",
+   "lat": 46.6132,
+   "lng": 6.7791
+  },
+  "3027": {
+   "nom": "Le Maître de Jeux Sàrl",
+   "ville": "Sion",
+   "region": "Suisse romande",
+   "lat": 46.2327,
+   "lng": 7.367
+  },
   "3029": {
    "nom": "Le mystére des jeux",
    "ville": "Saint-Amand-les-Eaux",
@@ -716,12 +793,12 @@
    "lat": 46.783,
    "lng": 4.8575
   },
-  "3037": {
-   "nom": "Le Petit Joueur Mandelieu",
-   "ville": "Mandelieu-la-Napoule",
-   "region": "Provence-Alpes-Côte d'Azur",
-   "lat": 43.5542,
-   "lng": 6.9533
+  "3036": {
+   "nom": "L'épée à 2 Nains",
+   "ville": "Genève",
+   "region": "Suisse romande",
+   "lat": 46.2068,
+   "lng": 6.1414
   },
   "3043": {
    "nom": "le repaire d'Arkham",
@@ -785,6 +862,20 @@
    "region": "Île-de-France",
    "lat": 48.8643,
    "lng": 2.3976
+  },
+  "3059": {
+   "nom": "Les Hauts Plateaux",
+   "ville": "Bulle",
+   "region": "Suisse romande",
+   "lat": 46.6226,
+   "lng": 7.0574
+  },
+  "3062": {
+   "nom": "Les Jeux du Troll",
+   "ville": "Vesoul",
+   "region": "Bourgogne-Franche-Comté",
+   "lat": 47.6206,
+   "lng": 6.1557
   },
   "3067": {
    "nom": "les pions dans le sable",
@@ -981,6 +1072,13 @@
    "region": "Île-de-France",
    "lat": 48.8694,
    "lng": 2.3569
+  },
+  "3382": {
+   "nom": "Mighty Games",
+   "ville": "Lausanne",
+   "region": "Suisse romande",
+   "lat": 46.5202,
+   "lng": 6.6362
   },
   "3448": {
    "nom": "Mondes Fantastiques",
@@ -1262,6 +1360,13 @@
    "lat": 46.35,
    "lng": 6.444
   },
+  "4544": {
+   "nom": "Tanigami Geneve",
+   "ville": "Genève",
+   "region": "Suisse romande",
+   "lat": 46.2074,
+   "lng": 6.1436
+  },
   "4557": {
    "nom": "Taverne et Donjon infinite",
    "ville": "Vire Normandie",
@@ -1310,13 +1415,6 @@
    "region": "Île-de-France",
    "lat": 48.9285,
    "lng": 2.0436
-  },
-  "5024": {
-   "nom": "TokyoZyma Poké",
-   "ville": "Audincourt",
-   "region": "Bourgogne-Franche-Comté",
-   "lat": 47.4818,
-   "lng": 6.8402
   },
   "5031": {
    "nom": "Tonton Renard",
@@ -1381,12 +1479,40 @@
    "lat": 47.9974,
    "lng": 2.7313
   },
+  "13835": {
+   "nom": "Konoba Cards",
+   "ville": "Rouen",
+   "region": "Normandie",
+   "lat": 49.4451,
+   "lng": 1.0896
+  },
+  "13932": {
+   "nom": "Birchler Cards and Collectibles (TCG League Valaisanne)",
+   "ville": "Fully",
+   "region": "Suisse romande",
+   "lat": 46.1392,
+   "lng": 7.1171
+  },
+  "14581": {
+   "nom": "Lootbox",
+   "ville": "Nîmes",
+   "region": "Occitanie",
+   "lat": 43.8229,
+   "lng": 4.3654
+  },
   "14582": {
    "nom": "Yukistore",
    "ville": "Perpignan",
    "region": "Occitanie",
    "lat": 42.7023,
    "lng": 2.9428
+  },
+  "14589": {
+   "nom": "L'Antre de Po",
+   "ville": "Versailles",
+   "region": "Île-de-France",
+   "lat": 48.8062,
+   "lng": 2.1286
   },
   "14590": {
    "nom": "Le chat chouette des jeux",
@@ -1395,12 +1521,33 @@
    "lat": 43.6937,
    "lng": 5.502
   },
+  "14832": {
+   "nom": "Le Coin des Héros",
+   "ville": "Dijon",
+   "region": "Bourgogne-Franche-Comté",
+   "lat": 47.3208,
+   "lng": 5.0394
+  },
+  "14838": {
+   "nom": "GameSpirit",
+   "ville": "Lyon",
+   "region": "Auvergne-Rhône-Alpes",
+   "lat": 45.7667,
+   "lng": 4.8316
+  },
   "15017": {
    "nom": "Baraka Jeux Shop Clermont-Ferrand",
    "ville": "Clermont-Ferrand",
    "region": "Auvergne-Rhône-Alpes",
    "lat": 45.7793,
    "lng": 3.0819
+  },
+  "15358": {
+   "nom": "Kyzuna Store",
+   "ville": "Orbe",
+   "region": "Suisse romande",
+   "lat": 46.7251,
+   "lng": 6.5318
   },
   "15940": {
    "nom": "Au Coin Du Dé",
@@ -1570,6 +1717,13 @@
    "lat": 50.3578,
    "lng": 3.5221
   },
+  "23542": {
+   "nom": "LE POTO RYKO",
+   "ville": "Reims",
+   "region": "Grand Est",
+   "lat": 49.2701,
+   "lng": 4.0252
+  },
   "24215": {
    "nom": "ARK-Games",
    "ville": "Saint-Ouen-l'Aumône",
@@ -1591,12 +1745,26 @@
    "lat": 45.1292,
    "lng": 1.3024
   },
+  "24381": {
+   "nom": "Draft Arena",
+   "ville": "Yverdon",
+   "region": "Suisse romande",
+   "lat": 46.7657,
+   "lng": 6.6491
+  },
   "24663": {
    "nom": "SNGAMES",
    "ville": "Gaillac",
    "region": "Occitanie",
    "lat": 43.9013,
    "lng": 1.8981
+  },
+  "24816": {
+   "nom": "TCGame",
+   "ville": "Cognac",
+   "region": "Nouvelle-Aquitaine",
+   "lat": 45.6947,
+   "lng": -0.3237
   },
   "24827": {
    "nom": "World Of TCG",
@@ -1654,6 +1822,13 @@
    "lat": 48.7447,
    "lng": -0.0203
   },
+  "34057": {
+   "nom": "GamesAvenue",
+   "ville": "",
+   "region": "Hauts-de-France",
+   "lat": 49.1666,
+   "lng": 2.2403
+  },
   "43106": {
    "nom": "Game Shop Maubeuge",
    "ville": "Maubeuge",
@@ -1667,6 +1842,13 @@
    "region": "Grand Est",
    "lat": 49.2204,
    "lng": 4.0352
+  },
+  "44264": {
+   "nom": "Subarashii Manga Bar",
+   "ville": "Lausanne",
+   "region": "Suisse romande",
+   "lat": 46.5253,
+   "lng": 6.636
   },
   "47102": {
    "nom": "Card'Era",
@@ -1738,6 +1920,13 @@
    "lat": 48.9186,
    "lng": 2.4492
   },
+  "60014": {
+   "nom": "Cards and Play",
+   "ville": "Nîmes",
+   "region": "Occitanie",
+   "lat": 43.8248,
+   "lng": 4.3802
+  },
   "64870": {
    "nom": "Skaltafelh",
    "ville": "Châteauneuf-sur-Charente",
@@ -1772,15 +1961,29 @@
    "region": "Île-de-France",
    "lat": 48.8123,
    "lng": 2.0759
+  },
+  "66288": {
+   "nom": "Yumesekai",
+   "ville": "Ecublens",
+   "region": "Suisse romande",
+   "lat": 46.5305,
+   "lng": 6.5677
+  },
+  "73822": {
+   "nom": "QG - Les Quatre Gnomes",
+   "ville": "Robion",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "lat": 43.847,
+   "lng": 5.1052
   }
  },
  "evenements": [
   {
-   "id": 1347398,
+   "id": 1269736,
    "debut": "2027-01-02",
    "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 4347,
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 3142,
    "inscrits": 10,
    "places": 16
   },
@@ -1790,15 +1993,15 @@
    "heure": "10:00",
    "nom": "[Qualifier] Champ Store x Source du Héros",
    "boutique": 26335,
-   "inscrits": 26,
+   "inscrits": 27,
    "places": 32
   },
   {
-   "id": 1269736,
+   "id": 1347398,
    "debut": "2027-01-02",
    "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 3142,
+   "nom": "Hyperia City Set Championship",
+   "boutique": 4347,
    "inscrits": 10,
    "places": 16
   },
@@ -1817,7 +2020,7 @@
    "heure": "10:30",
    "nom": "Championnat de set : HYPERIA CITY (QUALIFER)",
    "boutique": 2938,
-   "inscrits": 21,
+   "inscrits": 22,
    "places": 28
   },
   {
@@ -1830,6 +2033,15 @@
    "places": 16
   },
   {
+   "id": 1310976,
+   "debut": "2027-01-02",
+   "heure": "11:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 124,
+   "inscrits": 8,
+   "places": 32
+  },
+  {
    "id": 1315350,
    "debut": "2027-01-02",
    "heure": "11:00",
@@ -1837,15 +2049,6 @@
    "boutique": 3797,
    "inscrits": 7,
    "places": 16
-  },
-  {
-   "id": 1310976,
-   "debut": "2027-01-02",
-   "heure": "11:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 124,
-   "inscrits": 6,
-   "places": 32
   },
   {
    "id": 1337412,
@@ -1862,7 +2065,7 @@
    "heure": "13:30",
    "nom": "Tournoi de Set Hyperia City Sortilèges Brest",
    "boutique": 4342,
-   "inscrits": 8,
+   "inscrits": 9,
    "places": 16
   },
   {
@@ -1871,7 +2074,7 @@
    "heure": "14:15",
    "nom": "Skaltafelh Hyperia City Set Championship",
    "boutique": 64870,
-   "inscrits": 13,
+   "inscrits": 15,
    "places": 16
   },
   {
@@ -1898,17 +2101,8 @@
    "heure": "09:00",
    "nom": "Lorcana - Championnat de Set [Qualifier] : Hyperia City",
    "boutique": 3048,
-   "inscrits": 21,
+   "inscrits": 20,
    "places": 32
-  },
-  {
-   "id": 1086011,
-   "debut": "2027-01-03",
-   "heure": "10:00",
-   "nom": "Hyperia City - Set Championship - La Caverne D'Asgard",
-   "boutique": 30266,
-   "inscrits": 29,
-   "places": 38
   },
   {
    "id": 993478,
@@ -1920,13 +2114,13 @@
    "places": 40
   },
   {
-   "id": 1337771,
+   "id": 1086011,
    "debut": "2027-01-03",
    "heure": "10:00",
-   "nom": "L'Interlude : Championnat de set 14 : Hyperia City",
-   "boutique": 3117,
-   "inscrits": 11,
-   "places": 18
+   "nom": "Hyperia City - Set Championship - La Caverne D'Asgard",
+   "boutique": 30266,
+   "inscrits": 31,
+   "places": 38
   },
   {
    "id": 1270011,
@@ -1934,8 +2128,17 @@
    "heure": "10:00",
    "nom": "Tournoi de Set 14 : Hyperia City",
    "boutique": 54452,
-   "inscrits": 5,
+   "inscrits": 4,
    "places": 64
+  },
+  {
+   "id": 1337771,
+   "debut": "2027-01-03",
+   "heure": "10:00",
+   "nom": "L'Interlude : Championnat de set 14 : Hyperia City",
+   "boutique": 3117,
+   "inscrits": 12,
+   "places": 18
   },
   {
    "id": 1333232,
@@ -1943,7 +2146,16 @@
    "heure": "10:15",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 521,
-   "inscrits": 14,
+   "inscrits": 15,
+   "places": 16
+  },
+  {
+   "id": 1188076,
+   "debut": "2027-01-03",
+   "heure": "10:30",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 19366,
+   "inscrits": 6,
    "places": 16
   },
   {
@@ -1952,7 +2164,7 @@
    "heure": "10:30",
    "nom": "[Qualifier] Championnat de Set - Hyperia City - As2Pik",
    "boutique": 247,
-   "inscrits": 23,
+   "inscrits": 25,
    "places": 32
   },
   {
@@ -1965,21 +2177,12 @@
    "places": 24
   },
   {
-   "id": 1188076,
-   "debut": "2027-01-03",
-   "heure": "10:30",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 19366,
-   "inscrits": 7,
-   "places": 16
-  },
-  {
    "id": 1296089,
    "debut": "2027-01-03",
    "heure": "11:00",
    "nom": "Championnat de Set - Esport Nimes Arena",
    "boutique": 1490,
-   "inscrits": 24,
+   "inscrits": 25,
    "places": 32
   },
   {
@@ -2010,6 +2213,16 @@
    "places": 32
   },
   {
+   "id": 1310897,
+   "debut": "2027-01-05",
+   "heure": "19:30",
+   "nom": "Ligue du mardi soir",
+   "boutique": 1132,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
    "id": 1300501,
    "debut": "2027-01-08",
    "heure": "16:00",
@@ -2017,6 +2230,16 @@
    "boutique": 3704,
    "inscrits": 1,
    "places": 16
+  },
+  {
+   "id": 1327232,
+   "debut": "2027-01-08",
+   "heure": "16:00",
+   "nom": "Ligue Lorcana 08/01/27",
+   "boutique": 3448,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "ligue"
   },
   {
    "id": 1336235,
@@ -2028,6 +2251,16 @@
    "places": 10
   },
   {
+   "id": 1349329,
+   "debut": "2027-01-08",
+   "heure": "18:30",
+   "nom": "Friday Evening Weekly Play (Constructed)",
+   "boutique": 3059,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
    "id": 1306871,
    "debut": "2027-01-08",
    "heure": "20:00",
@@ -2035,15 +2268,6 @@
    "boutique": 199,
    "inscrits": 2,
    "places": 20
-  },
-  {
-   "id": 1327243,
-   "debut": "2027-01-09",
-   "heure": "09:00",
-   "nom": "Championnat de set Lorcana Hyperia City 09/01/27",
-   "boutique": 3448,
-   "inscrits": 8,
-   "places": 16
   },
   {
    "id": 1158117,
@@ -2064,6 +2288,15 @@
    "places": 20
   },
   {
+   "id": 1327243,
+   "debut": "2027-01-09",
+   "heure": "09:00",
+   "nom": "Championnat de set Lorcana Hyperia City 09/01/27",
+   "boutique": 3448,
+   "inscrits": 8,
+   "places": 16
+  },
+  {
    "id": 1228280,
    "debut": "2027-01-09",
    "heure": "09:15",
@@ -2071,15 +2304,6 @@
    "boutique": 4344,
    "inscrits": 24,
    "places": 24
-  },
-  {
-   "id": 1269741,
-   "debut": "2027-01-09",
-   "heure": "09:30",
-   "nom": "[Qualifier] Saturday Morning Hyperia City Set Championship",
-   "boutique": 2921,
-   "inscrits": 21,
-   "places": 30
   },
   {
    "id": 1136768,
@@ -2096,8 +2320,17 @@
    "heure": "09:30",
    "nom": "[LQ] Championnat de set Hyperia City",
    "boutique": 292,
-   "inscrits": 26,
+   "inscrits": 27,
    "places": 32
+  },
+  {
+   "id": 1269741,
+   "debut": "2027-01-09",
+   "heure": "09:30",
+   "nom": "[Qualifier] Saturday Morning Hyperia City Set Championship",
+   "boutique": 2921,
+   "inscrits": 21,
+   "places": 30
   },
   {
    "id": 1279918,
@@ -2114,7 +2347,7 @@
    "heure": "09:30",
    "nom": "Championnat de set chapitre 14 Maxi Rêves (Qualifier)",
    "boutique": 3325,
-   "inscrits": 27,
+   "inscrits": 30,
    "places": 36
   },
   {
@@ -2127,174 +2360,12 @@
    "places": 20
   },
   {
-   "id": 1345976,
+   "id": 1074657,
    "debut": "2027-01-09",
    "heure": "10:00",
    "nom": "Hyperia City Set Championship",
-   "boutique": 3037,
-   "inscrits": 29,
-   "places": 32
-  },
-  {
-   "id": 1280522,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "[QUALIFIER] [Chez Donovan] Championnat de Set",
-   "boutique": 807,
-   "inscrits": 22,
-   "places": 32
-  },
-  {
-   "id": 1269724,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "🔥 Championnat de Set 14 : Hyperia City Chez Oupi",
-   "boutique": 3731,
-   "inscrits": 5,
-   "places": 12
-  },
-  {
-   "id": 1269713,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 1251,
-   "inscrits": 9,
-   "places": 16
-  },
-  {
-   "id": 1347240,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Qualifier Championnat de set Hyperia City Village du Jeu",
-   "boutique": 5280,
-   "inscrits": 13,
-   "places": 24
-  },
-  {
-   "id": 1232615,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 181,
-   "inscrits": 10,
-   "places": 24
-  },
-  {
-   "id": 1300772,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Championnat de set N°14 Hyperia City CJM",
-   "boutique": 610,
-   "inscrits": 8,
-   "places": 12
-  },
-  {
-   "id": 1260564,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "[Qualifier] Hyperia City - Championnat de Set",
-   "boutique": 5255,
-   "inscrits": 18,
-   "places": 32
-  },
-  {
-   "id": 1269735,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Championnat de set le 09-01",
-   "boutique": 3029,
-   "inscrits": 20,
-   "places": 21
-  },
-  {
-   "id": 1345664,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 4609,
-   "inscrits": 0,
-   "places": 12
-  },
-  {
-   "id": 1300653,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Tournoi Lorcana Championnat de set 14 : Hyperia City - Pigalle - Samedi 9 Janvier à 10h",
-   "boutique": 49270,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
-   "id": 1313475,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 4605,
-   "inscrits": 2,
-   "places": 24
-  },
-  {
-   "id": 1269610,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Dice & Drink - Championnat de Set - Hyperia City",
-   "boutique": 1181,
-   "inscrits": 3,
-   "places": 40
-  },
-  {
-   "id": 1342628,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "L'Antre du Dragon - Hyperia City Set Championship",
-   "boutique": 2931,
+   "boutique": 3382,
    "inscrits": 7,
-   "places": 16
-  },
-  {
-   "id": 1274628,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Championnat de set \" Hyperia City\" set 14",
-   "boutique": 5297,
-   "inscrits": 14,
-   "places": 24
-  },
-  {
-   "id": 1269722,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Championnat de set 14 : Hyperia City",
-   "boutique": 2944,
-   "inscrits": 4,
-   "places": 16
-  },
-  {
-   "id": 1337564,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Championnat de Set Hyperia City - Cartapapa",
-   "boutique": 737,
-   "inscrits": 0,
-   "places": 32
-  },
-  {
-   "id": 1232517,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "HYPERIA CITY CHAMPIONNAT DE SET",
-   "boutique": 383,
-   "inscrits": 0,
-   "places": 24
-  },
-  {
-   "id": 1268036,
-   "debut": "2027-01-09",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 2971,
-   "inscrits": 2,
    "places": 16
   },
   {
@@ -2307,6 +2378,105 @@
    "places": 18
   },
   {
+   "id": 1232517,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "HYPERIA CITY CHAMPIONNAT DE SET",
+   "boutique": 383,
+   "inscrits": 0,
+   "places": 24
+  },
+  {
+   "id": 1232615,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 181,
+   "inscrits": 10,
+   "places": 24
+  },
+  {
+   "id": 1254007,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 2853,
+   "inscrits": 17,
+   "places": 24
+  },
+  {
+   "id": 1260564,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "[Qualifier] Hyperia City - Championnat de Set",
+   "boutique": 5255,
+   "inscrits": 19,
+   "places": 32
+  },
+  {
+   "id": 1268036,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 2971,
+   "inscrits": 2,
+   "places": 16
+  },
+  {
+   "id": 1269610,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Dice & Drink - Championnat de Set - Hyperia City",
+   "boutique": 1181,
+   "inscrits": 3,
+   "places": 40
+  },
+  {
+   "id": 1269713,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 1251,
+   "inscrits": 9,
+   "places": 16
+  },
+  {
+   "id": 1269722,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de set 14 : Hyperia City",
+   "boutique": 2944,
+   "inscrits": 4,
+   "places": 16
+  },
+  {
+   "id": 1269724,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "🔥 Championnat de Set 14 : Hyperia City Chez Oupi",
+   "boutique": 3731,
+   "inscrits": 5,
+   "places": 12
+  },
+  {
+   "id": 1269735,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de set le 09-01",
+   "boutique": 3029,
+   "inscrits": 20,
+   "places": 21
+  },
+  {
+   "id": 1274628,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de set \" Hyperia City\" set 14",
+   "boutique": 5297,
+   "inscrits": 14,
+   "places": 24
+  },
+  {
    "id": 1275222,
    "debut": "2027-01-09",
    "heure": "10:00",
@@ -2316,12 +2486,75 @@
    "places": 64
   },
   {
-   "id": 1254007,
+   "id": 1280522,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "[QUALIFIER] [Chez Donovan] Championnat de Set",
+   "boutique": 807,
+   "inscrits": 22,
+   "places": 32
+  },
+  {
+   "id": 1300653,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Tournoi Lorcana Championnat de set 14 : Hyperia City - Pigalle - Samedi 9 Janvier à 10h",
+   "boutique": 49270,
+   "inscrits": 0,
+   "places": 16
+  },
+  {
+   "id": 1300772,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de set N°14 Hyperia City CJM",
+   "boutique": 610,
+   "inscrits": 8,
+   "places": 12
+  },
+  {
+   "id": 1313475,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 4605,
+   "inscrits": 2,
+   "places": 24
+  },
+  {
+   "id": 1337564,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Championnat de Set Hyperia City - Cartapapa",
+   "boutique": 737,
+   "inscrits": 0,
+   "places": 32
+  },
+  {
+   "id": 1342628,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "L'Antre du Dragon - Hyperia City Set Championship",
+   "boutique": 2931,
+   "inscrits": 7,
+   "places": 16
+  },
+  {
+   "id": 1345664,
    "debut": "2027-01-09",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 2853,
-   "inscrits": 17,
+   "boutique": 4609,
+   "inscrits": 0,
+   "places": 12
+  },
+  {
+   "id": 1347240,
+   "debut": "2027-01-09",
+   "heure": "10:00",
+   "nom": "Qualifier Championnat de set Hyperia City Village du Jeu",
+   "boutique": 5280,
+   "inscrits": 13,
    "places": 24
   },
   {
@@ -2343,15 +2576,6 @@
    "places": 32
   },
   {
-   "id": 1311487,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "Saturday Hyperia City Set Championship",
-   "boutique": 1641,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
    "id": 1207396,
    "debut": "2027-01-09",
    "heure": "10:30",
@@ -2359,6 +2583,33 @@
    "boutique": 4349,
    "inscrits": 4,
    "places": 12
+  },
+  {
+   "id": 1244422,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "Lorcana : Championnat de set",
+   "boutique": 3127,
+   "inscrits": 8,
+   "places": 14
+  },
+  {
+   "id": 1269917,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 56732,
+   "inscrits": 15,
+   "places": 20
+  },
+  {
+   "id": 1277468,
+   "debut": "2027-01-09",
+   "heure": "10:30",
+   "nom": "[Qualifier] Championnat de Set chapitre 14 Ludotrotter Salon de Provence",
+   "boutique": 3196,
+   "inscrits": 6,
+   "places": 24
   },
   {
    "id": 1284789,
@@ -2379,31 +2630,13 @@
    "places": 30
   },
   {
-   "id": 1269917,
+   "id": 1302349,
    "debut": "2027-01-09",
    "heure": "10:30",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 56732,
-   "inscrits": 15,
-   "places": 20
-  },
-  {
-   "id": 1277468,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "[Qualifier] Championnat de Set chapitre 14 Ludotrotter Salon de Provence",
-   "boutique": 3196,
-   "inscrits": 5,
-   "places": 24
-  },
-  {
-   "id": 1244422,
-   "debut": "2027-01-09",
-   "heure": "10:30",
-   "nom": "Lorcana : Championnat de set",
-   "boutique": 3127,
+   "boutique": 1050,
    "inscrits": 8,
-   "places": 14
+   "places": 8
   },
   {
    "id": 1310997,
@@ -2415,13 +2648,13 @@
    "places": 24
   },
   {
-   "id": 1302349,
+   "id": 1311487,
    "debut": "2027-01-09",
    "heure": "10:30",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 1050,
-   "inscrits": 8,
-   "places": 8
+   "nom": "Saturday Hyperia City Set Championship",
+   "boutique": 1641,
+   "inscrits": 0,
+   "places": 16
   },
   {
    "id": 1319414,
@@ -2442,22 +2675,13 @@
    "places": 24
   },
   {
-   "id": 1330838,
+   "id": 1277951,
    "debut": "2027-01-09",
    "heure": "11:00",
-   "nom": "[QUALIFIER] Championnat de set - Hyperia City",
-   "boutique": 3053,
-   "inscrits": 4,
-   "places": 20
-  },
-  {
-   "id": 1330836,
-   "debut": "2027-01-09",
-   "heure": "11:00",
-   "nom": "Championnat de set 14",
-   "boutique": 3053,
-   "inscrits": 0,
-   "places": 20
+   "nom": "[DOJO & DRAGONS] Hyperia City Set Championship",
+   "boutique": 66187,
+   "inscrits": 8,
+   "places": 24
   },
   {
    "id": 1304723,
@@ -2469,13 +2693,31 @@
    "places": 16
   },
   {
-   "id": 1277951,
+   "id": 1330836,
    "debut": "2027-01-09",
    "heure": "11:00",
-   "nom": "[DOJO & DRAGONS] Hyperia City Set Championship",
-   "boutique": 66187,
-   "inscrits": 8,
-   "places": 24
+   "nom": "Championnat de set 14",
+   "boutique": 3053,
+   "inscrits": 0,
+   "places": 20
+  },
+  {
+   "id": 1330838,
+   "debut": "2027-01-09",
+   "heure": "11:00",
+   "nom": "[QUALIFIER] Championnat de set - Hyperia City",
+   "boutique": 3053,
+   "inscrits": 5,
+   "places": 20
+  },
+  {
+   "id": 1349540,
+   "debut": "2027-01-09",
+   "heure": "11:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 2852,
+   "inscrits": 0,
+   "places": 16
   },
   {
    "id": 1302313,
@@ -2496,12 +2738,12 @@
    "places": 16
   },
   {
-   "id": 1325511,
+   "id": 1226598,
    "debut": "2027-01-09",
    "heure": "13:00",
-   "nom": "Philibert - Championnat de Set Hyperia City",
-   "boutique": 3831,
-   "inscrits": 0,
+   "nom": "Championnat de Set Lorcana Hyperia City",
+   "boutique": 18578,
+   "inscrits": 3,
    "places": 16
   },
   {
@@ -2514,13 +2756,31 @@
    "places": 32
   },
   {
-   "id": 1226598,
+   "id": 1325511,
    "debut": "2027-01-09",
    "heure": "13:00",
-   "nom": "Championnat de Set Lorcana Hyperia City",
-   "boutique": 18578,
-   "inscrits": 3,
+   "nom": "Philibert - Championnat de Set Hyperia City",
+   "boutique": 3831,
+   "inscrits": 0,
    "places": 16
+  },
+  {
+   "id": 1241220,
+   "debut": "2027-01-09",
+   "heure": "13:30",
+   "nom": "[Qualifier] Championnat de set Hyperia City",
+   "boutique": 500,
+   "inscrits": 10,
+   "places": 24
+  },
+  {
+   "id": 1269731,
+   "debut": "2027-01-09",
+   "heure": "13:30",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 4559,
+   "inscrits": 6,
+   "places": 24
   },
   {
    "id": 1286684,
@@ -2532,20 +2792,20 @@
    "places": 16
   },
   {
-   "id": 1241220,
+   "id": 1241424,
    "debut": "2027-01-09",
-   "heure": "13:30",
-   "nom": "[Qualifier] Championnat de set Hyperia City",
-   "boutique": 500,
-   "inscrits": 9,
-   "places": 24
+   "heure": "14:00",
+   "nom": "Hyperia city Championship",
+   "boutique": 16765,
+   "inscrits": 0,
+   "places": 32
   },
   {
-   "id": 1269731,
+   "id": 1282000,
    "debut": "2027-01-09",
-   "heure": "13:30",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 4559,
+   "heure": "14:00",
+   "nom": "Lorcana - Championnat de set - Hyperia City",
+   "boutique": 2878,
    "inscrits": 6,
    "places": 24
   },
@@ -2559,15 +2819,6 @@
    "places": 16
   },
   {
-   "id": 1241424,
-   "debut": "2027-01-09",
-   "heure": "14:00",
-   "nom": "Hyperia city Championship",
-   "boutique": 16765,
-   "inscrits": 0,
-   "places": 32
-  },
-  {
    "id": 1304690,
    "debut": "2027-01-09",
    "heure": "14:00",
@@ -2577,30 +2828,12 @@
    "places": 16
   },
   {
-   "id": 1282000,
-   "debut": "2027-01-09",
-   "heure": "14:00",
-   "nom": "Lorcana - Championnat de set - Hyperia City",
-   "boutique": 2878,
-   "inscrits": 6,
-   "places": 24
-  },
-  {
    "id": 1007309,
    "debut": "2027-01-09",
    "heure": "14:15",
    "nom": "Skaltafelh Hyperia City Set Championship",
    "boutique": 64870,
    "inscrits": 10,
-   "places": 16
-  },
-  {
-   "id": 1282188,
-   "debut": "2027-01-09",
-   "heure": "14:30",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 17314,
-   "inscrits": 8,
    "places": 16
   },
   {
@@ -2613,13 +2846,13 @@
    "places": 32
   },
   {
-   "id": 1223427,
+   "id": 1282188,
    "debut": "2027-01-09",
-   "heure": "19:00",
-   "nom": "Saturday Evening Hyperia City Set Championship",
-   "boutique": 2973,
-   "inscrits": 10,
-   "places": 20
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 17314,
+   "inscrits": 8,
+   "places": 16
   },
   {
    "id": 1055194,
@@ -2629,6 +2862,15 @@
    "boutique": 5062,
    "inscrits": 3,
    "places": 16
+  },
+  {
+   "id": 1223427,
+   "debut": "2027-01-09",
+   "heure": "19:00",
+   "nom": "Saturday Evening Hyperia City Set Championship",
+   "boutique": 2973,
+   "inscrits": 10,
+   "places": 20
   },
   {
    "id": 1335928,
@@ -2645,17 +2887,8 @@
    "heure": "21:30",
    "nom": "Lorcana Championnat de Set 14 - Hyperia City",
    "boutique": 4198,
-   "inscrits": 8,
+   "inscrits": 7,
    "places": 8
-  },
-  {
-   "id": 1325712,
-   "debut": "2027-01-09",
-   "heure": "22:00",
-   "nom": "Championnat de set - Hyperia City - Ludotrotter Metz",
-   "boutique": 25246,
-   "inscrits": 1,
-   "places": 20
   },
   {
    "id": 1267907,
@@ -2665,6 +2898,15 @@
    "boutique": 4255,
    "inscrits": 5,
    "places": 22
+  },
+  {
+   "id": 1325712,
+   "debut": "2027-01-09",
+   "heure": "22:00",
+   "nom": "Championnat de set - Hyperia City - Ludotrotter Metz",
+   "boutique": 25246,
+   "inscrits": 1,
+   "places": 20
   },
   {
    "id": 1258011,
@@ -2694,49 +2936,13 @@
    "places": 24
   },
   {
-   "id": 1233932,
+   "id": 1166790,
    "debut": "2027-01-10",
    "heure": "10:00",
-   "nom": "GGCG Hyperia City Set Championship Qualificatif du 10/01 à 10h00",
-   "boutique": 24244,
+   "nom": "LORCANA : Hyperia City Set Championship Tofopolis Qualificatif",
+   "boutique": 5019,
    "inscrits": 32,
-   "places": 40
-  },
-  {
-   "id": 1275299,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 2996,
-   "inscrits": 27,
-   "places": 48
-  },
-  {
-   "id": 1313401,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "✨Championnat Disney Lorcana: HYPERIA CITY",
-   "boutique": 3175,
-   "inscrits": 20,
-   "places": 20
-  },
-  {
-   "id": 1329497,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 19329,
-   "inscrits": 1,
-   "places": 16
-  },
-  {
-   "id": 1293518,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 19517,
-   "inscrits": 7,
-   "places": 16
+   "places": 32
   },
   {
    "id": 1167305,
@@ -2748,76 +2954,13 @@
    "places": 12
   },
   {
-   "id": 1327149,
+   "id": 1233932,
    "debut": "2027-01-10",
    "heure": "10:00",
-   "nom": "POKEMOMS - Championnat de set 14 Hyperia City",
-   "boutique": 3923,
-   "inscrits": 1,
-   "places": 24
-  },
-  {
-   "id": 1298456,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship ( liste d'attente qualificatif)",
-   "boutique": 2850,
-   "inscrits": 9,
-   "places": 20
-  },
-  {
-   "id": 1166790,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "LORCANA : Hyperia City Set Championship Tofopolis Qualificatif",
-   "boutique": 5019,
-   "inscrits": 32,
-   "places": 32
-  },
-  {
-   "id": 1270455,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Championnat de set 14 : Hyperia City chez Bartopia",
-   "boutique": 47488,
-   "inscrits": 8,
-   "places": 24
-  },
-  {
-   "id": 1269723,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 17084,
-   "inscrits": 31,
+   "nom": "GGCG Hyperia City Set Championship Qualificatif du 10/01 à 10h00",
+   "boutique": 24244,
+   "inscrits": 33,
    "places": 40
-  },
-  {
-   "id": 1329142,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "DImanche 10 Janvier - Hyperia City Set Championship - Arkenstore",
-   "boutique": 230,
-   "inscrits": 10,
-   "places": 20
-  },
-  {
-   "id": 1272756,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Championnat De Set Lorcana Hyperia City - GoRetroGaming",
-   "boutique": 2258,
-   "inscrits": 10,
-   "places": 32
-  },
-  {
-   "id": 1264258,
-   "debut": "2027-01-10",
-   "heure": "10:00",
-   "nom": "Championnat de set Hyperia city [Qualifier]",
-   "boutique": 5024,
-   "inscrits": 19,
-   "places": 32
   },
   {
    "id": 1235965,
@@ -2838,21 +2981,102 @@
    "places": 32
   },
   {
-   "id": 1332129,
+   "id": 1269723,
    "debut": "2027-01-10",
-   "heure": "10:30",
-   "nom": "[Qualifier] Championnat de set hyperia city",
-   "boutique": 32440,
-   "inscrits": 9,
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 17084,
+   "inscrits": 31,
+   "places": 40
+  },
+  {
+   "id": 1270455,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Championnat de set 14 : Hyperia City chez Bartopia",
+   "boutique": 47488,
+   "inscrits": 8,
    "places": 24
   },
   {
-   "id": 1254442,
+   "id": 1272756,
    "debut": "2027-01-10",
-   "heure": "10:30",
+   "heure": "10:00",
+   "nom": "Championnat De Set Lorcana Hyperia City - GoRetroGaming",
+   "boutique": 2258,
+   "inscrits": 10,
+   "places": 32
+  },
+  {
+   "id": 1275299,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 2996,
+   "inscrits": 27,
+   "places": 48
+  },
+  {
+   "id": 1293518,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 19517,
+   "inscrits": 8,
+   "places": 16
+  },
+  {
+   "id": 1298456,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship ( liste d'attente qualificatif)",
+   "boutique": 2850,
+   "inscrits": 10,
+   "places": 20
+  },
+  {
+   "id": 1313401,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "✨Championnat Disney Lorcana: HYPERIA CITY",
+   "boutique": 3175,
+   "inscrits": 20,
+   "places": 20
+  },
+  {
+   "id": 1327149,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "POKEMOMS - Championnat de set 14 Hyperia City",
+   "boutique": 3923,
+   "inscrits": 1,
+   "places": 24
+  },
+  {
+   "id": 1329142,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "DImanche 10 Janvier - Hyperia City Set Championship - Arkenstore",
+   "boutique": 230,
+   "inscrits": 10,
+   "places": 20
+  },
+  {
+   "id": 1329497,
+   "debut": "2027-01-10",
+   "heure": "10:00",
    "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 19516,
-   "inscrits": 0,
+   "boutique": 19329,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
+   "id": 1349377,
+   "debut": "2027-01-10",
+   "heure": "10:00",
+   "nom": "Le Decompte Hyperia City Set Championship",
+   "boutique": 2993,
+   "inscrits": 5,
    "places": 32
   },
   {
@@ -2865,13 +3089,58 @@
    "places": 24
   },
   {
+   "id": 1254442,
+   "debut": "2027-01-10",
+   "heure": "10:30",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 19516,
+   "inscrits": 0,
+   "places": 32
+  },
+  {
+   "id": 1287200,
+   "debut": "2027-01-10",
+   "heure": "10:30",
+   "nom": "Draft Arena - Hyperia City Set Championship (10.01.27 - 10h30)",
+   "boutique": 24381,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
+   "id": 1332129,
+   "debut": "2027-01-10",
+   "heure": "10:30",
+   "nom": "[Qualifier] Championnat de set hyperia city",
+   "boutique": 32440,
+   "inscrits": 9,
+   "places": 24
+  },
+  {
    "id": 1235786,
    "debut": "2027-01-10",
    "heure": "11:00",
    "nom": "Sunday Morning Hyperia City Set Championship",
    "boutique": 14590,
-   "inscrits": 5,
+   "inscrits": 6,
    "places": 16
+  },
+  {
+   "id": 1287035,
+   "debut": "2027-01-10",
+   "heure": "11:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 13932,
+   "inscrits": 8,
+   "places": 8
+  },
+  {
+   "id": 1313532,
+   "debut": "2027-01-10",
+   "heure": "11:00",
+   "nom": "Championnat de SET 14",
+   "boutique": 3176,
+   "inscrits": 9,
+   "places": 10
   },
   {
    "id": 1321590,
@@ -2892,21 +3161,12 @@
    "places": 24
   },
   {
-   "id": 1313532,
-   "debut": "2027-01-10",
-   "heure": "11:00",
-   "nom": "Championnat de SET 14",
-   "boutique": 3176,
-   "inscrits": 9,
-   "places": 10
-  },
-  {
    "id": 1298167,
    "debut": "2027-01-10",
    "heure": "11:30",
    "nom": "LCDB Lille - Championnat de Set chapitre 14",
    "boutique": 19367,
-   "inscrits": 16,
+   "inscrits": 17,
    "places": 24
   },
   {
@@ -2915,7 +3175,7 @@
    "heure": "12:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
    "boutique": 3886,
-   "inscrits": 3,
+   "inscrits": 4,
    "places": 24
   },
   {
@@ -2937,39 +3197,12 @@
    "places": 16
   },
   {
-   "id": 1325697,
+   "id": 1008158,
    "debut": "2027-01-10",
    "heure": "14:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 66177,
-   "inscrits": 2,
-   "places": 32
-  },
-  {
-   "id": 1296163,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 27986,
-   "inscrits": 15,
-   "places": 16
-  },
-  {
-   "id": 1261572,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 1758,
-   "inscrits": 23,
-   "places": 24
-  },
-  {
-   "id": 1313544,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 3049,
-   "inscrits": 5,
+   "boutique": 2989,
+   "inscrits": 0,
    "places": 16
   },
   {
@@ -2982,21 +3215,48 @@
    "places": 30
   },
   {
-   "id": 1008158,
-   "debut": "2027-01-10",
-   "heure": "14:00",
-   "nom": "Sunday Afternoon Hyperia City Set Championship",
-   "boutique": 2989,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
    "id": 1257869,
    "debut": "2027-01-10",
    "heure": "14:00",
    "nom": "Sunday Afternoon Hyperia City Set Championship",
    "boutique": 2351,
    "inscrits": 5,
+   "places": 32
+  },
+  {
+   "id": 1261572,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 1758,
+   "inscrits": 23,
+   "places": 24
+  },
+  {
+   "id": 1296163,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 27986,
+   "inscrits": 15,
+   "places": 16
+  },
+  {
+   "id": 1313544,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 3049,
+   "inscrits": 5,
+   "places": 16
+  },
+  {
+   "id": 1325697,
+   "debut": "2027-01-10",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Hyperia City Set Championship",
+   "boutique": 66177,
+   "inscrits": 2,
    "places": 32
   },
   {
@@ -3027,12 +3287,32 @@
    "places": 32
   },
   {
+   "id": 1310898,
+   "debut": "2027-01-12",
+   "heure": "19:30",
+   "nom": "Ligue du mardi soir",
+   "boutique": 1132,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
+   "id": 1327235,
+   "debut": "2027-01-15",
+   "heure": "16:00",
+   "nom": "Ligue Lorcana 15/01/27",
+   "boutique": 3448,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "ligue"
+  },
+  {
    "id": 1295907,
    "debut": "2027-01-16",
    "heure": "09:30",
    "nom": "Championnat de Set Faches City !",
    "boutique": 54979,
-   "inscrits": 7,
+   "inscrits": 8,
    "places": 16
   },
   {
@@ -3043,33 +3323,6 @@
    "boutique": 2644,
    "inscrits": 3,
    "places": 16
-  },
-  {
-   "id": 1296099,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 1527,
-   "inscrits": 0,
-   "places": 12
-  },
-  {
-   "id": 1329410,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Hyperia City Set Championship",
-   "boutique": 738,
-   "inscrits": 0,
-   "places": 14
-  },
-  {
-   "id": 1344271,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "[Qualifier Vernon] Samedi 16 Janvier : Championnat de set 14",
-   "boutique": 15940,
-   "inscrits": 15,
-   "places": 24
   },
   {
    "id": 1252313,
@@ -3090,33 +3343,6 @@
    "places": 16
   },
   {
-   "id": 1300664,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "[Qualifier] Hyperia City Set Championship",
-   "boutique": 638,
-   "inscrits": 14,
-   "places": 32
-  },
-  {
-   "id": 1300209,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 17050,
-   "inscrits": 3,
-   "places": 20
-  },
-  {
-   "id": 1296190,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Championnat de set Hyperia City LTDJ 16 Janvier 2027",
-   "boutique": 3074,
-   "inscrits": 15,
-   "places": 32
-  },
-  {
    "id": 1270088,
    "debut": "2027-01-16",
    "heure": "10:00",
@@ -3135,6 +3361,78 @@
    "places": 32
   },
   {
+   "id": 1296099,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 1527,
+   "inscrits": 0,
+   "places": 12
+  },
+  {
+   "id": 1296190,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championnat de set Hyperia City LTDJ 16 Janvier 2027",
+   "boutique": 3074,
+   "inscrits": 15,
+   "places": 32
+  },
+  {
+   "id": 1296224,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 3036,
+   "inscrits": 4,
+   "places": 24
+  },
+  {
+   "id": 1298266,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championnat de Set Hyperia City",
+   "boutique": 382,
+   "inscrits": 1,
+   "places": 24
+  },
+  {
+   "id": 1300209,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 17050,
+   "inscrits": 3,
+   "places": 20
+  },
+  {
+   "id": 1300664,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "[Qualifier] Hyperia City Set Championship",
+   "boutique": 638,
+   "inscrits": 14,
+   "places": 32
+  },
+  {
+   "id": 1317461,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Championnat de set 14 (Qualifier), La Tanière du Jeu du 16 Janvier 2027 (au carré des associations)",
+   "boutique": 2963,
+   "inscrits": 19,
+   "places": 32
+  },
+  {
+   "id": 1329410,
+   "debut": "2027-01-16",
+   "heure": "10:00",
+   "nom": "Hyperia City Set Championship",
+   "boutique": 738,
+   "inscrits": 0,
+   "places": 14
+  },
+  {
    "id": 1337562,
    "debut": "2027-01-16",
    "heure": "10:00",
@@ -3144,21 +3442,12 @@
    "places": 32
   },
   {
-   "id": 1317461,
+   "id": 1344271,
    "debut": "2027-01-16",
    "heure": "10:00",
-   "nom": "Championnat de set 14 (Qualifier), La Tanière du Jeu du 16 Janvier 2027 (au carré des associations)",
-   "boutique": 2963,
-   "inscrits": 14,
-   "places": 32
-  },
-  {
-   "id": 1298266,
-   "debut": "2027-01-16",
-   "heure": "10:00",
-   "nom": "Championnat de Set Hyperia City",
-   "boutique": 382,
-   "inscrits": 0,
+   "nom": "[Qualifier Vernon] Samedi 16 Janvier : Championnat de set 14",
+   "boutique": 15940,
+   "inscrits": 15,
    "places": 24
   },
   {
@@ -3171,6 +3460,24 @@
    "places": 16
   },
   {
+   "id": 1167140,
+   "debut": "2027-01-16",
+   "heure": "10:30",
+   "nom": "TOUL - LORCANA - Championnat de Set Hyperia City",
+   "boutique": 2865,
+   "inscrits": 3,
+   "places": 12
+  },
+  {
+   "id": 1225060,
+   "debut": "2027-01-16",
+   "heure": "10:30",
+   "nom": "Qualifier Saturday Morning Hyperia City Set Championship",
+   "boutique": 2885,
+   "inscrits": 29,
+   "places": 48
+  },
+  {
    "id": 1264317,
    "debut": "2027-01-16",
    "heure": "10:30",
@@ -3178,15 +3485,6 @@
    "boutique": 412,
    "inscrits": 15,
    "places": 28
-  },
-  {
-   "id": 1282244,
-   "debut": "2027-01-16",
-   "heure": "10:30",
-   "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 3187,
-   "inscrits": 24,
-   "places": 24
   },
   {
    "id": 1272580,
@@ -3198,31 +3496,13 @@
    "places": 16
   },
   {
-   "id": 1225060,
+   "id": 1282244,
    "debut": "2027-01-16",
    "heure": "10:30",
-   "nom": "Qualifier Saturday Morning Hyperia City Set Championship",
-   "boutique": 2885,
-   "inscrits": 28,
-   "places": 48
-  },
-  {
-   "id": 1339419,
-   "debut": "2027-01-16",
-   "heure": "10:30",
-   "nom": "Qualifier - Championnat de set Hyperia City - LORCANA",
-   "boutique": 3796,
-   "inscrits": 16,
-   "places": 40
-  },
-  {
-   "id": 1167140,
-   "debut": "2027-01-16",
-   "heure": "10:30",
-   "nom": "TOUL - LORCANA - Championnat de Set Hyperia City",
-   "boutique": 2865,
-   "inscrits": 3,
-   "places": 12
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 3187,
+   "inscrits": 24,
+   "places": 24
   },
   {
    "id": 1321578,
@@ -3232,6 +3512,15 @@
    "boutique": 3045,
    "inscrits": 18,
    "places": 24
+  },
+  {
+   "id": 1339419,
+   "debut": "2027-01-16",
+   "heure": "10:30",
+   "nom": "Qualifier - Championnat de set Hyperia City - LORCANA",
+   "boutique": 3796,
+   "inscrits": 17,
+   "places": 40
   },
   {
    "id": 1347416,
@@ -3270,15 +3559,6 @@
    "places": 16
   },
   {
-   "id": 1332156,
-   "debut": "2027-01-16",
-   "heure": "13:30",
-   "nom": "[Qualifier] Championnat de Set Hyperia City du samedi 16 janvier - Ludivers",
-   "boutique": 3180,
-   "inscrits": 4,
-   "places": 64
-  },
-  {
    "id": 1319316,
    "debut": "2027-01-16",
    "heure": "13:30",
@@ -3286,6 +3566,15 @@
    "boutique": 3939,
    "inscrits": 4,
    "places": 16
+  },
+  {
+   "id": 1332156,
+   "debut": "2027-01-16",
+   "heure": "13:30",
+   "nom": "[Qualifier] Championnat de Set Hyperia City du samedi 16 janvier - Ludivers",
+   "boutique": 3180,
+   "inscrits": 4,
+   "places": 64
   },
   {
    "id": 1342740,
@@ -3297,6 +3586,16 @@
    "places": 20
   },
   {
+   "id": 1207480,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Weekly Play (Constructed)",
+   "boutique": 3027,
+   "inscrits": 2,
+   "places": 16,
+   "genre": "ligue"
+  },
+  {
    "id": 1269777,
    "debut": "2027-01-16",
    "heure": "14:00",
@@ -3304,24 +3603,6 @@
    "boutique": 3131,
    "inscrits": 14,
    "places": 44
-  },
-  {
-   "id": 1339425,
-   "debut": "2027-01-16",
-   "heure": "14:00",
-   "nom": "CHAMPIONNAT DE SET LORCANA - Chapitre 14 Hyperia City - GAME ME MORE",
-   "boutique": 1847,
-   "inscrits": 1,
-   "places": 24
-  },
-  {
-   "id": 1337409,
-   "debut": "2027-01-16",
-   "heure": "14:00",
-   "nom": "Saturday Afternoon Hyperia City Set Championship",
-   "boutique": 2073,
-   "inscrits": 1,
-   "places": 16
   },
   {
    "id": 1309045,
@@ -3339,6 +3620,24 @@
    "nom": "Saturday Afternoon Hyperia City Set Championship",
    "boutique": 2932,
    "inscrits": 8,
+   "places": 24
+  },
+  {
+   "id": 1337409,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 2073,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
+   "id": 1339425,
+   "debut": "2027-01-16",
+   "heure": "14:00",
+   "nom": "CHAMPIONNAT DE SET LORCANA - Chapitre 14 Hyperia City - GAME ME MORE",
+   "boutique": 1847,
+   "inscrits": 1,
    "places": 24
   },
   {
@@ -3374,7 +3673,7 @@
    "heure": "21:30",
    "nom": "Disney Lorcana TCG Championnat de set Hyperia City",
    "boutique": 4053,
-   "inscrits": 12,
+   "inscrits": 13,
    "places": 16
   },
   {
@@ -3383,8 +3682,17 @@
    "heure": "22:00",
    "nom": "non qualifier Hyperia City Set Championship",
    "boutique": 2092,
-   "inscrits": 28,
+   "inscrits": 27,
    "places": 30
+  },
+  {
+   "id": 1287193,
+   "debut": "2027-01-16",
+   "heure": "22:30",
+   "nom": "Saturday Night Hyperia City Set Championship",
+   "boutique": 15358,
+   "inscrits": 4,
+   "places": 16
   },
   {
    "id": 1330824,
@@ -3393,15 +3701,6 @@
    "nom": "Sunday Night Hyperia City Set Championship",
    "boutique": 244,
    "inscrits": 14,
-   "places": 32
-  },
-  {
-   "id": 1327171,
-   "debut": "2027-01-17",
-   "heure": "09:00",
-   "nom": "[Qualifier] Hyperia City Set Championship",
-   "boutique": 3103,
-   "inscrits": 19,
    "places": 32
   },
   {
@@ -3414,13 +3713,13 @@
    "places": 32
   },
   {
-   "id": 1258252,
+   "id": 1327171,
    "debut": "2027-01-17",
-   "heure": "09:30",
-   "nom": "Trop fastoche Hyperia City championnat de set",
-   "boutique": 49468,
-   "inscrits": 24,
-   "places": 24
+   "heure": "09:00",
+   "nom": "[Qualifier] Hyperia City Set Championship",
+   "boutique": 3103,
+   "inscrits": 20,
+   "places": 32
   },
   {
    "id": 1235553,
@@ -3432,85 +3731,13 @@
    "places": 24
   },
   {
-   "id": 1330835,
+   "id": 1258252,
    "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 3186,
-   "inscrits": 0,
-   "places": 48
-  },
-  {
-   "id": 1300204,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "🏆✨ [QUALIFIER] CHAMPIONNAT DE SET – HYPERIA CITY ✨🏆",
-   "boutique": 17000,
-   "inscrits": 19,
-   "places": 32
-  },
-  {
-   "id": 1315126,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set : Hyperia City",
-   "boutique": 3019,
-   "inscrits": 4,
-   "places": 16
-  },
-  {
-   "id": 1235646,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "QUALIFIER : Championnat de Set : Hyperia City- Geek Factory Touques",
-   "boutique": 2086,
-   "inscrits": 6,
+   "heure": "09:30",
+   "nom": "Trop fastoche Hyperia City championnat de set",
+   "boutique": 49468,
+   "inscrits": 24,
    "places": 24
-  },
-  {
-   "id": 1327100,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "ELDAR - QUALIFIER Hyperia City Set Championship",
-   "boutique": 740,
-   "inscrits": 14,
-   "places": 32
-  },
-  {
-   "id": 1302352,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Hyperia City set Championship",
-   "boutique": 2945,
-   "inscrits": 5,
-   "places": 50
-  },
-  {
-   "id": 1300401,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set Hyperia City",
-   "boutique": 50890,
-   "inscrits": 8,
-   "places": 24
-  },
-  {
-   "id": 1325221,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat : Hyperia City de la Taverne du Gobelin Farci",
-   "boutique": 2966,
-   "inscrits": 23,
-   "places": 64
-  },
-  {
-   "id": 1293833,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Disney Lorcana - Championnat de set Chapitre 14",
-   "boutique": 2669,
-   "inscrits": 20,
-   "places": 20
   },
   {
    "id": 1188150,
@@ -3522,6 +3749,15 @@
    "places": 20
   },
   {
+   "id": 1235646,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "QUALIFIER : Championnat de Set : Hyperia City- Geek Factory Touques",
+   "boutique": 2086,
+   "inscrits": 6,
+   "places": 24
+  },
+  {
    "id": 1270164,
    "debut": "2027-01-17",
    "heure": "10:00",
@@ -3529,24 +3765,6 @@
    "boutique": 2908,
    "inscrits": 13,
    "places": 24
-  },
-  {
-   "id": 1281853,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "Championnat de set Hypéria city",
-   "boutique": 65639,
-   "inscrits": 0,
-   "places": 16
-  },
-  {
-   "id": 1333227,
-   "debut": "2027-01-17",
-   "heure": "10:00",
-   "nom": "(Qualifier) Sunday Morning Hyperia City Set Championship",
-   "boutique": 5031,
-   "inscrits": 25,
-   "places": 32
   },
   {
    "id": 1277982,
@@ -3558,13 +3776,68 @@
    "places": 32
   },
   {
+   "id": 1281853,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat de set Hypéria city",
+   "boutique": 65639,
+   "inscrits": 0,
+   "places": 16
+  },
+  {
    "id": 1285024,
    "debut": "2027-01-17",
    "heure": "10:00",
    "nom": "Championnat de set Hyperia city",
    "boutique": 1438,
-   "inscrits": 14,
+   "inscrits": 12,
    "places": 17
+  },
+  {
+   "id": 1287230,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 2548,
+   "inscrits": 53,
+   "places": 64,
+   "genre": "qualificatif"
+  },
+  {
+   "id": 1293833,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Disney Lorcana - Championnat de set Chapitre 14",
+   "boutique": 2669,
+   "inscrits": 20,
+   "places": 20
+  },
+  {
+   "id": 1300204,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "🏆✨ [QUALIFIER] CHAMPIONNAT DE SET – HYPERIA CITY ✨🏆",
+   "boutique": 17000,
+   "inscrits": 19,
+   "places": 32
+  },
+  {
+   "id": 1300401,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat de set Hyperia City",
+   "boutique": 50890,
+   "inscrits": 8,
+   "places": 24
+  },
+  {
+   "id": 1302352,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Hyperia City set Championship",
+   "boutique": 2945,
+   "inscrits": 5,
+   "places": 50
   },
   {
    "id": 1313760,
@@ -3576,12 +3849,48 @@
    "places": 30
   },
   {
-   "id": 1254202,
+   "id": 1315126,
    "debut": "2027-01-17",
-   "heure": "10:30",
-   "nom": "Championnat de Set RuniK [COMPLET]",
-   "boutique": 4162,
-   "inscrits": 31,
+   "heure": "10:00",
+   "nom": "Championnat de set : Hyperia City",
+   "boutique": 3019,
+   "inscrits": 4,
+   "places": 16
+  },
+  {
+   "id": 1325221,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Championnat : Hyperia City de la Taverne du Gobelin Farci",
+   "boutique": 2966,
+   "inscrits": 23,
+   "places": 64
+  },
+  {
+   "id": 1327100,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "ELDAR - QUALIFIER Hyperia City Set Championship",
+   "boutique": 740,
+   "inscrits": 13,
+   "places": 32
+  },
+  {
+   "id": 1330835,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 3186,
+   "inscrits": 0,
+   "places": 48
+  },
+  {
+   "id": 1333227,
+   "debut": "2027-01-17",
+   "heure": "10:00",
+   "nom": "(Qualifier) Sunday Morning Hyperia City Set Championship",
+   "boutique": 5031,
+   "inscrits": 25,
    "places": 32
   },
   {
@@ -3594,13 +3903,13 @@
    "places": 24
   },
   {
-   "id": 1330829,
+   "id": 1254202,
    "debut": "2027-01-17",
    "heure": "10:30",
-   "nom": "[Qualifer] Hyperia City Set Championship",
-   "boutique": 3195,
-   "inscrits": 0,
-   "places": 24
+   "nom": "Championnat de Set RuniK [COMPLET]",
+   "boutique": 4162,
+   "inscrits": 31,
+   "places": 32
   },
   {
    "id": 1287243,
@@ -3608,8 +3917,17 @@
    "heure": "10:30",
    "nom": "Championnat de Set : Hyperia City [Qualifier] [Legendary]",
    "boutique": 2913,
-   "inscrits": 39,
+   "inscrits": 38,
    "places": 40
+  },
+  {
+   "id": 1330829,
+   "debut": "2027-01-17",
+   "heure": "10:30",
+   "nom": "[Qualifer] Hyperia City Set Championship",
+   "boutique": 3195,
+   "inscrits": 0,
+   "places": 24
   },
   {
    "id": 1293980,
@@ -3639,30 +3957,21 @@
    "places": 32
   },
   {
+   "id": 1284568,
+   "debut": "2027-01-17",
+   "heure": "14:00",
+   "nom": "[Qualifier] Hyperia City : Championnat de set",
+   "boutique": 4557,
+   "inscrits": 19,
+   "places": 32
+  },
+  {
    "id": 1304597,
    "debut": "2027-01-17",
    "heure": "14:00",
    "nom": "Championnat de set 14",
    "boutique": 3079,
    "inscrits": 4,
-   "places": 16
-  },
-  {
-   "id": 1284568,
-   "debut": "2027-01-17",
-   "heure": "14:00",
-   "nom": "[Qualifier] Hyperia City : Championnat de set",
-   "boutique": 4557,
-   "inscrits": 16,
-   "places": 32
-  },
-  {
-   "id": 1345651,
-   "debut": "2027-01-17",
-   "heure": "14:30",
-   "nom": "Championnat de set Hyperia City",
-   "boutique": 15017,
-   "inscrits": 0,
    "places": 16
   },
   {
@@ -3675,12 +3984,21 @@
    "places": 30
   },
   {
+   "id": 1345651,
+   "debut": "2027-01-17",
+   "heure": "14:30",
+   "nom": "Championnat de set Hyperia City",
+   "boutique": 15017,
+   "inscrits": 0,
+   "places": 16
+  },
+  {
    "id": 1225013,
    "debut": "2027-01-17",
    "heure": "22:00",
    "nom": "Dimanche 17/01/2027 Hyperia City Set Championship",
    "boutique": 5419,
-   "inscrits": 18,
+   "inscrits": 24,
    "places": 24
   },
   {
@@ -3702,6 +4020,16 @@
    "places": 24
   },
   {
+   "id": 1310899,
+   "debut": "2027-01-19",
+   "heure": "19:30",
+   "nom": "Ligue du mardi soir",
+   "boutique": 1132,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
    "id": 1270107,
    "debut": "2027-01-22",
    "heure": "11:15",
@@ -3720,6 +4048,36 @@
    "places": 32
   },
   {
+   "id": 1327237,
+   "debut": "2027-01-22",
+   "heure": "16:00",
+   "nom": "Ligue Lorcana 22/01/27",
+   "boutique": 3448,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "ligue"
+  },
+  {
+   "id": 1349331,
+   "debut": "2027-01-22",
+   "heure": "18:30",
+   "nom": "Friday Afternoon Weekly Play (Constructed)",
+   "boutique": 3059,
+   "inscrits": 2,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
+   "id": 1327246,
+   "debut": "2027-01-22",
+   "heure": "18:45",
+   "nom": "Tournoi Lorcana 22/01/27",
+   "boutique": 3448,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "tournoi"
+  },
+  {
    "id": 1247485,
    "debut": "2027-01-22",
    "heure": "19:00",
@@ -3727,15 +4085,6 @@
    "boutique": 3043,
    "inscrits": 0,
    "places": 16
-  },
-  {
-   "id": 1329640,
-   "debut": "2027-01-22",
-   "heure": "20:00",
-   "nom": "World Of TCG // Set Championship Hyperia City",
-   "boutique": 24827,
-   "inscrits": 12,
-   "places": 12
   },
   {
    "id": 1269716,
@@ -3747,13 +4096,32 @@
    "places": 12
   },
   {
-   "id": 1337399,
+   "id": 1329640,
+   "debut": "2027-01-22",
+   "heure": "20:00",
+   "nom": "World Of TCG // Set Championship Hyperia City",
+   "boutique": 24827,
+   "inscrits": 12,
+   "places": 12
+  },
+  {
+   "id": 1044586,
    "debut": "2027-01-23",
-   "heure": "10:00",
+   "heure": "09:30",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 1477,
-   "inscrits": 8,
-   "places": 16
+   "boutique": 3027,
+   "inscrits": 17,
+   "places": 32,
+   "genre": "qualificatif"
+  },
+  {
+   "id": 1310903,
+   "debut": "2027-01-23",
+   "heure": "09:30",
+   "nom": "Leloupbar \"Hyperia City Set Championship\"",
+   "boutique": 3026,
+   "inscrits": 0,
+   "places": 24
   },
   {
    "id": 1256367,
@@ -3765,6 +4133,15 @@
    "places": 8
   },
   {
+   "id": 1321735,
+   "debut": "2027-01-23",
+   "heure": "10:00",
+   "nom": "Saturday Morning Hyperia City Set Championship",
+   "boutique": 3167,
+   "inscrits": 1,
+   "places": 16
+  },
+  {
    "id": 1336188,
    "debut": "2027-01-23",
    "heure": "10:00",
@@ -3774,12 +4151,12 @@
    "places": 32
   },
   {
-   "id": 1321735,
+   "id": 1337399,
    "debut": "2027-01-23",
    "heure": "10:00",
    "nom": "Saturday Morning Hyperia City Set Championship",
-   "boutique": 3167,
-   "inscrits": 1,
+   "boutique": 1477,
+   "inscrits": 8,
    "places": 16
   },
   {
@@ -3792,15 +4169,6 @@
    "places": 24
   },
   {
-   "id": 1248957,
-   "debut": "2027-01-23",
-   "heure": "10:30",
-   "nom": "LUDIK - Championnat de set Hyperia City",
-   "boutique": 3174,
-   "inscrits": 8,
-   "places": 24
-  },
-  {
    "id": 1247465,
    "debut": "2027-01-23",
    "heure": "10:30",
@@ -3810,12 +4178,30 @@
    "places": 20
   },
   {
+   "id": 1248957,
+   "debut": "2027-01-23",
+   "heure": "10:30",
+   "nom": "LUDIK - Championnat de set Hyperia City",
+   "boutique": 3174,
+   "inscrits": 8,
+   "places": 24
+  },
+  {
    "id": 1298563,
    "debut": "2027-01-23",
    "heure": "10:30",
    "nom": "Saturday Night Hyperia City Set Championship",
    "boutique": 3076,
    "inscrits": 16,
+   "places": 16
+  },
+  {
+   "id": 1315763,
+   "debut": "2027-01-23",
+   "heure": "10:30",
+   "nom": "Hyperia City Set Championship à Tanigami Genève",
+   "boutique": 4544,
+   "inscrits": 15,
    "places": 16
   },
   {
@@ -3864,13 +4250,13 @@
    "places": 34
   },
   {
-   "id": 1284493,
+   "id": 1136988,
    "debut": "2027-01-23",
    "heure": "14:00",
-   "nom": "Lorcana championnat de set",
-   "boutique": 21319,
-   "inscrits": 8,
-   "places": 16
+   "nom": "Championnat de set - Hyperia City",
+   "boutique": 14582,
+   "inscrits": 4,
+   "places": 12
   },
   {
    "id": 1280283,
@@ -3882,22 +4268,22 @@
    "places": 32
   },
   {
+   "id": 1284493,
+   "debut": "2027-01-23",
+   "heure": "14:00",
+   "nom": "Lorcana championnat de set",
+   "boutique": 21319,
+   "inscrits": 8,
+   "places": 16
+  },
+  {
    "id": 1305088,
    "debut": "2027-01-23",
    "heure": "14:00",
    "nom": "Qualifier Saturday Afternoon Hyperia City Set Championship",
    "boutique": 43629,
-   "inscrits": 31,
+   "inscrits": 32,
    "places": 32
-  },
-  {
-   "id": 1136988,
-   "debut": "2027-01-23",
-   "heure": "14:00",
-   "nom": "Championnat de set - Hyperia City",
-   "boutique": 14582,
-   "inscrits": 4,
-   "places": 12
   },
   {
    "id": 1289706,
@@ -3907,6 +4293,15 @@
    "boutique": 3067,
    "inscrits": 0,
    "places": 14
+  },
+  {
+   "id": 1349508,
+   "debut": "2027-01-23",
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Hyperia City Set Championship",
+   "boutique": 3062,
+   "inscrits": 1,
+   "places": 8
   },
   {
    "id": 1167144,
@@ -3954,6 +4349,15 @@
    "places": 32
   },
   {
+   "id": 1349426,
+   "debut": "2027-01-24",
+   "heure": "09:20",
+   "nom": "Championnat de Set Hyperia City",
+   "boutique": 2964,
+   "inscrits": 1,
+   "places": 24
+  },
+  {
    "id": 1334433,
    "debut": "2027-01-24",
    "heure": "09:30",
@@ -3963,40 +4367,13 @@
    "places": 30
   },
   {
-   "id": 1267380,
+   "id": 1349424,
    "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Championnat de Set Hyperia City",
-   "boutique": 2929,
+   "heure": "09:30",
+   "nom": "Championnat de Set Hypéria City",
+   "boutique": 2964,
    "inscrits": 0,
-   "places": 32
-  },
-  {
-   "id": 1284559,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Championnat de set 14 - Hyperia City",
-   "boutique": 2995,
-   "inscrits": 14,
-   "places": 32
-  },
-  {
-   "id": 1315128,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Championnat Contrées Inconnues set 14",
-   "boutique": 2165,
-   "inscrits": 12,
-   "places": 12
-  },
-  {
-   "id": 1342573,
-   "debut": "2027-01-24",
-   "heure": "10:00",
-   "nom": "Championnat de Set \"Hyperia City\" - Dimanche 24 Janvier",
-   "boutique": 3865,
-   "inscrits": 5,
-   "places": 40
+   "places": 24
   },
   {
    "id": 1188688,
@@ -4008,13 +4385,50 @@
    "places": 34
   },
   {
-   "id": 1330818,
+   "id": 1241203,
    "debut": "2027-01-24",
    "heure": "10:00",
-   "nom": "Sunday Morning Hyperia City Set Championship",
-   "boutique": 3800,
-   "inscrits": 2,
+   "nom": "Hyperia City Set Championship - Qualif pour Local Qualifier !!",
+   "boutique": 3059,
+   "inscrits": 32,
+   "places": 32,
+   "genre": "qualificatif"
+  },
+  {
+   "id": 1267380,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Championnat de Set Hyperia City",
+   "boutique": 2929,
+   "inscrits": 1,
+   "places": 32
+  },
+  {
+   "id": 1284559,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Championnat de set 14 - Hyperia City",
+   "boutique": 2995,
+   "inscrits": 15,
+   "places": 32
+  },
+  {
+   "id": 1313071,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Champion set chap 14",
+   "boutique": 1402,
+   "inscrits": 5,
    "places": 16
+  },
+  {
+   "id": 1315128,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Championnat Contrées Inconnues set 14",
+   "boutique": 2165,
+   "inscrits": 12,
+   "places": 12
   },
   {
    "id": 1330815,
@@ -4026,13 +4440,22 @@
    "places": 28
   },
   {
-   "id": 1313071,
+   "id": 1330818,
    "debut": "2027-01-24",
    "heure": "10:00",
-   "nom": "Champion set chap 14",
-   "boutique": 1402,
-   "inscrits": 5,
+   "nom": "Sunday Morning Hyperia City Set Championship",
+   "boutique": 3800,
+   "inscrits": 2,
    "places": 16
+  },
+  {
+   "id": 1342573,
+   "debut": "2027-01-24",
+   "heure": "10:00",
+   "nom": "Championnat de Set \"Hyperia City\" - Dimanche 24 Janvier",
+   "boutique": 3865,
+   "inscrits": 5,
+   "places": 40
   },
   {
    "id": 1327031,
@@ -4049,7 +4472,7 @@
    "heure": "11:00",
    "nom": "[Qualifier] Championnat Hyperia City - Lorcameeple",
    "boutique": 286,
-   "inscrits": 23,
+   "inscrits": 24,
    "places": 32
   },
   {
@@ -4096,6 +4519,1849 @@
    "boutique": 19467,
    "inscrits": 24,
    "places": 28
+  },
+  {
+   "id": 1310900,
+   "debut": "2027-01-26",
+   "heure": "19:30",
+   "nom": "Ligue du mardi soir",
+   "boutique": 1132,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
+   "id": 1327241,
+   "debut": "2027-01-29",
+   "heure": "16:00",
+   "nom": "Ligue Lorcana 29/01/27",
+   "boutique": 3448,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "ligue"
+  },
+  {
+   "id": 1310901,
+   "debut": "2027-02-02",
+   "heure": "19:30",
+   "nom": "Ligue du mardi soir",
+   "boutique": 1132,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
+   "id": 1311859,
+   "debut": "2027-02-05",
+   "heure": "10:00",
+   "nom": "Lorcana \"Entrez en Encresombre\" - Avant-première",
+   "boutique": 3350,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1277563,
+   "debut": "2027-02-05",
+   "heure": "14:30",
+   "nom": "Friday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2645,
+   "inscrits": 5,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1295937,
+   "debut": "2027-02-05",
+   "heure": "18:00",
+   "nom": "The Inkdark Prerelease (Sealed)",
+   "boutique": 66288,
+   "inscrits": 1,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1296157,
+   "debut": "2027-02-05",
+   "heure": "18:00",
+   "nom": "05/02 Into the Inkdark Prerelease (Sealed) - Ludiworld",
+   "boutique": 3183,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1319135,
+   "debut": "2027-02-05",
+   "heure": "18:00",
+   "nom": "Avant Première Disney Lorcana Set 15 Entrez en EncreSombre - GoRetroGaming",
+   "boutique": 2258,
+   "inscrits": 13,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1241204,
+   "debut": "2027-02-05",
+   "heure": "18:30",
+   "nom": "Friday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3059,
+   "inscrits": 7,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1015581,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3196,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 32.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1176449,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 1155,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1223477,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2973,
+   "inscrits": 2,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1230839,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Scellé d'AP 1 - Set 15 - Entrez en Encresombre",
+   "boutique": 3178,
+   "inscrits": 5,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1245915,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant première Into the Inkdark",
+   "boutique": 292,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1260547,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant-Première Entrez en Encoresombre",
+   "boutique": 13835,
+   "inscrits": 2,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1267905,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4255,
+   "inscrits": 1,
+   "places": 22,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1275521,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant première 1/3 Into the Inkdark Prerelease (Sealed)",
+   "boutique": 17084,
+   "inscrits": 19,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296164,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 23542,
+   "inscrits": 6,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1304660,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 14832,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321425,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant première Entrez en Encresombre  à GORAKOU Vendredi",
+   "boutique": 16656,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1332166,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant-Première Lorcana Into the Inkdark (Sealed) - Vendredi soir",
+   "boutique": 73822,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337778,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2973,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1344324,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "AP Lorcana set 15 n°1 : \"Entrez en EncreSombre\" - Chifoumi",
+   "boutique": 810,
+   "inscrits": 12,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1349620,
+   "debut": "2027-02-05",
+   "heure": "19:00",
+   "nom": "Avant-Première Entrez en Encresombre - RPG - 05.02.2027",
+   "boutique": 4096,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313563,
+   "debut": "2027-02-05",
+   "heure": "19:15",
+   "nom": "Saturday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3795,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1137387,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3043,
+   "inscrits": 0,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1242713,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2927,
+   "inscrits": 2,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1284500,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 56732,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1289651,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Avant-Première Into the Inkdark by La Ligue du Jeu",
+   "boutique": 2906,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296132,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3067,
+   "inscrits": 0,
+   "places": 14,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1311455,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 05/02",
+   "boutique": 24244,
+   "inscrits": 3,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1325182,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 14589,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1325491,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Philibert - Lorcana - Avant-première Entrez en Encresombre",
+   "boutique": 3831,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1349480,
+   "debut": "2027-02-05",
+   "heure": "19:30",
+   "nom": "Avant-Première \"Entrez en Encresombre\" du Vendredi 5 Février - Ludivers",
+   "boutique": 3180,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1238833,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 206,
+   "inscrits": 0,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296073,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4344,
+   "inscrits": 12,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1298100,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2962,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321453,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Friday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2694,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321591,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Avant-Première Lorcana Into The InkDark ! La Caverne D'Asgard",
+   "boutique": 30266,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1334389,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Lorcana - AP - Encresombre",
+   "boutique": 2878,
+   "inscrits": 3,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337722,
+   "debut": "2027-02-05",
+   "heure": "20:00",
+   "nom": "Avant-première Set 15 Entrez en Encresombre",
+   "boutique": 4557,
+   "inscrits": 0,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1268241,
+   "debut": "2027-02-06",
+   "heure": "01:00",
+   "nom": "🔥 Avant Première Entrez en Encresombre Chez Oupi !",
+   "boutique": 3731,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296160,
+   "debut": "2027-02-06",
+   "heure": "09:15",
+   "nom": "06/02 Into the Inkdark Prerelease (Sealed) - Ludiworld",
+   "boutique": 3183,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1252318,
+   "debut": "2027-02-06",
+   "heure": "09:30",
+   "nom": "Saturday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 65372,
+   "inscrits": 8,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 30.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1264256,
+   "debut": "2027-02-06",
+   "heure": "09:30",
+   "nom": "Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3027,
+   "inscrits": 3,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1245918,
+   "debut": "2027-02-06",
+   "heure": "10:00",
+   "nom": "Avant première Into the Inkdark",
+   "boutique": 292,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1260565,
+   "debut": "2027-02-06",
+   "heure": "10:00",
+   "nom": "Avant-première \"Into the Inkdark\" #1",
+   "boutique": 5255,
+   "inscrits": 2,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1279973,
+   "debut": "2027-02-06",
+   "heure": "10:00",
+   "nom": "Avant-Première Into the Inkdark Prerelease - Autour des Jeux",
+   "boutique": 301,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321487,
+   "debut": "2027-02-06",
+   "heure": "10:00",
+   "nom": "Saturday Morning Into the Inkdark Prerelease (Pack Rush)",
+   "boutique": 2694,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 8.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1329641,
+   "debut": "2027-02-06",
+   "heure": "10:00",
+   "nom": "World Of TCG // AP Entrez en Encresombre",
+   "boutique": 24827,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1311511,
+   "debut": "2027-02-06",
+   "heure": "11:30",
+   "nom": "Saturday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3795,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1308788,
+   "debut": "2027-02-06",
+   "heure": "12:00",
+   "nom": "Avant-Premiere Chapitre 15 : Encresombre",
+   "boutique": 4089,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1295978,
+   "debut": "2027-02-06",
+   "heure": "13:00",
+   "nom": "Avant-première Chapitre 15 \"Entrez en Encresombre\" !",
+   "boutique": 34057,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296140,
+   "debut": "2027-02-06",
+   "heure": "13:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2885,
+   "inscrits": 3,
+   "places": 18,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1074481,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3719,
+   "inscrits": 3,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1158113,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "NANCY - LORCANA - Avant-Première Into The Inkdark",
+   "boutique": 2864,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1158122,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "TOUL - Lorcana - Avant-Première Into The Inkdark",
+   "boutique": 2865,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1158124,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "PAM - Lorcana - Avant-Première Into The Inkdark",
+   "boutique": 2866,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1226602,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant Première Lorcana set 15 Entrez en Encresombre (Sealed)",
+   "boutique": 18578,
+   "inscrits": 1,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1245910,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Pack Rush)",
+   "boutique": 4353,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Pack Rush"
+  },
+  {
+   "id": 1258021,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Disney Lorcana Avant-Première Into the Inkdark",
+   "boutique": 4201,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1260566,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant-première \"Into the Inkdark\" #2",
+   "boutique": 5255,
+   "inscrits": 2,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1284514,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant Première CARDS&PLAY INKDARK CH15  (Sealed)",
+   "boutique": 60014,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1295928,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant-Première Entrez dans Encresombre",
+   "boutique": 2853,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.99,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296179,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Samedi après midi 14h AP S15 EncreSombre",
+   "boutique": 5419,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1302712,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "AP Entrez en Encresombre !",
+   "boutique": 14581,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 42.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1311124,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Pack Rush)",
+   "boutique": 2348,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313403,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Tournoi d'avant première Entrez en Encresombre",
+   "boutique": 14582,
+   "inscrits": 4,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313502,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 06/02",
+   "boutique": 24244,
+   "inscrits": 3,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1317494,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 24816,
+   "inscrits": 2,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1317741,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2892,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321427,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant première Entrez en Encresombre  à GORAKOU Samedi",
+   "boutique": 16656,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1323546,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant première chapitre 15",
+   "boutique": 3131,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1332167,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant-Première Lorcana Into the Inkdark (Sealed or Pack Rush) - Samedi Aprem",
+   "boutique": 73822,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1335914,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 60014,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337566,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Lorcana - Avant-Première Set 15 : Entrez en Encresombre",
+   "boutique": 3048,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.9,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1344325,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "AP Lorcana set 15 n°2 : \"Entrez en EncreSombre\" - Chifoumi",
+   "boutique": 810,
+   "inscrits": 2,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1345660,
+   "debut": "2027-02-06",
+   "heure": "14:00",
+   "nom": "Avant Première entrez en encre sombre 06/02 14h",
+   "boutique": 3001,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1345685,
+   "debut": "2027-02-06",
+   "heure": "14:15",
+   "nom": "Avant-Première \"Entrez en Encresombre\" - GameSpirit",
+   "boutique": 14838,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1197196,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "La Table des Jeux - Lorcana - Into the Inkdark Prerelease",
+   "boutique": 2958,
+   "inscrits": 0,
+   "places": 80,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.99,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1235955,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 1037,
+   "inscrits": 4,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1264513,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "✨ Disney Lorcana – Avant-Première Into the Inkdark : Entrez en Encresombre ! ✨",
+   "boutique": 50590,
+   "inscrits": 1,
+   "places": 10,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1269808,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2921,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1279975,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Avant-Première Into the Inkdark Prerelease - Autour des Jeux",
+   "boutique": 301,
+   "inscrits": 14,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1282191,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 17314,
+   "inscrits": 4,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1282246,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Saturday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3187,
+   "inscrits": 1,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321488,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2694,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1342625,
+   "debut": "2027-02-06",
+   "heure": "14:30",
+   "nom": "AP Entrez en Encresombre ! (Scellé)",
+   "boutique": 590,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 42.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1259296,
+   "debut": "2027-02-06",
+   "heure": "15:00",
+   "nom": "Saturday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2466,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313562,
+   "debut": "2027-02-06",
+   "heure": "15:00",
+   "nom": "Saturday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3795,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1055203,
+   "debut": "2027-02-06",
+   "heure": "19:00",
+   "nom": "Saturday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 5062,
+   "inscrits": 5,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 45.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1335940,
+   "debut": "2027-02-06",
+   "heure": "19:00",
+   "nom": "Saturday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 17050,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 30.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337567,
+   "debut": "2027-02-06",
+   "heure": "19:30",
+   "nom": "Lorcana - Avant-Première Set 15 : Entrez en Encresombre",
+   "boutique": 3048,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.9,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1245909,
+   "debut": "2027-02-06",
+   "heure": "20:00",
+   "nom": "Saturday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4353,
+   "inscrits": 3,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1298101,
+   "debut": "2027-02-06",
+   "heure": "20:00",
+   "nom": "Saturday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2962,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1345661,
+   "debut": "2027-02-06",
+   "heure": "20:00",
+   "nom": "Avant Première entrez en encre sombre 06/02 20h",
+   "boutique": 3001,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1307176,
+   "debut": "2027-02-06",
+   "heure": "21:30",
+   "nom": "Saturday Night Into the Inkdark Prerelease (Sealed)",
+   "boutique": 638,
+   "inscrits": 1,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1226731,
+   "debut": "2027-02-07",
+   "heure": "10:00",
+   "nom": "LORCANA : AP  Entrez en Encresombre Tofopolis",
+   "boutique": 5019,
+   "inscrits": 10,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1311860,
+   "debut": "2027-02-07",
+   "heure": "10:00",
+   "nom": "Lorcana \"Entrez en Encresombre\" - Avant-première",
+   "boutique": 3350,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1317576,
+   "debut": "2027-02-07",
+   "heure": "10:00",
+   "nom": "Avant première Lorcana: Entrez en Encresombre",
+   "boutique": 65639,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1334409,
+   "debut": "2027-02-07",
+   "heure": "10:00",
+   "nom": "Set 15 Avant-Première Entrez en Encresombre",
+   "boutique": 19517,
+   "inscrits": 6,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1284757,
+   "debut": "2027-02-07",
+   "heure": "11:00",
+   "nom": "Entrez en Encresombre Avant-première",
+   "boutique": 13932,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1313503,
+   "debut": "2027-02-07",
+   "heure": "11:00",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 07/02",
+   "boutique": 24244,
+   "inscrits": 3,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1024389,
+   "debut": "2027-02-07",
+   "heure": "11:30",
+   "nom": "Sunday Morning Into the Inkdark Prerelease (Sealed)",
+   "boutique": 25279,
+   "inscrits": 0,
+   "places": 30,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1321569,
+   "debut": "2027-02-07",
+   "heure": "13:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2996,
+   "inscrits": 4,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1008151,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2989,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1024390,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 336,
+   "inscrits": 0,
+   "places": 18,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1167032,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4606,
+   "inscrits": 3,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1221540,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "🧧Lorcana Encresombre avant-première scellé à La Croisée des Jeux",
+   "boutique": 2879,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1298103,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2962,
+   "inscrits": 1,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1323500,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Avant-première Entrez en Encresombre",
+   "boutique": 2995,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1327226,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Avant Première Lorcana - Entrez en Encresombre - As2Pik - Dimanche 7 Février",
+   "boutique": 247,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 50.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1335950,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Pack Rush)",
+   "boutique": 66177,
+   "inscrits": 1,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337568,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Lorcana - Avant-Première Set 15 : Entrez en Encresombre",
+   "boutique": 3048,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.9,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1337723,
+   "debut": "2027-02-07",
+   "heure": "14:00",
+   "nom": "Avant-première Set 15 Entrez en Encresombre Dimanche",
+   "boutique": 4557,
+   "inscrits": 0,
+   "places": 32,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1309245,
+   "debut": "2027-02-07",
+   "heure": "14:30",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4344,
+   "inscrits": 8,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313762,
+   "debut": "2027-02-07",
+   "heure": "15:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 43629,
+   "inscrits": 6,
+   "places": 18,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1325382,
+   "debut": "2027-02-07",
+   "heure": "15:30",
+   "nom": "ARK-Games - Into the Inkdark Prerelease (Sealed)",
+   "boutique": 24215,
+   "inscrits": 1,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313545,
+   "debut": "2027-02-07",
+   "heure": "16:00",
+   "nom": "Sunday Afternoon Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3049,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1275523,
+   "debut": "2027-02-07",
+   "heure": "22:00",
+   "nom": "Avant première 2/3 Into the Inkdark Prerelease (Sealed)",
+   "boutique": 17084,
+   "inscrits": 20,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1176992,
+   "debut": "2027-02-07",
+   "heure": "22:30",
+   "nom": "Sunday Night Into the Inkdark Prerelease (Sealed)",
+   "boutique": 19366,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296143,
+   "debut": "2027-02-08",
+   "heure": "19:00",
+   "nom": "Monday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 2885,
+   "inscrits": 1,
+   "places": 18,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1311861,
+   "debut": "2027-02-09",
+   "heure": "10:00",
+   "nom": "Lorcana \"Entrez en Encresombre\" - Avant-première",
+   "boutique": 3350,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1280064,
+   "debut": "2027-02-09",
+   "heure": "14:00",
+   "nom": "Avant première 3/3 Into the Inkdark Prerelease (Sealed)",
+   "boutique": 17084,
+   "inscrits": 11,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1241585,
+   "debut": "2027-02-09",
+   "heure": "18:30",
+   "nom": "Draft Arena - Into the Inkdark Prerelease (Sealed)",
+   "boutique": 24381,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 30.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1260567,
+   "debut": "2027-02-09",
+   "heure": "20:00",
+   "nom": "Avant-première \"Into the Inkdark\" #3",
+   "boutique": 5255,
+   "inscrits": 1,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1329646,
+   "debut": "2027-02-09",
+   "heure": "20:00",
+   "nom": "World Of TCG // AP Entrez en Encresombre",
+   "boutique": 24827,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 38.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1296043,
+   "debut": "2027-02-10",
+   "heure": "13:00",
+   "nom": "Avant-première Chapitre 15 \"Entrez en Encresombre\" !",
+   "boutique": 34057,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1221542,
+   "debut": "2027-02-10",
+   "heure": "15:00",
+   "nom": "⚡Lorcana Encresombre avant-première pack rush à La Croisée des Jeux",
+   "boutique": 2879,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1277963,
+   "debut": "2027-02-10",
+   "heure": "18:00",
+   "nom": "[DOJO & DRAGONS] Into the Inkdark Prerelease (Sealed)",
+   "boutique": 66187,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 36.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1230840,
+   "debut": "2027-02-10",
+   "heure": "19:00",
+   "nom": "Scellé d'AP 2 - Set 15 - Entrez en Encresombre",
+   "boutique": 3178,
+   "inscrits": 2,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 39.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1303035,
+   "debut": "2027-02-10",
+   "heure": "19:00",
+   "nom": "Subarashii Manga Bar - Into the Inkdark Prerelease (Sealed)",
+   "boutique": 44264,
+   "inscrits": 0,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "CHF"
+  },
+  {
+   "id": 1313505,
+   "debut": "2027-02-10",
+   "heure": "19:00",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 10/02",
+   "boutique": 24244,
+   "inscrits": 3,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1345756,
+   "debut": "2027-02-10",
+   "heure": "19:00",
+   "nom": "Wednesday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 3186,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "avant-premiere",
+   "format": "Scellé"
+  },
+  {
+   "id": 1311459,
+   "debut": "2027-02-11",
+   "heure": "19:00",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 11/02 Tic et Tac Team",
+   "boutique": 24244,
+   "inscrits": 2,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1295881,
+   "debut": "2027-02-11",
+   "heure": "19:30",
+   "nom": "Avant-Première Into the Inkdark by La Ligue du Jeu Limoges",
+   "boutique": 18239,
+   "inscrits": 3,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1349482,
+   "debut": "2027-02-11",
+   "heure": "19:30",
+   "nom": "Avant-Première \"Entrez en Encresombre\" du Jeudi 11 février - Ludivers",
+   "boutique": 3180,
+   "inscrits": 0,
+   "places": 24,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 40.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1320199,
+   "debut": "2027-02-11",
+   "heure": "20:00",
+   "nom": "Thursday Evening Into the Inkdark Prerelease (Sealed)",
+   "boutique": 4343,
+   "inscrits": 3,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1319144,
+   "debut": "2027-02-12",
+   "heure": "19:00",
+   "nom": "Pack Rush 1 Chapitre 15 Entrez en EncreSombre - GoRetroGaming",
+   "boutique": 2258,
+   "inscrits": 0,
+   "places": 4,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 13.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1315282,
+   "debut": "2027-02-12",
+   "heure": "19:15",
+   "nom": "Avant-Première Entrez en entresombre",
+   "boutique": 3176,
+   "inscrits": 5,
+   "places": 12,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 42.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1313507,
+   "debut": "2027-02-12",
+   "heure": "19:30",
+   "nom": "GGCG AP CH15 Entrez en Encresombre 12/02",
+   "boutique": 24244,
+   "inscrits": 3,
+   "places": 8,
+   "genre": "avant-premiere",
+   "format": "Scellé",
+   "prix": 35.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1319139,
+   "debut": "2027-02-12",
+   "heure": "19:30",
+   "nom": "Pack Rush 2 Chapitre 15 Entrez en EncreSombre - GoRetroGaming",
+   "boutique": 2258,
+   "inscrits": 0,
+   "places": 4,
+   "genre": "avant-premiere",
+   "format": "Pack Rush",
+   "prix": 13.0,
+   "monnaie": "EUR"
+  },
+  {
+   "id": 1349333,
+   "debut": "2027-02-26",
+   "heure": "12:30",
+   "nom": "Friday Afternoon Weekly Play (Constructed)",
+   "boutique": 3059,
+   "inscrits": 0,
+   "places": 8,
+   "genre": "ligue"
+  },
+  {
+   "id": 1349336,
+   "debut": "2027-02-28",
+   "heure": "10:00",
+   "nom": "Win a box or D23",
+   "boutique": 3059,
+   "inscrits": 0,
+   "places": 16,
+   "genre": "tournoi"
   },
   {
    "id": 1332176,

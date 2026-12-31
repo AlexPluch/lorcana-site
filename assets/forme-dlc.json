@@ -1,0 +1,1155 @@
+{
+ "_note": "Page forme-dlc.html. Écrit par outils/forme_dlc.py : ne pas modifier à la main. Ni rang ni points. Noms : ceux que les joueurs ont donnés en tournoi.",
+ "releve": "2026-12-30",
+ "joueurs": 393,
+ "tournois": {
+  "19987": {
+   "nom": "Tampa",
+   "date": "2026-12-18",
+   "n": 1516,
+   "url": "https://lorcanahunter.com/tournament/19987/pastimes-events-disney-lorcana-challenge-friday-main-event-1",
+   "vainqueur": "Jsho"
+  },
+  "19241": {
+   "nom": "Mondiaux",
+   "date": "2026-12-06",
+   "n": 38,
+   "url": "https://lorcanahunter.com/tournament/19241/fanfinity-disney-lorcana-world-championship",
+   "vainqueur": "RHS_Jacob Frank"
+  },
+  "18637": {
+   "nom": "Nankin",
+   "date": "2026-11-21",
+   "n": 269,
+   "url": "https://lorcanahunter.com/tournament/18637/dlc-nanjing-2026-disney-lorcana-challenge-china",
+   "vainqueur": "QUEST·Douham"
+  },
+  "18379": {
+   "nom": "Londres",
+   "date": "2026-11-13",
+   "n": 1633,
+   "url": "https://lorcanahunter.com/tournament/18379/fanfinity-dlc-london-main-event-1",
+   "vainqueur": "KurtSpice"
+  },
+  "18082": {
+   "nom": "Bangkok",
+   "date": "2026-10-31",
+   "n": 778,
+   "url": "https://lorcanahunter.com/tournament/18082/saka-saka-disney-lorcana-tcg-challenge-bangkok-2026-main-event",
+   "vainqueur": "BloodthirstyAvery"
+  },
+  "16164": {
+   "nom": "Championnat du Brésil",
+   "date": "2026-09-19",
+   "n": 34,
+   "url": "https://lorcanahunter.com/tournament/16164/copag-disney-lorcana-challenge-championship-brazil-2026",
+   "vainqueur": "Frank Karsten"
+  },
+  "15737": {
+   "nom": "Championnat d'Europe",
+   "date": "2026-09-12",
+   "n": 154,
+   "url": "https://lorcanahunter.com/tournament/15737/fanfinity-european-championship",
+   "vainqueur": "[OSA] Moluk"
+  },
+  "15337": {
+   "nom": "Championnat d'Amérique du Nord",
+   "date": "2026-08-29",
+   "n": 136,
+   "url": "https://lorcanahunter.com/tournament/15337/fanfinity-disney-lorcana-challenge-north-american-championship",
+   "vainqueur": "[DSC] MoleStar"
+  },
+  "12239": {
+   "nom": "Manille",
+   "date": "2026-07-10",
+   "n": 360,
+   "url": "https://lorcanahunter.com/tournament/12239/saka-saka-disney-lorcana-tcg-challenge-manila-2026",
+   "vainqueur": "[DSC] MoleStar"
+  },
+  "12105": {
+   "nom": "São Paulo 2",
+   "date": "2026-07-04",
+   "n": 447,
+   "url": "https://lorcanahunter.com/tournament/12105/copag-2o-disney-lorcana-challenge-sao-paulo",
+   "vainqueur": "Chris_Oyola"
+  },
+  "11426": {
+   "nom": "Indianapolis",
+   "date": "2026-06-20",
+   "n": 1483,
+   "url": "https://lorcanahunter.com/tournament/11426/pastimes-events-disney-lorcana-challenge-indianapolis",
+   "vainqueur": "[DSC] SplooshMcgoo"
+  },
+  "11111": {
+   "nom": "Dortmund 2",
+   "date": "2026-06-06",
+   "n": 1204,
+   "url": "https://lorcanahunter.com/tournament/11111/fanfinity-disney-lorcana-challenge-dortmund-2",
+   "vainqueur": "Alex"
+  },
+  "13349": {
+   "nom": "Dortmund 1",
+   "date": "2026-06-05",
+   "n": 562,
+   "url": "https://lorcanahunter.com/tournament/13349/fanfinity-disney-lorcana-challenge-dortmund-1",
+   "vainqueur": "IHT_Alessandro Danesi"
+  },
+  "9767": {
+   "nom": "São Paulo 1",
+   "date": "2026-04-25",
+   "n": 441,
+   "url": "https://lorcanahunter.com/tournament/9767/copag-disney-lorcana-challenge-sao-paulo",
+   "vainqueur": "RHS_Zan Syed"
+  },
+  "8611": {
+   "nom": "Gand 1",
+   "date": "2026-03-06",
+   "n": 2071,
+   "url": "https://lorcanahunter.com/tournament/8611/fanfinity-disney-lorcana-challenge-ghent-1",
+   "vainqueur": "RHS_Zan Syed"
+  },
+  "8242": {
+   "nom": "Melbourne",
+   "date": "2026-02-20",
+   "n": 417,
+   "url": "https://lorcanahunter.com/tournament/8242/tak-games-pty-ltd-disney-lorcana-challenge-melbourne-vic-21st-22nd-february",
+   "vainqueur": "[DSC] MoleStar"
+  },
+  "7395": {
+   "nom": "Richmond",
+   "date": "2026-01-10",
+   "n": 2052,
+   "url": "https://lorcanahunter.com/tournament/7395/pastimes-events-disney-lorcana-challenge-richmond",
+   "vainqueur": "Fungus"
+  },
+  "38": {
+   "nom": "Milwaukee",
+   "date": "2025-10-25",
+   "n": 2027,
+   "url": "https://lorcanahunter.com/tournament/38/pastimes-events-disney-lorcana-challenge-milwaukee",
+   "vainqueur": "Frank Karsten"
+  },
+  "28": {
+   "nom": "Bologne",
+   "date": "2025-10-04",
+   "n": 2030,
+   "url": "https://lorcanahunter.com/tournament/28/fanfinity-disney-lorcana-challenge-bologna",
+   "vainqueur": "[NG] Minato"
+  }
+ },
+ "paliers": [
+  {
+   "id": "legendaires",
+   "seuil": 10,
+   "joueurs": [
+    {
+     "nom": "IHT_Alessandro Danesi",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       4,
+       "19241"
+      ],
+      [
+       1,
+       "13349"
+      ],
+      [
+       8,
+       "15737"
+      ],
+      [
+       8,
+       "28"
+      ]
+     ]
+    },
+    {
+     "nom": "[DSC] MoleStar",
+     "exploit": [
+      "crown",
+      "Titre nord-américain et 2 victoires"
+     ],
+     "resultats": [
+      [
+       1,
+       "15337"
+      ],
+      [
+       1,
+       "8242"
+      ],
+      [
+       2,
+       "13349"
+      ],
+      [
+       1,
+       "12239"
+      ],
+      [
+       16,
+       "19241"
+      ]
+     ]
+    },
+    {
+     "nom": "[OSA] Moluk",
+     "exploit": [
+      "crown",
+      "Titre européen"
+     ],
+     "resultats": [
+      [
+       1,
+       "15737"
+      ],
+      [
+       2,
+       "19241"
+      ]
+     ]
+    },
+    {
+     "nom": "RHS_Jacob Frank",
+     "exploit": [
+      "crown",
+      "Titre mondial"
+     ],
+     "resultats": [
+      [
+       1,
+       "19241"
+      ],
+      [
+       8,
+       "13349"
+      ],
+      [
+       16,
+       "19987"
+      ],
+      [
+       32,
+       "8611"
+      ],
+      [
+       32,
+       "18379"
+      ]
+     ]
+    },
+    {
+     "nom": "RHS_Zan Syed",
+     "exploit": [
+      "flamme",
+      "2 victoires"
+     ],
+     "resultats": [
+      [
+       1,
+       "8611"
+      ],
+      [
+       1,
+       "9767"
+      ],
+      [
+       8,
+       "19241"
+      ],
+      [
+       2,
+       "12105"
+      ],
+      [
+       8,
+       "16164"
+      ]
+     ]
+    },
+    {
+     "nom": "SKY",
+     "exploit": [
+      "medaille",
+      "2 finales"
+     ],
+     "resultats": [
+      [
+       2,
+       "15337"
+      ],
+      [
+       2,
+       "7395"
+      ],
+      [
+       8,
+       "19241"
+      ],
+      [
+       16,
+       "9767"
+      ],
+      [
+       16,
+       "16164"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "super-rares",
+   "seuil": 20,
+   "joueurs": [
+    {
+     "nom": "Alphos",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "11426"
+      ],
+      [
+       8,
+       "15337"
+      ],
+      [
+       8,
+       "9767"
+      ],
+      [
+       32,
+       "12239"
+      ]
+     ]
+    },
+    {
+     "nom": "Chris_Oyola",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "12105"
+      ],
+      [
+       8,
+       "11111"
+      ],
+      [
+       16,
+       "38"
+      ]
+     ]
+    },
+    {
+     "nom": "Frank Karsten",
+     "exploit": [
+      "crown",
+      "Titre brésilien et 1 victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "38"
+      ],
+      [
+       1,
+       "16164"
+      ],
+      [
+       16,
+       "19241"
+      ],
+      [
+       16,
+       "9767"
+      ],
+      [
+       16,
+       "18082"
+      ]
+     ]
+    },
+    {
+     "nom": "KurtSpice",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "18379"
+      ],
+      [
+       16,
+       "15337"
+      ],
+      [
+       32,
+       "19987"
+      ]
+     ]
+    },
+    {
+     "nom": "Saddler_hs",
+     "exploit": [
+      "globe",
+      "3 continents"
+     ],
+     "resultats": [
+      [
+       4,
+       "15737"
+      ],
+      [
+       8,
+       "19241"
+      ],
+      [
+       8,
+       "12239"
+      ],
+      [
+       8,
+       "16164"
+      ],
+      [
+       16,
+       "9767"
+      ]
+     ]
+    },
+    {
+     "nom": "TT_Cav0",
+     "exploit": [
+      "etoile",
+      "3 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "18379"
+      ],
+      [
+       8,
+       "15737"
+      ],
+      [
+       16,
+       "19241"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rares",
+   "seuil": 40,
+   "joueurs": [
+    {
+     "nom": "[DSC] Ace103",
+     "exploit": [
+      "globe",
+      "3 continents"
+     ],
+     "resultats": [
+      [
+       4,
+       "9767"
+      ],
+      [
+       8,
+       "8242"
+      ],
+      [
+       8,
+       "12105"
+      ],
+      [
+       16,
+       "12239"
+      ],
+      [
+       16,
+       "16164"
+      ]
+     ]
+    },
+    {
+     "nom": "Alex",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "11111"
+      ],
+      [
+       16,
+       "28"
+      ]
+     ]
+    },
+    {
+     "nom": "Attackfortwo",
+     "exploit": [
+      "etoile",
+      "4 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       8,
+       "15337"
+      ],
+      [
+       8,
+       "11426"
+      ],
+      [
+       16,
+       "7395"
+      ],
+      [
+       32,
+       "9767"
+      ]
+     ]
+    },
+    {
+     "nom": "[DSC] CarlGoBoom",
+     "exploit": [
+      "etoile",
+      "3 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "15737"
+      ],
+      [
+       4,
+       "38"
+      ],
+      [
+       32,
+       "11111"
+      ]
+     ]
+    },
+    {
+     "nom": "[LF] Clement Fusade",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "16164"
+      ],
+      [
+       8,
+       "9767"
+      ],
+      [
+       16,
+       "18379"
+      ],
+      [
+       16,
+       "12239"
+      ],
+      [
+       32,
+       "11426"
+      ]
+     ]
+    },
+    {
+     "nom": "DKP",
+     "exploit": [
+      "globe",
+      "4 continents"
+     ],
+     "resultats": [
+      [
+       4,
+       "9767"
+      ],
+      [
+       8,
+       "7395"
+      ],
+      [
+       16,
+       "38"
+      ],
+      [
+       16,
+       "8242"
+      ],
+      [
+       16,
+       "12239"
+      ]
+     ]
+    },
+    {
+     "nom": "Ed",
+     "exploit": [
+      "etoile",
+      "2 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "19241"
+      ],
+      [
+       16,
+       "8242"
+      ]
+     ]
+    },
+    {
+     "nom": "Fungus",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "7395"
+      ],
+      [
+       32,
+       "15337"
+      ]
+     ]
+    },
+    {
+     "nom": "Haymak3r",
+     "exploit": [
+      "etoile",
+      "3 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "19987"
+      ],
+      [
+       16,
+       "15337"
+      ],
+      [
+       32,
+       "7395"
+      ]
+     ]
+    },
+    {
+     "nom": "Jsho",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "19987"
+      ]
+     ]
+    },
+    {
+     "nom": "Justin Nguyen",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "19987"
+      ]
+     ]
+    },
+    {
+     "nom": "LamChopss",
+     "exploit": [
+      "etoile",
+      "4 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "8242"
+      ],
+      [
+       16,
+       "19241"
+      ],
+      [
+       16,
+       "9767"
+      ],
+      [
+       16,
+       "16164"
+      ]
+     ]
+    },
+    {
+     "nom": "MTM-Baoxsb",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "15737"
+      ],
+      [
+       16,
+       "13349"
+      ]
+     ]
+    },
+    {
+     "nom": "s4iler",
+     "exploit": [
+      "etoile",
+      "2 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "15337"
+      ],
+      [
+       16,
+       "13349"
+      ]
+     ]
+    },
+    {
+     "nom": "ShanersEdict",
+     "exploit": [
+      "etoile",
+      "5 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       8,
+       "11426"
+      ],
+      [
+       16,
+       "19241"
+      ],
+      [
+       16,
+       "15337"
+      ],
+      [
+       16,
+       "12239"
+      ],
+      [
+       32,
+       "18082"
+      ]
+     ]
+    },
+    {
+     "nom": "[DSC] SplooshMcgoo",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "11426"
+      ]
+     ]
+    },
+    {
+     "nom": "ThiagoSantana",
+     "exploit": [
+      "globe",
+      "4 continents"
+     ],
+     "resultats": [
+      [
+       4,
+       "18082"
+      ],
+      [
+       16,
+       "15737"
+      ],
+      [
+       16,
+       "8242"
+      ],
+      [
+       32,
+       "15337"
+      ],
+      [
+       32,
+       "28"
+      ]
+     ]
+    },
+    {
+     "nom": "TZ3_Leaf",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "18379"
+      ]
+     ]
+    },
+    {
+     "nom": "vVonderland",
+     "exploit": [
+      "etoile",
+      "3 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       4,
+       "15337"
+      ],
+      [
+       16,
+       "19241"
+      ],
+      [
+       32,
+       "7395"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "equipes": [
+  {
+   "nom": "Eclypse",
+   "joueurs": [
+    {
+     "nom": "[EC] Aymx",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "8611"
+      ]
+     ]
+    },
+    {
+     "nom": "[EC] Sergent Tibs",
+     "exploit": [
+      "etoile",
+      "Un top 16"
+     ],
+     "resultats": [
+      [
+       16,
+       "15737"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Infinite Ink",
+   "joueurs": [
+    {
+     "nom": "IINK_Merrick",
+     "exploit": [
+      "etoile",
+      "Un top 8"
+     ],
+     "resultats": [
+      [
+       8,
+       "28"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Inkless",
+   "joueurs": [
+    {
+     "nom": "[IKL] ElGranBoa",
+     "exploit": [
+      "etoile",
+      "Un top 8"
+     ],
+     "resultats": [
+      [
+       8,
+       "11111"
+      ]
+     ]
+    },
+    {
+     "nom": "[IKL] Mouche",
+     "exploit": [
+      "etoile",
+      "Un top 8"
+     ],
+     "resultats": [
+      [
+       8,
+       "11111"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "La Forge",
+   "joueurs": [
+    {
+     "nom": "[LF] Clement Fusade",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "16164"
+      ],
+      [
+       8,
+       "9767"
+      ],
+      [
+       16,
+       "18379"
+      ]
+     ]
+    },
+    {
+     "nom": "[LF] Neoh",
+     "exploit": [
+      "etoile",
+      "2 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       8,
+       "15737"
+      ],
+      [
+       16,
+       "19241"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Metamakers",
+   "joueurs": [
+    {
+     "nom": "MTM-Baoxsb",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "15737"
+      ],
+      [
+       16,
+       "13349"
+      ]
+     ]
+    },
+    {
+     "nom": "MTM-Hitsu",
+     "exploit": [
+      "etoile",
+      "2 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       8,
+       "12239"
+      ],
+      [
+       32,
+       "13349"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Nexus",
+   "joueurs": [
+    {
+     "nom": "NEX_NemesisSTARS",
+     "exploit": [
+      "etoile",
+      "Un top 8"
+     ],
+     "resultats": [
+      [
+       8,
+       "28"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Njoy Games",
+   "joueurs": [
+    {
+     "nom": "[NG] Izaro",
+     "exploit": [
+      "etoile",
+      "Un top 16"
+     ],
+     "resultats": [
+      [
+       16,
+       "11111"
+      ]
+     ]
+    },
+    {
+     "nom": "[NG] Minato",
+     "exploit": [
+      "trophy",
+      "Une victoire"
+     ],
+     "resultats": [
+      [
+       1,
+       "28"
+      ]
+     ]
+    },
+    {
+     "nom": "[NG] Swandai",
+     "exploit": [
+      "etoile",
+      "3 fois dans le top 32"
+     ],
+     "resultats": [
+      [
+       16,
+       "15737"
+      ],
+      [
+       32,
+       "13349"
+      ],
+      [
+       32,
+       "12239"
+      ]
+     ]
+    },
+    {
+     "nom": "[NG] Vixcious",
+     "exploit": [
+      "etoile",
+      "Un top 16"
+     ],
+     "resultats": [
+      [
+       16,
+       "8611"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "One Lore",
+   "joueurs": [
+    {
+     "nom": "Onel_mokkori",
+     "exploit": [
+      "etoile",
+      "Un top 16"
+     ],
+     "resultats": [
+      [
+       16,
+       "18379"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Tinker Beasts",
+   "joueurs": [
+    {
+     "nom": "TB ~ CHRISTIAN",
+     "exploit": [
+      "etoile",
+      "Un top 16"
+     ],
+     "resultats": [
+      [
+       16,
+       "28"
+      ]
+     ]
+    },
+    {
+     "nom": "TB ~ Vixdenice",
+     "exploit": [
+      "medaille",
+      "Une finale"
+     ],
+     "resultats": [
+      [
+       2,
+       "28"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -223,11 +223,11 @@
   $('confirmer-effacer').addEventListener('close', () => { if ($('confirmer-effacer').returnValue === 'oui') { rondes = []; garderRondes(); dessinerRondes(); } });
   for (const d of [$('confirmer'), $('confirmer-effacer')]) d.addEventListener('cancel', () => { d.returnValue = ''; });   // Échap = non, même après un « oui » précédent
   $('reglages').addEventListener('change', ev => {
-    if (ev.target.name?.startsWith('encre')) {              // deux encres au plus : la troisième remplace la plus ancienne
+    if (ev.target.name?.startsWith('encre')) {              // deux encres au plus (trois à plusieurs, format Coconut) : la suivante remplace la plus ancienne
       const i = ev.target.name.at(-1), autres = e.encres[i].filter(x => x !== ev.target.value);
-      e.encres[i] = ev.target.checked ? [...autres, ev.target.value].slice(-2) : autres.length ? autres : e.encres[i];
+      e.encres[i] = ev.target.checked ? [...autres, ev.target.value].slice(e.joueurs > 2 ? -3 : -2) : autres.length ? autres : e.encres[i];
     }
-    if (ev.target.id === 'joueurs') { e.joueurs = Number(ev.target.value); e.premier = null; }
+    if (ev.target.id === 'joueurs') { e.joueurs = Number(ev.target.value); e.premier = null; if (e.joueurs === 2) e.encres = e.encres.map(x => x.slice(0, 2)); }
     if (ev.target.id === 'retour') e.retour = ev.target.checked;
     if (ev.target.id === 'but') e.but = Number(ev.target.value);
     if (ev.target.id === 'minutes') {                        // garde le temps déjà écoulé
@@ -243,6 +243,7 @@
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) jeu(false); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('feuille-jeu').open && $('table').classList.contains('jeu')) jeu(false); });
   document.addEventListener('visibilitychange', () => { veiller(); temps(); });
+  if (new URLSearchParams(location.search).has('coconut') && !e.lore.some(Boolean) && !e.manches.length) { e.but = 25; if (e.joueurs === 2) e.joueurs = 4; garder(); }   // compteur.html?coconut
   setInterval(temps, 250);
   veiller(); dessiner(); dessinerRondes();
 })();
