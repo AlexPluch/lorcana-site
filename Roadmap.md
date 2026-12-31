@@ -35,12 +35,12 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Princesses aggro (`assets/guide-princesses-corps.html`) : relu et validé par Alexandre, 8 points corrigés (31/12)
   - [x] Circle of Life (`assets/guide-circle-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
   - [x] Ambre/Acier aggro (`assets/guide-ambre-acier-corps.html`) : relu et validé par Alexandre, 6 points corrigés (31/12)
-- [ ] **Textes**
+- [x] **Textes**
   - [x] Scellé, Coconut et À venir : règles, textes et annonces contrôlés, 7 corrections (31/12)
   - [x] `chroniques.json` et `meta.json` : données et pages officielles contrôlées, 10 corrections (31/12)
   - [x] Les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) : règles, cartes et chiffres contrôlés, 8 corrections (31/12)
   - [x] Le classement de `assets/tierlist.json` : Ambre/Améthyste en S, 7 textes corrigés (31/12)
-  - [ ] L'encyclopédie (`assets/encyclopedie.json`)
+  - [x] L'encyclopédie (`assets/encyclopedie.json`) : règles d'octobre et cartes contrôlées, 8 corrections (31/12)
 
 ### Essayer
 - [ ] **Une séance sur téléphone** : mode hors ligne et installation ; compteur, historique des rondes et feuille en plein écran ; reflet brillant ; import de collection ; pages scellé, Coconut et À venir
