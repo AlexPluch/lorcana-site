@@ -40,7 +40,7 @@ def ages(aujourdhui: datetime.date) -> list:
         ("Données des cartes (LorcanaJSON)", base["cartes_du"], 60, "python3 -I donnees.py --forcer"),
         ("Actualités", actus["editions"][0]["date"], 9, "nouvelle édition en tête de assets/actus.json"),
         ("Chiffres Duels.ink", lire("tendances.json")["releve"], 9, "relevé à la main dans assets/tendances.json (voir sa _note)"),
-        ("Part du méta des matchups", matchups["meta"]["releve"], 30, "assets/matchups.json → meta, après un grand tournoi"),
+        ("Part de chaque deck", meta["parts"]["releve"], 30, "assets/meta.json → parts et « part » de chaque archétype, après un grand tournoi"),
         ("Méta du chapitre", meta["releve"], 21, "assets/meta.json (palmarès, archétypes)"),
         ("Comparaison des listes", lire("listes.json")["releve"], 7, "python3 -I comparer_listes.py --dry-run, puis sans, puis site.py"),
         ("Tournois en boutique", lire("championnats.json")["releve"], 9, "python3 -I tournois.py"),

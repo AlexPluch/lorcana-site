@@ -261,11 +261,6 @@ def date_age(iso: str, seuil: int = 0) -> str:
     return f'<time class="age" datetime="{iso}"{attente}>{date_fr(iso)}</time>'
 
 
-def paire(encres: list) -> str:
-    """« Émeraude/Acier » : les deux encres dans l'ordre de ENCRES, comme dans matchups.json → meta.paires."""
-    return "/".join(sorted(encres, key=ENCRES.index))
-
-
 def classe(encre: str) -> str:
     return unicodedata.normalize("NFD", encre.lower()).encode("ascii", "ignore").decode()
 
@@ -1088,22 +1083,22 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
     def bloc(titre, points):
         return f"<h3>{titre}</h3><ul>{''.join(f'<li>{texte(x)}</li>' for x in points)}</ul>" if points else ""
 
-    meta = m["meta"]
     archetypes = {a["id"]: a for a in meta_doc["archetypes"]}
     for x in m["matchups"]:
-        if paire(x["encres"]) not in meta["paires"]:
-            raise SystemExit(f"matchups.json : paire {paire(x['encres'])} absente de meta.paires")
         if x.get("archetype") and x["archetype"] not in archetypes:
             raise SystemExit(f"matchups.json : archétype inconnu dans meta.json : {x['archetype']}")
-    # Le plus joué d'abord : c'est l'adversaire qu'on a le plus de chances de croiser.
-    liste = sorted(m["matchups"], key=lambda x: -meta["paires"][paire(x["encres"])])
-    # Part de la paire d'encres, répétée sur chaque ligne : « même paire » rappelle qu'elle n'est pas la part de chaque deck
-    combien = collections.Counter(paire(x["encres"]) for x in liste)
+    # Le plus joué d'abord : c'est l'adversaire qu'on a le plus de chances de croiser. Sans part mesurée : à la fin.
+    parts, source = parts_decks(meta_doc), meta_doc["parts"]
+    liste = sorted(m["matchups"], key=lambda x: -parts.get(x.get("archetype"), 0))
+    # Deux versions d'un même deck : la part est celle du deck entier, on le dit sur chaque ligne
+    combien = collections.Counter(x.get("archetype") for x in liste)
 
     def part(x):
-        p = paire(x["encres"])
-        meme = '<span class="meme">même paire</span>' if combien[p] > 1 else ""
-        return f'<td class="nombre">{nombre(meta["paires"][p])} %{meme}</td>'
+        a = x.get("archetype")
+        if a not in parts:
+            return '<td class="nombre"><span class="meme">non<br>mesurée</span></td>'
+        meme = f'<span class="meme">{combien[a]} versions</span>' if combien[a] > 1 else ""
+        return f'<td class="nombre">{nombre(parts[a])} %{meme}</td>'
     sommaire = "".join(f'<tr><th scope="row"><a href="#{x["id"]}">{e(x["nom"]).replace("/", "/<wbr>")}</a></th><td>{pastilles(x["encres"])}</td>{part(x)}<td>{verdict(x["verdict"])}{preuve_leviathan(x, court=True)}</td>{mien(x["id"])}</tr>' for x in liste)
     fiches_faites = {f["b"] for f in lire_fiches() if f["a"] == "leviathan"}
 
@@ -1130,8 +1125,8 @@ def page_matchups(m: dict, base: dict, journal: list, meta_doc: dict) -> str:
 <p class="chapo">Que faire contre chaque adversaire du format Core, d'après des parties de tournoi et des vidéos publiques. Les plus joués en premier.</p>
 {ligne_maj(*m["maj"], True)}
 {jargon("Matchup", "Méta", "Core", "DLC", "Mulligan", "Meuler")}
-<div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part du méta <span class="meme">par paire</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
-<p class="note">Part du méta : celle de la paire d'encres parmi les {milliers(meta["decks"])} decks du tournoi (source : <a href="{e(meta["url"])}" target="_blank" rel="noopener">{e(meta["source"])}</a>), relevée le {date_age(meta["releve"], 30)}, tous archétypes confondus : les decks marqués « même paire » partagent ce chiffre. Le miroir Émeraude/Rubis : {nombre(meta["paires"]["Émeraude/Rubis"])} %.</p>
+<div class="tableau" id="tableau-matchups"><table class="comparatif gauche"><thead><tr><th>Adversaire</th><th>Encres</th><th>Part <span class="meme">du méta</span></th><th>Verdict</th>{"<th>Mon bilan</th>" if journal else ""}</tr></thead><tbody>{sommaire}</tbody></table></div>
+<p class="note">Part du méta : celle du deck parmi les {milliers(source["decks"])} decks connus du tournoi (source : <a href="{e(source["url"])}" target="_blank" rel="noopener">{e(source["source"])}</a>), relevée le {date_age(source["releve"], 30)}. C'est le même chiffre que sur les autres pages du site ; « 2 versions » : il compte les deux versions du deck. « Non mesurée » : nous n'avons pas relevé la part de ce deck. Le miroir, Leviathan Retro : {nombre(parts["leviathan"])} %.</p>
 <p class="note">Peu de parties sont analysées, et elles ont été relevées à partir des commentaires des vidéos : prends les verdicts comme des repères. Les estimations de Tuaphyx datent de fin octobre 2026. Les autres decks, leurs résultats et leurs cartes clés : <a href="meta.html">le méta du chapitre</a>.</p>
 {LEGENDE_PREUVE}
 {fiches}{donnees_page(citees, base)}"""
@@ -1366,7 +1361,7 @@ def alleger_css(t: str) -> str:
 
 def vitraux(m: dict, matchups: dict) -> str:
     """Accueil : un emblème par deck qui a un guide, du plus joué au moins joué."""
-    parts, blocs = parts_decks(m, matchups), ""
+    parts, blocs = parts_decks(m), ""
     for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
         blocs += (f'<li><a class="vitrail" href="{f}"><img src="embleme-{a["id"]}.svg" alt="" width="220" height="220" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
                   f'{pastilles(a["encres"])}<span class="info">{nombre(parts[a["id"]])} % à Tampa</span></a></li>')
@@ -1826,12 +1821,13 @@ NUANCES = {"Le point faible": "Défavorable", "Légèrement défavorable": "Plut
 POIDS = {"Favorable": 2, "Plutôt favorable": 1, "Équilibré": 0, "Plutôt défavorable": -1, "Défavorable": -2}
 
 
-def parts_decks(m: dict, matchups: dict) -> dict:
-    """{archétype: part du terrain en %} : champ « part » de meta.json (mesurée par archétype, source dans « parts »).
-    Sans lui, la part de la paire d'encres partagée entre les archétypes de cette paire."""
-    paires = matchups["meta"]["paires"]
-    meme = collections.Counter(paire(a["encres"]) for a in m["archetypes"])
-    return {a["id"]: a.get("part", round(paires.get(paire(a["encres"]), 0) / meme[paire(a["encres"])], 1)) for a in m["archetypes"]}
+def parts_decks(m: dict) -> dict:
+    """{archétype: part du terrain en %} : champ « part » de meta.json (source et date dans « parts »). Le seul chiffre
+    de part d'un deck affiché sur le site : jamais celle de sa paire d'encres, qui réunit plusieurs decks."""
+    sans = [a["id"] for a in m["archetypes"] if "part" not in a]
+    if sans:
+        raise SystemExit(f"meta.json : « part » absente pour {', '.join(sans)}")
+    return {a["id"]: a["part"] for a in m["archetypes"]}
 
 
 def avis_guides(m: dict, matchups: dict) -> tuple:
@@ -2232,12 +2228,12 @@ TIERS = {"S": "Les decks à battre", "A": "Solides, à prévoir dans ta prépara
 
 
 def page_tierlist(base: dict, m: dict, matchups: dict) -> str:
-    """Tier list datée (assets/tierlist.json) : un avis du site, appuyé sur la part de méta (matchups.json → meta) et les verdicts des guides."""
+    """Tier list datée (assets/tierlist.json) : un avis du site, appuyé sur la part de méta (meta.json → part) et les verdicts des guides."""
     doc = json.loads((ASSETS / "tierlist.json").read_text(encoding="utf-8"))
     par_id = {a["id"]: a for a in m["archetypes"]}
     decks, avis = avis_guides(m, matchups)
     guide_de = {a["id"]: f for f, a in decks}
-    parts, vus, blocs = parts_decks(m, matchups), set(), []
+    parts, vus, blocs = parts_decks(m), set(), []
     for t in doc["tiers"]:
         if t["rang"] not in TIERS:
             raise SystemExit(f"tierlist.json : rang inconnu : {t['rang']}")
@@ -2282,7 +2278,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
     """Une fiche courte par deck qui a un guide : la main de départ (tirée de la section #depart du guide) et une ligne
     par adversaire (tableau #matchups du guide, ou matchups.json pour Leviathan), à lire entre deux rondes ou à imprimer."""
     decks, _ = avis_guides(m, matchups)
-    parts = parts_decks(m, matchups)
+    parts = parts_decks(m)
     par_guide = {f: a for f, a in decks}
 
     def part(aid):
@@ -2325,7 +2321,7 @@ def page_antiseche(base: dict, m: dict, matchups: dict) -> str:
 <p class="chapo">Le guide d'un deck en une page : la main à garder et le plan contre chaque adversaire, à relire entre deux rondes.</p>
 <div class="choix-antiseche" role="group" aria-label="Choisir le deck">{choix}</div>
 <p class="actions"><button type="button" class="second" id="imprimer" data-js>Imprimer cette fiche</button></p>
-{fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(matchups["meta"]["source"])}, relevée le {date_fr(matchups["meta"]["releve"])}.</p>
+{fiches}<p class="note">Fiches générées à partir des guides : elles changent quand un guide change. Part des decks : {e(m["parts"]["source"])}, relevée le {date_fr(m["parts"]["releve"])}.</p>
 {LEGENDE_PREUVE}"""
 
 
@@ -2375,7 +2371,7 @@ def page_mulligan(base: dict, m: dict, matchups: dict, decks: list) -> str:
         mains = [{k: v for k, v in h.items() if k != "cartes"} | ({"cles": cles(h["cartes"])} if "cartes" in h else {}) for h in x["mains"]]
         a = archetypes[aid]
         donnees[aid] = {"nom": a["nom"], "guide": "guide.html" if aid == "leviathan" else a.get("lien", ""), "listes": listes, "regles": regles, "mains": mains}
-    parts = parts_decks(m, matchups)
+    parts = parts_decks(m)
     adv = [{"id": a["id"], "nom": a["nom"], "poids": parts[a["id"]]} for a in m["archetypes"]]
     choix = "".join(f'<button type="button" data-deck="{e(i)}" aria-pressed="false">{e(x["nom"])}</button>' for i, x in donnees.items())
     return f"""<h1>Entraîneur de mulligan</h1>
@@ -3116,7 +3112,7 @@ def page_coconut(base: dict) -> str:
 
 def page_quel_deck(m: dict, matchups: dict) -> str:
     """« Quel deck jouer ? » (assets/quel-deck.js) : le terrain attendu croisé avec les avis des guides, puis des tournois simulés."""
-    parts = parts_decks(m, matchups)
+    parts = parts_decks(m)
     decks = [{"id": a["id"], "nom": a["nom"], "part": parts[a["id"]], "encres": a["encres"],
               "guide": "guide.html" if a["id"] == "leviathan" else a["lien"] if (a.get("lien") or "").startswith("guide-") else ""} for a in m["archetypes"]]
     avis = matrice_avis(m, matchups)

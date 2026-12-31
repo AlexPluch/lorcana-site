@@ -48,8 +48,7 @@ Mini-site Disney Lorcana : mes decks, recherche de cartes, préparation de tourn
 - Promo ou lien Cardmarket absent de LorcanaJSON : `assets/complements.json` (règles dans sa `_note`), puis `donnees.py` et `site.py`. Retirer une entrée quand `donnees.py` la dit déjà présente.
 - Cartes françaises mal imprimées : `assets/mal-imprimees.json` (règles dans sa `_note`), posé sur les cartes par `donnees.py` (champ `imprime`), puis `site.py` → `mal-imprimees.html` et l'encart des fiches. Ne jamais écrire « errata » sans annonce officielle ; comparer au texte anglais et aux règles avant d'ajouter une carte.
 - Hors ligne : `assets/sw.js` est un modèle, `site.py` y écrit la version et la liste des fichiers (pages, `STATIQUES`, `cartes.json`). Rien à faire pour une nouvelle page. Icônes : `ICONES`, `assets/icones/`.
-- Part de chaque deck : `part` par archétype dans `assets/meta.json` (source et date dans `parts`), lue par `parts_decks` ; sans elle, la part de la paire est partagée entre ses archétypes.
-- Part du méta des matchups : `meta` dans `assets/matchups.json`, relevé à la main (paires d'encres d'un grand tournoi), avec source et date.
+- Part de chaque deck : `part` par archétype dans `assets/meta.json` (source et date dans `parts`), lue par `parts_decks` (`site.py` s'arrête si elle manque). Seul chiffre de part d'un deck sur le site ; une part par paire d'encres se dit « par paire ».
 - À quoi faut-il toucher ? `python3 -I verifier.py` (lecture seule ; `--hors-ligne` sans tester les liens).
 - Histoire : `assets/chroniques.json` (un résumé par chapitre, `site.py` s'arrête s'il en manque un). Méta du chapitre : `assets/meta.json` (palmarès, archétypes, vidéos sources, même syntaxe `{Nom anglais|libellé}`).
 - Guides : `[[terme]]` ou `[[terme|forme]]` relie un terme de l'encyclopédie (une fois par section) ; `site.py` s'arrête si le terme manque.
