@@ -566,9 +566,9 @@
       "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
      ],
      "plan": [
-      "Blesse leur plateau avec {Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis chante {To Wither a Flower|Je dessèche une fleur} tôt.",
+      "Blesse leur plateau avec {Malicious, Mean, and Scary|Malin, méchant, vilain}, ou {Don Karnage - Debonair Pirate|Don Carnage} si ta liste en joue, puis chante {To Wither a Flower|Je dessèche une fleur} tôt si tu l'as.",
       "Garde {Milo Thatch - Getting His Hands Dirty|Milo} en jeu : il pioche, et leur Gaston ne peut pas le choisir.",
-      "Pose le Rétro-fusil avec 4 encres : 3 pour le jouer, 1 pour l'utiliser aussitôt."
+      "Pose le Rétro-fusil dès le tour 3 : si Judy l'envoie dans ta réserve d'encre, tu as 5 encres au tour 4, assez pour payer Hadès."
      ],
      "craindre": [
       "{Elisa Maza - Hardworking Detective|Elisa Maza}, qui te fait défausser le Rétro-fusil.",
@@ -997,7 +997,7 @@
       "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
      ],
      "plan": [
-      "Pose {Don Karnage - Debonair Pirate|Don Carnage} par [[Alter]], ou chante {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {To Wither a Flower|Je dessèche une fleur}.",
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain}. Si ta liste en joue, pose {Don Karnage - Debonair Pirate|Don Carnage} par [[Alter]] et achève avec {To Wither a Flower|Je dessèche une fleur}.",
       "{Lenny - Toy Binoculars|Lenny} et {Taran - Magically Armed|Taram} t'aident contre {Strength of a Raging Fire|Plus ardent que le feu des volcans} : l'un dans leur main, l'autre dans leur défausse.",
       "Pose le Rétro-fusil avec 4 encres, pour l'utiliser dans le même tour."
      ],
@@ -1140,11 +1140,11 @@
      ],
      "plan": [
       "Attends 4 encres pour le Rétro-fusil : tu l'utilises avant qu'ils le détruisent.",
-      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur}, contre leurs petits personnages.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} contre leurs petits personnages, avec {Don Karnage - Debonair Pirate|Don Carnage} et {To Wither a Flower|Je dessèche une fleur} si ta liste en joue.",
       "Garde {Milo Thatch - Getting His Hands Dirty|Milo} en jeu si les chansons suffisent à balayer."
      ],
      "craindre": [
-      "{Wildcat - Unconventional Mechanic|Turbo} et {Benja - Guardian of the Dragon Gem|Benja}, qui détruisent le Rétro-fusil.",
+      "{Wildcat - Unconventional Mechanic|Turbo} ou {Benja - Guardian of the Dragon Gem|Benja}, si leur liste en joue : ils détruisent le Rétro-fusil.",
       "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
      ]
     }
@@ -1306,8 +1306,8 @@
       "Des personnages à 5 et 7 sans Rétro-fusil ni pioche."
      ],
      "plan": [
-      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain} dès que leur plateau compte trois ou quatre personnages, puis {To Wither a Flower|Je dessèche une fleur}.",
-      "{Don Karnage - Debonair Pirate|Don Carnage}, posé par [[Alter]], fait le même travail sans chanteur.",
+      "Chante {Malicious, Mean, and Scary|Malin, méchant, vilain} dès que leur plateau compte trois ou quatre personnages, puis {To Wither a Flower|Je dessèche une fleur} si ta liste en joue.",
+      "{Don Karnage - Debonair Pirate|Don Carnage}, dans certaines listes, fait le même travail sans chanteur, posé par [[Alter]].",
       "Ne pose pas le Rétro-fusil si le plateau te menace déjà : ce tour-là, tu n'ajoutes rien."
      ],
      "craindre": [
