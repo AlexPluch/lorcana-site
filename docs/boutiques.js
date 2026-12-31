@@ -1,23 +1,32 @@
-// Championnats de set en boutique : filtres et carte. La carte est tirée de la liste de la page. Copié de assets/ vers docs/ par site.py.
+// Tournois en boutique : filtres, tri, chiffres et carte, tous tirés des lignes de la page. Copié de assets/ vers docs/ par site.py.
 {
   const $ = id => document.getElementById(id);
-  const champ = $('filtre-boutique'), region = $('filtre-region'), dates = $('filtre-date'), lq = $('filtre-lq'), places = $('filtre-places'), rayon = $('filtre-rayon');
+  const champ = $('filtre-boutique'), region = $('filtre-region'), dates = $('filtre-date'), lq = $('filtre-lq'), places = $('filtre-places'), rayon = $('filtre-rayon'), tri = $('tri-champs'), liste = $('champs');
   const compte = $('compte-boutiques'), carte = $('carte-boutiques'), choix = $('choix-carte'), svg = carte.querySelector('svg'), points = svg.querySelector('.points-carte'), repere = svg.querySelector('.moi-carte');
   const invite = choix.innerHTML, entiere = svg.getAttribute('viewBox').split(' ').map(Number);
   const plat = t => t.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, "'").trim();
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
-  const groupes = [...document.querySelectorAll('h2[id="nord"], h2[id="sud"], h2[id="autres"]')].map(h => {
-    const intro = h.nextElementSibling.matches('p') ? h.nextElementSibling : null;
-    return { h, intro, bloc: intro ? intro.nextElementSibling : h.nextElementSibling };
-  });
-  const boutiques = groupes.flatMap(({ h, bloc }) => [...bloc.children].flatMap(r => {
-    const nom = plat(r.querySelector('h3').firstChild.textContent);
-    return [...r.querySelectorAll(':scope > ul > li')].map(li => ({
-      li, lq: h.id, region: r.id.slice(h.id.length + 1), texte: `${nom} ${plat(li.textContent)}`, x: Number(li.dataset.x), y: Number(li.dataset.y), jours: [...li.querySelectorAll('[data-jour]')],
-    }));
+  // Une ligne par championnat ; une boutique (un point de la carte) peut en avoir plusieurs
+  const lignes = [...liste.children].map((li, rang) => ({
+    li, rang, lq: li.dataset.lq, genre: li.dataset.genre, region: li.dataset.region, jour: li.dataset.jour, reste: li.dataset.reste === '' ? null : Number(li.dataset.reste),
+    nom: li.querySelector('.ou strong').textContent, ville: li.querySelector('.ville').textContent, texte: plat(li.querySelector('.ou').textContent),
   }));
+  const parId = new Map();
+  for (const l of lignes) {
+    const id = l.li.dataset.boutique;
+    if (!parId.has(id)) parId.set(id, { nom: l.nom, lq: l.lq, x: parseFloat(l.li.dataset.x), y: parseFloat(l.li.dataset.y), km: Infinity, lignes: [] });
+    l.b = parId.get(id);
+    l.b.lignes.push(l);
+  }
+  const boutiques = [...parId.values()];
+  const alpha = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
+  const ordres = {
+    date: () => 0, places: (a, b) => (b.reste ?? -1) - (a.reste ?? -1), ville: (a, b) => alpha.compare(a.ville, b.ville),
+    boutique: (a, b) => alpha.compare(a.nom, b.nom), km: (a, b) => a.b.km - b.b.km,
+  };
   const { ouest, nord, kx, ky } = Object.fromEntries(Object.entries(svg.dataset).map(([c, v]) => [c, Number(v)]));
+  const boutons = document.querySelectorAll('.vue-champs button');
   let ouverte = null, moi = null;      // moi : position donnée par le navigateur, jamais envoyée ni enregistrée
 
   function distance(b) {               // kilomètres à vol d'oiseau, depuis la position sur la carte
@@ -26,62 +35,105 @@
   }
 
   function situer() {
-    if (!rayon.value || moi) return filtrer();
-    const echec = texte => { rayon.value = ''; filtrer(); compte.textContent = texte; };
+    const parDistance = actif => {
+      const o = tri.querySelector('[value="km"]');
+      o.hidden = o.disabled = !actif;
+      if (actif) tri.value = 'km'; else if (tri.value === 'km' || !tri.value) tri.value = 'date';
+      filtrer();
+    };
+    if (!rayon.value) return parDistance(false);
+    if (moi) return parDistance(true);
+    const echec = texte => { rayon.value = ''; parDistance(false); compte.textContent = texte; };
     if (!navigator.geolocation) return echec('Ton navigateur ne donne pas ta position. Choisis plutôt ta région.');
     compte.textContent = 'Recherche de ta position…';
     navigator.geolocation.getCurrentPosition(p => {
       moi = { lat: p.coords.latitude, lng: p.coords.longitude };
-      for (const b of boutiques) b.km = Number.isNaN(b.x) ? Infinity : distance(b);
-      filtrer();
+      for (const b of boutiques) {
+        if (Number.isNaN(b.x)) continue;
+        b.km = distance(b);
+        for (const l of b.lignes) {
+          const s = document.createElement('span');
+          s.className = 'distance';
+          s.textContent = b.km < 1 ? ' · moins de 1 km' : ` · ${Math.round(b.km)} km`;
+          l.li.querySelector('.ou .info').append(s);
+        }
+      }
+      parDistance(Boolean(rayon.value));
     }, e => echec(e.code === 1 ? "Position refusée : autorise-la dans ton navigateur, ou choisis ta région." : 'Position introuvable. Réessaie, ou choisis ta région.'), { timeout: 15000, maximumAge: 600000 });
   }
 
-  function fiches(liste) {
+  function fiches(choisies) {
     const ul = document.createElement('ul');
-    ul.append(...(moi && rayon.value ? [...liste].sort((a, b) => a.km - b.km) : liste).map(b => {
-      const li = b.li.cloneNode(true);
-      if (moi && rayon.value) {
-        const s = document.createElement('span');
-        s.className = 'distance';
-        s.textContent = b.km < 1 ? ' · moins de 1 km' : ` · ${Math.round(b.km)} km`;
-        (li.querySelector(':scope > .info:not(.bloc)') ?? li.querySelector('strong')).after(s);
-      }
-      return li;
-    }));
+    ul.className = 'champs';
+    ul.append(...choisies.map(l => l.li.cloneNode(true)));
     return ul;
   }
 
+  // Rappel d'agenda : un fichier .ics fait dans le navigateur, avec une alerte la veille. Heure locale, sans fuseau ; Play Hub ne donne pas l'heure de fin
+  for (const { li } of lignes) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lien agenda'; b.textContent = 'Ajouter à l’agenda';
+    b.setAttribute('aria-label', `Ajouter à l’agenda : ${li.querySelector('.ou strong').textContent}, ${li.querySelector('.quand strong').textContent}`);
+    li.querySelector('.quand').append(b);
+  }
+  function agenda(li) {
+    const t = s => li.querySelector(s)?.textContent.trim() ?? '', heure = t('.quand .info').match(/^(\d+) h (\d\d)/), url = li.querySelector('.inscription').href;
+    const echappe = x => x.replace(/[\\;,]/g, '\\$&'), jour = li.dataset.jour.replaceAll('-', ''), genre = t('.lq');
+    const titre = `Lorcana, ${/^LQ|^$/.test(genre) ? 'championnat de set' : genre.toLowerCase()} : ${t('.ou strong')}`;
+    // 75 octets au plus par ligne (RFC 5545) : 35 caractères, accentués ou non, y tiennent toujours
+    const plier = x => x.match(/.{1,35}/gu).join('\r\n ');
+    const texte = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//19 Lore//Boutiques//FR', 'BEGIN:VEVENT', `UID:playhub-${url.split('/').pop()}@19lore.fr`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${jour}T${heure[1].padStart(2, '0')}${heure[2]}00`, `SUMMARY:${echappe(titre)}`,
+      `LOCATION:${echappe([t('.ou strong'), t('.ville')].filter(Boolean).join(', '))}`, `DESCRIPTION:${echappe('Inscription et adresse : ' + url)}`, `URL:${url}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P1D', `DESCRIPTION:${echappe(titre)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(plier).join('\r\n') + '\r\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([texte], { type: 'text/calendar' }));
+    a.download = `lorcana-${li.dataset.jour}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest('.agenda'); if (b) agenda(b.closest('li')); });   // aussi les copies affichées sous la carte
+
+  const visibles = () => lignes.filter(l => l.vue);
+
   function filtrer() {
-    const q = plat(champ.value), limite = new Date();
-    const aujourdhui = iso(limite);
+    const q = plat(champ.value), limite = new Date(), aujourdhui = iso(limite);
     limite.setDate(limite.getDate() + Number(dates.value));
-    const pres = moi && rayon.value ? Number(rayon.value) : 0;
-    const fin = dates.value ? iso(limite) : '9999';
-    let n = 0;
-    for (const b of boutiques) {
-      b.ouvertes = 0;
-      for (const j of b.jours) {
-        j.hidden = j.dataset.jour < aujourdhui || j.dataset.jour > fin || (places.checked && j.dataset.reste === '0');
-        b.ouvertes += !j.hidden;
-      }
-      b.vue = (!q || b.texte.includes(q)) && (!region.value || b.region === region.value) && (!lq.value || b.lq === lq.value) && (!pres || b.km <= pres)
-        && (b.ouvertes > 0 || !(dates.value || places.checked || pres || b.lq === 'autres'));
-      b.li.hidden = !b.vue;
-      n += b.vue;
+    const pres = moi && rayon.value ? Number(rayon.value) : 0, fin = dates.value ? iso(limite) : '9999';
+    for (const l of lignes) {
+      l.vue = l.jour >= aujourdhui && l.jour <= fin && !(places.checked && l.reste === 0) && (!q || l.texte.includes(q))
+        && (!region.value || l.region === region.value) && (!lq.value || l.lq === lq.value || l.genre.split(' ').includes(lq.value)) && (!pres || l.b.km <= pres);
+      l.li.hidden = !l.vue;
     }
-    for (const { h, intro, bloc } of groupes) {
-      for (const r of bloc.children) r.hidden = !r.querySelector(':scope > ul > li:not([hidden])');
-      h.hidden = bloc.hidden = ![...bloc.children].some(r => !r.hidden);
-      if (intro) intro.hidden = h.hidden;
-    }
-    const actif = q || region.value || dates.value || lq.value || places.checked || pres;
-    compte.textContent = !actif ? '' : n ? `${pluriel(n, 'boutique')} trouvée${n > 1 ? 's' : ''}.` : 'Aucune boutique ne correspond.';
+    const vues = visibles();
+    $('n-champs').textContent = vues.length.toLocaleString('fr-FR');
+    $('n-boutiques').textContent = new Set(vues.map(l => l.b)).size.toLocaleString('fr-FR');
+    $('n-libres').textContent = vues.reduce((n, l) => n + (l.reste ?? 0), 0).toLocaleString('fr-FR');
+    $('n-complets').textContent = vues.filter(l => l.reste === 0).length.toLocaleString('fr-FR');
+    compte.textContent = vues.length ? pluriel(vues.length, 'tournoi') : 'Aucun tournoi ne correspond. Enlève un filtre ou élargis la distance.';
     ouverte = null;
-    if (pres && n) choix.replaceChildren(fiches(boutiques.filter(b => b.vue))); else choix.innerHTML = invite;
+    trier();
+    if (!carte.hidden) montrerCarte();
+  }
+
+  function trier() {
+    lignes.sort((a, b) => ordres[tri.value](a, b) || a.rang - b.rang);
+    if (lignes.some((l, i) => liste.children[i] !== l.li)) liste.append(...lignes.map(l => l.li));   // même ordre : rien à redessiner
+  }
+
+  function montrerCarte() {
+    const vues = visibles();
+    if (moi && rayon.value && vues.length) choix.replaceChildren(fiches(vues)); else choix.innerHTML = invite;
     choix.scrollTop = 0;
     cadrer();
     dessiner();
+  }
+
+  function changerVue(vue) {
+    carte.hidden = vue !== 'carte';
+    liste.hidden = !carte.hidden;
+    for (const b of boutons) b.setAttribute('aria-pressed', b.dataset.vue === vue);
+    if (!carte.hidden) montrerCarte();
   }
 
   function cadrer() {
@@ -92,6 +144,14 @@
       if (choisie) {
         const b = p.getBBox(), cote = Math.max(b.width, b.height * entiere[2] / entiere[3]) * 1.12, haut = cote * entiere[3] / entiere[2];
         vue = [b.x + b.width / 2 - cote / 2, b.y + b.height / 2 - haut / 2, cote, haut];
+      }
+    }
+    if (region.value && vue === entiere) {                    // Suisse romande : pas de contour sur la carte, on cadre sur ses boutiques
+      const points = lignes.filter(l => l.region === region.value && !Number.isNaN(l.b.x)).map(l => l.b);
+      if (points.length) {
+        const xs = points.map(b => b.x), ys = points.map(b => b.y), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        const cote = Math.max(x1 - x0, (y1 - y0) * entiere[2] / entiere[3], entiere[2] / 12) * 1.4, haut = cote * entiere[3] / entiere[2];
+        vue = [(x0 + x1 - cote) / 2, (y0 + y1 - haut) / 2, cote, haut];
       }
     }
     repere.replaceChildren();
@@ -115,13 +175,13 @@
     if (!boite.width) return;
     const px = Math.max(v.width / boite.width, v.height / boite.height), amas = [];
     for (const b of boutiques) {
-      if (!b.vue || !b.ouvertes || Number.isNaN(b.x)) continue;
+      if (Number.isNaN(b.x) || !b.lignes.some(l => l.vue)) continue;
       const proche = amas.find(a => Math.hypot(a.x - b.x, a.y - b.y) < 24 * px);
       if (proche) proche.b.push(b); else amas.push({ x: b.x, y: b.y, b: [b] });
     }
     points.replaceChildren(...amas.map(a => {
       const ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g'), c = document.createElementNS(ns, 'circle'), t = document.createElementNS(ns, 'title');
-      t.textContent = a.b.length > 1 ? `${a.b.length} boutiques` : a.b[0].li.querySelector('strong').textContent;
+      t.textContent = a.b.length > 1 ? `${a.b.length} boutiques` : a.b[0].nom;
       c.setAttribute('cx', a.x); c.setAttribute('cy', a.y); c.setAttribute('r', (a.b.length > 1 ? 11 : 8) * px);
       g.append(t, c);
       if (a.b.length > 1) {
@@ -139,15 +199,18 @@
   function ouvrir(a, g) {
     ouverte = a.b[0];
     for (const x of points.children) x.classList.toggle('ouvert', x === g);
-    choix.replaceChildren(fiches(a.b));
+    choix.replaceChildren(fiches(visibles().filter(l => a.b.includes(l.b))));
     choix.scrollTop = 0;
     choix.scrollIntoView({ block: 'nearest' });      // sur téléphone, le panneau est sous la carte
   }
 
   for (const c of [champ, region, dates, lq, places]) c.addEventListener('input', filtrer);
+  const type = new URLSearchParams(location.search).get('type');                 // lien direct : boutiques.html?type=avant
+  if ([...lq.options].some(o => o.value === type)) lq.value = type;
   rayon.addEventListener('input', situer);
+  tri.addEventListener('input', filtrer);
+  for (const b of boutons) b.addEventListener('click', () => changerVue(b.dataset.vue));
   champ.form.addEventListener('submit', ev => ev.preventDefault());
-  carte.hidden = false;
   new ResizeObserver(dessiner).observe(svg);
   filtrer();
 }

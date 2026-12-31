@@ -26,8 +26,12 @@
 !/video_longue.py
 !/video_quel_deck.py
 !/video_puzzle_alter.py
+!/video_puzzle_playlist.py
+!/video_erreur_objet.py
+!/voix_perso.py
 !/video_intro.py
 !/visuel_partage.py
+!/pdf_sac.py
 !/rendu.mjs
 !/wrangler.toml
 !/medias.js
@@ -51,5 +55,8 @@
 !/assets/icones/partage-*.jpg
 !/docs/partage.jpg
 !/docs/partage-*.jpg
+# Logos des teams (outils/logos_teams.py), sans aucun visuel Disney
+!/assets/logos-teams/*.webp
+!/docs/logos-teams/*.webp
 # Images d'attente des vidéos, dessinées par video.py
 !/docs/videos/*.jpg

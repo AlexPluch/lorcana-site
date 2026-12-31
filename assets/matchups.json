@@ -122,7 +122,7 @@
       "resume": "L'ordre de jeu décide souvent : gagnable en premier, difficile en second.",
       "menaces": ["{Rapunzel - Tower Defender|Raiponce} renvoie le Léviathan en main contre une carte défaussée."],
       "plan": [
-        "En jouant second, {White Rabbit - Late Again|Le lapin blanc} est la meilleure ouverture : posé au tour 1, il chante au tour 2.",
+        "En jouant second, {White Rabbit - Late Again|Le lapin blanc} est la meilleure ouverture : posé au tour 1, il chante au tour 2. Il est dans la liste de SKY et dans celle de Tampa, pas dans la liste standard.",
         "Garde une main rapide. C'est l'un des rares matchups où un Léviathan en main de départ se défend."
       ],
       "pieges": ["{Piercing Attack|Attaque perforante} arrive trop tard s'ils ont déjà quatre personnages au tour 2."],
@@ -193,7 +193,7 @@
       "resume": "Tout tourne autour de Goliath, qui vide ta main s'il reste en jeu.",
       "menaces": ["{Goliath - Clan Leader|Goliath} te fait défausser jusqu'à deux cartes en main à la fin de chaque tour."],
       "plan": [
-        "Garde une réponse pour le tour où il arrive. Tuaphyx joue {Mother Knows Best|N'écoute que moi} pour cela ; elle n'est dans aucune des deux listes du site.",
+        "Garde une réponse pour le tour où il arrive. Tuaphyx joue {Mother Knows Best|N'écoute que moi} pour cela ; elle n'est dans aucune des trois listes du site.",
         "Le Léviathan et Roller Bob nettoient ensuite les lieux."
       ],
       "pieges": ["Conserver une grosse main en attendant le combo parfait."],

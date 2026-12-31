@@ -6,11 +6,67 @@
   <language>fr</language>
   <description>Les nouveautés du site Disney Lorcana en français : guides, outils, méta, puzzles.</description>
   <item>
+   <title>Trouve une avant-première d&#x27;Encresombre</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-31-trouveuneavantpremieredencresombre</guid>
+   <pubDate>Thu, 31 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/boutiques.html?type=avant</link>
+   <description>Plus de 130 avant-premières en France et en Suisse romande, dès le 5 février : date, prix, places restantes et inscription.</description>
+  </item>
+  <item>
+   <title>S&#x27;entraîner au scellé</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-31-sentrainerauscelle</guid>
+   <pubDate>Thu, 31 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/scelle.html</link>
+   <description>Ouvre six boosters virtuels, construis un deck de 40 cartes et vois ce qui lui manque. Avec les règles du scellé et du Pack Rush.</description>
+  </item>
+  <item>
+   <title>Le format Coconut expliqué en français</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-31-leformatcoconutexpliqueenfrancais</guid>
+   <pubDate>Thu, 31 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/coconut.html</link>
+   <description>Le format officiel à 3 ou 4 joueurs, encore en bêta : construire son deck, l&#x27;effet des 18 premières cartes Coconut, et un compteur prêt à 25 Lore.</description>
+  </item>
+  <item>
+   <title>Ce qui arrive en 2027</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-31-cequiarriveen2027</guid>
+   <pubDate>Thu, 31 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/a-venir.html</link>
+   <description>Boosters collector, cartes Illustres numérotées sur 23 et jeu numérique officiel : ce qui est annoncé, et ce qu&#x27;on ne sait pas encore.</description>
+  </item>
+  <item>
+   <title>Tournois : moins de menus, tout au même endroit</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-30-tournoismoinsdemenustoutaumemeendroit</guid>
+   <pubDate>Wed, 30 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/boutiques.html</link>
+   <description>Cinq entrées au lieu de sept, et les tournois de Suisse romande rejoignent ceux de France, avec les places et la carte. Aucune adresse ne change.</description>
+  </item>
+  <item>
+   <title>Huit puzzles pour comprendre les règles</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-30-huitpuzzlespourcomprendrelesregles</guid>
+   <pubDate>Wed, 30 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/puzzles.html?theme=R%C3%A8gles</link>
+   <description>Alter Duo, Alter temporaire, gouttes d&#x27;encre, Appel de l&#x27;aventure, dommages réduits à 0… : une situation, quatre réponses, et la règle officielle expliquée simplement.</description>
+  </item>
+  <item>
+   <title>Trouve ton championnat de set</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-30-trouvetonchampionnatdeset</guid>
+   <pubDate>Wed, 30 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/boutiques.html</link>
+   <description>Tous les championnats de France dans un tableau : date, places restantes, lien d&#x27;inscription, et la carte en un clic.</description>
+  </item>
+  <item>
    <title>Se préparer à un tournoi</title>
    <guid isPermaLink="false">lorcana-nouveaute-2026-12-30-sepreparerauntournoi</guid>
    <pubDate>Wed, 30 Dec 2026 08:00:00 +0100</pubDate>
    <link>https://19lore.fr/se-preparer.html</link>
    <description>Le sac à cocher et à imprimer, les horaires du jour J calculés depuis ta première ronde, et des repères simples pour manger, boire et doser la caféine.</description>
+  </item>
+  <item>
+   <title>Tes protège-cartes sont-ils autorisés ?</title>
+   <guid isPermaLink="false">lorcana-nouveaute-2026-12-30-tesprotegecartessontilsautorises</guid>
+   <pubDate>Wed, 30 Dec 2026 08:00:00 +0100</pubDate>
+   <link>https://19lore.fr/proteger-son-deck.html</link>
+   <description>Ce que le règlement demande, pourquoi une carte gondolée peut compter comme marquée, et cinq minutes de contrôle avant le tournoi.</description>
   </item>
   <item>
    <title>Podcast : championnats de set, qui bat qui ?</title>
