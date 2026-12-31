@@ -18,7 +18,7 @@
      ],
      "plan": [
       "Si leur liste ne joue pas {Judy Hopps - On the Case|Judy, Sur l'affaire}, pose le Rétro-fusil tôt : une fois en jeu, Elisa Maza ne peut plus le prendre.",
-      "Rétro-fusil bannit Olaf et joue le Léviathan gratuitement : jusqu'à 10 de force bannie.",
+      "Rétro-fusil bannit Olaf et joue le Léviathan gratuitement : jusqu'à 10 de force bannie. Il faut que deux cartes soient allées dans ta défausse ce tour-ci : Olaf compte pour une.",
       "Contre beaucoup de petits personnages, prépare plutôt {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé.",
       "Garde {Max Goof - Karaoke Star|Max Dingo} redressé jusqu'au balayage, puis envoie-le à l'aventure pour 4 Lore, avec cinq chansons en défausse."
      ],
@@ -67,13 +67,14 @@
      ],
      "plan": [
       "{Malicious, Mean, and Scary|Malin, méchant, vilain} blesse Milo, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} le bannit. Un défi suffit aussi à le blesser.",
-      "Si leur liste ne joue pas {Aladdin - Doing His Part|Aladdin}, pose le Rétro-fusil tôt.",
+      "Pose le {Retro Evolution Device|Rétro-fusil} tôt seulement si leur liste ne joue pas {Aladdin - Doing His Part|Aladdin} : les trois listes du site en ont un ou deux.",
       "Garde tes deux premiers {The Torn Corner|Le coin déchiré} : la partie est longue.",
       "Ne panique pas s'ils sont hauts en Lore : calcule à chaque tour s'ils peuvent vraiment atteindre 20."
      ],
      "craindre": [
       "{Milo Thatch - Getting His Hands Dirty|Milo}, posé tôt grâce à {Akood et Emuti} ou {Circle of Life|L'histoire de la vie} : il peut renvoyer le Léviathan en main.",
-      "{Aladdin - Doing His Part|Aladdin}, dans certaines listes, qui bannit le Rétro-fusil ou Le coin déchiré."
+      "{Aladdin - Doing His Part|Aladdin}, à un ou deux exemplaires dans les listes du site, qui bannit le Rétro-fusil ou Le coin déchiré.",
+      "La version chansons aggro : elle se mesure à part, et le duel t'est alors défavorable. Le pourcentage de cette page ne vaut pas contre elle."
      ]
     },
     "circle": {
@@ -115,12 +116,13 @@
      "plan": [
       "Le premier balayage vise {Elinor - Renowned Diplomat|Elinor} et {Mushu - Stealthy Dragon|Mushu}, le second finit le travail.",
       "S'il faut exposer une pièce, choisis le Rétro-fusil plutôt qu'Olaf : ils répondent mieux aux personnages.",
-      "Contre {Toulouse - Rough and Tumble|Toulouse}, remplis ta défausse sans action : {Tod - Clever Fox|Rox}, {Max Goof - Karaoke Star|Max Dingo}, ou un petit personnage banni en défiant.",
+      "Si leur liste joue {Toulouse - Rough and Tumble|Toulouse}, remplis ta défausse sans action : {Tod - Clever Fox|Rox}, {Max Goof - Karaoke Star|Max Dingo}, ou un petit personnage banni en défiant.",
       "Garde un Olaf en main si tu peux : il relance après leur réponse."
      ],
      "craindre": [
       "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui retire Olaf.",
-      "{Aladdin - Doing His Part|Aladdin} ou {Wildcat - Unconventional Mechanic|Turbo}, qui cassent tes objets, et {Toulouse - Rough and Tumble|Toulouse}, qui bloque tes actions pendant un tour."
+      "{Aladdin - Doing His Part|Aladdin}, qui casse tes objets.",
+      "Dans certaines listes, {Wildcat - Unconventional Mechanic|Turbo}, qui casse aussi un objet, et {Toulouse - Rough and Tumble|Toulouse}, qui bloque tes actions pendant un tour."
      ]
     },
     "green-steel": {
@@ -168,6 +170,7 @@
      ],
      "craindre": [
       "{Merlin's Shop and Smithy - Magical Market|Chez Merlin}, qui leur donne une carte et 1 Lore à chaque tour.",
+      "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de chaque tour : ne garde pas une grosse main en attendant le combo.",
       "{Wildcat - Unconventional Mechanic|Turbo} ou {Benja - Guardian of the Dragon Gem|Benja}, dans certaines listes, contre le Rétro-fusil."
      ]
     },
@@ -1351,7 +1354,7 @@
       "Une main qui n'agit pas avant le tour 3."
      ],
      "plan": [
-      "Prépare {The Leviathan - Guardian of Atlantis|le Léviathan} : il bannit jusqu'à 10 de Force au total, et leurs personnages en ont presque tous 3 ou moins.",
+      "Prépare {The Leviathan - Guardian of Atlantis|le Léviathan} : il bannit jusqu'à 10 de Force au total, et leurs personnages en ont presque tous 3 ou moins. Il faut que deux cartes soient allées dans ta défausse ce tour-ci.",
       "{Strange Things|Étrange Bazar} retient deux personnages pendant un tour : vise ceux qui marquent le plus.",
       "Si {Toulouse - Rough and Tumble|Toulouse} bloque tes actions, {Retro Evolution Device|Rétro-fusil} sur {Tod - Clever Fox|Rox} marche encore : c'est un objet, pas une action."
      ],
