@@ -365,7 +365,7 @@
      ],
      "craindre": [
       "{Malicious, Mean, and Scary|Malin, méchant, vilain}, puis L'histoire de la vie sur {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout ton plateau peut partir.",
-      "{Chernabog - Unnatural Force|Chernabog} : il mélange un personnage dans ta pioche, et Cromeyer ne peut plus le reprendre. En échange, tu peux jouer gratuitement un personnage de ta défausse."
+      "{Chernabog - Unnatural Force|Chernabog}, dans certaines listes : il mélange un personnage dans ta pioche, et Cromeyer ne peut plus le reprendre. En échange, tu peux jouer gratuitement un personnage de ta défausse."
      ]
     },
     "circle": {
@@ -474,10 +474,10 @@
      "plan": [
       "Vise d'abord {Nick Wilde - Toy Drive Officer|Nick Wilde}, puis les personnages avec [[Soutien]] : sans eux, Gaston perd ses cibles.",
       "{Goliath - Clan Leader|Goliath} limite leur pioche : garde-le pour quand leur main se remplit.",
-      "Échange tôt avec {Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita}."
+      "Échange tôt avec {Rafiki - Mystical Fighter|Rafiki} ou {Luisa Madrigal - Pushing Through|Luisa}, selon ta liste, et {Pepita - Watchful Alebrije|Pepita}."
      ],
      "craindre": [
-      "{Elisa Maza - Hardworking Detective|Elisa Maza} et {Mowgli - Man Cub|Mowgli}, qui peuvent te faire défausser {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} et, dans certaines listes, {Mowgli - Man Cub|Mowgli}, qui peuvent te faire défausser {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
       "{Gaston - Superior Archer|Gaston}, qui bannit Goliath ou Démona dès son arrivée."
      ]
     }
@@ -552,7 +552,7 @@
       "{Gaston - Superior Archer|Gaston} bannit {Taran - Magically Armed|Taram} ou {Prince Phillip - Vanquisher of Foes|Prince Philippe}, mais pas {Milo Thatch - Getting His Hands Dirty|Milo} : [[Hors d'atteinte]] empêche de le choisir."
      ],
      "craindre": [
-      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur} : tes petits personnages disparaissent.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur}, si leur liste en joue : tes petits personnages disparaissent.",
       "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé."
      ]
     },
@@ -694,7 +694,7 @@
       "Balaye avec {Malicious, Mean, and Scary|Malin, méchant, vilain}, puis {Prince Phillip - Vanquisher of Foes|Prince Philippe} ou {To Wither a Flower|Je dessèche une fleur}."
      ],
      "craindre": [
-      "{Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita}, qui frappent fort quand ils défient.",
+      "{Rafiki - Mystical Fighter|Rafiki} ou {Luisa Madrigal - Pushing Through|Luisa}, selon leur liste, et {Pepita - Watchful Alebrije|Pepita}, qui frappent fort quand ils défient.",
       "{Goliath - Clan Leader|Goliath}, qui ramène ta main à 2 cartes à la fin de ton tour."
      ]
     },
@@ -837,13 +837,13 @@
      ],
      "craindre": [
       "{Mickey Mouse - Amber Champion|Mickey, champion Ambre} : ses autres personnages Ambre survivent à tes 3 dommages.",
-      "{Ursula - Deceiver|Ursula, embobineuse} et {Mowgli - Man Cub|Mowgli}, qui te font défausser une chanson."
+      "{Ursula - Deceiver|Ursula, embobineuse} et, dans certaines listes, {Mowgli - Man Cub|Mowgli}, qui te font défausser une chanson."
      ]
     },
     "princesses": {
      "resume": "Prends-leur une chanson, et mets tes personnages hors de portée.",
      "garder": [
-      "{Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli}, contre leurs chansons.",
+      "{Ursula - Deceiver|Ursula, embobineuse} ou, si ta liste en joue, {Mowgli - Man Cub|Mowgli}, contre leurs chansons.",
       "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
       "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2, ou {Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} en jouant premier.",
       "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
@@ -854,7 +854,7 @@
       "{Mickey Mouse - Best in Town|Mickey, le meilleur de la ville}, qui leur donne de l'encre. En jouant second, Pocahontas aussi."
      ],
      "plan": [
-      "Joue {Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli} avant leur tour de balayage.",
+      "Joue {Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli}, si ta liste en joue, avant leur tour de balayage.",
       "Pose {Mickey Mouse - Amber Champion|Mickey, champion Ambre} : tes autres personnages Ambre survivent à 3 dommages.",
       "Garde un ou deux personnages en main."
      ],
@@ -1167,7 +1167,7 @@
       "{Demona - Scourge of the Wyvern Clan|Démona}, {Goliath - Clan Leader|Goliath} ou {Tinker Bell - Giant Fairy|la Fée Clochette géante} sans rien pour les attendre."
      ],
      "plan": [
-      "Défie avec {Rafiki - Mystical Fighter|Rafiki}, {Luisa Madrigal - Pushing Through|Luisa} et {Pepita - Watchful Alebrije|Pepita} dès que tu peux.",
+      "Défie avec {Rafiki - Mystical Fighter|Rafiki} ou {Luisa Madrigal - Pushing Through|Luisa}, selon ta liste, et {Pepita - Watchful Alebrije|Pepita} dès que tu peux.",
       "{Shere Khan - Khan Industries CEO|Shere Khan} va chercher un personnage redressé, {Elinor - Renowned Diplomat|Elinor} par exemple.",
       "{Demona - Scourge of the Wyvern Clan|Démona} épuise ce qui reste : tes personnages finissent le travail."
      ],
@@ -1219,7 +1219,7 @@
      ],
      "craindre": [
       "{Milo Thatch - Getting His Hands Dirty|Milo}, qui pioche dès que deux cartes arrivent dans leur défausse.",
-      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis Prince Philippe : ne pose pas tout avant."
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, dans certaines listes, puis Prince Philippe : ne pose pas tout avant."
      ]
     },
     "retro": {
@@ -1262,7 +1262,7 @@
      "plan": [
       "Pose tôt de quoi défier : {Luisa Madrigal - Pushing Through|Luisa}, puis {Cheshire Cat - Inexplicable|le Chat du Cheshire}.",
       "{Demona - Scourge of the Wyvern Clan|Démona} épuise leur plateau : défie dans le même tour.",
-      "Compte la goutte d'encre que leur {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville} te donne à chaque tour : elle avance Démona."
+      "S'ils jouent {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville}, compte la goutte d'encre qu'il te donne à chaque tour : elle avance Démona."
      ],
      "craindre": [
       "{Elinor - Renowned Diplomat|Elinor}, déclenchée très tôt par leurs petits personnages.",
@@ -1370,7 +1370,7 @@
     "amber-steel": {
      "resume": "De la vitesse, rien d'autre : ils ne mettent presque aucune pression au début.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
       "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch.",
       "{Toulouse - Rough and Tumble|Toulouse}, pour leur premier gros tour."
@@ -1421,7 +1421,7 @@
     "amber-steel": {
      "resume": "Remplis le plateau : ils n'ont pas de vrai balayage.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Mickey Mouse - Expedition Leader|Mickey, chef d'expédition} : la carte à chercher ici.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
      ],
@@ -1470,7 +1470,7 @@
     "amber-steel": {
      "resume": "Tout se joue sur leurs tours de balayage : fais-leur en perdre un ou deux.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Toulouse - Rough and Tumble|Toulouse} et {Lilo - Bundled Up|Lilo, bien emmitouflée}.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
      ],
@@ -1521,7 +1521,7 @@
      "resume": "Vous avez la même chanson : le premier qui la chante prend l'avantage.",
      "garder": [
       "{Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Angel - Siren Singer|Angel} en jouant second, si ta liste en joue : elle chante dès le tour 2.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
      ],
@@ -1568,7 +1568,7 @@
     "amber-steel": {
      "resume": "Ton duel le plus dur : ne pars jamais petit à petit.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
       "{Dale - Ready for His Shot|Tac} en jouant second."
      ],
@@ -1615,7 +1615,7 @@
     "amber-steel": {
      "resume": "Gagne avant Démona, et ne leur donne pas d'encre.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
       "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch."
      ],
@@ -1663,7 +1663,7 @@
     "amber-steel": {
      "resume": "Cours, et pose Toulouse avant leur balayage.",
      "garder": [
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier.",
       "{Lilo & Stitch - Fun-Loving Friends|Lilo et Stitch}, si tu as déjà Lilo ou Stitch.",
       "{Toulouse - Rough and Tumble|Toulouse}."
@@ -1713,7 +1713,7 @@
      "resume": "Une course : retire Elinor, et tu restes devant.",
      "garder": [
       "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, pour {Elinor - Renowned Diplomat|Elinor}.",
-      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou {Thomas - Wide-Eyed Recruit|Thomas}.",
+      "Un personnage à 1 : {Stitch - Protector of Frogs|Stitch}, {Lilo - Snow Artist|Lilo} ou, dans certaines listes, {Thomas - Wide-Eyed Recruit|Thomas}.",
       "{Dale - Ready for His Shot|Tac} en jouant second.",
       "{Mike Wazowski - Heroic Climber|Bob Razowski}, surtout en jouant premier."
      ],
