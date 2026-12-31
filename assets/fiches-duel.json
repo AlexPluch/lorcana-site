@@ -322,13 +322,14 @@
     "princesses": {
      "resume": "Ils ont besoin de temps : prends l'avance, et garde de quoi revenir après le premier balayage.",
      "garder": [
-      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Aurora - Holding Court|Aurore} au tour 1.",
       "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
-      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+      "{Mike Wazowski - Heroic Climber|Bob} et {Elinor - Renowned Diplomat|Elinor}, même en jouant second : cherche la vitesse."
      ],
      "renvoyer": [
       "Une main sans personnage à 1.",
-      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}.",
+      "{Pluto - Friendly Pooch|Pluto}, {Mickey Mouse - Best in Town|Mickey, le meilleur de la ville}, {Nani - Stage Manager|Nani} et {David - Protective Snowboarder|David}."
      ],
      "plan": [
       "Mets la pression dès le tour 1, mais garde un ou deux personnages en main.",
@@ -844,12 +845,13 @@
      "garder": [
       "{Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli}, contre leurs chansons.",
       "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
-      "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
+      "{Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2, ou {Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} en jouant premier.",
       "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
      ],
      "renvoyer": [
       "Une main sans personnage à 1.",
-      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}."
+      "Tout ce qui coûte 5 ou plus, et {Mickey Mouse - Amber Champion|Mickey, champion Ambre}.",
+      "{Mickey Mouse - Best in Town|Mickey, le meilleur de la ville}, qui leur donne de l'encre. En jouant second, Pocahontas aussi."
      ],
      "plan": [
       "Joue {Ursula - Deceiver|Ursula, embobineuse} ou {Mowgli - Man Cub|Mowgli} avant leur tour de balayage.",
@@ -1037,9 +1039,9 @@
     "princesses": {
      "resume": "Leur chanson attend Elinor : montre-leur d'abord une autre menace.",
      "garder": [
-      "{Aurora - Holding Court|Aurore} ou {Pluto - Friendly Pooch|Pluto} au tour 1.",
+      "{Aurora - Holding Court|Aurore} au tour 1, plutôt que {Pluto - Friendly Pooch|Pluto} : elle blesse ce qui la défie.",
       "{Pocahontas - Guiding the Tribe|Pocahontas, guide la tribu} ou {Grandmother Willow - Ancient Advisor|Grand-Mère Feuillage} au tour 2.",
-      "{Elinor - Renowned Diplomat|Elinor} en jouant premier, {Dale - Ready for His Shot|Tac} en jouant second."
+      "{Elinor - Renowned Diplomat|Elinor}, même en jouant second, et {Dale - Ready for His Shot|Tac}."
      ],
      "renvoyer": [
       "Une main sans personnage à 1.",
@@ -1333,7 +1335,7 @@
       "Garde un ou deux personnages en main pour après leur balayage."
      ],
      "craindre": [
-      "{Malicious, Mean, and Scary|Malin, méchant, vilain} ou {Don Karnage - Debonair Pirate|Don Carnage}, puis {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun.",
+      "{Malicious, Mean, and Scary|Malin, méchant, vilain} puis, dans certaines listes, {To Wither a Flower|Je dessèche une fleur} : 3 dommages sur chacun. {Don Karnage - Debonair Pirate|Don Carnage} blesse aussi tout ton plateau, si leur liste en joue.",
       "{Prince Phillip - Vanquisher of Foes|Prince Philippe}, qui bannit tout ce qui est blessé, Mickey ou pas."
      ]
     }
