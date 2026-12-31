@@ -32,7 +32,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Ambre/Améthyste (`assets/guide-ambre-amethyste-corps.html`) : relu et validé par Alexandre, six points corrigés (31/12)
   - [x] Rétro vert-violet (`assets/guide-retro-corps.html`) : relu et validé par Alexandre, 8 points corrigés (31/12)
   - [x] Émeraude/Acier évasif (`assets/guide-evasif-corps.html`) : relu et validé par Alexandre, 8 points corrigés, verdicts confrontés aux mesures (31/12)
-  - [ ] Princesses aggro (`assets/guide-princesses-corps.html`), écrit d'après des vidéos et le texte des cartes
+  - [x] Princesses aggro (`assets/guide-princesses-corps.html`) : relu et validé par Alexandre, 8 points corrigés (31/12)
   - [x] Circle of Life (`assets/guide-circle-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
   - [ ] Ambre/Acier aggro (`assets/guide-ambre-acier-corps.html`), écrit d'après deux vidéos
 - [ ] **Textes** : scellé, Coconut et À venir (écrits dans la nuit du 30 au 31/12) ; `chroniques.json` et `meta.json` ; les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) ; le classement de `assets/tierlist.json` ; l'encyclopédie (`assets/encyclopedie.json`)
