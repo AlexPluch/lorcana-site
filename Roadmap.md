@@ -39,7 +39,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Scellé, Coconut et À venir : règles, textes et annonces contrôlés, 7 corrections (31/12)
   - [ ] `chroniques.json` et `meta.json`
   - [x] Les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) : règles, cartes et chiffres contrôlés, 8 corrections (31/12)
-  - [ ] Le classement de `assets/tierlist.json`
+  - [x] Le classement de `assets/tierlist.json` : Ambre/Améthyste en S, 7 textes corrigés (31/12)
   - [ ] L'encyclopédie (`assets/encyclopedie.json`)
 
 ### Essayer
