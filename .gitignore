@@ -4,6 +4,9 @@
 !/CLAUDE.md
 !/About.md
 !/Roadmap.md
+!/files/
+/files/*
+!/files/historique.md
 !/donnees.py
 !/tournois.py
 !/comparer_listes.py
