@@ -18,10 +18,11 @@ dans ~/.local/share/lorcana-podcast/voix. Autres chemins : PODCAST_PIPER, PODCAS
 Moteur (PODCAST_MOTEUR) : « pocket » par défaut, Pocket TTS de Kyutai (podcast_pocket.py, lancé avec le Python
 de ~/.local/share/lorcana-podcast/pocket-venv), plus naturel ; « piper » en secours, plus rapide.
 
-Pierre (moteur pocket) : podcast_pierre.py, voix française clonée avec Chatterbox, environ 30 fois la durée de ses répliques.
+Nicolas (et Pierre dans les anciens épisodes) : podcast_pierre.py, Chatterbox lit avec le timbre du WAV indiqué dans TIMBRES,
+environ 30 fois la durée des répliques (plus si l'ordinateur est chargé). Les WAV restent hors du dépôt.
 Chaque phrase est gardée dans ~/.local/share/lorcana-podcast/pierre/ : un calcul interrompu reprend où il en était.
 
-Duo : un paragraphe qui commence par « Jessica : » ou « Pierre : » est lu par cette voix (ANIMATEURS) ;
+Duo : un paragraphe qui commence par « Jessica : » ou « Nicolas : » est lu par cette voix (ANIMATEURS) ;
 sans nom, par la première. Le titre du chapitre est lu par la première voix.
 """
 import argparse
@@ -43,11 +44,21 @@ ARCHIVES = Path.home() / "projets" / "archives" / "lorcana-podcast"
 DONNEES = Path.home() / ".local" / "share" / "lorcana-podcast"
 PIPER = Path(os.environ.get("PODCAST_PIPER", DONNEES / "venv" / "bin" / "piper"))
 VOIX = Path(os.environ.get("PODCAST_VOIX", DONNEES / "voix" / "fr_FR-upmc-medium.onnx"))
-ANIMATEURS = {"Jessica": "0", "Pierre": "1"}   # nom écrit dans le texte → locuteur de la voix upmc (Piper)
-VOIX_POCKET = {"Jessica": "estelle"}   # voix du catalogue Pocket TTS ; Pierre a son propre moteur (voix_pierre)
-TIMBRE_PIERRE = Path(os.environ.get("PODCAST_TIMBRE", DONNEES / "voix" / "fabieng-enhanced-v2.wav"))   # kyutai/tts-voices, unmute-prod-website, CC0
+ANIMATEURS = {"Jessica": "0", "Nicolas": "1", "Pierre": "1"}   # nom écrit dans le texte → locuteur de la voix upmc (Piper)
+VOIX_POCKET = {"Jessica": "estelle"}   # voix du catalogue Pocket TTS ; les autres passent par Chatterbox (TIMBRES)
+TIMBRES = {   # échantillon imité par Chatterbox pour chaque animateur
+    "Nicolas": DONNEES / "voix" / "nicolas-explication.wav",
+    "Pierre": DONNEES / "voix" / "fabieng-enhanced-v2.wav",   # épisodes et vidéos jusqu'au 29/12/2026 ; kyutai/tts-voices, unmute-prod-website, CC0
+}
 CHATTERBOX = Path(os.environ.get("PODCAST_CHATTERBOX", Path.home() / "projets" / "essai-clonage-voix" / ".venv" / "bin" / "python"))
 OREILLE = Path(os.environ.get("PODCAST_OREILLE", Path.home() / ".local/share/pipx/venvs/whisper-ctranslate2/bin/python"))   # Python qui a faster-whisper
+# Duo Jessica et Nicolas : les deux timbres se rapprochent (5 dB au plus), chaque réplique est au même niveau de parole.
+# Gains mesurés le 30/12/2026 sur les mêmes répliques ; à refaire si une voix change. Rien n'est appliqué sans Nicolas.
+ACCORD = {
+    "Jessica": "200:-3.7 315:-0.1 500:1.9 800:-4.6 1250:1.0 2000:1.7 3150:4.4 5000:4.9 8000:-5 11000:-5",
+    "Nicolas": "200:3.7 315:0.1 500:-1.9 800:4.6 1250:-1.0 2000:-1.7 3150:-4.4 5000:-4.9 8000:5 11000:5",
+}
+NIVEAU = -21.0      # dB, niveau moyen de la parole (silences exclus) avant le mixage
 PHRASES_PIERRE = DONNEES / "pierre"
 ESSAIS = 3          # lectures d'une phrase au plus, tant qu'elle s'entend mal
 FIDELITE = 0.8      # part du texte retrouvée à l'écoute (les noms propres sont souvent mal transcrits)
@@ -135,13 +146,14 @@ def juger(texte: str, entendu: list) -> tuple:
     return mieux
 
 
-def voix_pierre(travail: list) -> None:
-    """[(texte, wav)] : lit chaque phrase, l'écoute, recommence si elle est mal dite, puis assemble les répliques."""
-    manque = [str(c) for c in (TIMBRE_PIERRE, CHATTERBOX, OREILLE) if not c.exists()]
+def voix_clonee(qui: str, travail: list) -> None:
+    """[(texte, wav)] : avec le timbre de « qui », lit chaque phrase, l'écoute, recommence si elle est mal dite, puis assemble les répliques."""
+    timbre = TIMBRES[qui]
+    manque = [str(c) for c in (timbre, CHATTERBOX, OREILLE) if not c.exists()]
     if manque:
-        raise SystemExit(f"voix de Pierre : il manque {', '.join(manque)}")
+        raise SystemExit(f"voix de {qui} : il manque {', '.join(manque)}")
     PHRASES_PIERRE.mkdir(parents=True, exist_ok=True)
-    base = lambda p: PHRASES_PIERRE / hashlib.sha256(f"{TIMBRE_PIERRE.name}|{p}".encode()).hexdigest()[:16]
+    base = lambda p: PHRASES_PIERRE / hashlib.sha256(f"{timbre.name}|{p}".encode()).hexdigest()[:16]
     script, toutes = str(RACINE / "podcast_pierre.py"), list(dict.fromkeys(p for t, _ in travail for p in phrases(t)))
     notes = {p: json.loads(base(p).with_suffix(".json").read_text()) for p in toutes if base(p).with_suffix(".json").exists() and base(p).with_suffix(".wav").exists()}
     for essai in range(1, ESSAIS + 1):
@@ -150,9 +162,9 @@ def voix_pierre(travail: list) -> None:
             break
         lot = [{"texte": p, "sortie": f"{base(p)}-{essai}.wav", "graine": 41 + essai} for p in reste]
         a_lire = [x for x in lot if not Path(x["sortie"]).exists()]
-        print(f"    Pierre, lecture {essai} : {len(a_lire)} phrases", flush=True)
+        print(f"    {qui}, lecture {essai} : {len(a_lire)} phrases", flush=True)
         if a_lire:
-            subprocess.run([str(CHATTERBOX), "-I", script, "lire", str(TIMBRE_PIERRE)], input=json.dumps(a_lire), text=True, check=True, capture_output=True)
+            subprocess.run([str(CHATTERBOX), "-I", script, "lire", str(timbre)], input=json.dumps(a_lire), text=True, check=True, capture_output=True)
         ecoute = json.loads(subprocess.run([str(OREILLE), "-I", script, "ecouter"], input=json.dumps(lot), text=True, check=True, capture_output=True).stdout)
         for p, x, mots in zip(reste, lot, ecoute):
             note, fin = juger(p, mots)
@@ -171,13 +183,38 @@ def voix_pierre(travail: list) -> None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", str(b)] for b in bouts), []), "-filter_complex", filtre, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(wav)], check=True)
 
 
-def lire_repliques(travail: list) -> None:
-    """[(animateur, texte, wav)] avec les voix par défaut : Jessica par Pocket TTS, Pierre par Chatterbox."""
+def en_duo(voix) -> bool:
+    return "Nicolas" in set(voix)
+
+
+def accorder(qui: str, wav: Path) -> None:
+    """Rapproche le timbre de l'autre voix, retire les silences du bord et met la parole au niveau commun."""
+    courbe = ";".join("entry({},{})".format(*x.split(":")) for x in ACCORD[qui].split())
+    bord = "silenceremove=start_periods=1:start_silence=0.08:start_threshold=-55dB"
+    filtre = f"firequalizer=gain_entry='{courbe}',{bord},areverse,{bord},areverse"
+    mesure = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(wav), "-af",
+                             f"{filtre},silenceremove=stop_periods=-1:stop_duration=0.08:stop_threshold=-40dB,volumedetect", "-f", "null", "-"],
+                            capture_output=True, text=True, check=True, timeout=60).stderr
+    gain = NIVEAU - float(re.search(r"mean_volume: (-?[\d.]+) dB", mesure).group(1))
+    sortie = wav.with_name(wav.stem + "-accord.wav")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-af", f"{filtre},volume={gain:.2f}dB,alimiter=limit=0.95:level=0",
+                    "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(sortie)], check=True, timeout=60)
+    os.replace(sortie, wav)
+
+
+def lire_repliques(travail: list, duo: bool = None) -> None:
+    """[(animateur, texte, wav)] avec les voix par défaut : Pocket TTS pour VOIX_POCKET, Chatterbox pour TIMBRES.
+    duo : accorder les voix entre elles (par défaut, si Nicolas fait partie de la liste)."""
     pocket = [{"voix": VOIX_POCKET[q], "texte": pour_la_voix(t), "sortie": str(b)} for q, t, b in travail if q in VOIX_POCKET]
     if pocket:
         subprocess.run([str(POCKET), str(RACINE / "podcast_pocket.py")], input=json.dumps(pocket), text=True, check=True, capture_output=True)
-    if pierre := [(pour_la_voix(t), b) for q, t, b in travail if q not in VOIX_POCKET]:
-        voix_pierre(pierre)
+    for qui in TIMBRES:
+        if a_lire := [(pour_la_voix(t), b) for q, t, b in travail if q == qui]:
+            voix_clonee(qui, a_lire)
+    if en_duo(q for q, _, _ in travail) if duo is None else duo:
+        for qui, _, wav in travail:
+            if qui in ACCORD:
+                accorder(qui, Path(wav))
 
 
 def repliques(titre: str, paragraphes: list) -> list:
@@ -194,10 +231,10 @@ def repliques(titre: str, paragraphes: list) -> list:
     return sortie
 
 
-def lire_chapitre(titre: str, paragraphes: list, wav: Path) -> None:
+def lire_chapitre(titre: str, paragraphes: list, wav: Path, duo: bool = False) -> None:
     morceaux = [wav.with_name(f"{wav.stem}-{n:02d}.wav") for n, _ in enumerate(repliques(titre, paragraphes))]
     if MOTEUR == "pocket":   # une seule fois le modèle par chapitre
-        lire_repliques([(qui, texte, b) for (qui, texte), b in zip(repliques(titre, paragraphes), morceaux)])
+        lire_repliques([(qui, texte, b) for (qui, texte), b in zip(repliques(titre, paragraphes), morceaux)], duo)
     multi = MOTEUR == "piper" and "speaker_id_map" in json.loads(Path(f"{VOIX}.json").read_text(encoding="utf-8"))
     for (qui, texte), bout in zip(repliques(titre, paragraphes), morceaux):
         if MOTEUR == "pocket":
@@ -217,13 +254,13 @@ def fabriquer(ep: dict) -> None:
         tmp = Path(tmp)
         silence = tmp / "silence.wav"
         morceaux, debuts, t = [], [], 0.0
-        if MOTEUR == "pocket":   # toutes les phrases de Pierre d'un coup : le modèle, long à charger, ne l'est qu'une fois
-            pierre = [pour_la_voix(x) for ch in ep["chapitres"] for q, x in repliques(ch["titre"], ch["texte"]) if q not in VOIX_POCKET]
-            if pierre:
-                voix_pierre([(x, tmp / f"pierre-{n:03d}.wav") for n, x in enumerate(pierre)])
+        if MOTEUR == "pocket":   # toutes les phrases d'une voix d'un coup : le modèle, long à charger, ne l'est qu'une fois
+            lire_repliques([(q, x, tmp / f"avance-{n:03d}.wav") for n, (q, x) in enumerate(
+                r for ch in ep["chapitres"] for r in repliques(ch["titre"], ch["texte"])) if q in TIMBRES], duo=False)
+        duo = en_duo(q for ch in ep["chapitres"] for q, _ in repliques(ch["titre"], ch["texte"]))   # pour tout l'épisode, même un chapitre sans Nicolas
         for i, ch in enumerate(ep["chapitres"]):
             wav = tmp / f"c{i:02d}.wav"
-            lire_chapitre(ch["titre"], ch["texte"], wav)
+            lire_chapitre(ch["titre"], ch["texte"], wav, duo)
             if i == 0:   # même format que la voix pour la concaténation : silence, puis carillon entouré de silence
                 taux = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(wav)],
                                       capture_output=True, text=True, check=True).stdout.strip()
@@ -286,7 +323,7 @@ def main() -> None:
         print("(simulation : rien n'a été écrit)")
         return
     if a_faire and MOTEUR == "pocket":
-        print("moteurs : Pocket TTS (Jessica) et Chatterbox (Pierre) : compter une à deux heures par épisode, reprise possible après un arrêt")
+        print("moteurs : Pocket TTS (Jessica) et Chatterbox (Nicolas) : compter une à deux heures par épisode, reprise possible après un arrêt")
     elif a_faire and not (PIPER.exists() and VOIX.exists()):
         raise SystemExit(f"Piper ou la voix manque : {PIPER}, {VOIX} (voir l'aide : python3 -I podcast.py -h)")
     for e in a_faire:

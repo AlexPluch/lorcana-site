@@ -1,7 +1,7 @@
 """L'identité de la chaîne YouTube, la même que celle de 19lore.fr (28/12/2026) : à charger par toute nouvelle vidéo, rien à lancer.
 
 Ciel de nuit aux six aurores et observatoire, logo hexagonal, gardiens d'encre (gardiens.py) et emblèmes de decks (emblemes.py), or et crème.
-Voix : Jessica (Pocket TTS « estelle ») et Pierre (Chatterbox « fabieng »), par podcast.lire_repliques().
+Voix : Jessica (Pocket TTS « estelle ») et Nicolas (Chatterbox, « Pierre » jusqu'au 29/12/2026), par podcast.lire_repliques().
 Jamais : une goutte, un deck à une seule encre, l'ancienne voix « jean », un visuel Disney dans le dépôt.
 """
 import math, random, subprocess
