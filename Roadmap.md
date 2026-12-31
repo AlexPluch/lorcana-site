@@ -26,7 +26,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Les 8 fiches de duel de Leviathan : relues, cinq précisions ajoutées (31/12)
   - [ ] Les 28 autres fiches de duel (`duels.html`)
 - [ ] **Guides**, un par un : verdicts, main de départ et plan, « Quoi encrer en premier », « Les erreurs fréquentes » (déduites des guides et du texte des cartes)
-  - [ ] Leviathan (`assets/guide-corps.html`, texte de « Jouer le deck »)
+  - [x] Leviathan (`assets/guide-corps.html`, texte de « Jouer le deck ») : relu et validé par Alexandre, quatre points corrigés (31/12)
   - [ ] Detectives (`assets/guide-detectives-corps.html`)
   - [ ] Améthyste/Acier (`assets/guide-amethyste-acier-corps.html`)
   - [ ] Ambre/Améthyste (`assets/guide-ambre-amethyste-corps.html`), surtout contre Detectives (« Incertain », aucune source)
