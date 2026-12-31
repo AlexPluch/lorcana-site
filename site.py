@@ -3096,19 +3096,21 @@ def page_coconut(base: dict) -> str:
     d = json.loads((ASSETS / "coconut.json").read_text(encoding="utf-8"))
     par_nom = {c["en"]: c for c in base["cartes"]}
     corps, citees = rendre(base, "coconut-corps.html")
-    if inconnues := [x["en"] for x in d["cartes"] + d["interdites"] if x["en"] not in par_nom or x.get("encre", par_nom[x["en"]]["encres"][0]) not in par_nom[x["en"]]["encres"]]:
+    if inconnues := [x["en"] for x in d["cartes"] + d["interdites"] if x["en"] not in par_nom or "encre" in x and x["encre"].split("/") != par_nom[x["en"]]["encres"]]:
         raise SystemExit(f"coconut.json : carte inconnue ou encre différente : {', '.join(inconnues)}")
     blocs = ""
-    for encre in ENCRES:
+    for encre in [*ENCRES, "/"]:                               # « / » : les cartes à deux encres, ensemble à la fin
         lis = ""
-        for x in (x for x in d["cartes"] if x["encre"] == encre):
+        for x in (x for x in d["cartes"] if x["encre"] == encre or encre == "/" in x["encre"]):
             c = par_nom[x["en"]]
+            deux = f'<p class="encres">{pastilles(c["encres"])}</p>' if encre == "/" else ""
             if c not in citees:
                 citees.append(c)
             i = citees.index(c)
             lis += (f'<li><button type="button" class="carte" data-i="{i}" tabindex="-1" aria-hidden="true"><img src="{e(base["images"] + c["imp"][0]["mini"])}" alt="" width="367" height="512" loading="lazy" decoding="async"></button>'
-                    f'<div><h4><button type="button" class="lien" data-i="{i}">{e(c["nom"])}</button></h4><p>{e(x["effet"])}</p></div></li>')
-        blocs += f'<h3 class="encres">{pastilles([encre])}</h3>\n<ul class="cartes-cles coconut" style="--n:3">{lis}</ul>\n' if lis else ""
+                    f'<div><h4><button type="button" class="lien" data-i="{i}">{e(c["nom"])}</button></h4>{deux}<p>{e(x["effet"])}</p></div></li>')
+        titre = "<h3>Deux encres</h3>" if encre == "/" else f'<h3 class="encres">{pastilles([encre])}</h3>'
+        blocs += f'{titre}\n<ul class="cartes-cles coconut" style="--n:3">{lis}</ul>\n' if lis else ""
     return corps.replace("<!--coconut-->", blocs).replace("<!--bans-->", BANS_FR).replace("<!--verifie-->", date_fr(d["verifie"])) + donnees_page(citees, base)
 
 

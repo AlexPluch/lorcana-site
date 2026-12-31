@@ -1,7 +1,7 @@
 // Entraînement au scellé : six boosters tirés au hasard dans un chapitre, un deck de 40 cartes à construire.
 // Copié de assets/ vers docs/ par site.py. Rien n'est envoyé ; le tirage en cours reste dans ce navigateur.
 const Scelle = (() => {
-  const PARTS = { rare: { Rare: 64, 'Très Rare': 27, Légendaire: 9 }, brillante: { Commune: 50, Inhabituelle: 25, Rare: 15, 'Très Rare': 7, Légendaire: 3 } };   // voir la note de la page
+  const PARTS = { rare: { Rare: 68, 'Très Rare': 24, Légendaire: 8 }, brillante: { Commune: 50, Inhabituelle: 25, Rare: 15, 'Très Rare': 7, Légendaire: 3 } };   // voir la note de la page
   const tirer = (poids, hasard) => {
     let x = hasard() * Object.values(poids).reduce((a, b) => a + b, 0);
     for (const [k, p] of Object.entries(poids)) if ((x -= p) < 0) return k;
