@@ -28,7 +28,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 - [ ] **Guides**, un par un : verdicts, main de départ et plan, « Quoi encrer en premier », « Les erreurs fréquentes » (déduites des guides et du texte des cartes)
   - [x] Leviathan (`assets/guide-corps.html`, texte de « Jouer le deck ») : relu et validé par Alexandre, quatre points corrigés (31/12)
   - [x] Detectives (`assets/guide-detectives-corps.html`) : relu et validé par Alexandre, cinq points corrigés (31/12)
-  - [ ] Améthyste/Acier (`assets/guide-amethyste-acier-corps.html`)
+  - [x] Améthyste/Acier (`assets/guide-amethyste-acier-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
   - [x] Ambre/Améthyste (`assets/guide-ambre-amethyste-corps.html`) : relu et validé par Alexandre, six points corrigés (31/12)
   - [ ] Rétro vert-violet (`assets/guide-retro-corps.html`)
   - [ ] Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts (avis de lorcanatheo et HarlanSweete)
