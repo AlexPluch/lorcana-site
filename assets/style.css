@@ -231,7 +231,7 @@ h2[id] { scroll-margin-top: 12px; }
 @media (max-width: 600px) { .encres { display: block; margin: 0; } }
 
 /* Compteur de partie : un camp par joueur, l'encre monte avec la Lore */
-#table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #1b0f1c; padding: 10px; border-radius: 30px; height: clamp(420px, calc(100svh - 245px), 720px); grid-template-rows: auto 1fr; user-select: none; }
+#table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #1b0f1c; padding: 10px; border-radius: 30px; height: clamp(420px, calc(100svh - 299px), 720px); grid-template-rows: auto 1fr; user-select: none; }
 #table .minuteur { grid-row: 1; grid-column: 1 / -1; } #joueur0 { order: -1; }
 .joueur { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; place-items: center; background: linear-gradient(90deg, var(--f1) 38%, var(--f2) 62%); color: #fff; border-radius: 22px; isolation: isolate; container-type: size; }
 #joueur0 { border-bottom-right-radius: 34% 46%; } #joueur1 { border-top-left-radius: 34% 46%; }
@@ -244,7 +244,7 @@ h2[id] { scroll-margin-top: 12px; }
 .joueur [data-pas="1"] { grid-column: 2; grid-row: 1; justify-content: flex-end; } .joueur [data-pas="-1"] { grid-column: 1; grid-row: 1; }
 .joueur [data-pas] span { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 clamp(10px, 5cqw, 40px); border-radius: 50%; background: #fff2; line-height: 1; } .joueur [data-pas]:hover span { background: #fff4; } .joueur [data-pas]:active span { scale: .9; }
 .joueur :focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-.joueur output { position: absolute; inset: 0; display: grid; place-content: center; font: 700 min(44cqw, 62cqh)/1 var(--titre); pointer-events: none; }
+.joueur output { position: absolute; inset: 0; display: grid; place-content: center; font: 700 min(44cqw, 54cqh)/1 var(--titre); pointer-events: none; }
 .joueur .parties { position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; display: flex; justify-content: center; gap: 8px; pointer-events: none; } .parties svg { width: 34px; height: 34px; fill: #fff3; } .parties svg.gagnee { fill: #ffd463; }
 .joueur .compter { position: absolute; bottom: 60px; left: 50%; translate: -50% 0; white-space: nowrap; background: #ffd463; border-color: #ffd463; color: #2e1a2c; box-shadow: 0 4px 14px #0006; }
 .minuteur { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; color: #fff; } .minuteur button { background: #fff2; border-color: transparent; color: #fff; min-height: 44px; padding-inline: 14px; } .minuteur #marche, .minuteur #tour { background: #ffd463; color: #2e1a2c; } .minuteur :focus-visible { outline-color: #fff; }
@@ -259,7 +259,7 @@ h2[id] { scroll-margin-top: 12px; }
   .joueur output.bond { animation: bond .3s cubic-bezier(.16, 1, .3, 1); } @keyframes bond { from { scale: 1.16; } }
 }
 @media (max-width: 600px), (orientation: portrait) {
-  #table { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; height: clamp(520px, calc(100svh - 130px), 900px); } #table .minuteur { grid-row: 2; } #joueur0 { order: 1; } .retour { rotate: 180deg; }
+  #table { grid-template-columns: 1fr; grid-template-rows: 1fr auto 1fr; height: clamp(520px, calc(100svh - 281px), 900px); } #table .minuteur { grid-row: 2; } #joueur0 { order: 1; } .retour { rotate: 180deg; }
   #joueur0 { border-radius: 22px 34% 22px 22px / 22px 46% 22px 22px; } #joueur1 { border-radius: 22px 22px 22px 34% / 22px 22px 22px 46%; } #joueur1.retour { border-radius: 22px 34% 22px 22px / 22px 46% 22px 22px; }
 }
 @media (max-width: 600px) {
@@ -630,7 +630,7 @@ kbd.touche { display: inline-block; min-width: 1.5em; margin-left: 6px; padding:
 .score-actuel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; max-width: 560px; margin: 4px 0 0; } .score-actuel span { overflow-wrap: anywhere; } .score-actuel strong { display: block; font: 700 40px/1.1 var(--titre); font-variant-numeric: tabular-nums; }
 /* Dernières rondes, et la feuille par-dessus le plein écran */
 table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: left; } .rondes details > p { margin: 0 0 4px; }
-#voir-feuille { display: none; } #table.jeu #voir-feuille { display: inline-block; }
+#voir-feuille { display: none; } #table.jeu #voir-feuille { display: flex; }
 #feuille-finies:not(:empty) { margin-top: 14px; } #feuille-finies summary, .rondes summary { min-height: 44px; padding-block: 10px; font-size: 16px; }
 #rondes { margin-top: 36px; } #rondes h2 { margin-bottom: 4px; } #rondes > p { margin: 0 0 12px; }
 .rondes { list-style: none; margin: 0; padding: 0; max-width: 640px; } .rondes li { border-top: 1px solid var(--trait); } .rondes details { margin-top: 0; } .rondes details details { margin-left: 18px; }
@@ -652,19 +652,54 @@ table.feuille :is(th, td), table.feuille :is(th, td):first-child { text-align: l
 
 /* Compteur : « Annuler » dit ce qu'il défait ; boîte de nouvelle ronde au style du site */
 #annuler { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid #fff6; background: none; }
-#annuler span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
 #voir-feuille svg { width: 18px; height: 18px; margin: -4px 7px -4px 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #annuler:disabled { opacity: .45; }
 #consigne { color: #ffe6a6; }
+/* Barre du compteur : une case par commande. Rien ne bouge quand un libellé change ou qu'une consigne s'affiche. */
+.minuteur { display: grid; grid-template-columns: auto 128px minmax(0, 1fr) 138px 128px; grid-template-areas: "temps marche consigne annuler plein"; gap: 6px 10px; }
+#table.jeu .minuteur { grid-template-columns: auto 128px minmax(0, 1fr) 138px 138px 128px; grid-template-areas: "temps marche consigne annuler feuille plein"; }
+#temps { grid-area: temps; display: grid; place-content: center; height: 48px; font-variant-numeric: tabular-nums; } #marche, #tour { grid-area: marche; } #annuler { grid-area: annuler; } #voir-feuille { grid-area: feuille; } #plein { grid-area: plein; } #consigne, #consigne:empty { grid-area: consigne; display: block; min-width: 0; font-size: 15px; line-height: 1.25; }
+.minuteur button { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; padding-inline: 8px; white-space: nowrap; } .minuteur button[hidden] { display: none; }
+#annuler { gap: 8px; } #annuler span { min-width: 0; text-align: left; line-height: 1.15; } #annuler small { display: block; min-height: 1.15em; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .minuteur { grid-template-columns: auto repeat(3, minmax(0, 1fr)); grid-template-areas: "temps marche annuler plein" "consigne consigne consigne consigne"; }
+  #consigne, #consigne:empty { height: 20px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 900px) {
+  #table.jeu .minuteur { grid-template-columns: auto repeat(4, minmax(0, 1fr)); grid-template-areas: "temps marche annuler feuille plein" "consigne consigne consigne consigne consigne"; }
+  #table.jeu #consigne { height: 20px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 560px) {
+  .minuteur { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "temps marche" "annuler plein" "consigne consigne"; }
+  #table.jeu .minuteur { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: "temps temps temps marche marche marche" "annuler annuler feuille feuille plein plein" "consigne consigne consigne consigne consigne consigne"; }
+  #table.jeu #annuler svg { display: none; } #table.jeu #annuler span { text-align: center; }
+}
+@media (max-width: 360px) { #consigne, #consigne:empty { font-size: 14px; } .minuteur button { font-size: 14px; } }
+/* Nom, dernier ajout, score puis étoiles : chacun sa hauteur, sans se recouvrir */
+.joueur h2 { top: 10px; } .joueur .ecart { top: 37px; line-height: 1.2; }
+#table[data-joueurs="2"] .joueur[data-gagne="1"] .parties { visibility: hidden; } #table[data-joueurs="2"] .joueur[data-gagne="1"] output { padding-bottom: 34px; font-size: min(44cqw, 44cqh); } #table[data-joueurs="2"] .joueur .compter { bottom: 10px; }
+@container (max-height: 200px) {
+  #table[data-joueurs="2"] .joueur h2 { left: 8%; right: calc(50% + 7px); text-align: right; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #table[data-joueurs="2"] .joueur .ecart { top: 12px; left: calc(50% + 7px); right: 8%; text-align: left; white-space: nowrap; }
+  .joueur .parties { bottom: 6px; } .parties svg { width: 24px; height: 24px; }
+}
+@container (max-height: 160px) { #table[data-joueurs="2"] .joueur[data-gagne="1"] output { font-size: min(44cqw, 34cqh); } }
+@container (max-height: 130px) { #table[data-joueurs="2"] .joueur[data-gagne="1"] :is(h2, .ecart) { visibility: hidden; } }   /* place au score et à « Compter la victoire » */
+/* Téléphone : le plateau d'abord. Titre et sous-menu de rubrique restent accessibles par « Tournois », les onglets restent visibles. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  body:has(#table) .bandeau { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); } body:has(#table) .sous { display: none; }
+  body:has(#table) main { padding-top: 8px; }
+}
+@media (max-width: 600px) { #table { height: clamp(380px, calc(100svh - 173px), 900px); } }
+@media (max-width: 370px) { #table { height: clamp(380px, calc(100svh - 210px), 900px); } }   /* le menu passe sur deux lignes */
+@media (orientation: landscape) and (max-height: 500px) {
+  #table { height: clamp(210px, calc(100svh - 131px), 420px); padding: 8px; gap: 8px; border-radius: 22px; }
+  #table[data-joueurs="2"] { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; & .minuteur { grid-row: 1; } & #joueur0 { order: -1; } & .retour { rotate: none; } }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) { #table { height: clamp(202px, calc(100svh - 173px), 420px); } }   /* le menu passe sous le logo */
 .confirmer { width: min(92vw, 440px); padding: 22px 24px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); color: var(--texte); box-shadow: var(--ombre); }
 .confirmer::backdrop { background: #000a; }
 .confirmer h2 { margin-top: 0; font-size: 22px; } .confirmer .actions { margin: 18px 0 0; }
-@media (max-width: 600px) {
-  /* le compteur tient sous le titre sans couper le panneau « Toi » */
-  #table { height: clamp(460px, calc(100svh - 250px), 900px); }
-  #annuler span { max-width: 21ch; }
-}
 
 /* Accueil sur téléphone : le chemin du jour de tournoi visible sans défiler (éventail réduit, deux tuiles côte à côte) */
 @media (max-width: 600px) {

@@ -120,7 +120,7 @@
     $('tour').textContent = e.tour === TOURS ? 'Finir la ronde' : 'Tour suivant';
     const haut = Math.max(...e.parties), premiers = e.parties.flatMap((n, i) => n === haut && i < e.joueurs ? [i] : []);
     if (annonce && Date.now() > annonce.fin) annonce = null;
-    const consigne = annonce ? annonce.t : e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : `Premier joueur : ${nom(e.premier)}`) : e.tour === 0 ? 'Temps écoulé. Finis le tour en cours, puis il reste 5 tours.'
+    const consigne = annonce ? annonce.t : e.tour === null ? (e.premier === null || e.lore.some(Boolean) ? '' : `Premier joueur : ${nom(e.premier)}`) : e.tour === 0 ? 'Temps écoulé : finis ce tour, puis 5 tours.'
       : e.tour <= TOURS ? `Tour ${e.tour} sur ${TOURS}`
       : `Ronde terminée : ${premiers.length > 1 ? 'match nul' : `victoire de ${nom(premiers[0])}`}.`;
     if ($('consigne').textContent !== consigne) $('consigne').textContent = consigne;   // évite de répéter l'annonce vocale
@@ -168,7 +168,7 @@
     $('but').value = e.but; $('minutes').value = e.minutes;
     const quoi = e.avant.at(-1)?.[3];                         // ce que « Annuler » va défaire, écrit sur le bouton
     $('annuler').disabled = !e.avant.length;
-    $('annuler').querySelector('span').textContent = quoi ? `Annuler ${quoi}` : 'Annuler';
+    $('annuler').querySelector('small').textContent = quoi ?? '';   // sous « Annuler » : la largeur du bouton ne change jamais
     temps(); garder();
   }
 
@@ -197,7 +197,7 @@
     if (ev.target.id === 'partie') {
       if (!e.lore.some(Boolean)) return;
       noter('la remise à 0'); e.manches.push({ g: null, lore: [...e.lore], feuille: e.feuille }); e.lore = zeros(); e.feuille = [];
-      annoncer('Lore remise à 0. « Annuler » la rétablit.');
+      annoncer('Lore remise à 0 : « Annuler » la rétablit.');
       $('table').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     else if (ev.target.id === 'sort') {
