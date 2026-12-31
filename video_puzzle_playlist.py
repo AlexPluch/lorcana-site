@@ -188,7 +188,7 @@ def gestes(temps):
             {"chante": 1, "s": p(9, .12), "av": [p(9, .66), jamais], "gain": [4, 0]}]
 
 
-def son(temps, coupe, total, d):
+def effets(temps, coupe, total):
     """Mêmes repères que dans la page : chants, départs à l'aventure, gains de Lore, compte à rebours."""
     p, deb, fin = Piste(total), [a for a, _ in temps], [b for _, b in temps]
     dans = lambda k, x: deb[k] + (fin[k] - deb[k]) * x
@@ -211,7 +211,12 @@ def son(temps, coupe, total, d):
             a = max(x for x in c["av"] if x < 1e8)
             for k, m in enumerate((63, 60)): p.pizz(a + 1.05 + k * .14, m, .2)
     p.souffle(deb[10] - .35, .35, .6)
-    p.ecrire(d / "notes.wav")
+    return p
+
+
+def son(temps, coupe, total, d):
+    """Effets, voix, puis mélange. Sert à tous les Shorts qui importent ce script (video_erreur_objet.py)."""
+    effets(temps, coupe, total).ecrire(d / "notes.wav")
     # Les voix d'abord, seules, puis le mélange : dans un seul filtre, l'accroche ressortait 6 dB trop fort
     entrees, filtre = [], ""
     for k, ((a, _), (q, texte, _, _)) in enumerate(zip(temps, TEMPS)):
@@ -250,6 +255,12 @@ def monter(d, coupe, total, film):
            "-c:v", "libx264", "-crf", 19, "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-ar", 48000, "-movflags", "+faststart", film)
 
 
+def instants(temps):
+    """Les douze temps forts de la planche."""
+    g, dans = gestes(temps), lambda k, x: temps[k][0] + (temps[k][1] - temps[k][0]) * x
+    return [.5, dans(1, .6), dans(2, .9), temps[6][1] + 1.4, g[0]["av"][1] + .5, temps[7][1], g[1]["s"] + .5, temps[8][1], g[2]["s"] + .95, g[2]["av"][0] + .5, g[2]["av"][0] + 1.2, temps[10][1]]
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--dry-run", action="store_true"); a.add_argument("--planche", action="store_true")
@@ -271,9 +282,7 @@ def main():
         DA.peindre_ciel(d, 1080, 1920, 1300, (820, 2.3), False)
         (d / "page.html").write_text(page(temps, coupe, total), encoding="utf-8")
         if o.planche:
-            g, dans = gestes(temps), lambda k, x: temps[k][0] + (temps[k][1] - temps[k][0]) * x
-            instants = [.5, dans(1, .6), dans(2, .9), temps[6][1] + 1.4, g[0]["av"][1] + .5, temps[7][1], g[1]["s"] + .5, temps[8][1], g[2]["s"] + .95, g[2]["av"][0] + .5, g[2]["av"][0] + 1.2, temps[10][1]]
-            L.photographier(d, instants, (1080, 1920))
+            L.photographier(d, instants(temps), (1080, 1920))
             ffmpeg("-i", d / "i/%05d.jpg", "-vf", "scale=400:-1,tile=6x2", "-frames:v", 1, SORTIE / f"{ID}-planche.jpg")
             return print(f"ok : planche ({total + signature:.1f} s)")
         with ThreadPoolExecutor(2) as ex:
