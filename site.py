@@ -1655,23 +1655,17 @@ def page_fuites(base: dict) -> str:
     """Prochain chapitre (assets/fuites.json) : d'abord les cartes montrées par Ravensburger, avec leur visuel officiel ; puis les fuites, du texte et la source, jamais d'image."""
     d = json.loads((ASSETS / "fuites.json").read_text(encoding="utf-8"))
     etiquette = lambda x: f'<span class="etat-fuite {x}">{ETATS_FUITE[x][0]}</span>'
-    par_nom = {c["en"]: c for c in base["cartes"]}
-    numero = iter(range(1, 1000))
 
-    def apercu(x):   # bulle au survol, au clavier ou au toucher : la capacité rapportée, et une carte déjà publiée du même personnage (jamais l'image qui a fuité)
-        if x["deja"] not in par_nom:
-            raise SystemExit(f"fuites.json : {x['nom']} : carte « deja » inconnue ({x['deja']})")
-        c, n = par_nom[x["deja"]], next(numero)
-        return (f'<li class="nom-fuite"><button type="button" aria-describedby="apercu-{n}"><b lang="en">{e(x["nom"])}</b>{"" if x["qui"] in x["nom"] else f' <span>{e(x["qui"])}</span>'}</button>'
-                f'<div class="bulle-carte" role="tooltip" id="apercu-{n}"><img src="{e(base["images"] + c["imp"][0]["mini"])}" width="367" height="512" loading="lazy" alt="">'
-                f'<div><p>{e(x["texte"])}</p><p class="note"><strong>Image : une autre carte, déjà en jeu.</strong> {e(c["nom"])}</p></div></div></li>')
+    def carte(x):   # du texte seulement : l'image d'une autre carte du même personnage passait pour la carte qui a fuité
+        return f'<li><b lang="en">{e(x["nom"])}</b>{"" if x["qui"] in x["nom"] else f' <span>{e(x["qui"])}</span>'}<p>{e(x["texte"])}</p></li>'
 
     def fiche(x):
-        if x["etat"] not in ETATS_FUITE or not x["url"].startswith("https://") or (x["etat"] == "confirmee" and not x.get("suite", "").startswith("https://")):
+        if x["etat"] not in ETATS_FUITE or not x["sources"] or not all(s["url"].startswith("https://") for s in x["sources"]) or (x["etat"] == "confirmee" and not x.get("suite", "").startswith("https://")):
             raise SystemExit(f"fuites.json : {x['titre']} : état inconnu, source sans https ou confirmation sans lien « suite »")
         suite = f' <a href="{e(x["suite"])}" target="_blank" rel="noopener">L\'annonce officielle</a>.' if x.get("suite") else ""
-        return (f'<details class="fuite" open><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="noms-fuite">{"".join(map(apercu, x["cartes"]))}</ul>'
-                f'<p class="texte-libre">{e(x["note"])}{suite}</p><p class="note">Vu sur {e(x["ou"])}, rapporté par <a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{e(x["source"])}</a> le {date_fr(x["vu"])}. Noms en anglais, tels qu\'ils circulent.</p></details>')
+        liens = ", ".join(f'<a href="{e(s["url"])}" target="_blank" rel="noopener nofollow">{e(s["nom"])}</a> ({date_fr(s["date"])})' for s in x["sources"])
+        return (f'<details class="fuite" open><summary>{etiquette(x["etat"])}{e(x["titre"])}</summary><ul class="noms-fuite">{"".join(map(carte, x["cartes"]))}</ul>'
+                f'<p class="texte-libre">{e(x["note"])}{suite}</p><p class="note">Rapporté par {liens}. Noms en anglais, tels qu\'ils circulent.</p></details>')
 
     def montree(x):   # visuel affiché depuis le site officiel du jeu, jamais copié dans le dépôt
         if not x["image"].startswith("https://i0.wp.com/disneylorcana.com/") or not x["url"].startswith("https://disneylorcana.com/"):
@@ -1684,13 +1678,13 @@ def page_fuites(base: dict) -> str:
     blocs = "".join(f'<h2>{e(c["nom"])}</h2>\n<p class="info">{e(c["dates"])}</p>\n'
                     + (f'<h3 class="officiel"><span class="etat-fuite confirmee">Officiel</span>Cartes montrées par Ravensburger</h3>\n<ul class="montrees">{"".join(map(montree, c["montrees"]))}</ul>\n<p class="note">Visuels affichés depuis le site officiel du jeu, relevés le {date_fr(d["releve"])}. © Disney / Ravensburger.</p>\n' if c.get("montrees") else "")
                     + (citees(c["citees"]) if c.get("citees") else "")
-                    + f'<h2 id="fuites">Fuites et rumeurs</h2>\n{ALERTE_FUITES}\n<p class="texte-libre aide-fuites">Passe sur un nom, ou touche-le : tu verras ce qu\'on dit de la carte, et une autre carte du même personnage.</p>\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
+                    + f'<h2 id="fuites">Fuites et rumeurs</h2>\n{ALERTE_FUITES}\n{"".join(map(fiche, c["fuites"]))}\n' for c in d["chapitres"])
     return f"""<h1>Spoilers et fuites</h1>
 <p class="chapo">Le prochain chapitre de Lorcana : d'abord les cartes que Ravensburger a montrées, en images, puis celles qui circulent avant leur annonce.</p>
 {blocs}<h2>Ce que veulent dire les étiquettes</h2>
 <ul class="texte">{"".join(f"<li>{etiquette(k)}{e(t)}.</li>" for k, (_, t) in ETATS_FUITE.items())}</ul>
 <h2>Ce que le site fait, et ne fait pas</h2>
-<ul class="texte"><li>Pour les fuites, il donne le nom des cartes et un lien vers un article ou un message public. Il ne montre pas leur image tant que Ravensburger ne l'a pas fait.</li>
+<ul class="texte"><li>Pour les fuites, il donne le nom des cartes et ce qu'on en dit, avec un lien vers un article, une vidéo ou un message public. Il ne montre pas leur image tant que Ravensburger ne l'a pas fait.</li>
 <li>Il ne publie rien qui vienne d'un groupe privé, et ne nomme pas les particuliers.</li>
 <li>Il retire une fuite sur demande de l'éditeur du jeu ou de la personne concernée : <a href="mailto:{CONTACT}">{CONTACT}</a>.</li></ul>
 <p class="texte-libre">Tu as vu une fuite sur Reddit, Discord ou Facebook ? Écris à la même adresse avec le lien du message public, sans joindre d'image.</p>

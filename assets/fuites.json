@@ -1,6 +1,6 @@
 {
- "_note": "Prochain chapitre (fuites.html). montrees = cartes montrées par Ravensburger : visuel officiel affiché depuis disneylorcana.com, jamais copié ici. citees = cartes montrées par Ravensburger sans visuel sur son site : texte seulement. fuites = texte et lien seulement (cartes : nom, qui = personnage en français, deja = nom anglais d'une carte publiée du même personnage, affichée dans la bulle, texte = capacité rapportée par la presse, reformulée) : jamais l'image d'une carte pas encore annoncée, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite') : l'ajouter alors dans montrees. Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
- "releve": "2026-12-28",
+ "_note": "Prochain chapitre (fuites.html). montrees = cartes montrées par Ravensburger : visuel officiel affiché depuis disneylorcana.com, jamais copié ici. citees = cartes montrées par Ravensburger sans visuel sur son site : texte seulement. fuites = texte et liens seulement (cartes : nom, qui = personnage en français, texte = capacité rapportée, reformulée au conditionnel ; sources = articles ou vidéos publiques : nom, url, date) : jamais l'image d'une carte pas encore annoncée, ni celle d'une autre carte à sa place, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite') : l'ajouter alors dans montrees. Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
+ "releve": "2026-12-31",
  "chapitres": [
   {
    "nom": "Entrez en Encresombre (chapitre 15)",
@@ -46,68 +46,166 @@
    },
    "fuites": [
     {
-     "titre": "Trois cartes Enchantées vues sur Reddit",
+     "titre": "Deux cartes Iconiques",
      "etat": "non-verifiee",
-     "vu": "2026-12-19",
-     "ou": "Reddit (r/Lorcana)",
-     "source": "TheGamer",
-     "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
+     "sources": [
+      {
+       "nom": "Prashaun Plays Lorcana (YouTube)",
+       "url": "https://www.youtube.com/watch?v=BqxVQVPH5fM",
+       "date": "2026-12-23"
+      },
+      {
+       "nom": "Lorcana Goons (YouTube)",
+       "url": "https://www.youtube.com/watch?v=LEWwjwzg0mo",
+       "date": "2026-12-29"
+      }
+     ],
+     "cartes": [
+      {
+       "nom": "Megara",
+       "qui": "Mégara",
+       "texte": "Chaque adversaire aurait besoin de 5 Lore de plus pour gagner la partie."
+      },
+      {
+       "nom": "Scar",
+       "qui": "Scar",
+       "texte": "Rubis, Alter 4. Pendant ton tour, quand il bannit un personnage dans un défi, tu pourrais jouer un personnage Méchant gratuitement."
+      }
+     ],
+     "note": "Leur nom complet n'est pas donné par ces sources. À ne pas confondre avec les cartes Illustres, numérotées sur 23 : deux seulement ont été montrées, plus haut sur cette page."
+    },
+    {
+     "titre": "Neuf cartes Enchantées",
+     "etat": "non-verifiee",
+     "sources": [
+      {
+       "nom": "TheGamer",
+       "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
+       "date": "2026-12-19"
+      },
+      {
+       "nom": "Nora (YouTube)",
+       "url": "https://www.youtube.com/watch?v=6lwPCjmxKpI",
+       "date": "2026-12-19"
+      },
+      {
+       "nom": "Prashaun Plays Lorcana (YouTube)",
+       "url": "https://www.youtube.com/watch?v=BqxVQVPH5fM",
+       "date": "2026-12-23"
+      },
+      {
+       "nom": "Lorcana Goons (YouTube)",
+       "url": "https://www.youtube.com/watch?v=LEWwjwzg0mo",
+       "date": "2026-12-29"
+      }
+     ],
      "cartes": [
       {
        "nom": "Hades – Dark Usurper",
        "qui": "Hadès",
-       "deja": "Hades - Meticulous Schemer",
-       "texte": "D'après TheGamer : coût 8, force 10, volonté 10. Quand il part à l'aventure, tu peux révéler ta réserve d'encre : avec au moins cinq Titans de noms différents dedans, tu gagnes la partie. Sinon, toute ta réserve serait épuisée ; l'article juge ce passage ambigu."
+       "texte": "Coût 8, force 10, volonté 10. Quand il part à l'aventure, tu pourrais révéler ta réserve d'encre : avec au moins cinq Titans de noms différents dedans, tu gagnes la partie. Sinon, toute ta réserve serait épuisée ; TheGamer juge ce passage ambigu."
       },
       {
        "nom": "Snow White – Inkdark Adventurer",
        "qui": "Blanche-Neige",
-       "deja": "Snow White - Merry as the Morning",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
+       "texte": "Quand elle part à l'aventure, tu regarderais les quatre premières cartes de ta pioche pour prendre un personnage, un des sept Nains, ou les deux."
       },
       {
        "nom": "Stitch – Giant Troublemaker",
        "qui": "Stitch",
-       "deja": "Stitch - Carefree Surfer",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
-      }
-     ],
-     "note": "Hades – Dark Usurper existe bien : Ravensburger l'a annoncé comme lot du circuit 26/27. Le texte et l'illustration qui circulent, eux, n'ont pas été confirmés."
-    },
-    {
-     "titre": "Quatre cartes Enchantées vues sur Instagram",
-     "etat": "non-verifiee",
-     "vu": "2026-12-19",
-     "ou": "Instagram",
-     "source": "TheGamer",
-     "url": "https://www.thegamer.com/disney-lorcana-into-the-inkdark-enchanted-leak/",
-     "cartes": [
+       "texte": "Il épuiserait un personnage adverse, qui ne se redresserait pas au tour suivant."
+      },
       {
        "nom": "Moana – Versatile Voyager",
        "qui": "Vaiana",
-       "deja": "Moana - Curious Explorer",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
+       "texte": "Coût 4, non encrable, force 3, volonté 3, 2 Lore. Quand tu la joues, tu pourrais échanger ta main et ta réserve d'encre. Dans ce cas, la première carte de ta pioche rejoint ta réserve, et toute la réserve est épuisée."
       },
       {
        "nom": "Gaston – Ruthless Hunter",
        "qui": "Gaston",
-       "deja": "Gaston - Superior Archer",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
+       "texte": "Coût 3, encrable, force 2, volonté 5, 1 Lore. Quand tu le joues, tu pourrais bannir un autre de tes personnages : Gaston gagne alors +3 en force et Charge pour ce tour."
       },
       {
        "nom": "Queen of Hearts – Entitled Ruler",
        "qui": "La Reine de Cœur",
-       "deja": "Queen of Hearts - Wonderland Empress",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
+       "texte": "Coût 4, encrable, force 2, volonté 3, 2 Lore. Quand tu la joues et quand elle part à l'aventure, elle retirerait 10 en force à un personnage jusqu'au début de ton prochain tour. Les personnages adverses à 0 en force ne pourraient pas défier et devraient partir à l'aventure."
       },
       {
        "nom": "The Seven Dwarves – Found Family",
        "qui": "Les sept Nains",
-       "deja": "Seven Dwarfs' Mine - Secure Fortress",
-       "texte": "Sa capacité n'a pas encore été décrite par une source publique."
+       "texte": "Coût 7, Alter 6, force 7, volonté 7, 1 Lore. La carte gagnerait 1 Lore pour chaque Nain de nom différent dans ta défausse."
+      },
+      {
+       "nom": "Pascal",
+       "qui": "Pascal",
+       "texte": "Un Pascal géant, qui donnerait Insaisissable et 1 Lore de plus à un autre de tes personnages."
+      },
+      {
+       "nom": "Ursula",
+       "qui": "Ursula, sous les traits de Vanessa",
+       "texte": "Elle se jouerait avec Alter sur n'importe quel personnage Méchant. Dans ce cas, tu pourrais mettre un personnage dans la réserve d'encre de son joueur, face cachée et épuisé."
       }
      ],
-     "note": "Les messages disaient que ces cartes venaient du site de Ravensburger. TheGamer ne les y a pas trouvées."
+     "note": "Hades – Dark Usurper existe bien : Ravensburger l'a annoncé comme lot du circuit 26/27. Son texte et son illustration, eux, ne sont pas confirmés. Vaiana, Gaston, la Reine de Cœur et les Nains viendraient du site de Ravensburger, mais TheGamer ne les y a pas trouvés."
+    },
+    {
+     "titre": "D'autres cartes aperçues fin décembre",
+     "etat": "non-verifiee",
+     "sources": [
+      {
+       "nom": "Lorcana Goons (YouTube)",
+       "url": "https://www.youtube.com/watch?v=LEWwjwzg0mo",
+       "date": "2026-12-29"
+      }
+     ],
+     "cartes": [
+      {
+       "nom": "Tinker Bell – Return of the Giant Fairy",
+       "qui": "La Fée Clochette",
+       "texte": "La carte est officielle, mais son texte était flouté. Quand tu la joues, tu mettrais la première carte de ta pioche sous elle, face cachée. Pendant ton tour, quand elle s'épuise, tu pourrais défausser une carte placée sous elle pour infliger 1 dommage à chaque personnage adverse."
+      },
+      {
+       "nom": "Pete",
+       "qui": "Pat",
+       "texte": "Coût 4, encrable, force 3, volonté 3, Alter 2. Les personnages de coût 3 ou moins ne pourraient pas le défier."
+      },
+      {
+       "nom": "Hydra",
+       "qui": "L'Hydre",
+       "texte": "Force 1, volonté 1, Boost 2. Elle gagnerait +1 en force, en volonté et en Lore par carte sous elle. Bannie dans un défi avec une carte sous elle, elle pourrait revenir en jeu, épuisée."
+      },
+      {
+       "nom": "Rex",
+       "qui": "Rex",
+       "texte": "Quand tu le joues, tu piocherais deux cartes. Quand il est banni, tu en défausserais deux."
+      },
+      {
+       "nom": "Chernabog",
+       "qui": "Chernabog",
+       "texte": "Résistance 2. Quand tu le joues, il infligerait 2 dommages à chaque personnage en jeu, lui compris."
+      },
+      {
+       "nom": "Tigger",
+       "qui": "Tigrou",
+       "texte": "Il pourrait partir à l'aventure le tour où il est joué."
+      },
+      {
+       "nom": "Madam Mim",
+       "qui": "Madame Mime",
+       "texte": "Quand tu la joues, tu regarderais les quatre premières cartes de ta pioche et mettrais sous elle les autres Madame Mime. Défausser une de ces cartes déplacerait 1 dommage d'un personnage à un autre."
+      },
+      {
+       "nom": "Heihei",
+       "qui": "Heihei",
+       "texte": "Quand tu le joues, il prendrait une carte placée sous un autre de tes personnages. Défausser une carte placée sous lui renverrait un personnage adverse en main."
+      },
+      {
+       "nom": "Spell",
+       "qui": "Une action « sort », sans nom connu",
+       "texte": "Coût 4, non encrable. Tu piocherais deux cartes. Si un Sorcier ou une Fée la lance en s'épuisant, les adversaires révéleraient leur main et tu gagnerais 1 Lore."
+      }
+     ],
+     "note": "Ces cartes ont été décrites à l'oral dans une seule vidéo : noms incomplets, coûts parfois absents, erreurs possibles."
     }
    ]
   }
