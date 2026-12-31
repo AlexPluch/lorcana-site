@@ -798,10 +798,21 @@ def bloc_listes(slug: str, base: dict) -> str:
               f"<li><strong>Une piste, pas une preuve</strong> : ces résultats ne comptent que {k} phases finales, et les joueurs des deux tournois ne sont pas les mêmes.{petit}</li>"]
     return (f'<p class="texte-libre">{na} listes {LISTES_NOMS[slug]} au DLC de {a["nom"]} ({date_fr(a["date"])}), {nb} à {b["nom"]} ({date_fr(b["date"])}) : la part de celles qui jouent chaque carte, au moins en un exemplaire.</p>\n'
             f'<div class="tableau"><table class="comparatif"><thead><tr><th>Carte</th><th>{a["nom"]}</th><th>{b["nom"]}</th></tr></thead><tbody>\n{lignes}</tbody></table></div>\n'
-            f'<ul class="texte">\n{chr(10).join(puces)}\n</ul>\n<p class="note">'
-            + ("« Hors top 150 » : la carte n'est pas parmi les 150 plus jouées du tournoi, tous decks confondus. Sa part exacte n'est pas connue. " if inconnu else "")
-            + f'Listes publiées sur Lorcanahunter pour <a href="{a["url"]}" target="_blank" rel="noopener">{a["nom"]}</a> et <a href="{b["url"]}" target="_blank" rel="noopener">{b["nom"]}</a> ; '
-            f'résultats par carte sur la <a href="https://lorcanahunter.com/archetype/{d["archetype"]}" target="_blank" rel="noopener">page du deck</a>. Relevé du {date_fr(releve["releve"])}.</p>')
+            + ("<p class=\"note\">« Hors top 150 » : la carte n'est pas parmi les 150 plus jouées du tournoi, tous decks confondus. Sa part exacte n'est pas connue.</p>\n" if inconnu else "")
+            + f'<details class="replie"><summary>{"Ce qui ne bouge pas, et les" if socle else "Les"} limites de ces chiffres</summary>\n<ul class="texte">\n{chr(10).join(puces)}\n</ul>\n<p class="note">'
+            f'Listes publiées sur Lorcanahunter pour <a href="{a["url"]}" target="_blank" rel="noopener">{a["nom"]}</a> et <a href="{b["url"]}" target="_blank" rel="noopener">{b["nom"]}</a> ; '
+            f'résultats par carte sur la <a href="https://lorcanahunter.com/archetype/{d["archetype"]}" target="_blank" rel="noopener">page du deck</a>. Relevé du {date_fr(releve["releve"])}.</p></details>')
+
+
+def replier_fin(texte: str, source: str) -> str:
+    """Fin d'un guide : commentaires du dernier grand tournoi et sources sous un volet (<details>, sans JavaScript). Tableaux et titres restent visibles."""
+    texte, n = re.subn(r'(<h2 id="(?:tampa|tournois)">(?:(?!<h2).)*?</table></div>\n)(<ul class="texte">.*?</ul>\n(?:<p class="note">.*?</p>\n)?)',
+                       r'\1<details class="replie"><summary>Le détail des listes et des résultats</summary>\n\2</details>\n', texte, flags=re.S)
+    texte, m = re.subn(r'(<h2>Sources</h2>\n)(<ul class="texte">.*?</ul>)',
+                       lambda x: f'{x[1]}<details class="replie"><summary>Voir les {x[2].count("<li>")} sources</summary>\n{x[2]}</details>', texte, flags=re.S)
+    if (n, m) != (1, 1):
+        sys.exit(f"{source} : section du tournoi ou des sources introuvable ({n}, {m}), rien à replier")
+    return texte
 
 
 MAJ = re.compile(r"\A<!--maj:(\d{4}-\d{2}-\d{2})\|([^>]+)-->\n")   # 1re ligne d'un guide : jour où ses conseils ont changé, dernier grand tournoi pris en compte
@@ -842,7 +853,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
     actions = re.search(r'<p class="actions">.*?</p>\n', texte, re.S) or sys.exit(f"{source} : barre d'ancres absente")
     texte = texte[:actions.end()] + ligne_maj(*date_guide(source), archetype in EN_BREF) + "\n" + (en_bref(archetype, base) if archetype in EN_BREF else "") + texte[actions.end():]
     texte = re.sub(r"<!--listes:([a-z-]+)-->", lambda x: bloc_listes(x[1], base), texte)
-    texte = re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte)
+    texte = replier_fin(re.sub(r"<!--duels:([a-z-]+)-->", lambda x: resume_duels(x[1]), texte), source)
     if 'id="matchups"' in texte:
         i = texte.index('id="matchups"')
         j = texte.index("</table>", i)
@@ -854,7 +865,7 @@ def page_guide(base: dict, source: str = "guide-corps.html", archetype: str = ""
         if siens:
             bloc = (f'<h2 id="replays">Le voir jouer</h2>\n<p class="texte-libre">Des parties filmées où ce deck est joué : matchs de tournoi d\'abord, puis parties commentées. '
                     f'Toutes les vidéos : <a href="replays.html?deck={e(archetype)}">les replays de parties</a>.</p>\n'
-                    f'<ul class="replays">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
+                    f'<ul class="replays compacts">{"".join(carte_replay(x) for x in trier_replays(siens)[:6])}</ul>\n')
             corps = corps.replace("<h2>Sources</h2>", bloc + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + bloc
         if payants := bloc_metafy(archetype):
             corps = corps.replace("<h2>Sources</h2>", payants + "<h2>Sources</h2>", 1) if "<h2>Sources</h2>" in corps else corps + payants

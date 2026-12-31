@@ -782,6 +782,10 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .replay .titre { font-weight: 700; line-height: 1.3; }
 .replay .quoi { font-size: .95rem; line-height: 1.4; }
 .replay .quoi .info { display: block; margin-top: 2px; }
+/* Dans un guide, sur téléphone : vignette à gauche, titre à droite (une image pleine largeur par vidéo prenait 2,5 écrans) */
+@media (max-width: 600px) { .replays.compacts > .replay > a { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px; align-items: start; } }
+/* Fin d'un guide : volet dont le texte garde la taille de la page */
+.replie { margin: 10px 0 18px; font-size: inherit; } .replie > summary { font-weight: 600; } .replie > ul { margin-top: 8px; }
 .filtre-replays { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .filtre-replays button { min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font: inherit; }
 .filtre-replays button[aria-pressed="true"] { background: var(--encre, #43204f); border-color: var(--encre, #43204f); color: #fff; }
