@@ -455,6 +455,12 @@ for (const t of document.querySelectorAll('time.age')) {
 }
 
 // Mode hors ligne (sw.js) : en salle de tournoi, le site reste utilisable sans réseau
+// Impression : un volet fermé ne s'imprime pas. Les ouvrir le temps d'imprimer, puis refermer ceux qui l'étaient.
+{
+  let fermes = [];
+  addEventListener('beforeprint', () => { fermes = [...document.querySelectorAll('main details:not([open])')].filter(d => !d.matches('.solution-puzzle')); for (const d of fermes) d.open = true; });
+  addEventListener('afterprint', () => { for (const d of fermes) d.open = false; fermes = []; });
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // Un tableau plus large que l'écran, sans lien dedans : le clavier doit pouvoir s'y arrêter pour le faire défiler

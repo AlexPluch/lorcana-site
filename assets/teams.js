@@ -10,6 +10,8 @@
   }));
   const blocs = [...document.querySelectorAll('.bloc-teams'), ...document.querySelectorAll('.groupe-teams')];
 
+  let avant = false;
+
   function filtrer() {
     const q = plat(champ.value);
     let n = 0;
@@ -19,6 +21,10 @@
       n += vue;
     }
     for (const b of blocs) b.hidden = !b.querySelector('.team:not([hidden])');
+    // Une recherche ouvre les régions trouvées ; l'effacer les referme
+    const cherche = !!(q || region.value);
+    if (cherche || avant) for (const b of document.querySelectorAll('.region-teams')) b.open = cherche;
+    avant = cherche;
     compte.textContent = !q && !region.value ? '' : n ? `${n} équipe${n > 1 ? 's' : ''}` : 'Aucune équipe trouvée. Essaie un autre nom, ou une autre région.';
   }
   champ.addEventListener('input', filtrer);

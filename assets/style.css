@@ -785,7 +785,7 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .replay .titre { font-weight: 700; line-height: 1.3; }
 .replay .quoi { font-size: .95rem; line-height: 1.4; }
 .replay .quoi .info { display: block; margin-top: 2px; }
-/* Dans un guide, sur téléphone : vignette à gauche, titre à droite (une image pleine largeur par vidéo prenait 2,5 écrans) */
+/* Guides et page des replays, sur téléphone : vignette à gauche, titre à droite (une image pleine largeur par vidéo prenait 2,5 écrans) */
 @media (max-width: 600px) { .replays.compacts > .replay > a { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px; align-items: start; } }
 /* Fin d'un guide : volet dont le texte garde la taille de la page */
 .replie { margin: 10px 0 18px; font-size: inherit; } .replie > summary { font-weight: 600; } .replie > ul { margin-top: 8px; }
@@ -925,6 +925,13 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .filtre-puzzles { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
 .puzzle { margin: 34px 0 44px; padding-top: 6px; border-top: 1px solid var(--trait); }
 .puzzle > h2 { margin-bottom: 4px; }
+/* Liste repliée (puzzles.js) : une ligne par puzzle, le titre ouvre la situation */
+.titre-puzzle { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 44px; padding: 4px 34px 4px 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; border-radius: 6px; }
+.titre-puzzle:hover { filter: none; text-decoration: underline; text-underline-offset: 4px; }
+.titre-puzzle::after { content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(-135deg); }
+.titre-puzzle[aria-expanded="false"]::after { transform: translateY(-75%) rotate(45deg); }
+.puzzle.plie { margin: 0; padding: 8px 0; } .puzzle.plie > h2 { font-size: 20px; margin: 0; } .puzzle.plie > h2::after, .puzzle.plie > h2::before { display: none; } .puzzle.plie > .info { margin: 0; } .puzzle .fait { color: #1d6b2e; font-weight: 600; }
+.puzzle-suivant { margin-top: 14px; }
 .situation-puzzle { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; margin: 16px 0; }
 .bloc-puzzle { padding: 12px 16px; border: 1px solid var(--trait); border-radius: 12px; background: var(--surface); }
 .bloc-puzzle h3 { margin: 0 0 6px; font-size: 17px; }
@@ -954,6 +961,7 @@ a.mot:hover { color: var(--accent); text-decoration-style: solid; }
 .solution-puzzle { margin-top: 10px; color: var(--doux); } .solution-puzzle li { margin-bottom: 6px; }
 .puzzle.resolu .solution-puzzle { display: none; }
 @media (prefers-color-scheme: dark) {
+  .puzzle .fait { color: #8fd8a2; }
   .choix-puzzle.faux { border-color: #ff9fae; } .choix-puzzle.juste { border-color: #8fd8a2; }
   .choix-puzzles li:has(.faux) .avis { color: #ff9fae; } .choix-puzzles li:has(.juste) .avis { color: #8fd8a2; }
 }
@@ -1112,6 +1120,7 @@ input[type=range] { width: 100%; min-height: 32px; padding: 0; border: 0; backgr
 .illumineurs li { border-top: 1px solid var(--trait); padding-top: 14px; min-width: 0; } .illumineurs h3 { margin: 0 0 4px; } .illumineurs p { margin: 0; } .illumineurs .derniere { margin-top: 8px; font-size: 15px; overflow-wrap: anywhere; }
 .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 12px 0 28px; padding: 0; list-style: none; }
 .team { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; } .team :is(h3, h4) { margin: 0 0 4px; font-size: 18px; } .team p { margin: 8px 0 0; font-size: 16px; } .team .info { display: block; }
+.region-teams { margin: 0; border-bottom: 1px solid var(--trait); font-size: inherit; } .region-teams > summary { padding: 10px 0; min-height: 44px; } .region-teams > summary h3 { display: inline; margin: 0; font-size: 20px; color: var(--texte); }
 .tete-team { display: flex; gap: 14px; align-items: center; } .team .tete-team + p { margin-top: 12px; } .tete-team > div { min-width: 0; }
 .blason { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; box-shadow: 0 0 0 1px var(--filet), 0 4px 12px -4px #1a143366; }
 span.blason { --f: color-mix(in srgb, var(--c) 45%, #1a1433); display: grid; place-items: center; box-sizing: border-box; padding: 4px; border: 2px solid var(--c); background: radial-gradient(circle at 50% 20%, var(--f), #1a1433 85%); color: #fff6df; font: 700 19px/1 var(--titre); text-shadow: 0 1px 3px #0009; overflow-wrap: normal; } span.blason.long { font-size: 14px; }

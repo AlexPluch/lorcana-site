@@ -931,7 +931,7 @@ def page_replays(meta: dict) -> str:
     groupes = ""
     for t, titre in (("tournoi", "Matchs de tournoi"), ("test", "Parties commentées et tests")):
         x = [r for r in liste if r["type"] == t]
-        groupes += f'<h2 id="{t}">{titre}</h2>\n<ul class="replays">{"".join(carte_replay(r) for r in x)}</ul>\n'
+        groupes += f'<h2 id="{t}">{titre}</h2>\n<ul class="replays compacts">{"".join(carte_replay(r) for r in x)}</ul>\n'
     releve = json.loads((ASSETS / "replays.json").read_text(encoding="utf-8"))["releve"]
     return f"""<h1>Replays de parties Disney Lorcana</h1>
 <p class="chapo">Voir jouer les decks du méta : finales de tournoi, matchs commentés et parties de test, sur YouTube et Twitch.</p>
@@ -2056,7 +2056,7 @@ def page_teams() -> str:
         if not t.get("vedette") and not t.get("arretee"):
             par[t["region"]].append(t)
     ordre = lambda r: (pays.get(r, 1), slug(r))
-    blocs = "".join(f'<section class="bloc-teams"><h3 id="{slug(r)}">{e(r)} <span class="info">({len(par[r])})</span></h3><ul class="teams">{"".join(map(team, sorted(par[r], key=lambda t: slug(t["nom"]))))}</ul></section>' for r in sorted(par, key=ordre))
+    blocs = "".join(f'<details class="bloc-teams region-teams"><summary><h3 id="{slug(r)}">{e(r)} <span class="info">({len(par[r])})</span></h3></summary><ul class="teams">{"".join(map(team, sorted(par[r], key=lambda t: slug(t["nom"]))))}</ul></details>' for r in sorted(par, key=ordre))
     choix = "".join(f'<option value="{slug(r)}">{e(r)}</option>' for r in sorted({t["region"] for t in teams if not t.get("arretee")}, key=ordre))
     return f"""<h1>Les teams francophones</h1>
 <p class="chapo">{len(teams) - len(fin)} équipes Lorcana de France, de Belgique, de Suisse et du Québec. Trouve celle de ta région, ou celle que tu viens d'affronter.</p>
