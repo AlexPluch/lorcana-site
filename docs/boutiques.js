@@ -27,6 +27,9 @@
   };
   const { ouest, nord, kx, ky } = Object.fromEntries(Object.entries(svg.dataset).map(([c, v]) => [c, Number(v)]));
   const boutons = document.querySelectorAll('.vue-champs button');
+  // 426 tournois faisaient 118 écrans de téléphone : la liste en montre 20, puis 40 de plus à chaque fois. Filtres, chiffres et carte portent toujours sur tous
+  const PREMIERS = 20, SUITE = 40, plus = $('plus-champs');
+  let montres = PREMIERS;
   let ouverte = null, moi = null;      // moi : position donnée par le navigateur, jamais envoyée ni enregistrée
 
   function distance(b) {               // kilomètres à vol d'oiseau, depuis la position sur la carte
@@ -65,7 +68,7 @@
   function fiches(choisies) {
     const ul = document.createElement('ul');
     ul.className = 'champs';
-    ul.append(...choisies.map(l => l.li.cloneNode(true)));
+    ul.append(...choisies.map(l => { const li = l.li.cloneNode(true); li.hidden = false; return li; }));   // hors des premiers de la liste : cachée là-bas, pas ici
     return ul;
   }
 
@@ -103,7 +106,6 @@
     for (const l of lignes) {
       l.vue = l.jour >= aujourdhui && l.jour <= fin && !(places.checked && l.reste === 0) && (!q || l.texte.includes(q))
         && (!region.value || l.region === region.value) && (!lq.value || l.lq === lq.value || l.genre.split(' ').includes(lq.value)) && (!pres || l.b.km <= pres);
-      l.li.hidden = !l.vue;
     }
     const vues = visibles();
     $('n-champs').textContent = vues.length.toLocaleString('fr-FR');
@@ -113,6 +115,8 @@
     compte.textContent = vues.length ? pluriel(vues.length, 'tournoi') : 'Aucun tournoi ne correspond. Enlève un filtre ou élargis la distance.';
     ouverte = null;
     trier();
+    montres = PREMIERS;
+    limiter();
     if (!carte.hidden) montrerCarte();
   }
 
@@ -120,6 +124,20 @@
     lignes.sort((a, b) => ordres[tri.value](a, b) || a.rang - b.rang);
     if (lignes.some((l, i) => liste.children[i] !== l.li)) liste.append(...lignes.map(l => l.li));   // même ordre : rien à redessiner
   }
+
+  function limiter() {                 // après le tri : les premiers sont les plus proches, les plus tôt… selon le choix
+    let n = 0;
+    for (const l of lignes) l.li.hidden = !l.vue || ++n > montres;
+    const reste = n - montres;
+    plus.hidden = reste <= 0 || liste.hidden;
+    plus.textContent = reste > SUITE ? `Afficher ${SUITE} tournois de plus (reste ${reste})` : reste > 1 ? `Afficher les ${reste} derniers tournois` : 'Afficher le dernier tournoi';
+  }
+  plus.addEventListener('click', () => {
+    const premier = visibles()[montres];
+    montres += SUITE;
+    limiter();
+    premier.li.querySelector('.agenda').focus({ preventScroll: true });      // clavier et lecteur d'écran : on reprend à la première ligne ajoutée
+  });
 
   function montrerCarte() {
     const vues = visibles();
@@ -132,6 +150,7 @@
   function changerVue(vue) {
     carte.hidden = vue !== 'carte';
     liste.hidden = !carte.hidden;
+    limiter();
     for (const b of boutons) b.setAttribute('aria-pressed', b.dataset.vue === vue);
     if (!carte.hidden) montrerCarte();
   }

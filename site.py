@@ -2010,6 +2010,7 @@ def page_boutiques() -> str:
 <ul class="champs" id="champs">
 {lignes}
 </ul>
+<div class="centre"><button type="button" id="plus-champs" hidden></button></div>
 {attente}
 <p class="note">Boutiques des Local Qualifiers : <a href="{e(doc["source"])}" target="_blank" rel="noopener">liste communautaire (feuille Google)</a>, relevée le {date_fr(doc["releve"])}. Tournois, inscrits et liens : Ravensburger Play Hub. « LQ » : boutique rattachée au Local Qualifier Nord ou Sud. Les ligues et petits tournois ne sont relevés qu'à moins de 95 km de Genève ; pour les autres, vois <a href="https://tcg.ravensburgerplay.com/events" target="_blank" rel="noopener">Play Hub</a>. « À vérifier » signale un début à 21 h ou plus tard, souvent une erreur de saisie. « Autour de moi » demande ta position à ton navigateur, au moment où tu choisis une distance : elle reste dans la page, le site ne la reçoit pas et ne la garde pas. Distances à vol d'oiseau. Contour des régions : IGN Admin Express, via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Autre carte : <a href="https://lorcanahunter.com/championships#list" target="_blank" rel="noopener">les championnats sur Lorcanahunter</a>.</p>"""
 
