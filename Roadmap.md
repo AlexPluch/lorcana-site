@@ -21,10 +21,10 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 ### Relire
 - [ ] **Verdicts des matchups**
   - [x] Leviathan, les 4 verdicts changés le 23/12 (chansons aggro, Émeraude/Acier évasif, Reanimator, Améthyste/Acier) : conformes aux parties d'Alexandre (31/12)
-  - [ ] Les 29 autres verdicts changés le 23/12 (commit `4c1916f`)
+  - [x] Les 29 autres verdicts changés le 23/12 (commit `4c1916f`) : tous mesurés, contrôlés avec la relecture des guides (31/12)
   - [x] Le reste des matchups de Leviathan (`assets/matchups.json`) : les 9 validés par Alexandre (31/12), dont trois sans mesure (contrôle Ambre/Rubis, Saphir/Acier, Ligne à haute tension)
   - [x] Les 8 fiches de duel de Leviathan : relues, cinq précisions ajoutées (31/12)
-  - [ ] Les 28 autres fiches de duel (`duels.html`)
+  - [x] Les 28 autres fiches de duel (`duels.html`) : cartes, mains de départ et verdicts contrôlés, 15 précisées (31/12)
 - [x] **Guides**, un par un : verdicts, main de départ et plan, « Quoi encrer en premier », « Les erreurs fréquentes » (déduites des guides et du texte des cartes)
   - [x] Leviathan (`assets/guide-corps.html`, texte de « Jouer le deck ») : relu et validé par Alexandre, quatre points corrigés (31/12)
   - [x] Detectives (`assets/guide-detectives-corps.html`) : relu et validé par Alexandre, cinq points corrigés (31/12)
