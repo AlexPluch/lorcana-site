@@ -364,7 +364,7 @@
      ],
      "craindre": [
       "{Malicious, Mean, and Scary|Malin, méchant, vilain}, puis L'histoire de la vie sur {Prince Phillip - Vanquisher of Foes|Prince Philippe} : tout ton plateau peut partir.",
-      "{Chernabog - Unnatural Force|Chernabog} : il mélange un personnage dans ta pioche, et Cromeyer ne peut plus le reprendre."
+      "{Chernabog - Unnatural Force|Chernabog} : il mélange un personnage dans ta pioche, et Cromeyer ne peut plus le reprendre. En échange, tu peux jouer gratuitement un personnage de ta défausse."
      ]
     },
     "circle": {
@@ -406,7 +406,7 @@
      "plan": [
       "{Judy Hopps - Lead Detective|Judy, détective en charge} permet à tes Détectives de défier les personnages avec [[Insaisissable]].",
       "{The Horseman Strikes!|Le Cavalier attaque !}, si ta liste le joue, bannit {Mushu - Stealthy Dragon|Mushu}.",
-      "{Elisa Maza - Hardworking Detective|Elisa Maza} ou {Mowgli - Man Cub|Mowgli} s'attaquent à leurs actions."
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} leur prend l'action de ton choix. {Mowgli - Man Cub|Mowgli}, si ta liste en joue, les laisse choisir la carte."
      ],
      "craindre": [
       "{Strength of a Raging Fire|Plus ardent que le feu des volcans}, qui vise tes piocheurs, et {Max Goof - Rebellious Teen|Max Dingo, ado rebelle}, qui la rend.",
@@ -453,7 +453,7 @@
      ],
      "plan": [
       "{Gaston - Superior Archer|Gaston} peut bannir {Goliath - Clan Leader|Goliath} ou {Demona - Scourge of the Wyvern Clan|Démona} sans l'aide du [[Soutien]].",
-      "{Elisa Maza - Hardworking Detective|Elisa Maza} ou {Mowgli - Man Cub|Mowgli} peuvent leur coûter {Strength of a Raging Fire|Plus ardent que le feu des volcans}.",
+      "{Elisa Maza - Hardworking Detective|Elisa Maza} peut leur prendre {Strength of a Raging Fire|Plus ardent que le feu des volcans}. {Mowgli - Man Cub|Mowgli}, si ta liste en joue, les laisse choisir la carte.",
       "Rejoue tes Détectives avec {Fangmeyer - Icy Officer|Cromeyer} dans les parties longues."
      ],
      "craindre": [
