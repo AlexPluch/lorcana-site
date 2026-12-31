@@ -30,7 +30,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Detectives (`assets/guide-detectives-corps.html`) : relu et validé par Alexandre, cinq points corrigés (31/12)
   - [x] Améthyste/Acier (`assets/guide-amethyste-acier-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
   - [x] Ambre/Améthyste (`assets/guide-ambre-amethyste-corps.html`) : relu et validé par Alexandre, six points corrigés (31/12)
-  - [ ] Rétro vert-violet (`assets/guide-retro-corps.html`)
+  - [x] Rétro vert-violet (`assets/guide-retro-corps.html`) : relu et validé par Alexandre, 8 points corrigés (31/12)
   - [ ] Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts (avis de lorcanatheo et HarlanSweete)
   - [ ] Princesses aggro (`assets/guide-princesses-corps.html`), écrit d'après des vidéos et le texte des cartes
   - [x] Circle of Life (`assets/guide-circle-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
