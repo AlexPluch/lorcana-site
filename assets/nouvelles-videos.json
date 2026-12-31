@@ -1,7 +1,34 @@
 {
- "releve": "2026-12-30",
+ "releve": "2026-12-31",
  "chaines": 76,
  "videos": [
+  {
+   "id": "y-_s2z6D5xA",
+   "date": "2026-12-31",
+   "titre": "Os melhores decks de #DisneyLorcana em 2026! - Deck Check #027",
+   "chaine": "UCS8avJXowgnMG-jLso0fRPw",
+   "nom": "Roda de Lore",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "KlYouIYuibg",
+   "date": "2026-12-31",
+   "titre": "Stop Questing! How To Win With The HeiHei Turbo Ink Combo | Budget Lorcana",
+   "chaine": "UClYDV4Mh9oU_Is2YzDR5rVQ",
+   "nom": "CastingFireball",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "zQCS8c4fZ7o",
+   "date": "2026-12-30",
+   "titre": "Set 14 Lorcana - Amber sapphire - most CONSISTENT deck",
+   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "langue": "en",
+   "type": "deck"
+  },
   {
    "id": "RrgybpzBDsc",
    "date": "2026-12-30",
@@ -10,6 +37,24 @@
    "nom": "Bao Plays Lorcana",
    "langue": "en",
    "type": "deck"
+  },
+  {
+   "id": "HIJRXpdFFf4",
+   "date": "2026-12-30",
+   "titre": "Deck Test Tuesday - Hyperia City [Week 9] - Set Champs This Weekend?!",
+   "chaine": "UCY3lW8wYIQ6fd7RCQHk31_Q",
+   "nom": "Rules of Villainy Podcast",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "G1LQDg4vSiU",
+   "date": "2026-12-30",
+   "titre": "Chasing a NAC Invite at DLC Tampa | Disney Lorcana Vlog",
+   "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
+   "nom": "Danny Baker",
+   "langue": "en",
+   "type": "tournoi"
   },
   {
    "id": "-Lupmupf1SA",
@@ -118,15 +163,6 @@
    "nom": "CastingFireball",
    "langue": "en",
    "type": "deck"
-  },
-  {
-   "id": "HIJRXpdFFf4",
-   "date": "2026-12-29",
-   "titre": "Deck Test Tuesday - Hyperia City [Week 9] - Set Champs This Weekend?!",
-   "chaine": "UCY3lW8wYIQ6fd7RCQHk31_Q",
-   "nom": "Rules of Villainy Podcast",
-   "langue": "en",
-   "type": "tournoi"
   },
   {
    "id": "kErpmU6ZW0g",
@@ -1026,114 +1062,6 @@
    "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
    "nom": "Baguich",
    "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "yigT_ryBP0s",
-   "date": "2026-12-16",
-   "titre": "Disney Lorcana | Hyperia City | Top 8 | Trials of the Illumineer Qualifier",
-   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
-   "nom": "TheLorcanaCookout",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "v3-UPwFnlgA",
-   "date": "2026-12-16",
-   "titre": "Amber Emerald WRECKED a CCQ and WON $5,000 - Is This the Best Lorcana Deck?",
-   "chaine": "UCElKAt7MLpOTDdgoC3uOjiA",
-   "nom": "Your Local Perfect",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "sBRVB6zQb8g",
-   "date": "2026-12-16",
-   "titre": "Set 14 Lorcana - Infinity Sapphire steel - Zan's List",
-   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
-   "nom": "Dragonjonz",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "rCRir3fDqBA",
-   "date": "2026-12-16",
-   "titre": "Disney Lorcana | Émeraude Saphir « Souris à la vie » (Mickey & Minnie) – Live du 15 décembre",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "iUhsUfCaZ2s",
-   "date": "2026-12-16",
-   "titre": "Lorcana Podcast#6 Le jeu tourne-t-il en rond ?",
-   "chaine": "UCBgEcfmkoY4jr9qLi9hmCeA",
-   "nom": "Boba Fett Lorcana",
-   "langue": "fr",
-   "type": "parler"
-  },
-  {
-   "id": "c0e9T3K3TUM",
-   "date": "2026-12-16",
-   "titre": "Disney Lorcana | Hyperia City | Top 4 | Trials of the Illumineer Qualifier",
-   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
-   "nom": "TheLorcanaCookout",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "HWtIVxCwZTs",
-   "date": "2026-12-16",
-   "titre": "Lorcana Podcast#6  Le jeu tourne-t-il en rond ? Avec : Neoh / Fabrice et Aymx",
-   "chaine": "UCBgEcfmkoY4jr9qLi9hmCeA",
-   "nom": "Boba Fett Lorcana",
-   "langue": "fr",
-   "type": "parler"
-  },
-  {
-   "id": "GysKhM_jdDk",
-   "date": "2026-12-16",
-   "titre": "WIN BIG WITH DETECTIVES IN SET 14 + METAFY-GUIDE ANNOUNCEMENT | Deck Profile | Disney Lorcana",
-   "chaine": "UCVtvjey_E1GXEpJSjuKk3Bw",
-   "nom": "Flokki's InkQuest",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "AYwpBQZDXq0",
-   "date": "2026-12-16",
-   "titre": "The Wild West Meta: Every Top Deck Before DLC Tampa | Meta Talk W/ @RebekahQuest",
-   "chaine": "UC_T0wv6ubYiAtOe-jHEyv9g",
-   "nom": "Prashaun Plays Lorcana",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "7SlY1XdpLPo",
-   "date": "2026-12-16",
-   "titre": "Play Amber! If you Want to Win in Disney Lorcana",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "7C7Eh2gey7Q",
-   "date": "2026-12-16",
-   "titre": "Disney Lorcana | Hyperia City | Finals | Trials of the Illumineer Qualifier",
-   "chaine": "UCc-tBMA0IGECob2Sjo2SwqQ",
-   "nom": "TheLorcanaCookout",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "4V8eBky900c",
-   "date": "2026-12-16",
-   "titre": "The Most Evil Deck in Lorcana? RG Leviathan Guide",
-   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
-   "nom": "HarlanSweete",
-   "langue": "en",
    "type": "deck"
   }
  ]
