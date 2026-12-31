@@ -19,7 +19,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
 ## À faire par Alexandre
 
 ### Relire
-- [ ] **Verdicts des matchups**
+- [x] **Verdicts des matchups**
   - [x] Leviathan, les 4 verdicts changés le 23/12 (chansons aggro, Émeraude/Acier évasif, Reanimator, Améthyste/Acier) : conformes aux parties d'Alexandre (31/12)
   - [x] Les 29 autres verdicts changés le 23/12 (commit `4c1916f`) : tous mesurés, contrôlés avec la relecture des guides (31/12)
   - [x] Le reste des matchups de Leviathan (`assets/matchups.json`) : les 9 validés par Alexandre (31/12), dont trois sans mesure (contrôle Ambre/Rubis, Saphir/Acier, Ligne à haute tension)
