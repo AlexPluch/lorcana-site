@@ -33,7 +33,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [ ] Rétro vert-violet (`assets/guide-retro-corps.html`)
   - [ ] Émeraude/Acier évasif (`assets/guide-evasif-corps.html`), surtout les verdicts (avis de lorcanatheo et HarlanSweete)
   - [ ] Princesses aggro (`assets/guide-princesses-corps.html`), écrit d'après des vidéos et le texte des cartes
-  - [ ] Circle of Life (`assets/guide-circle-corps.html`), surtout les verdicts
+  - [x] Circle of Life (`assets/guide-circle-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
   - [ ] Ambre/Acier aggro (`assets/guide-ambre-acier-corps.html`), écrit d'après deux vidéos
 - [ ] **Textes** : scellé, Coconut et À venir (écrits dans la nuit du 30 au 31/12) ; `chroniques.json` et `meta.json` ; les 8 leçons de l'École de stratégie (`assets/ecole/*.html`) ; le classement de `assets/tierlist.json` ; l'encyclopédie (`assets/encyclopedie.json`)
 
