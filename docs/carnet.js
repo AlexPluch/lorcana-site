@@ -26,7 +26,6 @@
   function montrerParties() {
     const g = [1, 2, 3].map(k => partie(k).g);
     $('partie2').hidden = !g[0]; $('partie3').hidden = !(g[0] && g[1] && g[0] !== g[1]);
-    $('noter').disabled = !g[0];
     const p = saisie(); $('score-saisi').textContent = p.length ? `Match : ${score({ p })}` : '';
   }
   const saisie = () => [1, 2, 3].filter(k => !$(`partie${k}`).hidden).map(partie).filter(x => x.g).map(x => ({ g: Number(x.g), c: x.c === '' ? null : Number(x.c) }));
@@ -42,7 +41,8 @@
   form.addEventListener('change', montrerParties);
   form.addEventListener('submit', ev => {
     ev.preventDefault();
-    const p = saisie(); if (!p.length) return;
+    const p = saisie();
+    if (!p.length) { dire('Choisis d’abord « Gagnée » ou « Perdue » pour la partie 1.'); form.querySelector('[name=g1]').focus(); return; }
     const m = { id: modifie ?? `${Date.now()}`, d: f.date.value || Lorcana.dateDuJour(), deck: f.deck.value, contre: f.contre.value, lieu: f.lieu.value, note: f.note.value.trim().slice(0, 300), p };
     carnet = modifie ? carnet.map(x => x.id === modifie ? m : x) : [...carnet, m];
     if (source !== null) ecrire(IGNOREES, [...lire(IGNOREES, []), source].slice(-60));

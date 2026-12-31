@@ -147,7 +147,7 @@ const tirage = (() => {
   boite.addEventListener('close', vider);
   return (liste, rappel) => {
     joueurs = liste; fin = rappel;
-    boite.showModal();
+    boite.showModal(); Lorcana.retour(boite);
     (mode = principal ? auDoigt : roulette)();
   };
 })();

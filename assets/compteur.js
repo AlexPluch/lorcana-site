@@ -99,7 +99,7 @@
       ...bloc('Partie en cours, du plus récent au plus ancien', e.feuille.some(x => x.j < e.joueurs) ? tableau(e.feuille, e.joueurs, e.noms, true) : creer('p', { className: 'info', textContent: "Rien pour l'instant." })),
       ...bloc('Parties finies de cette ronde', ...parties(e.manches, e.joueurs, e.noms)),
       ...bloc('Dernières rondes', ...rondes.length ? [creer('ul', { className: 'rondes' }, ...listeRondes())] : []));
-    $('feuille-jeu').showModal(); $('feuille-jeu').scrollTop = 0;
+    $('feuille-jeu').showModal(); Lorcana.retour($('feuille-jeu')); $('feuille-jeu').scrollTop = 0;
   }
 
   // Empêche l'écran de s'éteindre pendant que le minuteur tourne (si le navigateur le permet)

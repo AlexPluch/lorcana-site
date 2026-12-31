@@ -56,7 +56,7 @@
     const t = li.querySelector(`[lang="${langue}"]`);
     grand.textContent = t.textContent; grand.lang = langue; petit.textContent = li.querySelector('.fr').textContent;
     fenetre.classList.remove('retourne'); dire.hidden = !voix(langue);
-    fenetre.showModal();
+    fenetre.showModal(); Lorcana.retour(fenetre);
   });
   document.getElementById('tourner').addEventListener('click', () => fenetre.classList.toggle('retourne'));
   document.getElementById('fermer-phrase').addEventListener('click', () => fenetre.close());

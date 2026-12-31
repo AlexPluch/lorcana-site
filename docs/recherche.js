@@ -90,12 +90,13 @@
   async function ouvrir() {
     if (!dialogue) construire();
     dialogue.showModal();
+    Lorcana.retour(dialogue);
     champ.select();
     try { await charger(); if (champ.value) { chercher(champ.value); chercherCartes(champ.value); } }
     catch { etat.textContent = 'La recherche ne se charge pas (hors ligne ?).'; }
   }
 
   bouton.hidden = false;
-  bouton.addEventListener('click', ouvrir);
+  bouton.addEventListener('click', () => { bouton.focus({ preventScroll: true }); ouvrir(); });   // Safari ne donne pas le focus au clic : sans lui, fermer renvoie en haut de page
   window.ouvrirRecherche = ouvrir;   // pour la touche « / » de site.js
 })();

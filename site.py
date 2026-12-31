@@ -2646,11 +2646,11 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
         return f'<a href="https://www.youtube.com/watch?v={e(i)}" target="_blank" rel="noopener">{e(titre)}</a> ({e(chaine)})'
 
     lignes = ""
-    for x in m["palmares"]:
+    for x in sorted(m["palmares"], key=lambda x: x["date"], reverse=True):       # le plus récent en premier
         deck = f'{e(x["deck"])} <span class="encres">{pastilles(x["encres"])}</span>' if x["deck"] else "–"
         plus = f' <a href="{e(x["lien"])}">Voir</a>' if x.get("lien") else (f" Source : {video(x['source'])}." if x.get("source") else "")
         lignes += (f'<tr><td>{date_fr(x["date"])}</td><th scope="row">{e(x["nom"])}</th><td class="nombre">{milliers(x["joueurs"])}</td>'
-                   f'<td>{e(x["vainqueur"]) or "en cours"}</td><td>{deck}</td></tr><tr class="detail"><td></td><td colspan="4">{e(x["note"])}{plus}</td></tr>')
+                   f'<td>{e(x["vainqueur"]) or "en cours"}</td><td>{deck}</td></tr><tr class="detail"><td></td><td colspan="4"><p>{e(x["note"])}{plus}</p></td></tr>')
     sommaire = "".join(f'<a href="#{x["id"]}">{pastilles(x["encres"])} {e(x["nom"])}</a>' for x in m["archetypes"])
     fiches = ""
     for x in m["archetypes"]:
@@ -3238,7 +3238,7 @@ def page_carnet(m: dict) -> str:
 <div class="champ"><label for="date-match">Date</label><input type="date" id="date-match" name="date"></div>
 <div class="champ"><label for="lieu">Où</label><select id="lieu" name="lieu">{lieux}</select></div>
 <div class="champ large"><label for="note-match">Note (facultatif)</label><input id="note-match" name="note" maxlength="300" autocomplete="off" placeholder="Ce qui a fait la différence"></div>
-<p class="actions large"><button id="noter" disabled>Noter le match</button><button type="button" id="annuler-saisie" class="second" hidden>Annuler</button><span id="score-saisi" class="info" role="status"></span></p></form>
+<p class="actions large"><button id="noter">Noter le match</button><button type="button" id="annuler-saisie" class="second" hidden>Annuler</button><span id="score-saisi" class="info" role="status"></span></p></form>
 <p id="message-carnet" class="note" role="status"></p></section>
 <section aria-labelledby="titre-bilan"><h2 id="titre-bilan">Mon bilan</h2>
 <p id="carnet-vide">Ton bilan apparaîtra ici dès le premier match noté.</p>

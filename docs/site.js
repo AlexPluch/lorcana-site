@@ -192,6 +192,16 @@ const Lorcana = (() => {
   fenetre.setAttribute('aria-label', 'Détail de la carte');
   document.body.append(fenetre);
 
+  // Le texte suit les lignes imprimées sur la carte : ne garder un retour que là où une phrase finit (nouvelle capacité, rappel de règle)
+  // ou entre un mot-clé seul sur sa ligne et le nom d'une capacité, écrit en capitales
+  const CAPITALES = /^[\p{Lu}'’Œ-]{2,}/u;
+  const enLignes = t => (t ?? '').split('\n').reduce((texte, ligne) => {
+    if (/-$/.test(texte)) return texte + ligne;
+    const nouvelle = /[.!?)»”]$/.test(texte) && /^[\p{Lu}(«“\d⟳]/u.test(ligne) || ligne.startsWith('•')
+      || CAPITALES.test(ligne) && /(^|\n)[^\n]{1,30}$/.test(texte) && !/[\p{Lu}'’]{2,}$|[—:,]$/u.test(texte);
+    return texte + (nouvelle ? '\n' : ' ') + ligne;
+  });
+
   // « Jouée dans » : les listes du site qui jouent la carte (jouees.json, chargé à la première fiche ouverte)
   let jouees = null;
   function jouee(c) {
@@ -265,7 +275,7 @@ const Lorcana = (() => {
       c.en !== c.nom ? creer('p', { className: 'info', textContent: c.en }) : null ?? '',
       creer('p', { textContent: [c.encres.join(' / '), c.type, ...c.sous].filter(Boolean).join(', ') }),
       creer('p', { textContent: stats }),
-      creer('p', { className: 'effet', textContent: c.texte || 'Pas de texte d’effet.' }),
+      creer('p', { className: 'effet', textContent: enLignes(c.texte) || 'Pas de texte d’effet.' }),
       ...imprimees,
       creer('p', { className: 'au-deck' }, creer('span', { className: 'nom-compteur' }, 'Dans ', creer('a', { href: 'testeur.html', textContent: 'mon deck' }), ' :'), auDeck(c)),
       jouee(c),
@@ -281,24 +291,40 @@ const Lorcana = (() => {
     fenetre.scrollTop = 0;
     document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
-  /* Bouton « retour » du téléphone ou du navigateur : il ferme la fiche au lieu de quitter la page.
-     Ouvrir la fiche ajoute une étape à l'historique ; la fermer autrement (bouton, Échap, clic dehors) retire cette étape. */
-  let etape = false, retrait = false;                          // étape ajoutée ; retrait demandé, pas encore fait par le navigateur
-  const empiler = () => { if (!etape && !retrait) { history.pushState({ fiche: true }, ''); etape = true; } };
+  /* Bouton « retour » du téléphone ou du navigateur : il ferme la fenêtre du dessus au lieu de quitter la page.
+     Chaque fenêtre ouverte ajoute une étape à l'historique ; la fermer autrement (bouton, Échap, clic dehors) retire cette étape.
+     À appeler juste après showModal(). Fiche de carte, recherche, phrase en grand, historique du compteur, tirage au sort. */
+  const ouvertes = [], suivies = new WeakSet();
+  let etapes = 0, retraits = 0;                                // étapes ajoutées ; retraits demandés, pas encore faits par le navigateur
+  const accorder = () => { while (!retraits && etapes < ouvertes.length) { etapes++; history.pushState({ fiche: true }, ''); } };
+  const retirer = () => { retraits++; history.back(); };
+  function retour(d) {
+    if (!suivies.has(d)) {
+      suivies.add(d);
+      d.addEventListener('close', () => {
+        const n = ouvertes.indexOf(d);
+        if (n < 0 || d.open) return;                           // déjà fermée par « retour », ou rouverte entre-temps
+        ouvertes.splice(n, 1);
+        if (etapes > ouvertes.length) { etapes--; retirer(); }
+      });
+    }
+    if (!ouvertes.includes(d)) ouvertes.push(d);
+    accorder();
+  }
   addEventListener('popstate', () => {
-    if (retrait) { retrait = false; if (fenetre.open) empiler(); return; }   // fiche rouverte entre-temps : elle reprend une étape
-    if (etape) { etape = false; fenetre.close(); }
+    if (retraits) { retraits--; accorder(); return; }          // fenêtre rouverte entre-temps : elle reprend une étape
+    if (etapes) { etapes--; ouvertes.pop()?.close(); }
+    else if (history.state?.fiche) retirer();                  // étape d'une fenêtre qui n'est plus là
   });
-  fenetre.addEventListener('close', () => { if (etape && !fenetre.open) { etape = false; retrait = true; history.back(); } });
-  // Page rechargée fiche ouverte, ou retour depuis une autre page : la fiche n'est plus là, son étape non plus
-  if (history.state?.fiche) { retrait = true; history.back(); }
+  // Page rechargée fenêtre ouverte, ou retour depuis une autre page : la fenêtre n'est plus là, son étape non plus
+  if (history.state?.fiche) retirer();
 
   function ouvrir(cartes, i, version = 0) {
     liste = cartes; position = i; choix = version;
     dessiner();
     repos = null; pencher(0.5, 0.5);
     fenetre.showModal();
-    empiler();
+    retour(fenetre);
     document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
   fenetre.addEventListener('click', ev => { if (ev.target === fenetre) fenetre.close(); });   // clic hors de la fenêtre
@@ -325,7 +351,7 @@ const Lorcana = (() => {
     setTimeout(() => { bouton.textContent = libelle; }, 2500);
   }
 
-  return { creer, euros, plat, numero, enVo, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
+  return { creer, euros, plat, numero, enVo, charger, collection, souhaits, deck, quantite, auDeck, souhait, ouvrir, retour, dateDuJour, numeroDuJour, jourCourt, partager, configurer: d => { base = d; } };
 })();
 
 // Decks, comparaison, matchups : les cartes citées sont dans la page, rien à télécharger
