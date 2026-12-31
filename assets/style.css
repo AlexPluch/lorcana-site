@@ -1330,7 +1330,14 @@ body.accueil { --al: #7d2a63; }
 .liste-chapitre :is(td, th):first-child { width: 3.2em; } .liste-chapitre tbody th { font-weight: 600; } .liste-chapitre tr { content-visibility: auto; }
 #resultats > li { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 #resultats:not([data-pret]) { padding-bottom: 60vh; }
-@media (max-width: 420px) { .entete-deck h2 { font-size: 24px; } } .entete-deck > div { min-width: 0; }
+@media (max-width: 420px) { .entete-deck h2 { font-size: 24px; } }
+@media (max-width: 340px) { .entete-deck { gap: 12px; } .entete-deck h2 { font-size: 20px; } .entete-deck svg, .entete-deck img { max-width: 76px; height: auto; } }
+/* Page des decks sur téléphone : l'éventail à côté du titre, le résumé dessous */
+@media (min-width: 340px) and (max-width: 600px) {
+  .decks > .deck { grid-template-columns: 114px minmax(0, 1fr); gap: 10px 14px; padding: 14px; } .decks > .deck > span:last-child { display: contents; }
+  .decks > .deck .eventail img { width: 62px; } .decks > .deck .eventail img + img { margin-left: -36px; } .decks > .deck > span > span { grid-column: 1 / -1; }
+}
+ .entete-deck > div { min-width: 0; }
 /* Blocs qui ont besoin de JavaScript : affichés dès le départ, pour que la page ne saute pas au chargement */
 @media (scripting: none) { [data-js] { display: none !important; } }
 @media screen and (scripting: enabled) { .choix-antiseche:not(.pret) ~ .antiseche:not([data-deck="leviathan"]) { display: none; } }
