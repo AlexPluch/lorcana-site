@@ -25,7 +25,7 @@ Le but : l'actualité, le méta, les listes, les replays et le podcast les plus 
   - [x] Le reste des matchups de Leviathan (`assets/matchups.json`) : les 9 validés par Alexandre (31/12), dont trois sans mesure (contrôle Ambre/Rubis, Saphir/Acier, Ligne à haute tension)
   - [x] Les 8 fiches de duel de Leviathan : relues, cinq précisions ajoutées (31/12)
   - [ ] Les 28 autres fiches de duel (`duels.html`)
-- [ ] **Guides**, un par un : verdicts, main de départ et plan, « Quoi encrer en premier », « Les erreurs fréquentes » (déduites des guides et du texte des cartes)
+- [x] **Guides**, un par un : verdicts, main de départ et plan, « Quoi encrer en premier », « Les erreurs fréquentes » (déduites des guides et du texte des cartes)
   - [x] Leviathan (`assets/guide-corps.html`, texte de « Jouer le deck ») : relu et validé par Alexandre, quatre points corrigés (31/12)
   - [x] Detectives (`assets/guide-detectives-corps.html`) : relu et validé par Alexandre, cinq points corrigés (31/12)
   - [x] Améthyste/Acier (`assets/guide-amethyste-acier-corps.html`) : relu et validé par Alexandre, sept points corrigés (31/12)
