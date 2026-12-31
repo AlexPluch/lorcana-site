@@ -1001,7 +1001,7 @@ def minutes(s: float) -> str:
 
 def replique(t: str) -> str:
     """Un paragraphe du podcast : « Jessica : … » affiche le nom de l'animateur en gras."""
-    m = re.match(r"^(Jessica|Pierre) : ", t)
+    m = re.match(r"^(Jessica|Nicolas|Pierre) : ", t)
     return f"<p><strong>{m.group(1)}</strong> : {e(t[m.end():])}</p>" if m else f"<p>{e(t)}</p>"
 
 

@@ -1,5 +1,5 @@
 {
-  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »). Duo : chaque paragraphe commence par « Jessica : » ou « Pierre : » (voix Piper upmc), en dialogue : l'un expose, l'autre relance par une question courte ou réagit.",
+  "note": "Épisodes du podcast (page podcast.html, flux podcast.xml). Le texte est écrit pour être lu à voix haute : nombres en lettres, pas de barre oblique. MP3 : python3 -I podcast.py (voix Piper locale), dans docs/podcast/. Les 4 derniers épisodes restent en ligne. Ton : on parle à un Illumineur (« Bonjour à toi, Illumineur »), phrases de longueur variée, quelques questions, une formule de fin (« que ton encre ne sèche jamais »). Duo : chaque paragraphe commence par « Jessica : » ou « Nicolas : » (« Pierre : » avant le 30/12/2026), en dialogue : l'un expose, l'autre relance par une question courte ou réagit.",
   "episodes": [
     {
       "id": "2026-12-29",
