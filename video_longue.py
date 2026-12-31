@@ -218,7 +218,7 @@ def photographier(d, instants, taille=(1920, 1080)):
     parts = [instants[k * len(instants) // 3:(k + 1) * len(instants) // 3] for k in range(3)] if len(instants) > 60 else [instants]
     def une(k):
         (d / f"t{k}").mkdir()
-        subprocess.run(["node", ICI / "rendu.mjs", d / "page.html", d / f"t{k}", *map(str, taille), str(IPS), ",".join(f"{x:.4f}" for x in parts[k])], check=True, capture_output=True)
+        subprocess.run(["node", ICI / "rendu.mjs", d / "page.html", d / f"t{k}", *map(str, taille), str(IPS), ",".join(f"{x:.4f}" for x in parts[k])], check=True, stdout=subprocess.DEVNULL)
     with ThreadPoolExecutor(3) as ex: list(ex.map(une, range(len(parts))))
     n = 0
     for k, p in enumerate(parts):
