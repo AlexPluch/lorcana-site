@@ -2486,9 +2486,9 @@ def schema_matchups(m: dict, matchups: dict) -> str:
 <defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
 <g class="fleches">{fleches}</g><g class="noeuds">{noeuds}</g></svg>
 <figcaption class="info">D'après les tableaux de matchups des guides du site, tirés des parties récentes en ligne et à Tampa, ou d'avis de joueurs quand les chiffres manquent : des tendances.</figcaption></figure>
-<h4 class="sous-titre-schema">Le classement, deck par deck</h4>
+<details class="replie"><summary>Le classement, deck par deck</summary>
 <p class="info">Le chiffre compte les matchups favorables moins les défavorables ; « net » marque un avantage sur lequel les deux guides sont d'accord.</p>
-<ul class="schema-texte">{texte}</ul>
+<ul class="schema-texte">{texte}</ul></details>
 """
 
 
@@ -2655,16 +2655,19 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
     fiches = ""
     for x in m["archetypes"]:
         fiches_m = [f for f in matchups["matchups"] if f.get("archetype") == x["id"]]
+        guide = ici = ""
         if x.get("lien"):
-            ici = f'<p class="vers-matchup"><a href="{e(x["lien"])}">Le deck détaillé sur ce site</a></p>'
+            guide = f'<p class="vers-guide"><a href="{e(x["lien"])}">Le deck détaillé sur ce site</a></p>'
         elif fiches_m:
             ici = '<h4>Contre lui avec Leviathan Retro</h4><ul class="vers-matchup">' + "".join(f'<li>{verdict(f["verdict"])} <a href="matchups.html#{f["id"]}">{e(f["nom"])}</a></li>' for f in fiches_m) + "</ul>"
         else:
             ici = '<h4>Contre lui avec Leviathan Retro</h4><p class="note">Pas encore de fiche de matchup.</p>'
         fiches += f"""<section class="archetype" id="{x["id"]}"><h3>{e(x["nom"])} <span class="encres">{pastilles(x["encres"])}</span></h3>
-<p>{texte(x["idee"])}</p><div class="duo"><div><h4>Résultats</h4><ul>{"".join(f"<li>{texte(r)}</li>" for r in x["resultats"])}</ul></div>
+<p>{texte(x["idee"])}</p>{guide}
+<details class="replie"><summary>Résultats, avis{"" if guide else ", matchup"} et sources</summary>
+<div class="duo"><div><h4>Résultats</h4><ul>{"".join(f"<li>{texte(r)}</li>" for r in x["resultats"])}</ul></div>
 <div><h4>Ce qu'en disent les joueurs</h4><p>{texte(x["avis"])}</p>{ici}</div></div>
-<p class="note">Sources : {" ; ".join(video(i) for i in x["sources"])}.</p></section>
+<p class="note">Sources : {" ; ".join(video(i) for i in x["sources"])}.</p></details></section>
 """
     # Les cartes du moment : celles que le plus de listes récentes du site jouent (les listes de tournoi, pas les deux listes de référence de Leviathan)
     recentes = [d for d in decks if d["slug"] not in ("leviathan-standard", "leviathan-sky")]
@@ -2675,12 +2678,12 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
             copies[c["cle"]] += q
     par_cle = {c["cle"]: c for c in base["cartes"]}
     staples = sorted(compte, key=lambda k: (-compte[k], -copies[k], par_cle[k]["nom"]))[:12]
-    tuiles = ""
+    tuiles = []
     for k in staples:
         c = par_cle[k]
         if c not in citees:
             citees.append(c)
-        tuiles += (f'<li><button type="button" class="carte" data-i="{citees.index(c)}"><span class="visuel"><img src="{e(base["images"] + c["imp"][0]["mini"])}" '
+        tuiles.append(f'<li><button type="button" class="carte" data-i="{citees.index(c)}"><span class="visuel"><img src="{e(base["images"] + c["imp"][0]["mini"])}" '
                    f'alt="" loading="lazy" decoding="async" width="367" height="512"><span class="qte">{compte[k]}</span></span>'
                    f'<span class="nom">{e(c["nom"])}</span><span class="info">Dans {compte[k]} listes sur {len(recentes)}, {f"{copies[k] / compte[k]:.1f}".replace(".0", "").replace(".", ",")} exemplaires en moyenne</span></button></li>')
     duels = "".join(f'<li><strong>{e(a)}</strong> <span class="fleche" aria-label="contre">→</span> <strong>{e(b)}</strong> : {e(c)}</li>' for a, b, c in m["duels"])
@@ -2694,7 +2697,8 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
 <h2 id="cartes-du-moment">Les cartes du moment</h2>
 <p class="texte-libre">Les douze cartes jouées par le plus de listes du site, sur les {len(recentes)} relevées aux tournois récents. Le chiffre sur la carte compte les listes ; touche une carte pour voir où elle est jouée. Les autres : <a href="cartes.html?jouee=1&amp;tri=jouees">toutes les cartes jouées dans les decks du site</a>.</p>
-<ul class="grille">{tuiles}</ul>
+<ul class="grille">{"".join(tuiles[:6])}</ul>
+<details class="replie"><summary>Voir les {len(tuiles) - 6} suivantes</summary><ul class="grille">{"".join(tuiles[6:])}</ul></details>
 <h2>Les archétypes</h2>
 <nav class="sommaire-meta" aria-label="Archétypes">{sommaire}</nav>
 {fiches}

@@ -431,7 +431,8 @@ header { view-transition-name: entete; } main { view-transition-name: contenu; }
 @media (max-width: 600px) {   /* palmarès en fiches empilées sur téléphone : plus de défilement horizontal */
   .palmares thead, .palmares tr.detail td:first-child { display: none; }
   .palmares, .palmares tbody, .palmares tr, .palmares :is(td, th) { display: block; width: auto; }
-  .palmares tbody tr:not(.detail) { padding-top: 14px; }
+  .palmares tbody tr:not(.detail) { display: flex; flex-wrap: wrap; column-gap: 12px; align-items: baseline; padding-top: 14px; }
+  .palmares tbody tr:not(.detail) th { order: -1; } .palmares tbody tr:not(.detail) :is(th, td:last-child) { flex-basis: 100%; }   /* tournoi, puis date, joueurs et vainqueur, puis deck */
   .palmares tbody tr:not(.detail) :is(td, th) { padding: 1px 0; }
   .palmares tbody tr:not(.detail) td:first-child { color: var(--doux); font-size: 14px; }
   .palmares td.nombre { text-align: left; } .palmares td.nombre::after { content: " joueurs"; }
@@ -580,6 +581,7 @@ footer::after { content: ""; position: absolute; top: 0; left: 20px; right: 20px
 .famille { margin-left: 6px; font-size: 15px; white-space: nowrap; }
 .retour { margin: 16px 0 0; font-size: 15px; }
 .archetype h4 + .vers-matchup, .archetype h4 + .note { margin-top: 6px; } .archetype .duo h4:not(:first-child) { margin-top: 20px; }
+.archetype .vers-guide a { display: inline-flex; align-items: center; min-height: 44px; } .archetype .vers-guide { margin: 0; } .archetype .replie { margin: 0; }
 .vers-matchup { list-style: none; margin: 0; padding: 0; } .vers-matchup li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; }
 #tableau-matchups { scroll-margin-top: 12px; }
 
