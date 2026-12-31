@@ -281,11 +281,24 @@ const Lorcana = (() => {
     fenetre.scrollTop = 0;
     document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
+  /* Bouton « retour » du téléphone ou du navigateur : il ferme la fiche au lieu de quitter la page.
+     Ouvrir la fiche ajoute une étape à l'historique ; la fermer autrement (bouton, Échap, clic dehors) retire cette étape. */
+  let etape = false, retrait = false;                          // étape ajoutée ; retrait demandé, pas encore fait par le navigateur
+  const empiler = () => { if (!etape && !retrait) { history.pushState({ fiche: true }, ''); etape = true; } };
+  addEventListener('popstate', () => {
+    if (retrait) { retrait = false; if (fenetre.open) empiler(); return; }   // fiche rouverte entre-temps : elle reprend une étape
+    if (etape) { etape = false; fenetre.close(); }
+  });
+  fenetre.addEventListener('close', () => { if (etape && !fenetre.open) { etape = false; retrait = true; history.back(); } });
+  // Page rechargée fiche ouverte, ou retour depuis une autre page : la fiche n'est plus là, son étape non plus
+  if (history.state?.fiche) { retrait = true; history.back(); }
+
   function ouvrir(cartes, i, version = 0) {
     liste = cartes; position = i; choix = version;
     dessiner();
     repos = null; pencher(0.5, 0.5);
     fenetre.showModal();
+    empiler();
     document.dispatchEvent(new CustomEvent('son', { detail: 'carte' }));
   }
   fenetre.addEventListener('click', ev => { if (ev.target === fenetre) fenetre.close(); });   // clic hors de la fenêtre
