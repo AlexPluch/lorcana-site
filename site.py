@@ -3093,6 +3093,60 @@ def table_salles(decks: list, avis: list) -> str:
             f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
+# Seuils de X Tintin (vidéo du 31/12/2026), au départ d'Ambre/Améthyste : (adversaire, part de la salle où il change en %, nombre sur 15 adversaires, deck conseillé)
+DEFAUT = "yurple"
+SEUILS = [("leviathan", 15, 3, "detectives"), ("detectives", 30, 5, "princesses"), ("princesses", 45, 7, "purple-steel"), ("yurple", 45, 7, "leviathan"), (None, 60, 9, "detectives")]
+
+
+def taux_mesures(source: str) -> dict:
+    """(deck, adversaire) -> % de matchs gagnés (assets/duels.json), « ligne » (moyenne des semaines) ou « tournoi » ; à défaut, l'autre source."""
+    taux = {}
+    for x in json.loads((ASSETS / "duels.json").read_text(encoding="utf-8"))["duels"]:
+        joues = sum(n for _, n in x.get("semaines", []))
+        ligne = sum(p * n for p, n in x["semaines"]) / joues if joues else None
+        tournoi = 100 * x["tampa"][0] / sum(x["tampa"]) if x.get("tampa") else None
+        v = (ligne if ligne is not None else tournoi) if source == "ligne" else (tournoi if tournoi is not None else ligne)
+        taux[x["a"], x["b"]], taux[x["b"], x["a"]] = v, 100 - v
+    return taux
+
+
+def seuil_mesure(taux: dict, parts: dict, adversaire: str, deck: str) -> float | None:
+    """Part de la salle (en %) où `deck` passe devant DEFAUT quand `adversaire` y prend de la place, le reste gardant ses proportions ; None si jamais."""
+    def contre(d, a):
+        return 50 if d == a else taux.get((d, a))
+
+    def reste(d):
+        v = [(contre(d, a), p) for a, p in parts.items() if a != adversaire and contre(d, a) is not None]
+        return sum(t * p for t, p in v) / sum(p for _, p in v)
+    avance = reste(DEFAUT) - reste(deck)
+    gain = contre(deck, adversaire) - contre(DEFAUT, adversaire)
+    if gain <= 0 or avance + gain <= 0:
+        return None
+    return max(0, 100 * avance / (avance + gain))
+
+
+def table_seuils(decks: list) -> str:
+    """Les seuils de X Tintin, à côté de ceux que donnent les matchs mesurés (en ligne, puis au dernier grand tournoi)."""
+    par_id = {d["id"]: d for d in decks}
+    parts = {d["id"]: d["part"] for d in decks if d["id"] != "autres"}
+    sources = [taux_mesures(s) for s in ("ligne", "tournoi")]
+    lignes = ""
+
+    def nom(d):                                                 # coupure permise après « / » : tient sur un téléphone
+        return e(par_id[d]["nom"]).replace("/", "/<wbr>")
+    for adversaire, part, nombre, deck in SEUILS:
+        mesures = [seuil_mesure(t, parts, adversaire, deck) for t in sources] if adversaire else []
+        if None in mesures:                                     # les matchs mesurés ont changé : le dire, sans bloquer le site
+            nous = "Ne vont pas dans ce sens"
+        else:
+            bornes = sorted({round(x) for x in mesures})
+            nous = " à ".join(map(str, bornes)) + " %" if bornes else "Pas mesuré"
+        lignes += (f'<tr><th scope="row">{nom(adversaire) if adversaire else "Decks maison, hors méta"}</th><td>{part} %<br><span class="info">{nombre} sur 15</span></td>'
+                   f'<td><a href="{e(par_id[deck]["guide"])}">{nom(deck)}</a></td><td>{nous}</td></tr>')
+    return ('<div class="tableau"><table class="comparatif gauche"><thead><tr><th scope="col">Dans ta salle</th><th scope="col">Son seuil</th>'
+            f'<th scope="col">Pour jouer</th><th scope="col">Nos mesures</th></tr></thead><tbody>{lignes}</tbody></table></div>')
+
+
 def page_proteger(base: dict) -> str:
     """Protège-cartes, cartes marquées et boîte : ce que dit le règlement (texte dans assets/proteger-corps.html, à relire quand le règlement change)."""
     return rendre(base, "proteger-corps.html")[0]
@@ -3158,6 +3212,10 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p class="texte-libre">En boutique, on recroise souvent les mêmes decks. Voici ce que choisiraient les deux joueurs de <a href="https://youtu.be/j0o6h-tWiXw" target="_blank" rel="noopener">How to ATTACK Your Local Meta</a> (Podcana 166, 29/12/2026), à côté de ce que disent nos propres matchups.</p>
 {table_salles(decks, avis)}
 <p class="note">Ce sont des avis, pas des mesures, et l'un des deux est un spécialiste de Leviathan Retro. Quand la dernière colonne dit « Défavorables », nos matchups les contredisent : essaie quelques parties avant de choisir.</p>
+<h3 id="seuils">Un deck par défaut, et quand en changer</h3>
+<p class="texte-libre">X Tintin part d'<a href="guide-ambre-amethyste.html">Ambre/Améthyste</a>, puis compte les decks inscrits. Il n'en change que si un adversaire prend trop de place, par exemple 3 joueurs sur 15 (<a href="https://youtu.be/CjGDYnTdJwk" target="_blank" rel="noopener">sa vidéo du 31/12/2026</a>).</p>
+{table_seuils(decks)}
+<p class="note">« Nos mesures » : la part à partir de laquelle l'autre deck passe devant, selon les matchs en ligne ou ceux de Tampa. Un écart large veut dire que les deux sources ne sont pas d'accord. Ces calculs supposent que tu joues aussi bien les deux decks : si tu connais mal l'autre, garde le tien.</p>
 <h2 id="preparation">Avec mon deck, que travailler d'abord ?</h2>
 <div class="champ choix-deck"><label for="mon-choix">Mon deck</label><select id="mon-choix">{"".join(f'<option value="{e(d["id"])}">{e(d["nom"])}</option>' for d in decks if d["guide"])}</select></div>
 <p id="phrase-preparation" class="texte-libre" role="status"></p>
