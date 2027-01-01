@@ -1,6 +1,7 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2027-01-01", "titre": "Améthyste/Acier : les conseils d'un top 8 de Tampa", "texte": "Le duo Angel et Chat du Cheshire contre Detectives, le tour 3 selon qui commence, et le personnage à 2 à choisir selon ta salle.", "lien": "guide-amethyste-acier.html"},
   {"date": "2027-01-01", "titre": "Les tournois près de chez toi d'abord", "texte": "Le menu Tournois s'ouvre maintenant sur les boutiques de France et de Suisse romande : dates, places restantes et inscription. Les grands tournois sont dans l'onglet d'à côté. Sur l'accueil, la recherche de cartes a rejoint le bloc « Les cartes ».", "lien": "boutiques.html"},
   {"date": "2026-12-31", "titre": "Trouve une avant-première d'Encresombre", "texte": "Plus de 130 avant-premières en France et en Suisse romande, dès le 5 février : date, prix, places restantes et inscription.", "lien": "boutiques.html?type=avant"},
   {"date": "2026-12-31", "titre": "S'entraîner au scellé", "texte": "Ouvre six boosters virtuels, construis un deck de 40 cartes et vois ce qui lui manque. Avec les règles du scellé et du Pack Rush.", "lien": "scelle.html"},
