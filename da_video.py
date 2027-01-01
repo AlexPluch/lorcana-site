@@ -1,11 +1,13 @@
 """L'identité de la chaîne YouTube, la même que celle de 19lore.fr (28/12/2026) : à charger par toute nouvelle vidéo, rien à lancer.
 
 Ciel de nuit aux six aurores et observatoire, logo hexagonal, gardiens d'encre (gardiens.py) et emblèmes de decks (emblemes.py), or et crème.
+Présentateurs : Comète et Pigment (presentateurs.py), aux deux encres du deck.
 Voix : Jessica (Pocket TTS « estelle ») et Nicolas (Chatterbox, « Pierre » jusqu'au 29/12/2026), par podcast.lire_repliques().
 Jamais : une goutte, un deck à une seule encre, l'ancienne voix « jean », un visuel Disney dans le dépôt.
 """
 import math, random, subprocess
 import strips as S
+from presentateurs import ACTEURS_JS, acteur, bouche_voix, duo      # Comète (voix Nicolas) et Pigment (voix Jessica) : mode d'emploi dans presentateurs.py
 
 NUIT, PANNEAU, OR, CREME, GRIS = "#130d2a", "#2c2150", "#ffd268", "#fff3dc", "#d9cfe8"
 JUSTE, FAUX = "#1f6e45", "#8a2d42"
