@@ -3,7 +3,10 @@
 
 Deux versions : docs/ est publique, sans journal ; prive/site/ reste sur le PC, avec le journal de parties.
 
-Usage : python3 -I site.py [--dry-run]
+Usage : python3 -I site.py [--dry-run | --comparer]
+
+--comparer génère tout en mémoire et liste ce qui changerait dans docs/ et prive/site/, sans rien écrire (code de sortie 1
+s'il y a un écart). À lancer avant et après une réorganisation du code : rien ne doit changer.
 
 Lancer donnees.py avant, pour créer ou rafraîchir docs/cartes.json. Un deck invalide
 (pas 60 cartes, carte inconnue, plus de 2 encres, carte hors format) arrête la génération.
@@ -4315,9 +4318,52 @@ def service_worker(sorties: dict, versions: dict, v_cartes: str) -> str:
     return modele.replace("__VERSION__", empreinte).replace("__FICHIERS__", json.dumps(fichiers, indent=1))
 
 
+def copies() -> dict:
+    """Fichiers recopiés tels quels dans chaque version du site : chemin dans le site -> fichier d'origine."""
+    return ({"phosphor-MIT.txt": ASSETS / "icones/phosphor-MIT.txt", PDF_SAC: ASSETS / "checklist" / PDF_SAC}
+            | {f: ASSETS / "polices" / f for f in POLICES}
+            | {f"logos-teams/{src.name}": src for src in sorted((ASSETS / "logos-teams").glob("*.webp"))}
+            | {f: ASSETS / "icones" / f for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]})
+
+
+def comparer(dossier: Path, sorties: dict) -> int:
+    """Compare ce qui serait écrit avec le contenu du dossier, sans rien écrire. Renvoie le nombre d'écarts.
+
+    Un fichier qui ne diffère que par les numéros de version (?v=…, cache de sw.js) est compté à part : c'est la suite
+    d'un autre écart, listé lui aussi."""
+    neutre = lambda t: re.sub(r"const CACHE = 'lorcana-[0-9a-f]{10}'", "const CACHE", re.sub(r"\?v=[0-9a-f]{8}", "?v=", t))
+    nouveaux, changes, versions = [], [], []
+    for f, t in sorties.items():
+        cible = dossier / f
+        if not cible.exists():
+            nouveaux.append(f)
+        elif (ancien := cible.read_bytes()) != t.encode("utf-8"):
+            a, b = neutre(ancien.decode("utf-8")), neutre(t)
+            if a == b:
+                versions.append(f)
+                continue
+            i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            changes.append((f, *(repr(x[max(0, i - 30):i + 60]) for x in (a, b))))
+    for f, src in copies().items():
+        if not (dossier / f).exists():
+            nouveaux.append(f)
+        elif (dossier / f).read_bytes() != src.read_bytes():
+            changes.append((f, "fichier recopié", "l'original a changé"))
+    perdus = sorted(x.name for x in dossier.glob("*.html") if x.name not in sorties)
+    print(f"{dossier.relative_to(RACINE)}/ : {len(changes)} changé(s), {len(nouveaux)} nouveau(x), {len(perdus)} page(s) qui ne sont plus générées, {len(versions)} par le numéro de version seul")
+    for f, avant, apres in changes:
+        print(f"  ≠ {f}\n      avant : {avant}\n      après : {apres}")
+    for signe, noms in (("+", nouveaux), ("-", perdus)):
+        for f in noms:
+            print(f"  {signe} {f}")
+    return len(changes) + len(nouveaux) + len(perdus) + len(versions)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--dry-run", action="store_true")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--dry-run", action="store_true")
+    g.add_argument("--comparer", action="store_true", help="liste ce qui changerait, sans rien écrire")
     a = p.parse_args()
 
     source = DOCS / "cartes.json"
@@ -4336,20 +4382,23 @@ def main() -> None:
     public = generer(base, brut, decks, matchups, mots, ressources, agenda, actus, None) | CLOUDFLARE | {".nojekyll": "", "CNAME": DOMAINE + "\n",
                                                                                                                    "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ADRESSE}sitemap.xml\n"}   # GitHub Pages sert les fichiers tels quels, sur ce domaine
     local = generer(base, brut, decks, matchups, mots, ressources, agenda, actus, journal) | {"cartes.json": brut.decode("utf-8")}
+    if a.comparer:
+        ecarts = 0
+        for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
+            if dossier.exists():
+                ecarts += comparer(dossier, sorties)
+            else:
+                print(f"{dossier.relative_to(RACINE)}/ : absent, pas comparé")
+        print("(comparaison : rien n'a été écrit)")
+        raise SystemExit(1 if ecarts else 0)
     for dossier, sorties in ((DOCS, public), (PRIVE / "site", local)):
         print(f"{dossier.relative_to(RACINE)}/ : {', '.join(sorties)}")
         if a.dry_run:
             continue
         dossier.mkdir(parents=True, exist_ok=True)
-        (dossier / "phosphor-MIT.txt").write_bytes((ASSETS / "icones/phosphor-MIT.txt").read_bytes())
-        for f in POLICES:
-            (dossier / f).write_bytes((ASSETS / "polices" / f).read_bytes())
-        (dossier / PDF_SAC).write_bytes((ASSETS / "checklist" / PDF_SAC).read_bytes())
         (dossier / "logos-teams").mkdir(exist_ok=True)
-        for src in (ASSETS / "logos-teams").glob("*.webp"):
-            (dossier / "logos-teams" / src.name).write_bytes(src.read_bytes())
-        for f in ICONES + [PARTAGE] + [f"partage-{x}.jpg" for x in PARTAGES]:
-            (dossier / f).write_bytes((ASSETS / "icones" / f).read_bytes())
+        for f, src in copies().items():
+            (dossier / f).write_bytes(src.read_bytes())
         for f, t in sorties.items():
             (dossier / f).write_text(t, encoding="utf-8")
         if dossier != DOCS:   # les MP3 sont écrits dans docs/podcast/ par podcast.py : la version locale en garde une copie
