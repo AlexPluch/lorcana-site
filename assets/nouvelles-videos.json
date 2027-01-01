@@ -1,7 +1,16 @@
 {
- "releve": "2026-12-31",
+ "releve": "2027-01-01",
  "chaines": 76,
  "videos": [
+  {
+   "id": "n4HwfSsrfN4",
+   "date": "2027-01-01",
+   "titre": "Les MEILLEURS decks pour le Store Championship Set 14 Hyperia City ! Lorcana !",
+   "chaine": "UCltCUdM0DfWDkKOIrmBcFVQ",
+   "nom": "Stygiian",
+   "langue": "fr",
+   "type": "tournoi"
+  },
   {
    "id": "y-_s2z6D5xA",
    "date": "2026-12-31",
@@ -12,6 +21,15 @@
    "type": "deck"
   },
   {
+   "id": "X54OKyS8YZs",
+   "date": "2026-12-31",
+   "titre": "The Deck I'm Playing at Set Champs | Disney Lorcana",
+   "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
+   "nom": "Danny Baker",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
    "id": "KlYouIYuibg",
    "date": "2026-12-31",
    "titre": "Stop Questing! How To Win With The HeiHei Turbo Ink Combo | Budget Lorcana",
@@ -19,6 +37,24 @@
    "nom": "CastingFireball",
    "langue": "en",
    "type": "deck"
+  },
+  {
+   "id": "F2FwzAnhQv8",
+   "date": "2026-12-31",
+   "titre": "DLC Tampa Amethyst Steel Best Of Winner Dylan Bogert \"Moxies\" | Top 8 Main Event #2 | Disney Lorcana",
+   "chaine": "UClW6lifurQHcDiZwx9ReoQA",
+   "nom": "Manifest TCG",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "CjGDYnTdJwk",
+   "date": "2026-12-31",
+   "titre": "Lorcana • Quel deck jouer en Set Champ / Local Qualifier ? 1 deck par défaut, 5 raisons d’en changer",
+   "chaine": "UCFr6-qoDn0BWkq2YS3ee2fA",
+   "nom": "X Tintin",
+   "langue": "fr",
+   "type": "tournoi"
   },
   {
    "id": "zQCS8c4fZ7o",
@@ -996,69 +1032,6 @@
    "id": "KR_fhYldJlI",
    "date": "2026-12-18",
    "titre": "Disney Lorcana | Émeraude Rubis « Furtifs et furieux » (34 Insaisissables) – Live du 17 décembre",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
-  },
-  {
-   "id": "vN_usAOvAKg",
-   "date": "2026-12-17",
-   "titre": "DLC Tampa Metagame Prediction Tierlist Disney Lorcana Challenge TCG",
-   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
-   "nom": "The Lore College",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "orvsfi3Oi3k",
-   "date": "2026-12-17",
-   "titre": "I Flew to Nanjing for a Lorcana Tournament",
-   "chaine": "UCf216UabtUNpTp-p7CR7lcw",
-   "nom": "DanielQ",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "lFLknBe8oSc",
-   "date": "2026-12-17",
-   "titre": "Lorcana : Quel deck jouer au DLC Tampa pour le top 32 ou le titre ?",
-   "chaine": "UCFr6-qoDn0BWkq2YS3ee2fA",
-   "nom": "X Tintin",
-   "langue": "fr",
-   "type": "tournoi"
-  },
-  {
-   "id": "RWIRT-zYuLQ",
-   "date": "2026-12-17",
-   "titre": "Lorcana World Champion!! | Episode 117 | Club Lorcana Podcast",
-   "chaine": "UCzBbhYrk9quifEsIQbDj-xA",
-   "nom": "Zan Syed",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "LQRWFGHycbk",
-   "date": "2026-12-17",
-   "titre": "WORST LORCANA COLOUR COMBOS IN SET 14 - The Common Lore Podcast Ep 4",
-   "chaine": "UCgT_DG4YsWVg99xKGw1NcBg",
-   "nom": "The Common Lore Podcast",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "DRO5yG7DWbs",
-   "date": "2026-12-17",
-   "titre": "What 2 Play?!?! Honest Lorcana Meta Discussion/Rant! ",
-   "chaine": "UCwGXJ8hxD8chaJI9PmcNcQg",
-   "nom": "24k Lorcana",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "AaOdxzRF9o0",
-   "date": "2026-12-17",
-   "titre": "Disney Lorcana | Améthyste Saphir « Mercredeck : Baymax » – Live du 16 décembre",
    "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
    "nom": "Baguich",
    "langue": "fr",
