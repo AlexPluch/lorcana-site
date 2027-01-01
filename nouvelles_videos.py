@@ -22,6 +22,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -197,8 +198,10 @@ def main() -> None:
     with ThreadPoolExecutor(6) as pool:
         lus = list(pool.map(lire, actives))
     erreurs = [(c["nom"], err) for c, _, err in lus if err]
+    for cause, n in Counter(err[:120] for _, err in erreurs).most_common(3):      # lu dans le journal du service, même quand on s'arrête
+        print(f"erreur sur {n} chaînes : {cause}")
     if len(erreurs) > len(actives) // 2:
-        raise SystemExit("Plus de la moitié des chaînes en erreur : rien n'est écrit.")
+        raise SystemExit(f"Plus de la moitié des chaînes en erreur ({len(erreurs)} sur {len(actives)}) : rien n'est écrit.")
     noms = {c["id"]: c for c in actives}
     # Un flux ne garde que 15 vidéos : on repart du relevé précédent pour ne rien perdre
     avant = json.loads(SORTIE.read_text(encoding="utf-8"))["videos"] if SORTIE.exists() else []
