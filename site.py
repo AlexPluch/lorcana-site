@@ -40,7 +40,7 @@ NOM_SITE = "19 Lore"   # choisi par Alexandre le 23/12 : à un Lore de la victoi
 NOM_COURT = "19 Lore"      # sous l'icône de l'appli installée (13 caractères : à garder court)
 SOUS_TITRE = "Disney Lorcana en français"   # sous le nom, sur chaque page : dit tout de suite de quoi parle le site
 DECKS = ["leviathan-standard", "leviathan-sky", "leviathan-tampa", "detectives-doug", "detectives-scott", "circle-frank", "circle-casemind", "circle-haymak3r", "evasif-anatidae", "evasif-ajarete", "amethyste-acier-moxjeremy", "amethyste-acier-lovetrain", "ambre-amethyste-jsho", "ambre-amethyste-doutor", "ambre-amethyste-zubrin", "retro-jordenjorden", "retro-blazinazn", "princesses-nguyen", "princesses-pidgeypotpie", "ambre-acier-quigley", "ambre-acier-michaelw788"]               # ordre d'affichage ; fichier assets/deck-<nom>.json
-MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("tournois.html", "Tournois"), ("a-revoir.html", "À voir"),
+MENU = [("apprendre.html", "Apprendre"), ("cartes.html", "Cartes"), ("decks.html", "Decks"), ("boutiques.html", "Tournois"), ("a-revoir.html", "À voir"),
         ("journal.html", "Journal")]                          # l'accueil est le nom du site ; Journal : version privée seulement
 _spec = importlib.util.spec_from_file_location("strips", RACINE / "strips.py")     # dessin des strips (SVG) ; python -I n'ajoute pas ce dossier au chemin d'import
 STRIPS = importlib.util.module_from_spec(_spec)
@@ -119,7 +119,7 @@ SOUS_MENUS = [("decks.html", nom, pages) for nom, pages in DOSSIERS.items()] + [
     ("apprendre.html", "Apprendre", [("apprendre.html", "Débuter", ""), ("regles.html", "Règles", ""), ("ecole.html", "École", ""), ("puzzles.html", "S'entraîner", "")]),
     ("cartes.html", "Cartes", [("cartes.html", "Recherche", ""), ("collection.html", "Ma collection", ""), ("tresors.html", "Trésors", "")]),
     ("decks.html", "Decks", [("decks.html", "Les decks", ""), ("meta.html", "Méta", ""), ("duels.html", "Duels", ""), ("testeur.html", "Atelier", "")]),
-    ("tournois.html", "Tournois", [("tournois.html", "Calendrier", ""), ("se-preparer.html", "Se préparer", ""), ("compteur.html", "À la table", ""), ("mon-tournoi.html", "Mes parties", ""), ("teams.html", "Teams et joueurs", "")]),
+    ("boutiques.html", "Tournois", [("boutiques.html", "Calendrier", ""), ("se-preparer.html", "Se préparer", ""), ("compteur.html", "À la table", ""), ("mon-tournoi.html", "Mes parties", ""), ("teams.html", "Teams et joueurs", "")]),
     ("a-revoir.html", "À voir", [("a-revoir.html", "Vidéos", ""), ("actus.html", "Actualités", ""), ("podcast.html", "Podcast et films", ""), ("ressources.html", "Sites et sources", "")])]
 # Onglets : une entrée de sous-menu qui rassemble plusieurs pages. La première page est celle qu'ouvre le sous-menu ; chaque page garde son adresse.
 # Pages mises à jour chaque matin (maj_videos.py) : hors de la version du mode hors ligne, sinon tout le site serait retéléchargé chaque jour
@@ -135,7 +135,7 @@ ONGLETS = [("Débuter", [("apprendre.html", "Les règles du jeu"), ("deck-demarr
            ("Atelier", [("testeur.html", "Testeur"), ("pioche.html", "Pioche"), ("comparer.html", "Comparateur")]),
            ("Se préparer", [("se-preparer.html", "Sac et jour J"), ("quel-deck.html", "Quel deck jouer ?"), ("scelle.html", "Scellé"), ("antiseche.html", "Antisèche")]),
            ("À la table", [("compteur.html", "Compteur"), ("arbitre.html", "Arbitre"), ("proteger-son-deck.html", "Protéger son deck")]),
-           ("Calendrier", [("tournois.html", "Grands tournois"), ("boutiques.html", "En boutique")]),
+           ("Calendrier", [("boutiques.html", "En boutique"), ("tournois.html", "Grands tournois")]),
            ("Teams et joueurs", [("teams.html", "Teams"), ("forme-dlc.html", "Joueurs")]),
            ("Vidéos", [("a-revoir.html", "Best of"), ("nouvelles.html", "Nouvelles"), ("replays.html", "Replays"), ("illumineurs.html", "Chaînes françaises")])]
 REGLES_FR = "https://files.disneylorcana.com/CRUpdate_FR_Oct-2026.pdf"
@@ -227,7 +227,7 @@ EN_BREF = {
 DUOS = {}                                                     # page → encres du deck (ou des deux camps d'un duel), rempli par generer()
 RUBRIQUES["apprendre.html"] = RUBRIQUES["regles.html"]
 RUBRIQUES["deck-demarrage.html"] = ("saphir", ["Madam Mim - Resourceful Trickster", "Baymax - Amped Up", "Arthur - Jousting Knight"])
-RUBRIQUES |= {"scelle.html": RUBRIQUES["tournois.html"], "coconut.html": (RUBRIQUES["regles.html"][0], ["Moana - Curious Explorer", "Stitch - Rock Star", "Tinker Bell - Giant Fairy"])}
+RUBRIQUES |= {"boutiques.html": RUBRIQUES["tournois.html"], "scelle.html": RUBRIQUES["tournois.html"], "coconut.html": (RUBRIQUES["regles.html"][0], ["Moana - Curious Explorer", "Stitch - Rock Star", "Tinker Bell - Giant Fairy"])}
 RUBRIQUES |= {f: RUBRIQUES["ressources.html"] for f in ("actus.html", "fuites.html", "a-venir.html", "podcast.html", "strips.html", "sources.html", "replays.html", "nouvelles.html", "illumineurs.html", "proposer.html", "mentions.html", "a-propos.html")}
 RUBRIQUES |= {f"ecole-{l['id']}.html": RUBRIQUES["ecole.html"] for l in ECOLE}
 SANS_CARTES = {"compteur.html"}                               # bandeau court : le compteur doit tenir à l'écran
@@ -1424,11 +1424,13 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
 <section class="chemin tournoi"><h2>Jour de tournoi</h2>
 <div class="paire">{tuile("decks.html", "Decks et matchups", "Le guide de chaque deck, et le plan contre chaque adversaire.", "rubis", "Mulan - Martial Arts Master")}
 {tuile("compteur.html", "Compteur de partie", "Le Lore de deux à quatre joueurs, son historique et le temps de la ronde.", "ambre", "Aurora - Delightful Musician")}</div>
-{liens(("se-preparer.html", "Se préparer", "treasure-chest"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("tournois.html", "Calendrier", "calendar-dots"), *journal)}</section>
+{liens(("se-preparer.html", "Se préparer", "treasure-chest"), ("quel-deck.html", "Quel deck jouer ?", "compass"), ("mon-tournoi.html", "Mon tournoi", "path"), ("carnet.html", "Carnet de parties", "chart-line-up"), ("mini-tournoi.html", "Mini-tournoi", "trophy"), ("arbitre.html", "Arbitre", "gavel"), ("boutiques.html", "Calendrier", "calendar-dots"), *journal)}</section>
 <section class="chemin debut"><h2>Je débute</h2>
 {tuile("apprendre.html", "Apprendre à jouer", "Le jeu en six étapes, avec de vraies cartes.", "saphir", "Ariel - Collector of Oddities")}
 {liens(("deck-demarrage.html", "Premier deck", "treasure-chest"), ("regles.html", "Règles", "scroll"), ("ecole.html", "École", "graduation-cap"), ("encyclopedie.html", "Encyclopédie", "book-open-text"), ("puzzles.html", "S'entraîner", "puzzle-piece"))}</section>
 <section class="chemin cartes-chemin"><h2>Les cartes</h2>
+<form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
+<div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 {tuile("cartes.html", "Cartes", cartes, "amethyste", "Rapunzel - Outgoing Artist")}
 {liens(("collection.html", "Ma collection", "treasure-chest"), ("tresors.html", "Trésors", "crown"), ("testeur.html", "Testeur de deck", "flask"))}</section>
 </div>"""
@@ -1436,8 +1438,6 @@ def page_accueil(base: dict, actus: dict, m: dict, matchups: dict, prive: bool) 
     vedette = moments[0]
     return f"""<h1>Decks, méta et guides Disney Lorcana en français</h1>
 <p class="chapo">Bienvenue chez les Illumineurs ! À 19 Lore, il ne manque qu'un point pour gagner. Ici, les decks, les règles et les cartes de Disney Lorcana, en français, pour aller le chercher.</p>
-<form class="recherche" action="cartes.html" role="search"><label for="q">Chercher une carte <kbd class="touche" title="Raccourci clavier">/</kbd></label>
-<div><input type="search" id="q" name="q" data-cartes placeholder="Olaf, chanson, Atlantide…" aria-keyshortcuts="/"><button>Chercher</button></div></form>
 <section class="galerie" aria-labelledby="choisir"><h2 id="choisir">Choisis ton deck</h2>
 <p class="texte-libre">Neuf grands decks, du plus joué au moins joué au Challenge de Tampa. Chaque emblème ouvre son guide.</p>
 {vitraux(m, matchups)}
@@ -3885,8 +3885,8 @@ def page(titre: str, fichier: str, corps: str, description: str, base: dict, ver
     nom_script = fichier.replace(".html", ".js")
     scripts = ["site.js", "magie.js", "sons.js", "suggestions.js", "recherche.js"] + SCRIPTS_EN_PLUS.get(fichier, []) + [s for s in STATIQUES if s == nom_script] + (["nuance.js"] if nuancable(fichier) else [])
     corps = ponctuation(corps)
-    # Le titre, la phrase d'intro et la recherche de l'accueil montent dans le bandeau coloré
-    intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?(?:<form class="recherche".*?</form>\s*)?)(.*)', corps, re.S).groups()
+    # Le titre et la phrase d'intro montent dans le bandeau coloré
+    intro, corps = re.fullmatch(r'(<h1>.*?</h1>\s*(?:<p class="chapo">.*?</p>\s*)?)(.*)', corps, re.S).groups()
     encre, vedettes = RUBRIQUES.get(fichier) or RUBRIQUES[parent or fichier]   # une page peut avoir son propre bandeau (dossier Detectives)
     decks_page = DUOS.get(fichier, [])                                # une page de deck porte ses deux encres, un duel celles des deux camps
     bandes = "".join(f'<i class="{classe(x)}"></i>' for d in decks_page for x in d)
