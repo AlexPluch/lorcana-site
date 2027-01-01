@@ -37,7 +37,7 @@
   const ou = creer('p', { className: 'note' }), etat = creer('p', { className: 'note' });
   etat.setAttribute('role', 'status');
   const copier = creer('button', { type: 'submit', textContent: 'Copier le message' });
-  const mail = creer('button', { type: 'button', className: 'second', textContent: 'Envoyer par e-mail' });
+  const mail = creer('button', { type: 'button', className: 'second', textContent: 'Préparer l’e-mail' });
   const fermer = creer('button', { type: 'button', className: 'second', textContent: 'Fermer' });
   const secours = creer('textarea', { rows: 6, readOnly: true, hidden: true });
   secours.setAttribute('aria-label', 'Le message à copier');
@@ -72,7 +72,7 @@
     choix.hidden = true;
     try {
       await navigator.clipboard.writeText(texte);
-      etat.textContent = 'Message copié : colle-le dans Discord.';
+      etat.textContent = 'Message copié, mais pas encore envoyé : colle-le dans Discord.';
       secours.hidden = true;
     } catch {
       etat.textContent = 'Ton navigateur refuse la copie : copie le texte ci-dessous.';
@@ -85,12 +85,15 @@
     const objet = encodeURIComponent(`Nuance : ${titre}`), corps = encodeURIComponent(message().replaceAll('\n', '\r\n')), a = encodeURIComponent(adresse);
     const lien = (nom, href, dehors) => creer('a', { className: 'bouton', textContent: nom, href, ...(dehors ? { target: '_blank', rel: 'noopener' } : {}) });
     choix.replaceChildren(
-      creer('p', {}, 'Avec quelle messagerie ? Le message sera déjà rempli, il te restera à l’envoyer.'),
+      creer('p', {}, creer('strong', { textContent: 'Ton avis n’est pas encore parti.' }), ' Choisis ta messagerie : le message s’y ouvre déjà rempli, puis clique sur Envoyer là-bas.'),
       creer('p', { className: 'actions' },
         lien('Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${a}&su=${objet}&body=${corps}`, true),
         lien('Outlook', `https://outlook.live.com/mail/0/deeplink/compose?to=${a}&subject=${objet}&body=${corps}`, true),
         lien('Application e-mail', `mailto:${adresse}?subject=${objet}&body=${corps}`)),
       creer('p', { className: 'note' }, `Une autre messagerie ? Copie le message et envoie-le à ${adresse}.`));
+    for (const a of choix.querySelectorAll('a')) a.addEventListener('click', () => {
+      etat.textContent = `Dernière étape : clique sur Envoyer dans ${a.textContent === 'Application e-mail' ? 'ton application e-mail' : a.textContent}. Sans cela, je ne reçois rien.`;
+    });
     choix.hidden = false; etat.textContent = ''; secours.hidden = true;
     choix.querySelector('a').focus();
   });
