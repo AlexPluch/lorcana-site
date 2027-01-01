@@ -1,6 +1,9 @@
 {
  "_note": "Une entrée par nouveauté visible du public, la plus récente en tête. Lien vers une page du site. Affichées sur l'accueil (« Quoi de neuf ») et dans nouveautes.xml.",
  "entrees": [
+  {"date": "2027-01-01", "titre": "Quel deck prendre sans entraînement ?", "texte": "Un tournoi dans quelques jours ? Les decks qui se prennent en main vite, et ceux à travailler avant, d'après trois joueurs.", "lien": "quel-deck.html#prise-en-main"},
+  {"date": "2027-01-01", "titre": "Les 30 derniers jours en tournoi", "texte": "Matchs gagnés et passages au top cut des dix decks les plus joués, sur 2 289 decks.", "lien": "meta.html#trente-jours"},
+  {"date": "2027-01-01", "titre": "Rétro vert-violet : deux lignes de jeu de plus", "texte": "Chanter Sous l'océan sans payer contre l'aggro, et changer Taram en Milo après un défi.", "lien": "guide-retro.html#lignes"},
   {"date": "2027-01-01", "titre": "Quand changer de deck avant un tournoi", "texte": "Les seuils de X Tintin, à côté de nos propres mesures : combien de Leviathan ou de Detectives faut-il dans ta salle pour changer de deck ?", "lien": "quel-deck.html#seuils"},
   {"date": "2027-01-01", "titre": "Améthyste/Acier : les conseils d'un top 8 de Tampa", "texte": "Le duo Angel et Chat du Cheshire contre Detectives, le tour 3 selon qui commence, et le personnage à 2 à choisir selon ta salle.", "lien": "guide-amethyste-acier.html"},
   {"date": "2027-01-01", "titre": "Les tournois près de chez toi d'abord", "texte": "Le menu Tournois s'ouvre maintenant sur les boutiques de France et de Suisse romande : dates, places restantes et inscription. Les grands tournois sont dans l'onglet d'à côté. Sur l'accueil, la recherche de cartes a rejoint le bloc « Les cartes ».", "lien": "boutiques.html"},

@@ -64,6 +64,17 @@
      "avis": "En progrès : absent des tops fin novembre, vainqueur de Tampa en décembre.",
      "sources": ["HiVqJWexIfI", "KNtATRPvAqM"]}
   ],
+ "recents": {"source": "Lorcanahunter, archétypes sur 30 jours", "url": "https://lorcanahunter.com/archetypes?days=30&format=CORE&set=14", "releve": "2027-01-01", "decks": 2289, "tournois": 16, "lignes": [
+  ["yurple", 142, 57.7, 11.3],
+  ["retro", 118, 56.3, 10.2],
+  ["leviathan", 139, 55.0, 10.8],
+  ["detectives", 328, 53.2, 6.4],
+  ["circle", 352, 52.7, 5.4],
+  ["purple-steel", 203, 51.7, 6.4],
+  ["princesses", 179, 51.7, 8.4],
+  ["green-steel", 183, 50.0, 5.5],
+  [["Rubis/Améthyste milieu de gamme", ["Rubis", "Améthyste"]], 86, 46.4, 7.0],
+  ["amber-steel", 136, 45.8, 5.9]]},
   "duels": [
     ["Princesses aggro", "Detectives", "66 % en ligne en décembre"],
     ["Detectives", "Leviathan Retro", "64 % en ligne, 63 % à Tampa"],

@@ -2690,6 +2690,11 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
         tuiles.append(f'<li><button type="button" class="carte" data-i="{citees.index(c)}"><span class="visuel"><img src="{e(base["images"] + c["imp"][0]["mini"])}" '
                    f'alt="" loading="lazy" decoding="async" width="367" height="512"><span class="qte">{compte[k]}</span></span>'
                    f'<span class="nom">{e(c["nom"])}</span><span class="info">Dans {compte[k]} listes sur {len(recentes)}, {f"{copies[k] / compte[k]:.1f}".replace(".0", "").replace(".", ",")} exemplaires en moyenne</span></button></li>')
+    r = m["recents"]                                            # un archétype de meta.json (identifiant), ou [nom, encres] s'il n'a pas de fiche
+    par_id = {x["id"]: (f'<a href="#{x["id"]}">{e(x["nom"])}</a>', x["encres"]) for x in m["archetypes"]}
+    pct = lambda v: f"{v:.1f} %".replace(".", ",")
+    recents = "".join(f'<tr><th scope="row">{nom} <span class="encres">{pastilles(encres)}</span></th><td class="nombre">{n}</td><td class="nombre">{pct(gagnes)}</td><td class="nombre">{pct(top)}</td></tr>'
+                      for a, n, gagnes, top in r["lignes"] for nom, encres in [par_id[a] if isinstance(a, str) else (e(a[0]), a[1])])
     duels = "".join(f'<li><strong>{e(a)}</strong> <span class="fleche" aria-label="contre">→</span> <strong>{e(b)}</strong> : {e(c)}</li>' for a, b, c in m["duels"])
     lecons = "".join(f"<li>{texte(x)}</li>" for x in m["lecons"])
     return f"""<h1>Le méta Disney Lorcana du chapitre {e(m["chapitre"])}</h1>
@@ -2699,6 +2704,10 @@ def page_meta(base: dict, m: dict, matchups: dict, decks: list) -> str:
 <p class="actions"><a href="tendances.html">Semaine par semaine : les decks qui montent</a></p>
 <h2>Les grands tournois</h2>
 <div class="tableau"><table class="comparatif gauche palmares"><thead><tr><th>Date</th><th>Tournoi</th><th>Joueurs</th><th>Vainqueur</th><th>Deck</th></tr></thead><tbody>{lignes}</tbody></table></div>
+<h2 id="trente-jours">Les 30 derniers jours en tournoi</h2>
+<p class="texte-libre">{milliers(r["decks"])} decks dans {r["tournois"]} tournois Core, du plus gagnant au moins gagnant. « Matchs gagnés » compte les rondes et le top cut ; « Passe au top cut » est la part des decks qui s'y qualifient.</p>
+<div class="tableau"><table class="comparatif gauche"><thead><tr><th scope="col">Deck</th><th scope="col">Decks</th><th scope="col">Matchs gagnés</th><th scope="col">Passe au top cut</th></tr></thead><tbody>{recents}</tbody></table></div>
+<p class="note">Source : <a href="{e(r["url"])}" target="_blank" rel="noopener">{e(r["source"])}</a>, relevé du {date_fr(r["releve"])}. Tampa pèse lourd dans ces chiffres, et un écart d'un ou deux points entre deux decks ne prouve rien. Le tableau ne montre que les dix archétypes les plus joués. Merida est comptée à part d'Ambre/Améthyste.</p>
 <h2 id="cartes-du-moment">Les cartes du moment</h2>
 <p class="texte-libre">Les douze cartes jouées par le plus de listes du site, sur les {len(recentes)} relevées aux tournois récents. Le chiffre sur la carte compte les listes ; touche une carte pour voir où elle est jouée. Les autres : <a href="cartes.html?jouee=1&amp;tri=jouees">toutes les cartes jouées dans les decks du site</a>.</p>
 <ul class="grille">{"".join(tuiles[:6])}</ul>
@@ -3093,6 +3102,20 @@ def table_salles(decks: list, avis: list) -> str:
             f'<th scope="col">Nos matchups</th></tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
+# Prise en main, d'après trois joueurs (The Lore College et Stygiian le 01/01/2027, KoBaC le 31/12/2026) : (niveau, decks, ce qu'ils en disent)
+PRISE_EN_MAIN = [
+    ("Sans entraînement", ["princesses", "amber-steel"], "L'aggro pose les questions et l'adversaire doit avoir les réponses. Ambre/Émeraude, avec Elinor, est le premier choix de The Lore College ; KoBaC le trouve aussi plus facile. Pour Stygiian, Ambre/Acier n'est pas difficile à prendre en main."),
+    ("Si tu joues déjà régulièrement", ["detectives", "purple-steel", "green-steel", "yurple"], "Des plans clairs, mais l'ordre des actions compte : The Lore College voit beaucoup d'erreurs avec Detectives. KoBaC classe Émeraude/Acier parmi les plus faciles."),
+    ("À travailler avant", ["circle", "leviathan", "retro"], "Très forts une fois maîtrisés. Il faut connaître leurs lignes de jeu : les trois joueurs le disent de Rétro, deux sur trois de Circle of Life."),
+]
+
+
+def liste_prise_en_main(decks: list) -> str:
+    """En liste, pas en tableau : la colonne d'explications sortait de l'écran d'un téléphone."""
+    par_id = {d["id"]: d for d in decks}
+    return '<ul class="texte">' + "".join(f'<li><strong>{e(niveau)}</strong> : {", ".join(f'<a href="{e(par_id[i]["guide"])}">{e(par_id[i]["nom"])}</a>' for i in ids)}.<br>{e(avis)}</li>' for niveau, ids, avis in PRISE_EN_MAIN) + "</ul>"
+
+
 # Seuils de X Tintin (vidéo du 31/12/2026), au départ d'Ambre/Améthyste : (adversaire, part de la salle où il change en %, nombre sur 15 adversaires, deck conseillé)
 DEFAUT = "yurple"
 SEUILS = [("leviathan", 15, 3, "detectives"), ("detectives", 30, 5, "princesses"), ("princesses", 45, 7, "purple-steel"), ("yurple", 45, 7, "leviathan"), (None, 60, 9, "detectives")]
@@ -3216,6 +3239,10 @@ def page_quel_deck(m: dict, matchups: dict) -> str:
 <p class="texte-libre">X Tintin part d'<a href="guide-ambre-amethyste.html">Ambre/Améthyste</a>, puis compte les decks inscrits. Il n'en change que si un adversaire prend trop de place, par exemple 3 joueurs sur 15 (<a href="https://youtu.be/CjGDYnTdJwk" target="_blank" rel="noopener">sa vidéo du 31/12/2026</a>).</p>
 {table_seuils(decks)}
 <p class="note">« Nos mesures » : la part à partir de laquelle l'autre deck passe devant, selon les matchs en ligne ou ceux de Tampa. Un écart large veut dire que les deux sources ne sont pas d'accord. Ces calculs supposent que tu joues aussi bien les deux decks : si tu connais mal l'autre, garde le tien.</p>
+<h2 id="prise-en-main">Ton tournoi est dans quelques jours ?</h2>
+<p class="texte-libre">Quels decks se prennent en main vite, et lesquels demandent des parties d'avance ? L'avis de <a href="https://youtu.be/Ej3QmYuEE60" target="_blank" rel="noopener">The Lore College</a>, complété par <a href="https://youtu.be/HbRMJlhnJW0" target="_blank" rel="noopener">KoBaC</a> et <a href="https://youtu.be/n4HwfSsrfN4" target="_blank" rel="noopener">Stygiian</a>.</p>
+{liste_prise_en_main(decks)}
+<p class="note">Ce sont des avis, pas des mesures : facile à jouer ne veut pas dire meilleur (<a href="meta.html#trente-jours">les résultats des 30 derniers jours</a>). Si tu connais déjà bien un deck, garde-le.</p>
 <h2 id="preparation">Avec mon deck, que travailler d'abord ?</h2>
 <div class="champ choix-deck"><label for="mon-choix">Mon deck</label><select id="mon-choix">{"".join(f'<option value="{e(d["id"])}">{e(d["nom"])}</option>' for d in decks if d["guide"])}</select></div>
 <p id="phrase-preparation" class="texte-libre" role="status"></p>

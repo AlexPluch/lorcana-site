@@ -1,6 +1,6 @@
 {
  "_note": "Prochain chapitre (fuites.html). montrees = cartes montrées par Ravensburger : visuel officiel affiché depuis disneylorcana.com, jamais copié ici. citees = cartes montrées par Ravensburger sans visuel sur son site : texte seulement. fuites = texte et liens seulement (cartes : nom, qui = personnage en français, texte = capacité rapportée, reformulée au conditionnel ; sources = articles ou vidéos publiques : nom, url, date) : jamais l'image d'une carte pas encore annoncée, ni celle d'une autre carte à sa place, jamais le nom d'un particulier. etat : non-verifiee, confirmee ou fausse. confirmee = montrée par Ravensburger (lien dans 'suite') : l'ajouter alors dans montrees. Une demande de retrait est suivie tout de suite. releve = date de la dernière relecture.",
- "releve": "2026-12-31",
+ "releve": "2027-01-01",
  "chapitres": [
   {
    "nom": "Entrez en Encresombre (chapitre 15)",
@@ -206,6 +206,65 @@
       }
      ],
      "note": "Ces cartes ont été décrites à l'oral dans une seule vidéo : noms incomplets, coûts parfois absents, erreurs possibles."
+    },
+    {
+     "titre": "Des cartes aperçues le 1er janvier",
+     "etat": "non-verifiee",
+     "sources": [
+      {
+       "nom": "The Quest For Lore (YouTube)",
+       "url": "https://www.youtube.com/watch?v=YI41VhNWUoE",
+       "date": "2027-01-01"
+      }
+     ],
+     "cartes": [
+      {
+       "nom": "Ian Lightfoot – Normal-Sized Sorcerer",
+       "qui": "Ian Lightfoot, du film En avant",
+       "texte": "La carte est officielle, pas son texte. Quand tu le joues, tu regarderais les quatre premières cartes de ta pioche pour prendre un sort. Une fois par tour, quand tu joues un sort, tu pourrais mettre la première carte de ta pioche sous lui, face cachée."
+      },
+      {
+       "nom": "Barley Lightfoot",
+       "qui": "Barley, le frère de Ian",
+       "texte": "Coût 3, non encrable, force 1, volonté 3. Quand tu le joues, tu pourrais mettre la première carte de ta pioche sous un personnage. Une fois par tour, quand tu défausses une carte placée sous un de tes personnages, tu piocherais une carte."
+      },
+      {
+       "nom": "Jack-Jack",
+       "qui": "Jack-Jack, des Indestructibles",
+       "texte": "Coût 6, Alter 5, force 6, volonté 5, 2 Lore. En défaussant une carte placée sous lui, tu regarderais les trois premières cartes de ta pioche et pourrais jouer gratuitement une action parmi elles."
+      },
+      {
+       "nom": "Trixie",
+       "qui": "Trixie, de Toy Story",
+       "texte": "Coût 6, Alter 4, force 5, volonté 6, 2 Lore, Résistance 1. Pendant ton tour, quand elle bannit un personnage dans un défi, tu gagnerais 2 Lore, ou 5 s'il avait au moins 5 en force."
+      },
+      {
+       "nom": "Stitch (petit)",
+       "qui": "Stitch",
+       "texte": "Coût 2, encrable, force 1, volonté 1. Quand tu le joues, il épuiserait un personnage."
+      },
+      {
+       "nom": "Stitch (moyen)",
+       "qui": "Stitch",
+       "texte": "Coût 5, Alter 3. Quand il part à l'aventure, un personnage adverse ne se redresserait pas à son prochain tour. Il servirait d'étape vers le Stitch géant, qui coûterait 8 avec Alter 5, pour 8 en force, 8 en volonté et 3 Lore."
+      },
+      {
+       "nom": "Scar",
+       "qui": "Scar",
+       "texte": "La version Légendaire de la carte Iconique citée plus haut : coût 6, Alter 4, force 8, volonté 5."
+      },
+      {
+       "nom": "Song",
+       "qui": "Une chanson Acier, au nom incertain",
+       "texte": "Coût 3, non encrable. Elle infligerait 2 dommages à un personnage et donnerait une goutte d'encre."
+      },
+      {
+       "nom": "Action",
+       "qui": "Une action, au nom incertain",
+       "texte": "Coût 5, non encrable. Elle bannirait tous les personnages à 2 en force ou moins."
+      }
+     ],
+     "note": "Ces cartes ont été décrites à l'oral dans une seule vidéo : noms incomplets, erreurs possibles."
     }
    ]
   }
