@@ -40,6 +40,7 @@
 !/wrangler.toml
 !/medias.js
 !/veille_videos.py
+!/playlists.py
 !/chaines.py
 !/nouvelles_videos.py
 !/maj_videos.py

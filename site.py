@@ -1185,6 +1185,7 @@ def page_nouvelles() -> str:
     """Les vidéos des 14 derniers jours (nouvelles_videos.py), jour par jour ; filtres dans assets/nouvelles.js."""
     d = json.loads((ASSETS / "nouvelles-videos.json").read_text(encoding="utf-8"))
     types = {"tournoi": ("Tournois", "Tournoi"), "deck": ("Decks et parties", "Deck"), "parler": ("Podcasts et conseils", "Podcast ou conseil")}
+    langues = {"fr": "français", "en": "anglais", "de": "allemand"}
     compte = collections.Counter(x["type"] for x in d["videos"])
     francais = sum(x["langue"] == "fr" for x in d["videos"])
     noms_jours = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
@@ -1192,7 +1193,7 @@ def page_nouvelles() -> str:
     for jour, liste in itertools.groupby(d["videos"], key=lambda x: x["date"]):
         j = datetime.date.fromisoformat(jour)
         lignes = "".join(f'<li data-id="{e(x["id"])}" data-type="{x["type"]}" data-langue="{x["langue"]}"><a href="https://www.youtube.com/watch?v={e(x["id"])}" target="_blank" rel="noopener" lang="{x["langue"]}">{e(x["titre"])}</a>'
-                         f'<span class="info">{e(x["nom"])} · {types[x["type"]][1]} · {"français" if x["langue"] == "fr" else "anglais"}</span></li>' for x in liste)
+                         f'<span class="info">{e(x["nom"])} · {types[x["type"]][1]} · {langues.get(x["langue"], "anglais")}</span></li>' for x in liste)
         corps += f'<h2>{noms_jours[j.weekday()]} {j.strftime("%d/%m")}</h2>\n<ul class="nouvelles">{lignes}</ul>\n'
     return f"""<h1>Nouvelles vidéos</h1>
 <p class="chapo">Tournois, decks et podcasts : ce que les chaînes Lorcana ont publié ces deux dernières semaines.</p>

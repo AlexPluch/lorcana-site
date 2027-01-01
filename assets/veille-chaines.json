@@ -987,8 +987,9 @@
    "origine": "lorcana CCQ",
    "dediee": true,
    "langue": "de",
-   "statut": "ecartee",
-   "depuis": "2026-12-24"
+   "statut": "suivie",
+   "depuis": "2027-01-01",
+   "manuel": true
   },
   {
    "id": "UC7GIvjpoMCO2sKt7EQwYBVw",
@@ -1368,6 +1369,25 @@
    "statut": "suivie",
    "depuis": "2026-12-30",
    "manuel": true
+  },
+  {
+   "id": "UC6KicfVcqOmPK2JvcQdprqQ",
+   "nom": "Illumineer Champions League",
+   "origine": "playlist",
+   "dediee": true,
+   "langue": "en",
+   "statut": "suivie",
+   "depuis": "2027-01-01",
+   "manuel": true
+  },
+  {
+   "id": "UCSlEfwqsb1Vl4R6h58iBp7g",
+   "nom": "The Lorekeeper's Inn",
+   "origine": "playlist",
+   "dediee": true,
+   "langue": "en",
+   "statut": "essai",
+   "depuis": "2027-01-01"
   }
  ],
  "decouverte": "2026-12-28"
