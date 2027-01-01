@@ -3,6 +3,7 @@
 
     python3 -I playlists.py            # affiche les vidéos jamais examinées, n'écrit rien
     python3 -I playlists.py --noter    # les marque comme examinées, une fois le tri fait
+    python3 -I playlists.py --noter --sauf ID [ID...]    # sauf celles-ci, qui reviendront au prochain passage (direct en cours, par exemple)
 
 Lit prive/playlists.tsv (identifiant<TAB>nom) avec yt-dlp, sans compte. Mémoire : prive/connaissances/playlists-vues.tsv (identifiant<TAB>date), hors de Git.
 « CHAÎNE À EXAMINER » : chaîne absente de la veille, ou écartée par une règle automatique ; l'ajouter à assets/veille-chaines.json si elle est utile.
@@ -35,7 +36,10 @@ def lire(pid: str) -> list:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--noter", action="store_true", help="marque les vidéos affichées comme examinées")
+    p.add_argument("--sauf", nargs="+", default=[], metavar="ID", help="avec --noter : vidéos à ne pas marquer")
     a = p.parse_args()
+    if a.sauf and not a.noter:
+        p.error("--sauf ne sert qu'avec --noter")
     vues = {x.split("\t")[0] for x in lignes(VUES)}
     chaines = {c["id"]: c for c in json.loads(REGISTRE.read_text(encoding="utf-8"))["chaines"]}
     playlists = [x.partition("\t")[::2] for x in lignes(LISTE)]
@@ -54,10 +58,15 @@ def main() -> int:
     if panne:
         print("PLAYLISTS: panne (une playlist ne répond pas : rien n'est noté)")
         return 1
+    inconnues = [v for v in a.sauf if v not in neuves]
+    if inconnues:                                               # une faute de frappe marquerait la vidéo à garder
+        print("--sauf : absentes de la liste à examiner, rien n'est noté :", ", ".join(inconnues))
+        return 1
     if a.noter and neuves:
+        notees = [v for v in neuves if v not in a.sauf]
         with VUES.open("a", encoding="utf-8") as f:
-            f.writelines(f"{v}\t{datetime.date.today()}\n" for v in neuves)
-        print(f"{len(neuves)} vidéos notées comme examinées")
+            f.writelines(f"{v}\t{datetime.date.today()}\n" for v in notees)
+        print(f"{len(notees)} vidéos notées comme examinées, {len(a.sauf)} laissées pour le prochain passage")
     print("PLAYLISTS:", "oui" if neuves else "non")
     return 0
 

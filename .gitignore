@@ -41,6 +41,7 @@
 !/medias.js
 !/veille_videos.py
 !/playlists.py
+!/sous_titres.py
 !/chaines.py
 !/nouvelles_videos.py
 !/maj_videos.py
