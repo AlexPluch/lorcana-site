@@ -175,6 +175,16 @@
     },
     {
      "cartes": [
+      "Pocahontas - Peacekeeper"
+     ],
+     "avec": [
+      "Pocahontas - Guiding the Tribe"
+     ],
+     "conseil": "libre",
+     "raison": "Tu as déjà l'autre Pocahontas : en Alter, celle-ci ne coûte que 3. Garde-la pour avoir un tour 3 solide, ou renvoie-la pour chercher une carte du début."
+    },
+    {
+     "cartes": [
       "Lionheart - Incumbent Mayor",
       "Pocahontas - Peacekeeper",
       "Mickey Mouse - Amber Champion",
