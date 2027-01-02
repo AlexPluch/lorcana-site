@@ -1287,7 +1287,7 @@ main :is(ul, ol) + p { margin-top: 1em; }
 @media (hover: hover) { [data-magie="on"] .vitrail:is(:hover, :focus-visible)::before { animation: poussiere 1.5s ease-out; } }
 @keyframes poussiere { 0% { opacity: 0; transform: translateY(14%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46%); } }
 @media (hover: hover) { [data-magie="on"] .vitrail:hover img { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 14px 18px #1a0f3a66) brightness(1.12); } }
-@media (max-width: 1100px) { .vitraux { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 18px; } }
+@media (max-width: 1200px) { .vitraux { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 18px; } }
 @media (max-width: 640px) {   /* téléphone : la galerie défile sous le pouce, un vitrail dépasse pour le montrer */
   .vitraux { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 14px; margin-inline: -20px; padding: 4px 20px 12px; scroll-padding-left: 20px; scrollbar-width: thin; }
   .vitraux li { flex: 0 0 136px; scroll-snap-align: start; }

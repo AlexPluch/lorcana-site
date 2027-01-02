@@ -1378,7 +1378,7 @@ def vitraux(m: dict, matchups: dict) -> str:
     """Accueil : un emblème par deck qui a un guide, du plus joué au moins joué."""
     parts, blocs = parts_decks(m), ""
     for f, a in sorted(avis_guides(m, matchups)[0], key=lambda x: -parts[x[1]["id"]]):
-        blocs += (f'<li><a class="vitrail" href="{f}"><img src="embleme-{a["id"]}.svg" alt="" width="220" height="220" loading="lazy" decoding="async"><strong>{e(a["nom"])}</strong>'
+        blocs += (f'<li><a class="vitrail" href="{f}"><img src="embleme-{a["id"]}.svg" alt="" width="220" height="220" loading="lazy" decoding="async"><strong>{e(a["nom"]).replace("/", "/<wbr>")}</strong>'   # <wbr> : « Ambre/Améthyste » est plus large que sa colonne
                   f'{pastilles(a["encres"])}<span class="info">{nombre(parts[a["id"]])} % à Tampa</span></a></li>')
     return f'<ul class="vitraux">{blocs}</ul>'
 
