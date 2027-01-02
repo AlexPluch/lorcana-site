@@ -1,7 +1,34 @@
 {
- "releve": "2027-01-01",
- "chaines": 76,
+ "releve": "2027-01-02",
+ "chaines": 79,
  "videos": [
+  {
+   "id": "cY1Zgvau7JM",
+   "date": "2027-01-02",
+   "titre": "The Best Decks for Set Champs | Disney Lorcana",
+   "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
+   "nom": "Danny Baker",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "MleLQiD52I0",
+   "date": "2027-01-02",
+   "titre": "Hyperia City Triple Case Set Champs @ Impact Gaming Center",
+   "chaine": "UCY3lW8wYIQ6fd7RCQHk31_Q",
+   "nom": "Rules of Villainy Podcast",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "qgP4JQpGQdg",
+   "date": "2027-01-01",
+   "titre": "😴 Don't LOSE to a Sleeper Deck at Set Champs! | Disney Lorcana",
+   "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
+   "nom": "Uninkable Dads",
+   "langue": "en",
+   "type": "tournoi"
+  },
   {
    "id": "n4HwfSsrfN4",
    "date": "2027-01-01",
@@ -9,6 +36,42 @@
    "chaine": "UCltCUdM0DfWDkKOIrmBcFVQ",
    "nom": "Stygiian",
    "langue": "fr",
+   "type": "tournoi"
+  },
+  {
+   "id": "VXDjLUC6InA",
+   "date": "2027-01-01",
+   "titre": "More Great Decks for Set Champs & Tips for LQ Events!",
+   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
+   "nom": "HarlanSweete",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "Ej3QmYuEE60",
+   "date": "2027-01-01",
+   "titre": "Last Minute Difficulty Tier List Hyperia City Disney Lorcana Set Championships",
+   "chaine": "UC2_f7lxjvi2GJBrQij22T4w",
+   "nom": "The Lore College",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "EPoe31TWO_M",
+   "date": "2027-01-01",
+   "titre": "Set 14 Lorcana - Amber emerald songs - Happy new years - Lets throw some haymakers",
+   "chaine": "UCAw84ak7aPco_j9WDTG_bqg",
+   "nom": "Dragonjonz",
+   "langue": "en",
+   "type": "deck"
+  },
+  {
+   "id": "BO6U71ndZac",
+   "date": "2027-01-01",
+   "titre": "5 Fun Decks That Can Still Win Set Champs | Disney Lorcana",
+   "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
+   "nom": "Danny Baker",
+   "langue": "en",
    "type": "tournoi"
   },
   {
@@ -26,6 +89,15 @@
    "titre": "The Deck I'm Playing at Set Champs | Disney Lorcana",
    "chaine": "UCazuZBWsQPF1b2XTxqkjjNA",
    "nom": "Danny Baker",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
+   "id": "PxxnaGgwKxs",
+   "date": "2026-12-31",
+   "titre": "ICL Season 4 Top 16: Additional Ink vs Rules of Villainy",
+   "chaine": "UC6KicfVcqOmPK2JvcQdprqQ",
+   "nom": "Illumineer Champions League",
    "langue": "en",
    "type": "tournoi"
   },
@@ -57,6 +129,15 @@
    "type": "tournoi"
   },
   {
+   "id": "AWDc9gujH5U",
+   "date": "2026-12-31",
+   "titre": "Picking the BEST Deck for Set Championships - Disney Lorcana Hyperia City Meta",
+   "chaine": "UCSlEfwqsb1Vl4R6h58iBp7g",
+   "nom": "The Lorekeeper's Inn",
+   "langue": "en",
+   "type": "tournoi"
+  },
+  {
    "id": "zQCS8c4fZ7o",
    "date": "2026-12-30",
    "titre": "Set 14 Lorcana - Amber sapphire - most CONSISTENT deck",
@@ -64,6 +145,15 @@
    "nom": "Dragonjonz",
    "langue": "en",
    "type": "deck"
+  },
+  {
+   "id": "frYE3IXTJwI",
+   "date": "2026-12-30",
+   "titre": "ICL Season 4 Top 16: World Class Cards vs Friendly Neighbourhood",
+   "chaine": "UC6KicfVcqOmPK2JvcQdprqQ",
+   "nom": "Illumineer Champions League",
+   "langue": "en",
+   "type": "tournoi"
   },
   {
    "id": "RrgybpzBDsc",
@@ -136,6 +226,15 @@
    "nom": "Bao Plays Lorcana",
    "langue": "en",
    "type": "deck"
+  },
+  {
+   "id": "qvHTJNY1dZk",
+   "date": "2026-12-29",
+   "titre": "Die BESTEN DECKS für EURE Set CHAMPS! | Matchup Guide Set 14 DisneyLorcana GER/DE",
+   "chaine": "UCpUwwshYcPr1zjnDwXF6DpQ",
+   "nom": "G_able",
+   "langue": "de",
+   "type": "tournoi"
   },
   {
    "id": "jXf1WjS4IPo",
@@ -1000,42 +1099,6 @@
    "nom": "Meyer_Madness",
    "langue": "en",
    "type": "tournoi"
-  },
-  {
-   "id": "yZPa-SPWtao",
-   "date": "2026-12-18",
-   "titre": "Monigotes TCG vs. JT Lost In Lore | Quest for Lore Charity Cup | Disney Lorcana",
-   "chaine": "UCWItW6K07LXhaFqsEG7Fycw",
-   "nom": "Monigotes TCG",
-   "langue": "en",
-   "type": "deck"
-  },
-  {
-   "id": "u0CTZDBu-7Y",
-   "date": "2026-12-18",
-   "titre": "Emerald Amethyst Can STEAL Set Champs - Disney Lorcana Retro Deck",
-   "chaine": "UCEIlC81uRDkwc9TEPIX_y-Q",
-   "nom": "Uninkable Dads",
-   "langue": "en",
-   "type": "tournoi"
-  },
-  {
-   "id": "TPbCmR3jHNs",
-   "date": "2026-12-18",
-   "titre": "How To Play These Cards Correctly in Lorcana!",
-   "chaine": "UCP0_tHvAZzOjoXIgnmhqelw",
-   "nom": "HarlanSweete",
-   "langue": "en",
-   "type": "parler"
-  },
-  {
-   "id": "KR_fhYldJlI",
-   "date": "2026-12-18",
-   "titre": "Disney Lorcana | Émeraude Rubis « Furtifs et furieux » (34 Insaisissables) – Live du 17 décembre",
-   "chaine": "UC0OIOUqZ4wgJZyZOCURtGSg",
-   "nom": "Baguich",
-   "langue": "fr",
-   "type": "deck"
   }
  ]
 }
